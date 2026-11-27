@@ -3265,7 +3265,7 @@
   "gtna.terminal.nexus.ae2.tooltip.out_of_range": "§c✖ Wireless: Out of Range",
   "gtna.terminal.nexus.blueprints.delete": "Delete",
   "gtna.terminal.nexus.blueprints.full": "§cSaved structure list is full",
-  "gtna.terminal.nexus.blueprints.header": "Save the target structure under a name; paste it onto another controller of the same machine",
+  "gtna.terminal.nexus.blueprints.header": "Save the target under a name; paste it on another controller of that machine",
   "gtna.terminal.nexus.blueprints.none": "§7No saved structure",
   "gtna.terminal.nexus.blueprints.paste": "Paste",
   "gtna.terminal.nexus.blueprints.pasted": "§aPasting \"%s\" onto the target",

@@ -83,14 +83,27 @@ final class NexusTerminalSidePages {
                 "gtna.terminal.nexus.blueprints.save"), cd -> save(player, name[0], cd.isRemote)));
         int top = 22;
         page.addWidget(new ImageWidget(0, top, w, ROWS * ROW_H + 4, ToolTextures.display(NexusUi.THEME)));
+        var count = new SyncedCount(() -> blueprintCount(player));
+        page.addWidget(count);
         for (int row = 0; row < ROWS; row++) {
             int index = row, y = top + 2 + row * ROW_H;
             page.addWidget(NexusUi.label(6, y + 4, () -> blueprintLine(player, index)));
-            page.addWidget(NexusUi.success(w - 122, y, 56, 15,
+            // EN: Paste and Delete only show on rows that hold a saved structure.
+            // PT: Colar e Apagar só aparecem nas linhas que têm uma estrutura salva.
+            // ZH: 只有存有结构的行才显示“粘贴”和“删除”。
+            var actions = new WidgetGroup(0, 0, w, top + 2 + ROWS * ROW_H) {
+
+                @Override
+                public boolean isVisible() {
+                    return count.value > index;
+                }
+            };
+            page.addWidget(actions);
+            actions.addWidget(NexusUi.success(w - 122, y, 56, 15,
                     Component.translatable("gtna.terminal.nexus.blueprints.paste"), cd -> {
                         if (!cd.isRemote) paste(player, stack, index);
                     }));
-            page.addWidget(NexusUi.danger(w - 62, y, 58, 15,
+            actions.addWidget(NexusUi.danger(w - 62, y, 58, 15,
                     Component.translatable("gtna.terminal.nexus.blueprints.delete"), cd -> {
                         if (cd.isRemote || player.getServer() == null) return;
                         var data = NexusBlueprints.get(player.getServer());
@@ -114,6 +127,52 @@ final class NexusTerminalSidePages {
             player.displayClientMessage(saved == null ? Component.translatable("gtna.terminal.nexus.blueprints.full") :
                     Component.translatable("gtna.terminal.nexus.blueprints.saved", n, saved.size()), true);
         }
+    }
+
+    /** Server-side count of saved structures, sent to the client so it can hide empty rows. */
+    private static final class SyncedCount extends com.lowdragmc.lowdraglib.gui.widget.Widget {
+
+        private final java.util.function.IntSupplier source;
+        int value;
+
+        SyncedCount(java.util.function.IntSupplier source) {
+            super(0, 0, 0, 0);
+            this.source = source;
+        }
+
+        @Override
+        public void writeInitialData(net.minecraft.network.FriendlyByteBuf buffer) {
+            super.writeInitialData(buffer);
+            value = source.getAsInt();
+            buffer.writeVarInt(value);
+        }
+
+        @Override
+        public void readInitialData(net.minecraft.network.FriendlyByteBuf buffer) {
+            super.readInitialData(buffer);
+            value = buffer.readVarInt();
+        }
+
+        @Override
+        public void detectAndSendChanges() {
+            super.detectAndSendChanges();
+            int now = source.getAsInt();
+            if (now != value) {
+                value = now;
+                writeUpdateInfo(1, b -> b.writeVarInt(now));
+            }
+        }
+
+        @Override
+        public void readUpdateInfo(int id, net.minecraft.network.FriendlyByteBuf buffer) {
+            if (id == 1) value = buffer.readVarInt();
+            else super.readUpdateInfo(id, buffer);
+        }
+    }
+
+    private static int blueprintCount(Player player) {
+        if (player.getServer() == null) return 0;
+        return NexusBlueprints.get(player.getServer()).list(player).size();
     }
 
     private static String blueprintLine(Player player, int row) {

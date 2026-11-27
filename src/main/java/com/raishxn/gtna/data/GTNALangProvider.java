@@ -1200,7 +1200,7 @@ public class GTNALangProvider extends LanguageProvider {
         add("gtna.terminal.nexus.machines.select", "Select");
         add("gtna.terminal.nexus.machines.none", "§7No multiblock nearby");
         add("gtna.terminal.nexus.blueprints.header",
-                "Save the target structure under a name; paste it onto another controller of the same machine");
+                "Save the target under a name; paste it on another controller of that machine");
         add("gtna.terminal.nexus.blueprints.save", "Save target");
         add("gtna.terminal.nexus.blueprints.paste", "Paste");
         add("gtna.terminal.nexus.blueprints.delete", "Delete");

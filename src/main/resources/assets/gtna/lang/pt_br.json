@@ -4386,7 +4386,7 @@
   "gtna.terminal.nexus.ui.dismantle.others": "+%s outros tipos (%s blocos)",
   "gtna.terminal.nexus.machines.select": "Selecionar",
   "gtna.terminal.nexus.machines.none": "§7Nenhum multibloco por perto",
-  "gtna.terminal.nexus.blueprints.header": "Salve a estrutura do alvo com um nome; cole em outro controlador da mesma máquina",
+  "gtna.terminal.nexus.blueprints.header": "Salve o alvo com um nome; cole em outro controlador da mesma máquina",
   "gtna.terminal.nexus.blueprints.save": "Salvar alvo",
   "gtna.terminal.nexus.blueprints.paste": "Colar",
   "gtna.terminal.nexus.blueprints.delete": "Apagar",
