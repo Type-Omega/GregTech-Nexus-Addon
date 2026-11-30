@@ -131,8 +131,13 @@ public final class NexusBuildExecutor {
                 return place(plan, cell);
             }
             case SATISFIED -> {
-                // Parts already there are turned towards an open side, as the GTCEu auto-build does.
-                if (level.getBlockState(cell.pos).getBlock() instanceof MetaMachineBlock) {
+                // EN: A part the player already placed keeps the side it faces, unless that side is closed by the
+                // structure; GTCEu's auto-build turned every one of them (playtest 01).
+                // PT: Uma peça que o jogador já colocou mantém o lado para onde olha, a menos que esse lado esteja
+                // fechado pela estrutura; o auto-build do GTCEu girava todas (partida 01).
+                // ZH: 玩家已放置的部件保持其朝向，除非该面被结构挡住；GTCEu 的自动搭建会把它们全部转向（试玩 01）。
+                BlockState there = level.getBlockState(cell.pos);
+                if (there.getBlock() instanceof MetaMachineBlock && !facesOpenSide(plan, cell.pos, there)) {
                     machinesToTurn.add(cell.pos);
                     machinePlans.add(plan);
                 }
@@ -212,6 +217,15 @@ public final class NexusBuildExecutor {
     }
 
     /** {@code blockState} turned towards the first side of the structure that stays open, as GTCEu does. */
+    /** Whether the part at {@code pos} already faces a side the structure leaves open. */
+    private static boolean facesOpenSide(NexusBuildPlan plan, BlockPos pos, BlockState state) {
+        Direction facing = state.hasProperty(BlockStateProperties.FACING) ?
+                state.getValue(BlockStateProperties.FACING) :
+                state.hasProperty(BlockStateProperties.HORIZONTAL_FACING) ?
+                        state.getValue(BlockStateProperties.HORIZONTAL_FACING) : null;
+        return facing != null && plan.isOpen(pos.relative(facing));
+    }
+
     private BlockState orient(NexusBuildPlan plan, BlockPos pos, BlockState blockState, Predicate<Direction> valid) {
         DirectionProperty property;
         boolean horizontal;
