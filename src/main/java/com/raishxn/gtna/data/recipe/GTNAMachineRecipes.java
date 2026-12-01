@@ -76,34 +76,32 @@ public class GTNAMachineRecipes {
                                     .hasItems(ChemicalHelper.get(TagPrefix.plate, GTNAMaterials.Stronze).getItem()))
                     .save(provider);
         }
-        // EN: Steam-age recipe (bronze pipes, steam buses) so wireless steam is available before LV.
-        // PT: Receita da era do vapor (canos de bronze, buses a vapor) para o vapor sem fio existir antes do LV.
-        // ZH: 蒸汽时代配方（青铜管道、蒸汽总线），让无线蒸汽在 LV 之前即可使用。
+        // EN: Steam-age recipe (bronze pipes, steam buses) so wireless steam exists before LV; made in the Steam
+        // Manufacturer, which gates it.
+        // PT: Receita da era do vapor (canos de bronze, buses a vapor) para o vapor sem fio existir antes do LV; feita
+        // no
+        // Steam Manufacturer, que é o portão dela.
+        // ZH: 蒸汽时代配方（青铜管道、蒸汽总线），让无线蒸汽在 LV 之前即可使用；在作为门槛的蒸汽制造厂中制造。
         if (enabled(GTNAMachines.WIRELESS_STEAM_INPUT_HATCH)) {
-            ShapedRecipeBuilder.shaped(RecipeCategory.MISC, GTNAMachines.WIRELESS_STEAM_INPUT_HATCH.asStack().getItem())
-                    .pattern("ABA")
-                    .pattern("CDC")
-                    .pattern("ABA")
-                    .define('A', GTBlocks.CASING_BRONZE_BRICKS.get())
-                    .define('B', GTNAItems.HYDRAULIC_REGULATOR.get())
-                    .define('C', ChemicalHelper.get(TagPrefix.pipeHugeFluid, GTMaterials.Bronze).getItem())
-                    .define('D', GTMachines.STEAM_IMPORT_BUS.asStack().getItem())
-                    .unlockedBy("has_hydraulic_regulator",
-                            InventoryChangeTrigger.TriggerInstance.hasItems(GTNAItems.HYDRAULIC_REGULATOR.get()))
+            GTNARecipeType.HYDRAULIC_MANUFACTURING.recipeBuilder("wireless_steam_input_hatch")
+                    .inputItems(GTBlocks.CASING_BRONZE_BRICKS.asStack(4))
+                    .inputItems(GTNAItems.HYDRAULIC_REGULATOR.get(), 2)
+                    .inputItems(ChemicalHelper.get(TagPrefix.pipeHugeFluid, GTMaterials.Bronze), 2)
+                    .inputItems(GTMachines.STEAM_IMPORT_BUS.asStack())
+                    .outputItems(GTNAMachines.WIRELESS_STEAM_INPUT_HATCH.asStack())
+                    .duration(200)
+                    .EUt(16)
                     .save(provider);
         }
         if (enabled(GTNAMachines.WIRELESS_STEAM_OUTPUT_HATCH)) {
-            ShapedRecipeBuilder
-                    .shaped(RecipeCategory.MISC, GTNAMachines.WIRELESS_STEAM_OUTPUT_HATCH.asStack().getItem())
-                    .pattern("ABA")
-                    .pattern("CDC")
-                    .pattern("ABA")
-                    .define('A', GTBlocks.CASING_BRONZE_BRICKS.get())
-                    .define('B', GTNAItems.HYDRAULIC_REGULATOR.get())
-                    .define('C', ChemicalHelper.get(TagPrefix.pipeHugeFluid, GTMaterials.Bronze).getItem())
-                    .define('D', GTMachines.STEAM_EXPORT_BUS.asStack().getItem())
-                    .unlockedBy("has_hydraulic_regulator",
-                            InventoryChangeTrigger.TriggerInstance.hasItems(GTNAItems.HYDRAULIC_REGULATOR.get()))
+            GTNARecipeType.HYDRAULIC_MANUFACTURING.recipeBuilder("wireless_steam_output_hatch")
+                    .inputItems(GTBlocks.CASING_BRONZE_BRICKS.asStack(4))
+                    .inputItems(GTNAItems.HYDRAULIC_REGULATOR.get(), 2)
+                    .inputItems(ChemicalHelper.get(TagPrefix.pipeHugeFluid, GTMaterials.Bronze), 2)
+                    .inputItems(GTMachines.STEAM_EXPORT_BUS.asStack())
+                    .outputItems(GTNAMachines.WIRELESS_STEAM_OUTPUT_HATCH.asStack())
+                    .duration(200)
+                    .EUt(16)
                     .save(provider);
         }
         if (enabled(GTNAMachines.LARGE_STEAM_FURNACE)) {

@@ -234,18 +234,22 @@ public class GTNAItems {
         HYDRAULIC_PUMP = REGISTRATE.item("hydraulic_pump", ComponentItem::create)
                 .lang("Hydraulic Pump")
                 .properties(stack -> stack.stacksTo(64))
+                .onRegister(attach(new CoverPlaceBehavior(GTNACovers.HYDRAULIC_PUMP)))
                 .register();
         HYDRAULIC_ARM = REGISTRATE.item("hydraulic_arm", ComponentItem::create)
                 .lang("Hydraulic Arm")
                 .properties(stack -> stack.stacksTo(64))
+                .onRegister(attach(new CoverPlaceBehavior(GTNACovers.HYDRAULIC_ARM)))
                 .register();
         HYDRAULIC_CONVEYOR = REGISTRATE.item("hydraulic_conveyor", ComponentItem::create)
                 .lang("Hydraulic Conveyor")
                 .properties(stack -> stack.stacksTo(64))
+                .onRegister(attach(new CoverPlaceBehavior(GTNACovers.HYDRAULIC_CONVEYOR)))
                 .register();
         HYDRAULIC_REGULATOR = REGISTRATE.item("hydraulic_regulator", ComponentItem::create)
                 .lang("Hydraulic Regulator")
                 .properties(stack -> stack.stacksTo(64))
+                .onRegister(attach(new CoverPlaceBehavior(GTNACovers.HYDRAULIC_REGULATOR)))
                 .register();
         HYDRAULIC_VAPOR_GENERATOR = REGISTRATE.item("hydraulic_vapor_generator", ComponentItem::create)
                 .lang("Hydraulic Vapor Generator")

@@ -16,22 +16,21 @@ import com.raishxn.gtna.common.cover.DebugEnergyCover;
 import com.raishxn.gtna.common.cover.InfiniteElectricSingleblockCover;
 import com.raishxn.gtna.common.cover.InfiniteSteamSingleblockCover;
 
+// EN: Hydraulic covers are the Steam-age copies of the LV pump, conveyor, regulator and robot arm, so they take the LV
+// tier (rates, GUI). VC_LP_STEAM is a colour, not a tier, and broke them.
+// PT: As covers hidráulicas são as cópias da era do vapor da bomba, esteira, regulador e braço LV, por isso usam o tier
+// LV (taxas, GUI). VC_LP_STEAM é uma cor, não um tier, e as quebrava.
+// ZH: 液压覆盖板是 LV 泵、传送带、调节器和机械臂的蒸汽时代版本，因此使用 LV 等级（速率、界面）。VC_LP_STEAM 是颜色而非等级，曾导致它们失效。
 public class GTNACovers {
 
     public static final CoverDefinition HYDRAULIC_PUMP = GTCovers.register(
             GTNACORE.id("hydraulic_pump"),
-            (def, coverable, side) -> new PumpCover(def, coverable, side, GTValues.VC_LP_STEAM),
+            (def, coverable, side) -> new PumpCover(def, coverable, side, GTValues.LV),
             () -> () -> IOCoverRenderer.PUMP_LIKE_COVER_RENDERER);
 
     public static final CoverDefinition HYDRAULIC_CONVEYOR = GTCovers.register(
             GTNACORE.id("hydraulic_conveyor"),
-            (def, coverable, side) -> new ConveyorCover(def, coverable, side, GTValues.VC_LP_STEAM) {
-
-                @Override
-                public int getTransferRate() {
-                    return 1024;
-                }
-            },
+            (def, coverable, side) -> new ConveyorCover(def, coverable, side, GTValues.LV),
             () -> () -> new IOCoverRenderer(
                     GTCEu.id("block/cover/conveyor"),
                     null,
@@ -40,18 +39,12 @@ public class GTNACovers {
 
     public static final CoverDefinition HYDRAULIC_REGULATOR = GTCovers.register(
             GTNACORE.id("hydraulic_regulator"),
-            (def, coverable, side) -> new FluidRegulatorCover(def, coverable, side, GTValues.VC_LP_STEAM),
+            (def, coverable, side) -> new FluidRegulatorCover(def, coverable, side, GTValues.LV),
             () -> () -> IOCoverRenderer.PUMP_LIKE_COVER_RENDERER);
 
     public static final CoverDefinition HYDRAULIC_ARM = GTCovers.register(
             GTNACORE.id("hydraulic_arm"),
-            (def, coverable, side) -> new RobotArmCover(def, coverable, side, GTValues.VC_LP_STEAM) {
-
-                @Override
-                public int getTransferRate() {
-                    return 64;
-                }
-            },
+            (def, coverable, side) -> new RobotArmCover(def, coverable, side, GTValues.LV),
             () -> () -> new IOCoverRenderer(
                     GTCEu.id("block/cover/arm"),
                     null,
