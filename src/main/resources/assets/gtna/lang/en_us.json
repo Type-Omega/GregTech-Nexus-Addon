@@ -190,6 +190,7 @@
   "config.gtna.option.disableUsage": "Disable Restricted Item Usage",
   "config.gtna.option.allowInfinityCovers": "Allow Infinity Covers",
   "config.gtna.option.allowOutputBoostParts": "Allow Output Boost Parts",
+  "config.gtna.option.pipezGtoBalance": "Pipez with the GregTech Odyssey balance",
   "config.gtna.option.outputBoostPartsAlwaysAvailable": "Output boost parts always available",
   "config.gtna.option.allowInfiniteInputParts": "Allow Infinite Input Parts",
   "config.gtna.option.allowQuantumCosmicNexusArmor": "Allow Quantum Cosmic Nexus Armor",

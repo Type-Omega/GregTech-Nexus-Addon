@@ -49,6 +49,9 @@ Hypercore multiblock itself is original to GTNA and has no source attribution in
   Stainless Evaporation casing textures come from GTOCore. The Generator Array, Fishing Ground and
   Evaporation Plant behavior, structures and recipes are adapted from GTOCore source at commit
   `dc4824d`.
+- The Pipez integration (`integration/pipez`, `mixin/pipez`: fixed item pipe speed, fluid pipes once
+  per second, pipe and upgrade recipes) is adapted from GTOCore at commit `dc4824d`
+  (`mixin/pipez/*`, `data/recipe/mod/Pipez.java`), with GTCEu/GTNA materials where GTO uses its own.
 - The Greenhouse's compressed `pattern/gto/greenhouse.mbs`, light behavior, controller recipe and
   crop recipes are adapted from the same GTOCore commit. Its nine Rich Soil positions also accept
   vanilla Mud, allowing the structure to work without Farmer's Delight installed.

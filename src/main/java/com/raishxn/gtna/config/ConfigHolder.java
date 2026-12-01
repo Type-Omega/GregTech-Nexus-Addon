@@ -200,6 +200,14 @@ public class ConfigHolder {
                 "En: Research tree (K key, tree screen and research commands). Packs without research nodes can turn it off.",
                 "Pt: Arvore de pesquisa (tecla K, tela e comandos). Packs sem nos de pesquisa podem desligar." })
         public boolean researchTree = true;
+
+        @Configurable
+        @Comment({
+                "En: Pipez with the GregTech Odyssey balance: GT recipes, no energy pipe, item pipes every 20 ticks,",
+                "fluid pipes once per second.",
+                "Pt: Pipez com o balanceamento do GregTech Odyssey: receitas GT, sem cano de energia, itens a cada 20",
+                "ticks, fluidos uma vez por segundo." })
+        public boolean pipezGtoBalance = true;
     }
 
     public static class RestrictedItems {
