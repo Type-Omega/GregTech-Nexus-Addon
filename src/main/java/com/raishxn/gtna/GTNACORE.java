@@ -35,7 +35,6 @@ public class GTNACORE {
         // crashed mod loading outright.
         DistExecutor.unsafeRunForDist(() -> ClientProxy::new, () -> CommonProxy::new);
         MinecraftForge.EVENT_BUS.register(this);
-        MinecraftForge.EVENT_BUS.addListener(com.raishxn.gtna.integration.pipez.PipezIntegration::onTooltip);
     }
 
     public static ResourceLocation id(String path) {

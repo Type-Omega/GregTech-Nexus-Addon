@@ -108,13 +108,10 @@ public class GTNAGTAddon implements IGTAddon {
         com.raishxn.gtna.data.recipe.GTNAEyeOfHarmonyProgression.register(provider);
         com.raishxn.gtna.data.recipe.GTNAOriginalsRecipes.register(provider);
         com.raishxn.gtna.data.recipe.GTNANaquadahReactorRecipes.register(provider);
-        com.raishxn.gtna.integration.pipez.PipezIntegration.addRecipes(provider);
     }
 
     @Override
-    public void removeRecipes(Consumer<ResourceLocation> consumer) {
-        com.raishxn.gtna.integration.pipez.PipezIntegration.removeRecipes(consumer);
-    }
+    public void removeRecipes(Consumer<ResourceLocation> consumer) {}
 
     @Override
     public void registerFluidVeins() {

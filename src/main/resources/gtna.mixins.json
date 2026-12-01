@@ -6,8 +6,6 @@
   "minVersion": "0.8",
   "plugin": "com.raishxn.gtna.mixin.GTNAMixinPlugin",
   "mixins": [
-    "pipez.PipezFluidPipeTypeMixin",
-    "pipez.PipezItemPipeTypeMixin",
     "ae2.CraftingCPUClusterMixin",
     "ae2.CraftingServiceMixin",
     "ae2.CoreCraftConfirmMenuMixin",

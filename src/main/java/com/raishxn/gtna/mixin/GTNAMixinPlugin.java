@@ -13,14 +13,10 @@ public class GTNAMixinPlugin implements IMixinConfigPlugin {
     private static final boolean TILING_DIRECTION = GTNAMixinPlugin.class.getClassLoader()
             .getResource("mezz/jei/api/gui/drawable/TilingDirection.class") != null;
 
-    private static final boolean PIPEZ = GTNAMixinPlugin.class.getClassLoader()
-            .getResource("de/maxhenkel/pipez/blocks/tileentity/types/FluidPipeType.class") != null;
-
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
         if (mixinClassName.endsWith(".UniversiumJeiFluidMixin")) return TILING_DIRECTION;
         if (mixinClassName.endsWith(".UniversiumJeiFluidLegacyMixin")) return !TILING_DIRECTION;
-        if (mixinClassName.contains(".pipez.")) return PIPEZ;
         return true;
     }
 
