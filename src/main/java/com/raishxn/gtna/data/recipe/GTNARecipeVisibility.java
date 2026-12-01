@@ -21,13 +21,15 @@ public final class GTNARecipeVisibility {
                 .build(provider, id);
     }
 
-    /** Like {@link #saveRestricted}, gated by one restricted group (it may be always available on its own). */
+    /**
+     * Like {@link #saveRestricted}, gated by one restricted group (it may be always available on its own). No unlock
+     * advancement: GT machine recipes have none, and an empty one logs a parse error whenever the group is on.
+     */
     public static void saveRestrictedGroup(Consumer<FinishedRecipe> provider, ResourceLocation id, String group,
                                            Consumer<Consumer<FinishedRecipe>> recipeFactory) {
         ConditionalRecipe.builder()
                 .addCondition(RestrictedItemsEnabledForgeCondition.forGroup(group))
                 .addRecipe(recipeFactory)
-                .generateAdvancement()
                 .build(provider, id);
     }
 }
