@@ -1,0 +1,49 @@
+{
+  "parent": "gtna:block/pipe/palladium_universal_pipe/center",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#side",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#side",
+          "tintindex": 0
+        },
+        "north": {
+          "cullface": "north",
+          "texture": "#end",
+          "tintindex": 1
+        },
+        "south": {
+          "cullface": "south",
+          "texture": "#end",
+          "tintindex": 1
+        },
+        "up": {
+          "texture": "#side",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#side",
+          "tintindex": 0
+        }
+      },
+      "from": [
+        3,
+        3,
+        0
+      ],
+      "to": [
+        13,
+        13,
+        16
+      ]
+    }
+  ],
+  "textures": {
+    "end": "gtceu:block/pipe/pipe_large_in",
+    "side": "gtceu:block/pipe/pipe_side"
+  }
+}

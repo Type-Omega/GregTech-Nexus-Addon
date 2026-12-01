@@ -108,6 +108,7 @@ public class GTNAGTAddon implements IGTAddon {
         com.raishxn.gtna.data.recipe.GTNAEyeOfHarmonyProgression.register(provider);
         com.raishxn.gtna.data.recipe.GTNAOriginalsRecipes.register(provider);
         com.raishxn.gtna.data.recipe.GTNANaquadahReactorRecipes.register(provider);
+        com.raishxn.gtna.common.data.GTNAUniversalPipes.addRecipes(provider);
     }
 
     @Override

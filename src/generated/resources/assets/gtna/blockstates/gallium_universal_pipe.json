@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "gtna:block/gallium_universal_pipe"
+    }
+  }
+}

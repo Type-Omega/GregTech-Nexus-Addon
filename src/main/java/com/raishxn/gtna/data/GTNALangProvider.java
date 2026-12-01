@@ -627,6 +627,11 @@ public class GTNALangProvider extends LanguageProvider {
                 "§6Main Function:§r §7Steam multiblocks can read item inputs from this bus without consuming them.");
         add("gtna.machine.output_boost_steam_output_bus.boost",
                 "§6Main Function:§r §7Steam multiblocks multiply item outputs by §a%sx§7 while this bus is installed.");
+        add("gtna.universal_pipe.item_rate", "Item Transfer Rate: §f%s/s");
+        add("gtna.universal_pipe.fluid_rate", "Fluid Transfer Rate: §f%s B/s");
+        add("gtna.universal_pipe.pull_mode",
+                "Shift + wrench on a side marks it as a source: the pipe pulls items and fluids from that block");
+        add("gtna.universal_pipe.origin", "Ported from GregTech Odyssey");
         add("gtna.machine.output_boost_steam_fluid_hatch.boost",
                 "§6Main Function:§r §7Steam multiblocks multiply fluid outputs by §a%sx§7 while this hatch is installed.");
         // Universal Factory (GTLsupb port)

@@ -10,6 +10,12 @@
     "gtna:advanced_fusion_coil",
     "gtna:accelerator_electromagnetic_coil_constraint_casing_uhv",
     "gtna:hypogen_coil",
-    "gtna:eternal_coil"
+    "gtna:eternal_coil",
+    "gtna:manganese_universal_pipe",
+    "gtna:gallium_universal_pipe",
+    "gtna:bismuth_bronze_universal_pipe",
+    "gtna:palladium_universal_pipe",
+    "gtna:rhodium_universal_pipe",
+    "gtna:yttrium_barium_cuprate_universal_pipe"
   ]
 }

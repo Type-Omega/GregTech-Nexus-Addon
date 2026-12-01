@@ -49,6 +49,10 @@ Hypercore multiblock itself is original to GTNA and has no source attribution in
   Stainless Evaporation casing textures come from GTOCore. The Generator Array, Fishing Ground and
   Evaporation Plant behavior, structures and recipes are adapted from GTOCore source at commit
   `dc4824d`.
+- The Universal Pipes (`common/pipelike/universal`, `GTNAUniversalPipes`): tiers, materials, rates, recipe
+  and pull-mode behaviour adapted from GTOCore (`common/pipe/universal`, `UniversalPipeBlock`,
+  `UniversalPipeBlockEntity`, `MiscRecipe`, November 2026 sources); the transfer is reimplemented on Forge
+  item/fluid handlers because GTO's version depends on its own AE2 fork.
 - The Greenhouse's compressed `pattern/gto/greenhouse.mbs`, light behavior, controller recipe and
   crop recipes are adapted from the same GTOCore commit. Its nine Rich Soil positions also accept
   vanilla Mud, allowing the structure to work without Farmer's Delight installed.

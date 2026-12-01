@@ -1,0 +1,55 @@
+{
+  "parent": "gtna:block/pipe/manganese_universal_pipe/center",
+  "loader": "gtceu:pipe",
+  "parts": {
+    "center": {
+      "model": "gtna:block/pipe/manganese_universal_pipe/center"
+    },
+    "down": {
+      "model": "gtna:block/pipe/manganese_universal_pipe/connection"
+    },
+    "east": {
+      "model": "gtna:block/pipe/manganese_universal_pipe/connection",
+      "x": 90,
+      "y": 270
+    },
+    "north": {
+      "model": "gtna:block/pipe/manganese_universal_pipe/connection",
+      "x": 90,
+      "y": 180
+    },
+    "south": {
+      "model": "gtna:block/pipe/manganese_universal_pipe/connection",
+      "x": 90
+    },
+    "up": {
+      "model": "gtna:block/pipe/manganese_universal_pipe/connection",
+      "x": 180
+    },
+    "west": {
+      "model": "gtna:block/pipe/manganese_universal_pipe/connection",
+      "x": 90,
+      "y": 90
+    }
+  },
+  "restrictors": {
+    "down": {
+      "model": "gtna:block/pipe/restrictor/down/thickness_10.0"
+    },
+    "east": {
+      "model": "gtna:block/pipe/restrictor/east/thickness_10.0"
+    },
+    "north": {
+      "model": "gtna:block/pipe/restrictor/north/thickness_10.0"
+    },
+    "south": {
+      "model": "gtna:block/pipe/restrictor/south/thickness_10.0"
+    },
+    "up": {
+      "model": "gtna:block/pipe/restrictor/up/thickness_10.0"
+    },
+    "west": {
+      "model": "gtna:block/pipe/restrictor/west/thickness_10.0"
+    }
+  }
+}
