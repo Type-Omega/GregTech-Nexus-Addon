@@ -1444,6 +1444,14 @@ public class GTNALangProvider extends LanguageProvider {
         add("gtna.machine.wireless_steam_output.tooltip_usage", "Usage: Place on Boilers to export Steam.");
         add("gtna.machine.wireless_steam_input.tooltip_desc", "Receives Steam wirelessly from your Global Network.");
         add("gtna.machine.wireless_steam.transfer_rate", "Transfer Rate: %s mB/t");
+        add("gtna.machine.wireless_charger.tooltip.intro",
+                "Powers GT single-block machines in the chunks around it, no cables needed.");
+        add("gtna.machine.wireless_charger.tooltip.range",
+                "Covers %s×%s loaded chunks (LV: its own chunk and the ones east, south and south-east of it; MV: centred on it).");
+        add("gtna.machine.wireless_charger.tooltip.tier", "Charges machines of tier %s§r and below.");
+        add("gtna.machine.wireless_charger.tooltip.upkeep",
+                "Upkeep: %s EU/t while covering, plus the energy delivered.");
+        add("gtna.machine.wireless_charger.tooltip.origin", "Idea from GTL Enhanced's wireless charger.");
         add("gtna.machine.wireless_steam.transfer_rate.unlimited",
                 "Transfer Rate: Unlimited (moves the whole buffer every tick)");
         add("block.gtna.large_steam_furnace", "Large Steam Furnace");

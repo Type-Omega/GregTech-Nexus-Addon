@@ -4447,5 +4447,12 @@
   "gtna.wireless.field.core.name": "Nome da rede",
   "gtna.wireless.button.core.save": "Salvar nome da rede",
   "block.gtna.output_boost_steam_fluid_hatch": "Hatch de Saída de Fluidos a Vapor com Boost de Saída",
-  "gtna.machine.output_boost_steam_fluid_hatch.boost": "§6Função principal:§r §7Multiblocos a vapor multiplicam as saídas de fluidos por §a%sx§7 enquanto este hatch está instalado."
+  "gtna.machine.output_boost_steam_fluid_hatch.boost": "§6Função principal:§r §7Multiblocos a vapor multiplicam as saídas de fluidos por §a%sx§7 enquanto este hatch está instalado.",
+  "gtna.machine.wireless_charger.tooltip.intro": "Alimenta máquinas GT de bloco único nos chunks em volta, sem cabos.",
+  "gtna.machine.wireless_charger.tooltip.range": "Cobre %s×%s chunks carregados (LV: o próprio chunk e os a leste, sul e sudeste; MV: centrado nele).",
+  "gtna.machine.wireless_charger.tooltip.tier": "Carrega máquinas do tier %s§r para baixo.",
+  "gtna.machine.wireless_charger.tooltip.upkeep": "Manutenção: %s EU/t enquanto cobre, mais a energia entregue.",
+  "gtna.machine.wireless_charger.tooltip.origin": "Ideia do carregador sem fio do GTL Enhanced.",
+  "block.gtna.lv_wireless_charger": "Carregador sem Fio LV",
+  "block.gtna.mv_wireless_charger": "Carregador sem Fio MV"
 }

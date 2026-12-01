@@ -1,6 +1,7 @@
 package com.raishxn.gtna.data.recipe;
 
 import com.gregtechceu.gtceu.api.GTValues;
+import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.common.data.GTItems;
 import com.gregtechceu.gtceu.common.data.GTMachines;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
@@ -11,6 +12,7 @@ import net.minecraft.data.recipes.FinishedRecipe;
 
 import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEItems;
+import com.raishxn.gtna.common.data.GTNAWirelessChargers;
 import com.raishxn.gtna.integration.ae2.wireless.WirelessAeContent;
 
 import java.util.function.Consumer;
@@ -47,5 +49,33 @@ public final class GTNAWirelessRecipes {
                 .duration(200)
                 .EUt(GTValues.VA[GTValues.EV])
                 .save(provider);
+        chargers(provider);
+    }
+
+    /** LV and MV Wireless Chargers: hull, emitters, circuits and cable of the tier. */
+    private static void chargers(Consumer<FinishedRecipe> provider) {
+        var chargers = GTNAWirelessChargers.WIRELESS_CHARGER;
+        if (chargers[GTValues.LV] != null) {
+            GTRecipeTypes.ASSEMBLER_RECIPES.recipeBuilder("gtna_wireless_charger_lv")
+                    .inputItems(GTMachines.HULL[GTValues.LV].asStack().getItem())
+                    .inputItems(GTItems.EMITTER_LV.asStack().getItem(), 2)
+                    .inputItems(CustomTags.LV_CIRCUITS, 2)
+                    .inputItems(TagPrefix.cableGtQuadruple, GTMaterials.Tin, 2)
+                    .outputItems(chargers[GTValues.LV].asStack())
+                    .duration(200)
+                    .EUt(GTValues.VA[GTValues.LV])
+                    .save(provider);
+        }
+        if (chargers[GTValues.MV] != null) {
+            GTRecipeTypes.ASSEMBLER_RECIPES.recipeBuilder("gtna_wireless_charger_mv")
+                    .inputItems(GTMachines.HULL[GTValues.MV].asStack().getItem())
+                    .inputItems(GTItems.EMITTER_MV.asStack().getItem(), 2)
+                    .inputItems(CustomTags.MV_CIRCUITS, 2)
+                    .inputItems(TagPrefix.cableGtQuadruple, GTMaterials.Copper, 2)
+                    .outputItems(chargers[GTValues.MV].asStack())
+                    .duration(200)
+                    .EUt(GTValues.VA[GTValues.MV])
+                    .save(provider);
+        }
     }
 }
