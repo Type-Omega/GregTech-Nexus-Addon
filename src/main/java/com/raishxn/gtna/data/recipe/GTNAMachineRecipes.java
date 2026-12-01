@@ -1220,9 +1220,10 @@ public class GTNAMachineRecipes {
                             .define('A', GTMachines.BRONZE_DRUM.asStack().getItem())
                             .define('B', GTNAItems.HYDRAULIC_PUMP.get())
                             .define('C', GTNAItems.PRECISION_STEAM_COMPONENT.get())
-                            .define('D', GTMachines.FLUID_EXPORT_HATCH[GTValues.ULV].asStack().getItem())
-                            .unlockedBy("has_ulv_fluid_export", InventoryChangeTrigger.TriggerInstance
-                                    .hasItems(GTMachines.FLUID_EXPORT_HATCH[GTValues.ULV].asStack().getItem()))
+                            .define('D', ChemicalHelper.get(TagPrefix.pipeHugeFluid, GTMaterials.Bronze).getItem())
+                            .unlockedBy("has_bronze_huge_pipe", InventoryChangeTrigger.TriggerInstance
+                                    .hasItems(
+                                            ChemicalHelper.get(TagPrefix.pipeHugeFluid, GTMaterials.Bronze).getItem()))
                             .save(restrictedProvider));
 
         // --- Wireless Steam Input Hatch (STEEL) ---
