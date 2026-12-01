@@ -187,7 +187,8 @@ public class GTNATabDisplayItemsGenerator implements CreativeModeTab.DisplayItem
                 path.startsWith("infinite_input_hatch_")) {
             return "infiniteInputParts";
         }
-        if (path.equals("output_boost_steam_output_bus") || path.startsWith("output_boost_hatch_") ||
+        if (path.equals("output_boost_steam_output_bus") || path.equals("output_boost_steam_fluid_hatch") ||
+                path.startsWith("output_boost_hatch_") ||
                 path.startsWith("output_boost_item_bus_") || path.startsWith("output_boost_fluid_hatch_")) {
             return "outputBoostParts";
         }

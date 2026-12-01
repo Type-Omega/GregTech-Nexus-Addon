@@ -250,6 +250,20 @@ public class GTNAMachines {
                             OutputBoostHatchPartMachine.getMultiplierForTier(GTValues.ULV)))
                     .register());
 
+    public static final MachineDefinition OUTPUT_BOOST_STEAM_FLUID_HATCH = registerHatch("outputBoostSteamFluidHatch",
+            () -> REGISTRATE
+                    .machine("output_boost_steam_fluid_hatch",
+                            com.raishxn.gtna.common.machine.multiblock.part.steam.OutputBoostSteamFluidHatch::new)
+                    .rotationState(RotationState.ALL)
+                    .tier(GTValues.ULV)
+                    .abilities(PartAbility.EXPORT_FLUIDS)
+                    .modelProperty(IS_FORMED, false)
+                    .modelProperty(GTMachineModelProperties.IS_STEEL_MACHINE, false)
+                    .colorOverlaySteamHullModel(OVERLAY_OUT)
+                    .tooltips(Component.translatable("gtna.machine.output_boost_steam_fluid_hatch.boost",
+                            OutputBoostHatchPartMachine.getMultiplierForTier(GTValues.ULV)))
+                    .register());
+
     public static final MachineDefinition INDUSTRIAL_PLATFORM_DEPLOYMENT_TOOLS = registerMachine(
             "industrialPlatformDeploymentTools",
             () -> REGISTRATE

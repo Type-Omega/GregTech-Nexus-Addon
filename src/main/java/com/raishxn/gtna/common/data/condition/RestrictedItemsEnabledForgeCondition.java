@@ -12,9 +12,18 @@ import com.raishxn.gtna.config.ConfigHolder;
 public class RestrictedItemsEnabledForgeCondition implements ICondition {
 
     private static final ResourceLocation ID = GTNACORE.id("restricted_items_enabled");
-    public static final RestrictedItemsEnabledForgeCondition INSTANCE = new RestrictedItemsEnabledForgeCondition();
+    public static final RestrictedItemsEnabledForgeCondition INSTANCE = new RestrictedItemsEnabledForgeCondition(null);
 
-    private RestrictedItemsEnabledForgeCondition() {}
+    /** Restricted group id ({@code ConfigHolder.isRestrictedGroupAllowed}), or null for the broad rule. */
+    private final String group;
+
+    private RestrictedItemsEnabledForgeCondition(String group) {
+        this.group = group;
+    }
+
+    public static RestrictedItemsEnabledForgeCondition forGroup(String group) {
+        return new RestrictedItemsEnabledForgeCondition(group);
+    }
 
     @Override
     public ResourceLocation getID() {
@@ -23,7 +32,8 @@ public class RestrictedItemsEnabledForgeCondition implements ICondition {
 
     @Override
     public boolean test(IContext context) {
-        return ConfigHolder.areRestrictedRecipesEnabled();
+        return group == null ? ConfigHolder.areRestrictedRecipesEnabled() :
+                ConfigHolder.areRestrictedGroupRecipesEnabled(group);
     }
 
     public static void register() {
@@ -35,11 +45,13 @@ public class RestrictedItemsEnabledForgeCondition implements ICondition {
         public static final Serializer INSTANCE = new Serializer();
 
         @Override
-        public void write(JsonObject json, RestrictedItemsEnabledForgeCondition value) {}
+        public void write(JsonObject json, RestrictedItemsEnabledForgeCondition value) {
+            if (value.group != null) json.addProperty("group", value.group);
+        }
 
         @Override
         public RestrictedItemsEnabledForgeCondition read(JsonObject json) {
-            return INSTANCE_VALUE();
+            return json.has("group") ? forGroup(json.get("group").getAsString()) : INSTANCE_VALUE();
         }
 
         @Override

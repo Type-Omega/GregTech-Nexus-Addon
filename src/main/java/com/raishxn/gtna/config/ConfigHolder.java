@@ -63,11 +63,24 @@ public class ConfigHolder {
         return areRestrictedItemsEnabled() && INSTANCE != null && !INSTANCE.restrictedItems.disableRecipes;
     }
 
+    /** Recipes of one restricted group: the broad rule, or the group's own always-available switch. */
+    public static boolean areRestrictedGroupRecipesEnabled(String groupId) {
+        if (INSTANCE != null && "outputBoostParts".equals(groupId) &&
+                INSTANCE.restrictedItems.outputBoostPartsAlwaysAvailable) {
+            return true;
+        }
+        return areRestrictedRecipesEnabled() && isRestrictedGroupAllowed(groupId);
+    }
+
     public static boolean shouldHideRestrictedItemsFromJei() {
         return INSTANCE == null || INSTANCE.restrictedItems.hideFromJei;
     }
 
     public static boolean isRestrictedGroupAllowed(String groupId) {
+        if (INSTANCE != null && "outputBoostParts".equals(groupId) &&
+                INSTANCE.restrictedItems.outputBoostPartsAlwaysAvailable) {
+            return true;
+        }
         if (!areRestrictedItemsEnabled() || INSTANCE == null) {
             return false;
         }
@@ -145,6 +158,7 @@ public class ConfigHolder {
             case "hugeSteamOutputBus" -> INSTANCE.hatchToggles.hugeSteamOutputBus;
             case "infiniteSteamInputBus" -> INSTANCE.hatchToggles.infiniteSteamInputBus;
             case "outputBoostSteamOutputBus" -> INSTANCE.hatchToggles.outputBoostSteamOutputBus;
+            case "outputBoostSteamFluidHatch" -> INSTANCE.hatchToggles.outputBoostSteamFluidHatch;
             case "advancedParallelHatches" -> INSTANCE.hatchToggles.advancedParallelHatches;
             case "accelerateHatches" -> INSTANCE.hatchToggles.accelerateHatches;
             case "threadHatches" -> INSTANCE.hatchToggles.threadHatches;
@@ -209,6 +223,11 @@ public class ConfigHolder {
         @Configurable
         @Comment("En: Allow output boost parts.")
         public boolean allowOutputBoostParts = true;
+
+        @Configurable
+        @Comment({ "En: Output boost parts are ordinary items: recipes and creative tab in every difficulty,",
+                "even when the other restricted items stay off." })
+        public boolean outputBoostPartsAlwaysAvailable = false;
 
         @Configurable
         @Comment("En: Allow infinite input parts.")
@@ -374,6 +393,8 @@ public class ConfigHolder {
         public boolean infiniteSteamInputBus = true;
         @Configurable
         public boolean outputBoostSteamOutputBus = true;
+        @Configurable
+        public boolean outputBoostSteamFluidHatch = true;
         @Configurable
         public boolean advancedParallelHatches = true;
         @Configurable

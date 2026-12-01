@@ -335,18 +335,20 @@ public class GTNAHatchesRecipes {
         var field = component(part, "field_generator");
         if (a == null || b == null || field == null) return;
         int next = Math.min(tier + 1, MAX);
-        GTNARecipeVisibility.saveRestricted(provider, id(prefix, tier), restricted -> GTRecipeTypes.ASSEMBLER_RECIPES
-                .recipeBuilder(id(prefix, tier))
-                .inputItems(base)
-                .inputItems(a, 4)
-                .inputItems(b, 4)
-                .inputItems(field, 4)
-                .inputItems(CustomTags.CIRCUITS_ARRAY[tier], 8)
-                .inputItems(CustomTags.CIRCUITS_ARRAY[next], 2)
-                .inputFluids((tier <= LuV ? GTMaterials.SolderingAlloy :
-                        com.raishxn.gtna.common.data.GTNAMaterials.Indalloy140).getFluid(576 * tier))
-                .outputItems(parts[tier].asStack())
-                .duration(1200 + 400 * tier).EUt(VA[tier])
-                .save(restricted));
+        String group = prefix.startsWith("output_boost_") ? "outputBoostParts" : "infiniteInputParts";
+        GTNARecipeVisibility.saveRestrictedGroup(provider, id(prefix, tier), group,
+                restricted -> GTRecipeTypes.ASSEMBLER_RECIPES
+                        .recipeBuilder(id(prefix, tier))
+                        .inputItems(base)
+                        .inputItems(a, 4)
+                        .inputItems(b, 4)
+                        .inputItems(field, 4)
+                        .inputItems(CustomTags.CIRCUITS_ARRAY[tier], 8)
+                        .inputItems(CustomTags.CIRCUITS_ARRAY[next], 2)
+                        .inputFluids((tier <= LuV ? GTMaterials.SolderingAlloy :
+                                com.raishxn.gtna.common.data.GTNAMaterials.Indalloy140).getFluid(576 * tier))
+                        .outputItems(parts[tier].asStack())
+                        .duration(1200 + 400 * tier).EUt(VA[tier])
+                        .save(restricted));
     }
 }

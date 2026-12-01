@@ -1194,7 +1194,8 @@ public class GTNAMachineRecipes {
                             .save(restrictedProvider));
 
         if (enabled(GTNAMachines.OUTPUT_BOOST_STEAM_OUTPUT_BUS))
-            GTNARecipeVisibility.saveRestricted(provider, GTNACORE.id("output_boost_steam_output_bus"),
+            GTNARecipeVisibility.saveRestrictedGroup(provider, GTNACORE.id("output_boost_steam_output_bus"),
+                    "outputBoostParts",
                     restrictedProvider -> ShapedRecipeBuilder.shaped(RecipeCategory.MISC,
                             GTNAMachines.OUTPUT_BOOST_STEAM_OUTPUT_BUS.asStack().getItem())
                             .pattern("ABA")
@@ -1206,6 +1207,22 @@ public class GTNAMachineRecipes {
                             .define('D', GTMachines.STEAM_EXPORT_BUS.asStack().getItem())
                             .unlockedBy("has_steam_export", InventoryChangeTrigger.TriggerInstance
                                     .hasItems(GTMachines.STEAM_EXPORT_BUS.asStack().getItem()))
+                            .save(restrictedProvider));
+
+        if (enabled(GTNAMachines.OUTPUT_BOOST_STEAM_FLUID_HATCH))
+            GTNARecipeVisibility.saveRestrictedGroup(provider, GTNACORE.id("output_boost_steam_fluid_hatch"),
+                    "outputBoostParts",
+                    restrictedProvider -> ShapedRecipeBuilder.shaped(RecipeCategory.MISC,
+                            GTNAMachines.OUTPUT_BOOST_STEAM_FLUID_HATCH.asStack().getItem())
+                            .pattern("ABA")
+                            .pattern("CDC")
+                            .pattern("ABA")
+                            .define('A', GTMachines.BRONZE_DRUM.asStack().getItem())
+                            .define('B', GTNAItems.HYDRAULIC_PUMP.get())
+                            .define('C', GTNAItems.PRECISION_STEAM_COMPONENT.get())
+                            .define('D', GTMachines.FLUID_EXPORT_HATCH[GTValues.ULV].asStack().getItem())
+                            .unlockedBy("has_ulv_fluid_export", InventoryChangeTrigger.TriggerInstance
+                                    .hasItems(GTMachines.FLUID_EXPORT_HATCH[GTValues.ULV].asStack().getItem()))
                             .save(restrictedProvider));
 
         // --- Wireless Steam Input Hatch (STEEL) ---

@@ -36,6 +36,28 @@ public final class GTNARestrictedPartTierGameTests {
         helper.succeed();
     }
 
+    /** Steam output boost parts are ULV and act on ULV and LV recipes (steam recipes), never above. */
+    @GameTest(template = "empty_12", timeoutTicks = 20)
+    public static void steamOutputBoostPartsActOnSteamRecipes(GameTestHelper helper) {
+        var lvRecipe = recipe("steam_boost_lv", GTValues.VA[GTValues.LV]);
+        var ulvRecipe = recipe("steam_boost_ulv", 7);
+        var mvRecipe = recipe("steam_boost_mv", GTValues.VA[GTValues.MV]);
+        int i = 0;
+        for (var def : new com.gregtechceu.gtceu.api.machine.MachineDefinition[] {
+                com.raishxn.gtna.common.data.GTNAMachines.OUTPUT_BOOST_STEAM_OUTPUT_BUS,
+                com.raishxn.gtna.common.data.GTNAMachines.OUTPUT_BOOST_STEAM_FLUID_HATCH }) {
+            if (def == null) continue;
+            BlockPos pos = new BlockPos(2 + 2 * i++, 2, 4);
+            helper.setBlock(pos, def.getBlock());
+            var part = (IMultiPart) ((MetaMachineBlockEntity) helper.getBlockEntity(pos)).getMetaMachine();
+            helper.assertTrue(GTNASpecialPartUtil.matchesTier(part, lvRecipe), def.getName() + " must act on LV");
+            helper.assertTrue(GTNASpecialPartUtil.matchesTier(part, ulvRecipe), def.getName() + " must act on ULV");
+            helper.assertFalse(GTNASpecialPartUtil.matchesTier(part, mvRecipe), def.getName() + " must not act on MV");
+        }
+        helper.assertTrue(i == 2, "both steam output boost parts must be registered");
+        helper.succeed();
+    }
+
     private static IMultiPart part(GameTestHelper helper, BlockPos pos, int tier) {
         helper.setBlock(pos, GTNAMachines2.INFINITE_INPUT_BUSES[tier].getBlock());
         return (IMultiPart) ((MetaMachineBlockEntity) helper.getBlockEntity(pos)).getMetaMachine();

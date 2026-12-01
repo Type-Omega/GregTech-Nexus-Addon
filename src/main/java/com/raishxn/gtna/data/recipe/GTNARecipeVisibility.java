@@ -20,4 +20,14 @@ public final class GTNARecipeVisibility {
                 .generateAdvancement()
                 .build(provider, id);
     }
+
+    /** Like {@link #saveRestricted}, gated by one restricted group (it may be always available on its own). */
+    public static void saveRestrictedGroup(Consumer<FinishedRecipe> provider, ResourceLocation id, String group,
+                                           Consumer<Consumer<FinishedRecipe>> recipeFactory) {
+        ConditionalRecipe.builder()
+                .addCondition(RestrictedItemsEnabledForgeCondition.forGroup(group))
+                .addRecipe(recipeFactory)
+                .generateAdvancement()
+                .build(provider, id);
+    }
 }

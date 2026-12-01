@@ -100,7 +100,10 @@ public final class GTNASpecialPartUtil {
      */
     public static boolean matchesTier(IMultiPart part, GTRecipe recipe) {
         if (!(part instanceof ITieredMachine tiered)) return true;
-        return tiered.getTier() == recipeTier(recipe);
+        // EN: Steam parts are ULV; ULV recipes count as LV, so a ULV part acts on LV recipes too.
+        // PT: Peças a vapor são ULV; receitas ULV contam como LV, então uma peça ULV age nas receitas LV.
+        // ZH: 蒸汽部件为 ULV；ULV 配方按 LV 计算，因此 ULV 部件同样作用于 LV 配方。
+        return Math.max(GTValues.LV, tiered.getTier()) == recipeTier(recipe);
     }
 
     public static int recipeTier(GTRecipe recipe) {

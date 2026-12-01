@@ -902,6 +902,7 @@
   "config.gtna.option.allowInfiniteInputParts": "允许无限输入部件",
   "config.gtna.option.allowInfinityCovers": "允许无限覆盖板",
   "config.gtna.option.allowOutputBoostParts": "允许产出增幅部件",
+  "config.gtna.option.outputBoostPartsAlwaysAvailable": "产出增幅部件始终可用",
   "config.gtna.option.allowQuantumCosmicNexusArmor": "允许量子宇宙Nexus装甲",
   "config.gtna.option.allowRealityRipper": "允许现实撕裂者",
   "config.gtna.option.artificialStar": "人造恒星",
@@ -973,6 +974,7 @@
   "config.gtna.option.outputBoostHatches": "产出增幅仓",
   "config.gtna.option.outputBoostItemBuses": "产出增幅输出总线",
   "config.gtna.option.outputBoostSteamOutputBus": "产出增幅蒸汽输出总线",
+  "config.gtna.option.outputBoostSteamFluidHatch": "产出增幅蒸汽流体输出仓",
   "config.gtna.option.overclockHatches": "超频仓",
   "config.gtna.option.primitiveDistillationTower": "原始蒸馏塔",
   "config.gtna.option.researchTree": "研究树",
@@ -4418,5 +4420,7 @@
   "gtna.wireless.label.target.current_disconnected": "当前网络：未连接",
   "gtna.wireless.label.target.no_networks": "还没有可用的无线ME网络",
   "gtna.wireless.field.core.name": "网络名称",
-  "gtna.wireless.button.core.save": "保存网络名称"
+  "gtna.wireless.button.core.save": "保存网络名称",
+  "block.gtna.output_boost_steam_fluid_hatch": "产出增幅蒸汽流体输出仓",
+  "gtna.machine.output_boost_steam_fluid_hatch.boost": "§6主要功能：§r §7安装此仓时，蒸汽多方块流体产出乘以§a%sx§7。"
 }
