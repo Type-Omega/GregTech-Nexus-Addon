@@ -76,6 +76,9 @@ public class GTNAMachineRecipes {
                                     .hasItems(ChemicalHelper.get(TagPrefix.plate, GTNAMaterials.Stronze).getItem()))
                     .save(provider);
         }
+        // EN: Steam-age recipe (bronze pipes, steam buses) so wireless steam is available before LV.
+        // PT: Receita da era do vapor (canos de bronze, buses a vapor) para o vapor sem fio existir antes do LV.
+        // ZH: 蒸汽时代配方（青铜管道、蒸汽总线），让无线蒸汽在 LV 之前即可使用。
         if (enabled(GTNAMachines.WIRELESS_STEAM_INPUT_HATCH)) {
             ShapedRecipeBuilder.shaped(RecipeCategory.MISC, GTNAMachines.WIRELESS_STEAM_INPUT_HATCH.asStack().getItem())
                     .pattern("ABA")
@@ -83,8 +86,8 @@ public class GTNAMachineRecipes {
                     .pattern("ABA")
                     .define('A', GTBlocks.CASING_BRONZE_BRICKS.get())
                     .define('B', GTNAItems.HYDRAULIC_REGULATOR.get())
-                    .define('C', ChemicalHelper.get(TagPrefix.pipeHugeFluid, GTNAMaterials.Stronze).getItem())
-                    .define('D', GTMachines.ITEM_IMPORT_BUS[1].asStack().getItem())
+                    .define('C', ChemicalHelper.get(TagPrefix.pipeHugeFluid, GTMaterials.Bronze).getItem())
+                    .define('D', GTMachines.STEAM_IMPORT_BUS.asStack().getItem())
                     .unlockedBy("has_hydraulic_regulator",
                             InventoryChangeTrigger.TriggerInstance.hasItems(GTNAItems.HYDRAULIC_REGULATOR.get()))
                     .save(provider);
@@ -97,8 +100,8 @@ public class GTNAMachineRecipes {
                     .pattern("ABA")
                     .define('A', GTBlocks.CASING_BRONZE_BRICKS.get())
                     .define('B', GTNAItems.HYDRAULIC_REGULATOR.get())
-                    .define('C', ChemicalHelper.get(TagPrefix.pipeHugeFluid, GTNAMaterials.Stronze).getItem())
-                    .define('D', GTMachines.ITEM_EXPORT_BUS[1].asStack().getItem())
+                    .define('C', ChemicalHelper.get(TagPrefix.pipeHugeFluid, GTMaterials.Bronze).getItem())
+                    .define('D', GTMachines.STEAM_EXPORT_BUS.asStack().getItem())
                     .unlockedBy("has_hydraulic_regulator",
                             InventoryChangeTrigger.TriggerInstance.hasItems(GTNAItems.HYDRAULIC_REGULATOR.get()))
                     .save(provider);
