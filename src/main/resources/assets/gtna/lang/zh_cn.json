@@ -2765,6 +2765,7 @@
   "config.gtna.option.itemShaderEffects": "物品着色器特效",
   "config.gtna.option.itemEffectSpeed": "物品特效速度（%）",
   "config.gtna.option.machineRenders": "机器渲染（OFF / LOW / HIGH）",
+  "config.gtna.option.hologramOptimized": "优化的结构全息投影",
   "config.gtna.option.hologramBlockCap": "全息投影方块上限",
   "gtna.hologram.too_large": "§e[GTNA] 该结构有 §f%s§e 个方块（全息投影上限 §f%s§e）。当前显示第 §f%s§e / §f%s§e 层；再次 Shift + 右键切换到下一层。",
   "block.gtna.degenerate_matter_core": "简并物质核心",

@@ -26,14 +26,12 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
-import java.util.function.Predicate;
 
 /**
  * EN: The Shift + right-click hologram of GTCEu froze the game on big structures: {@code showPreview} walked the whole
@@ -41,19 +39,20 @@ import java.util.function.Predicate;
  * EN: all neighbours hidden (no internal face culling), never stopped its thread or freed its buffers, and compiled
  * EN: again on each click. This replaces {@code showPreview} (air skipped first, position-hashed map, one compiled
  * EN: view per layer that a repeated click reuses, a block cap with a layer fallback), makes {@code cleanPreview} stop
- * EN: the threads and free the buffers on the render thread, and removes the per-block render filter so internal
- * EN: faces are culled.
+ * EN: the threads and free the buffers on the render thread. GTCEu's per-block render filter stays: the hologram is see-through, so culling
+ * EN: internal faces left holes and hid frames.
  * PT: O holograma de Shift + clique direito do GTCEu travava o jogo em estruturas grandes: o {@code showPreview}
  * PT: percorria a caixa inteira (ar incluso, até 6,7 milhões de células) com vários BlockPos por célula, compilava
  * PT: cada bloco com todos os vizinhos escondidos (sem descarte de faces internas), nunca parava a thread nem
  * PT: liberava os buffers e compilava de novo a cada clique. Isto troca o {@code showPreview} (ar pulado primeiro,
  * PT: mapa com hash de posição, uma visão compilada por camada que o clique repetido reaproveita, limite de blocos
  * PT: com camada como alternativa), faz o {@code cleanPreview} parar as threads e liberar os buffers na thread de
- * PT: render e remove o filtro de render por bloco para as faces internas serem descartadas.
+ * PT: render O filtro por bloco do GTCEu fica: o holograma é
+ * PT: transparente, e descartar faces internas deixava buracos e escondia os frames.
  * ZH: GTCEu 的 Shift + 右键全息投影会让大型结构卡死游戏：{@code showPreview} 遍历整个包围盒（含空气，最多 670 万个
  * ZH: 单元）且每个单元创建多个 BlockPos，编译每个方块时隐藏所有相邻方块（不剔除内部面），从不停止线程或释放缓冲，
  * ZH: 每次点击都重新编译。这里替换 {@code showPreview}（先跳过空气、位置哈希映射、每层一个可复用的已编译视图、
- * ZH: 带分层回退的方块上限），让 {@code cleanPreview} 停止线程并在渲染线程释放缓冲，并移除逐方块渲染过滤器以剔除内部面。
+ * ZH: 带分层回退的方块上限），让 {@code cleanPreview} 停止线程并在渲染线程释放缓冲。保留 GTCEu 的逐方块渲染过滤器：全息投影是半透明的，剔除内部面会留下空洞并隐藏框架。
  */
 @Mixin(value = MultiblockInWorldPreviewRenderer.class, remap = false)
 public abstract class MultiblockInWorldPreviewMixin {
@@ -91,6 +90,7 @@ public abstract class MultiblockInWorldPreviewMixin {
     @Inject(method = "showPreview", at = @At("HEAD"), cancellable = true)
     private static void gtna$showPreview(BlockPos pos, MultiblockControllerMachine controller, int duration,
                                          CallbackInfo ci) {
+        if (!HologramLimits.optimized()) return;
         ci.cancel();
         if (!controller.getDefinition().isRenderWorldPreview()) return;
         long start = PreviewTiming.now();
@@ -190,12 +190,6 @@ public abstract class MultiblockInWorldPreviewMixin {
     @Inject(method = "getBUFFERS", at = @At("HEAD"), cancellable = true)
     private static void gtna$activeBuffers(CallbackInfoReturnable<VertexBuffer[]> cir) {
         HologramSession.View view = HologramSession.activeView();
-        if (view != null) cir.setReturnValue(view.buffers());
+        if (view != null && HologramLimits.optimized()) cir.setReturnValue(view.buffers());
     }
-
-    @Redirect(method = "renderBlocks",
-              at = @At(value = "INVOKE",
-                       target = "Lcom/lowdragmc/lowdraglib/utils/TrackedDummyWorld;setRenderFilter(Ljava/util/function/Predicate;)V"),
-              require = 2)
-    private static void gtna$keepNeighbours(TrackedDummyWorld level, Predicate<BlockPos> filter) {}
 }

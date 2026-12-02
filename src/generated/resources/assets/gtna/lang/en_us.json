@@ -1015,6 +1015,7 @@
   "config.gtna.option.hatchToggles": "Hatch Toggles",
   "config.gtna.option.hideFromJei": "Hide Disabled Items From JEI",
   "config.gtna.option.hologramBlockCap": "Hologram Block Limit",
+  "config.gtna.option.hologramOptimized": "Optimized Structure Hologram",
   "config.gtna.option.hugeSteamInputBus": "Huge Steam Input Bus",
   "config.gtna.option.hugeSteamOutputBus": "Huge Steam Output Bus",
   "config.gtna.option.hyperPressureReactor": "Hyper Pressure Reactor",

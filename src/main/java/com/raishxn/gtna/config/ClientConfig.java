@@ -49,6 +49,13 @@ public class ClientConfig {
     public int itemEffectSpeed = 100;
 
     @Configurable
+    @Comment({ "En: Use the GTNA optimized Shift+right-click hologram (no freeze on big structures).",
+            "En: Off restores the original GTCEu hologram, which can freeze on megastructures.",
+            "Pt: Usa o holograma otimizado do GTNA no Shift+clique direito (sem travar em estruturas grandes).",
+            "Pt: Desligado volta o holograma original do GTCEu, que pode travar nas megaestruturas." })
+    public boolean hologramOptimized = true;
+
+    @Configurable
     @Range(min = 0, max = 2000000)
     @Comment({ "En: Optional limit: largest structure (in blocks) whose Shift+right-click hologram is drawn whole.",
             "En: 0 (default) draws every structure whole. Above a non-zero limit only one layer is drawn,",

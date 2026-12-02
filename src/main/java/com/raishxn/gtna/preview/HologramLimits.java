@@ -9,6 +9,11 @@ public final class HologramLimits {
 
     private HologramLimits() {}
 
+    /** Whether the GTNA hologram replaces GTCEu's (client option {@code hologramOptimized}). */
+    public static boolean optimized() {
+        return ConfigHolder.INSTANCE == null || ConfigHolder.INSTANCE.client.hologramOptimized;
+    }
+
     /** Largest structure drawn whole, or 0 for no limit. */
     public static int blockCap() {
         return ConfigHolder.INSTANCE == null ? DEFAULT_CAP : ConfigHolder.INSTANCE.client.hologramBlockCap;
