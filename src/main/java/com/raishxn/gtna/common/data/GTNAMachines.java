@@ -1961,7 +1961,7 @@ public class GTNAMachines {
                     .recipeType(GTRecipeTypes.PRIMITIVE_BLAST_FURNACE_RECIPES)
                     .appearanceBlock(GTBlocks.CASING_PRIMITIVE_BRICKS)
                     .recipeModifier(DimensionallyTranscendentDirtForgeMachine::recipeModifier)
-                    .pattern(definition -> DimensionallyTranscendentPatterns.DTPF
+                    .pattern(definition -> DimensionallyTranscendentPatterns.dtpf()
                             .where('a', controller(blocks(definition.get())))
                             .where('e', blocks(GTBlocks.CASING_PRIMITIVE_BRICKS.get())
                                     .or(abilities(EXPORT_ITEMS).setMaxGlobalLimited(2))
@@ -1994,7 +1994,7 @@ public class GTNAMachines {
                     .recipeModifier(
                             com.gregtechceu.gtceu.common.machine.multiblock.steam.LargeBoilerMachine::recipeModifier)
                     .appearanceBlock(GTBlocks.CASING_TUNGSTENSTEEL_ROBUST)
-                    .pattern(definition -> DimensionallyTranscendentPatterns.DTPF
+                    .pattern(definition -> DimensionallyTranscendentPatterns.dtpf()
                             .where('a', controller(blocks(definition.get())))
                             .where('e', blocks(GTBlocks.CASING_TUNGSTENSTEEL_ROBUST.get())
                                     .or(abilities(EXPORT_FLUIDS).setMaxGlobalLimited(16))
@@ -2016,7 +2016,7 @@ public class GTNAMachines {
                     .rotationState(RotationState.NON_Y_AXIS)
                     .recipeType(GTRecipeTypes.FURNACE_RECIPES)
                     .appearanceBlock(GTBlocks.CASING_COKE_BRICKS)
-                    .pattern(definition -> DimensionallyTranscendentPatterns.DTPF
+                    .pattern(definition -> DimensionallyTranscendentPatterns.dtpf()
                             .where('a', controller(blocks(definition.get())))
                             .where('e', blocks(GTBlocks.CASING_BRONZE_BRICKS.get())
                                     .or(abilities(PartAbility.STEAM).setExactLimit(1))
