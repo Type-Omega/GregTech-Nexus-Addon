@@ -39,7 +39,8 @@ import java.util.concurrent.atomic.AtomicReference;
  * EN: all neighbours hidden (no internal face culling), never stopped its thread or freed its buffers, and compiled
  * EN: again on each click. This replaces {@code showPreview} (air skipped first, position-hashed map, one compiled
  * EN: view per layer that a repeated click reuses, a block cap with a layer fallback), makes {@code cleanPreview} stop
- * EN: the threads and free the buffers on the render thread. GTCEu's per-block render filter stays: the hologram is see-through, so culling
+ * EN: the threads and free the buffers on the render thread. GTCEu's per-block render filter stays: the hologram is
+ * see-through, so culling
  * EN: internal faces left holes and hid frames.
  * PT: O holograma de Shift + clique direito do GTCEu travava o jogo em estruturas grandes: o {@code showPreview}
  * PT: percorria a caixa inteira (ar incluso, até 6,7 milhões de células) com vários BlockPos por célula, compilava

@@ -9,12 +9,14 @@ import com.gregtechceu.gtceu.client.model.pipe.PipeModel;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.color.block.BlockColor;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
@@ -51,6 +53,15 @@ public class UniversalPipeBlock extends PipeBlock<UniversalPipeType, UniversalPi
             return index == 0 || index == 1 ?
                     ((UniversalPipeBlock) state.getBlock()).pipeType.material.getMaterialRGB() : -1;
         };
+    }
+
+    @Override
+    public void neighborChanged(BlockState state, net.minecraft.world.level.Level level, BlockPos pos, Block block,
+                                BlockPos fromPos, boolean isMoving) {
+        super.neighborChanged(state, level, pos, block, fromPos, isMoving);
+        Direction face = Direction.fromDelta(fromPos.getX() - pos.getX(), fromPos.getY() - pos.getY(),
+                fromPos.getZ() - pos.getZ());
+        if (face != null && level.getBlockEntity(pos) instanceof UniversalPipeBlockEntity pipe) pipe.autoConnect(face);
     }
 
     @Override

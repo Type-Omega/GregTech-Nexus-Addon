@@ -113,6 +113,47 @@ public class UniversalPipeBlockEntity extends PipeBlockEntity<UniversalPipeType,
         return net == null ? List.of() : net.getNetData(getBlockPos(), entry);
     }
 
+    // --- auto-connection ---
+
+    // EN: GT pipes only connect to blocks that were there when the pipe was placed, so a row of machines set on top of
+    // an existing line was fed by none of them (or only the one already there). A face that gains a block with items
+    // or fluids now connects once; a face the player disconnected with a wrench stays disconnected, because its
+    // storage was already seen when the chunk loaded.
+    // PT: Os canos GT só ligam aos blocos que já estavam lá quando o cano foi posto, então uma fileira de máquinas
+    // posta sobre uma linha existente não recebia nada (ou só a que já estava). Um lado que ganha um bloco com itens ou
+    // fluidos agora liga uma vez; um lado que o jogador desligou com a chave continua desligado, porque o inventário
+    // dele já tinha sido visto quando o chunk carregou.
+    // ZH: GT 管道只连接放置管道时已存在的方块，因此放在现有管道上的一排机器都收不到（或只有原本就在的那台）。现在某一面新出现
+    // 带物品或流体的方块时会连接一次；玩家用扳手断开的面保持断开，因为区块加载时已记录过它的存储。
+    private int storageSeen = -1;
+
+    private int storageFaces() {
+        int mask = 0;
+        if (level == null) return 0;
+        for (Direction d : Direction.values()) {
+            if (UniversalPipeBlock.hasStorage(level.getBlockEntity(getBlockPos().relative(d)), d.getOpposite())) {
+                mask |= 1 << d.ordinal();
+            }
+        }
+        return mask;
+    }
+
+    @Override
+    public void onLoad() {
+        super.onLoad();
+        if (level != null && !level.isClientSide) storageSeen = storageFaces();
+    }
+
+    /** Connects {@code face} if a block with items or fluids just appeared there. */
+    public void autoConnect(Direction face) {
+        if (level == null || level.isClientSide) return;
+        int now = storageFaces();
+        if (storageSeen == -1) storageSeen = now;
+        int bit = 1 << face.ordinal();
+        if ((now & bit) != 0 && (storageSeen & bit) == 0 && !isConnected(face)) setConnection(face, true, false);
+        storageSeen = now;
+    }
+
     // --- routing ---
 
     /** Sends a stack in through {@code entry}; returns what is left. */

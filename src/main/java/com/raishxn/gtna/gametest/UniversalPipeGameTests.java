@@ -108,4 +108,39 @@ public final class UniversalPipeGameTests {
                     "the pipe must move the 8000 mB of water to the target drum");
         });
     }
+
+    /**
+     * A line of pipes under three steam furnaces, placed after the pipes as a player does; steam pushed into the first
+     * pipe (like a boiler's auto-output) must reach all three, not only the first.
+     */
+    @GameTest(template = "empty_12", timeoutTicks = 200)
+    public static void universalPipeFeedsEveryMachineOnTheLine(GameTestHelper helper) {
+        var block = GTNAUniversalPipes.UNIVERSAL_PIPES[UniversalPipeType.MANGANESE.ordinal()].get();
+        for (int x = 2; x <= 4; x++) helper.setBlock(new BlockPos(x, 1, 1), block);
+        for (int x = 2; x <= 4; x++) {
+            var pipe = pipe(helper, new BlockPos(x, 1, 1));
+            pipe.setConnection(Direction.WEST, true, false);
+            pipe.setConnection(Direction.EAST, true, false);
+        }
+        for (int x = 2; x <= 4; x++) helper.setBlock(new BlockPos(x, 2, 1), GTMachines.STEAM_FURNACE.left().getBlock());
+        int[] accepted = { 0 };
+        helper.onEachTick(() -> accepted[0] += helper.getBlockEntity(new BlockPos(2, 1, 1))
+                .getCapability(ForgeCapabilities.FLUID_HANDLER, Direction.WEST).resolve().orElseThrow()
+                .fill(com.gregtechceu.gtceu.common.data.GTMaterials.Steam.getFluid(50),
+                        IFluidHandler.FluidAction.EXECUTE));
+        helper.succeedWhen(() -> {
+            for (int x = 2; x <= 4; x++) {
+                helper.assertTrue(pipe(helper, new BlockPos(x, 1, 1)).isConnected(Direction.UP),
+                        "pipe at x=" + x + " did not connect up to the machine placed on it");
+                IFluidHandler drum = helper.getBlockEntity(new BlockPos(x, 2, 1))
+                        .getCapability(ForgeCapabilities.FLUID_HANDLER, Direction.DOWN).resolve().orElseThrow();
+                var entryPipe = pipe(helper, new BlockPos(2, 1, 1));
+                var net = entryPipe.getUniversalNet();
+                int routes = net == null ? -1 : net.getNetData(entryPipe.getPipePos(), Direction.WEST).size();
+                helper.assertTrue(drum.getFluidInTank(0).getAmount() > 0,
+                        "machine at x=" + x + " got no fluid; routes " +
+                                routes + ", drum cap " + drum.getTanks() + ", pipe accepted " + accepted[0]);
+            }
+        });
+    }
 }
