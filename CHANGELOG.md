@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [0.6.3] - 2026-12-03
+
+### Fixed
+- **Original multiblock screens open on a dedicated server.** The server builds the same screen as the client to sync it, and the painter lambdas carried a client class (GuiGraphics) in their signature, so opening the Stellar Containment Chamber, Antimatter Collider Ring, Dimensional Rift Gate or Kinetic Orbital Lance dropped the player. Painters are now made on the first draw (`LazyPainter`); a GameTest mounts the four screens on the dedicated server.
+- **Large structures fit their EMI page.** The preview camera started inside any structure longer than about 12 blocks (megastructures showed their own walls, dark or black on some drivers); it now starts at least 1.2 times the longest side away.
+
+
 ### Added
 - **Universal Pipes** (ported from GregTech Odyssey / GTOCore, LGPLv3, with the GTO team's permission): one pipe for items and fluids in six tiers, Manganese, Gallium, Bismuth Bronze, Palladium, Rhodium and Yttrium Barium Cuprate, from 64 items and 64 B of fluid per second, doubling each tier. Whatever enters a face goes to the nearest ends of the net, rotating so the ends share the flow. Shift + wrench on a face marks it as a source: the pipe pulls items and fluids from that block. Covers work as on GT pipes. GTO routes through its own AE2 fork; GTNA reimplements the transfer on Forge item and fluid handlers over the GTCEu 7.5 pipe net. Recipe: six plates of the tier material, a normal item pipe and a normal fluid pipe. Tooltip names the origin; texts in en_us, pt_br and zh_cn; four GameTests (pull, rate, no pull without a source face, fluids).
 
