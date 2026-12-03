@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Added
+- **Russian translation** by Lendangame (PR #5): 3,233 of 4,447 texts; the file moved to `src/main/resources` (datagen regenerates `src/generated`), keys GTNA no longer has were dropped, and 10 entries with broken format codes fall back to English. Machine tooltips added since October are still in English.
+
 ## [0.6.3] - 2026-12-03
 
 ### Fixed
