@@ -24,7 +24,7 @@ public final class ColliderScreen {
 
     public static ModularUI create(ColliderRingMachine m, Player player) {
         Nav nav = new Nav();
-        var root = window(T, m, player, (g, x, y) -> display(g, m, x, y), (g, x, y) -> {
+        var root = window(T, m, player, () -> (g, x, y) -> display(g, m, x, y), () -> (g, x, y) -> {
             chip(g, T, x, y, 52, tr("beam"), m.isBeamOn() ? GREEN : RED);
             chip(g, T, x + 56, y, 52, tr("dump"), v(m, 4) > 0 ? GREEN : T.dim());
         });
@@ -83,7 +83,7 @@ public final class ColliderScreen {
     }
 
     private static WidgetGroup model(ColliderRingMachine m, Nav nav) {
-        return panel(T, nav, "model", "standard_model_title", (g, x, y) -> {
+        return panel(T, nav, "model", "standard_model_title", () -> (g, x, y) -> {
             var parts = ColliderCore.Particle.values();
             for (int i = 0; i < parts.length; i++) {
                 int px = x + 8 + (i % 5) * 56, py = y + 18 + (i / 5) * 64;
@@ -109,7 +109,7 @@ public final class ColliderScreen {
     }
 
     private static WidgetGroup committee(ColliderRingMachine m, Nav nav) {
-        return panel(T, nav, "board", "committee_title", (g, x, y) -> {
+        return panel(T, nav, "board", "committee_title", () -> (g, x, y) -> {
             var props = ColliderCore.Proposal.values();
             for (int i = 0; i < props.length; i++) {
                 int yy = y + 18 + i * 14;

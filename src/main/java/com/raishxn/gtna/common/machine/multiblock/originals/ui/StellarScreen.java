@@ -22,7 +22,7 @@ public final class StellarScreen {
 
     public static ModularUI create(StellarChamberMachine m, Player player) {
         Nav nav = new Nav();
-        var root = window(T, m, player, (g, x, y) -> display(g, m, x, y), (g, x, y) -> {
+        var root = window(T, m, player, () -> (g, x, y) -> display(g, m, x, y), () -> (g, x, y) -> {
             chip(g, T, x, y, 52, tr("star"), m.isStarRunning() ? 0xFFFFECA0 : T.dim());
             chip(g, T, x + 56, y, 52, tr("probe"), m.hasSeismicProbe() ? GREEN : T.dim());
         });
@@ -80,7 +80,7 @@ public final class StellarScreen {
     // ------------------------------------------------------------------ mass-period diagram
 
     private static WidgetGroup massPeriod(StellarChamberMachine m, Nav nav) {
-        return panel(T, nav, "mp", "mass_period_title", (g, x, y) -> {
+        return panel(T, nav, "mp", "mass_period_title", () -> (g, x, y) -> {
             int x0 = x + 30, y0 = y + 20, w = 250, h = 110;
             g.fill(x0, y0, x0 + w, y0 + h, 0xFF06080F);
             // Mass 1.0..2.6 bottom to top; period 0.4..40 ms left to right (log).
@@ -113,7 +113,7 @@ public final class StellarScreen {
     private static final String[] QUAKES = { "micro", "crab", "vela", "anti", "collapse" };
 
     private static WidgetGroup seismogram(StellarChamberMachine m, Nav nav) {
-        return panel(T, nav, "quakes", "seismo_title", (g, x, y) -> {
+        return panel(T, nav, "quakes", "seismo_title", () -> (g, x, y) -> {
             g.fill(x + 10, y + 20, x + 282, y + 74, 0xFF040A08);
             double[] q = m.quakes();
             int n = q.length / 2;

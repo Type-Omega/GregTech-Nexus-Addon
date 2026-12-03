@@ -36,7 +36,7 @@ public final class LanceScreen {
         Nav nav = new Nav();
         // Client clock of the last shot and the last secondsSinceShot seen, for the shot animation.
         double[] shot = { -99, 99 };
-        var root = window(T, m, player, (g, x, y) -> display(g, m, x, y, shot), (g, x, y) -> {
+        var root = window(T, m, player, () -> (g, x, y) -> display(g, m, x, y, shot), () -> (g, x, y) -> {
             chip(g, T, x, y, 52, tr("formed"), m.isFormed() ? GREEN : RED);
             chip(g, T, x + 56, y, 52, tr("auto"), v(m, 7) > 0 ? T.accent() : T.dim());
         });
@@ -179,7 +179,7 @@ public final class LanceScreen {
     }
 
     private static com.lowdragmc.lowdraglib.gui.widget.WidgetGroup orbitPanel(LanceMachine m, Nav nav) {
-        var panel = panel(T, nav, "orbit", "orbit_map_title", 380, 170, "panel_wide", (g, x, y) -> {
+        var panel = panel(T, nav, "orbit", "orbit_map_title", 380, 170, "panel_wide", () -> (g, x, y) -> {
             double t = LanceArt.now();
             int cx = x + MAP_X, cy = y + MAP_Y;
             for (double[] o : ORBITS) ellipse(g, cx, cy, o[0] * 1.7, o[0] * 1.0, T.line(), 1);
@@ -305,7 +305,7 @@ public final class LanceScreen {
     private static final LanceCore.Slot[] SLOTS = LanceCore.Slot.values();
 
     private static com.lowdragmc.lowdraglib.gui.widget.WidgetGroup benchPanel(LanceMachine m, Nav nav) {
-        var panel = panel(T, nav, "bench", "bench_title", (g, x, y) -> {
+        var panel = panel(T, nav, "bench", "bench_title", () -> (g, x, y) -> {
             // Barrel with the rail sockets, lit as rails are fitted; a charge pulse runs along the lit rails.
             int rails = 0;
             for (var c : LanceCore.Component.values()) if (c.slot == LanceCore.Slot.RAIL) rails += m.fitted(c);

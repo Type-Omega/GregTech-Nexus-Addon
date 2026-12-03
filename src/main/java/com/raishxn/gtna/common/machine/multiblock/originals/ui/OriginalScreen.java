@@ -98,12 +98,13 @@ public final class OriginalScreen {
 
     /** The window: art, title, display painter, chip painter and the player inventory. Buttons and panels follow. */
     public static WidgetGroup window(Theme t, WorkableElectricMultiblockMachine machine, Player player,
-                                     Painter display, Painter chips) {
+                                     Supplier<Painter> displaySupplier, Supplier<Painter> chips) {
+        Painter display = new LazyPainter(displaySupplier);
         WidgetGroup root = new WidgetGroup(0, 0, W, H);
         root.addWidget(new ImageWidget(0, Y0, W, 240, t.tex("window")));
-        root.addWidget(new Paint(0, Y0, 170, 16, (g, x, y) -> text(g, machine.getBlockState().getBlock().getName()
+        root.addWidget(new Paint(0, Y0, 170, 16, () -> (g, x, y) -> text(g, machine.getBlockState().getBlock().getName()
                 .getString(), x + 8, y + 4, t.glow, true)));
-        root.addWidget(new Paint(DX, DY, DW, DH, (g, x, y) -> {
+        root.addWidget(new Paint(DX, DY, DW, DH, () -> (g, x, y) -> {
             if (!machine.isFormed()) {
                 centre(g, Component.translatable("gtceu.multiblock.invalid_structure").getString(), x + DW / 2,
                         y + DH / 2 - 4, RED);
@@ -151,7 +152,7 @@ public final class OriginalScreen {
     }
 
     /** A panel over the display while {@code nav.open} is {@code name}, with title, close box and content. */
-    public static WidgetGroup panel(Theme t, Nav nav, String name, String titleKey, Painter content) {
+    public static WidgetGroup panel(Theme t, Nav nav, String name, String titleKey, Supplier<Painter> content) {
         return panel(t, nav, name, titleKey, 292, 150, "panel", content);
     }
 
@@ -160,10 +161,11 @@ public final class OriginalScreen {
      * wider than the window) and can be dragged anywhere by its frame.
      */
     public static WidgetGroup panel(Theme t, Nav nav, String name, String titleKey, int w, int h, String texture,
-                                    Painter content) {
+                                    Supplier<Painter> contentSupplier) {
+        Painter content = new LazyPainter(contentSupplier);
         var group = new Drag((W - w) / 2, Math.max(0, DY - 18 - (h - 150)), w, h, () -> name.equals(nav.open));
         group.addWidget(new ImageWidget(0, 0, w, h, t.tex(texture)));
-        group.addWidget(new Paint(0, 0, w, h, (g, x, y) -> {
+        group.addWidget(new Paint(0, 0, w, h, () -> (g, x, y) -> {
             text(g, Component.translatable("gtna.ui.o." + titleKey).getString(), x + 6, y + 4, t.accent, true);
             content.paint(g, x, y);
         }));
@@ -179,7 +181,7 @@ public final class OriginalScreen {
         WidgetGroup group = new Drag(4, 0, 292, 200, () -> "manual".equals(nav.open));
         group.addWidget(new ImageWidget(0, 0, 292, 200, t.tex("slate")));
         String prefix = "gtna.originals.info." + machineId + ".";
-        group.addWidget(new Paint(0, 0, 292, 200, (g, x, y) -> {
+        group.addWidget(new Paint(0, 0, 292, 200, () -> (g, x, y) -> {
             text(g, Component.translatable("gtna.ui.o.manual").getString() + " - " +
                     Component.translatable("block.gtna." + machineId).getString(), x + 8, y + 18, t.glow, true);
             if (sections.length == 0) return;
@@ -255,6 +257,11 @@ public final class OriginalScreen {
     public static final class Paint extends Widget {
 
         private final Painter painter;
+
+        /** A painter made on first draw (see {@link LazyPainter}); use this for lambdas built on the server. */
+        public Paint(int x, int y, int w, int h, Supplier<Painter> painter) {
+            this(x, y, w, h, new LazyPainter(painter));
+        }
 
         public Paint(int x, int y, int w, int h, Painter painter) {
             super(x, y, w, h);
