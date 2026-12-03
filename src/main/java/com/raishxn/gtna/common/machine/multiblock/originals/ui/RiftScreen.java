@@ -24,7 +24,7 @@ public final class RiftScreen {
 
     public static ModularUI create(RiftGateMachine m, Player player) {
         Nav nav = new Nav();
-        var root = window(T, m, player, (g, x, y) -> display(g, m, x, y), (g, x, y) -> {
+        var root = window(T, m, player, () -> (g, x, y) -> display(g, m, x, y), () -> (g, x, y) -> {
             chip(g, T, x, y, 52, m.isRiftOpen() ? tr("open") : tr("closed"), m.isRiftOpen() ? GREEN : T.dim());
             chip(g, T, x + 56, y, 52, tr("tuning"), T.accent());
         });
@@ -113,7 +113,7 @@ public final class RiftScreen {
     }
 
     private static WidgetGroup chord(RiftGateMachine m, Nav nav) {
-        var panel = panel(T, nav, "chord", "chord_title", (g, x, y) -> {
+        var panel = panel(T, nav, "chord", "chord_title", () -> (g, x, y) -> {
             var hs = RiftCore.Harmonic.values();
             int prev = -1, first = -1;
             for (int i = 0; i < hs.length; i++) {
@@ -160,7 +160,7 @@ public final class RiftScreen {
     // ------------------------------------------------------------------ seed atlas
 
     private static WidgetGroup atlas(RiftGateMachine m, Nav nav) {
-        var panel = panel(T, nav, "atlas", "atlas_title", (g, x, y) -> {
+        var panel = panel(T, nav, "atlas", "atlas_title", () -> (g, x, y) -> {
             long[] a = m.atlas();
             int n = a.length / 3;
             int sel = nav.selected >= 0 && nav.selected < n ? nav.selected : n - 1;

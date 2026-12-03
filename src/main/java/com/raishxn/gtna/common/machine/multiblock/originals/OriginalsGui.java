@@ -35,12 +35,12 @@ public final class OriginalsGui {
         return new com.lowdragmc.lowdraglib.gui.texture.ResourceTexture("gtna:textures/gui/originals/" + name + ".png");
     }
 
-    static void attach(TabsWidget tabs, String key, Plot.Painter painter) {
+    static void attach(TabsWidget tabs, String key, java.util.function.Supplier<Plot.Painter> painter) {
         tabs.attachSubTab(new GodforgePage("gtna.originals.gui." + key, texture("icon_" + key),
                 () -> page(key, painter)));
     }
 
-    private static Widget page(String key, Plot.Painter painter) {
+    private static Widget page(String key, java.util.function.Supplier<Plot.Painter> painter) {
         var page = new WidgetGroup(0, 0, W, H);
         // The author's tab art (tools/design/ui_proposals, "clean" variants without baked text).
         page.setBackground(texture("bg_" + key));
@@ -58,11 +58,16 @@ public final class OriginalsGui {
             void paint(GuiGraphics g, int x, int y, int w, int h);
         }
 
-        private final Painter painter;
+        private final java.util.function.Supplier<Painter> supplier;
+        private Painter painter;
 
-        Plot(int x, int y, int w, int h, Painter painter) {
+        // EN: Made on first draw: a painter lambda built on the dedicated server would resolve GuiGraphics and fail.
+        // PT: Criado no primeiro desenho: um lambda de painter criado no servidor dedicado resolveria GuiGraphics e
+        // PT: falharia.
+        // ZH: 首次绘制时创建：在专用服务器上创建绘制 lambda 会解析 GuiGraphics 并失败。
+        Plot(int x, int y, int w, int h, java.util.function.Supplier<Painter> painter) {
             super(x, y, w, h);
-            this.painter = painter;
+            this.supplier = painter;
         }
 
         @Override
@@ -73,6 +78,7 @@ public final class OriginalsGui {
             var s = getSize();
             // Opaque enough to hide the static guide lines of the background art under the live plot.
             g.fill(p.x, p.y, p.x + s.width, p.y + s.height, 0xC8100820);
+            if (painter == null) painter = supplier.get();
             painter.paint(g, p.x, p.y, s.width, s.height);
         }
     }
