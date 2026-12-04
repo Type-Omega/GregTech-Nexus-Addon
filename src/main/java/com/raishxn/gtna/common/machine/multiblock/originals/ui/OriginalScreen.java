@@ -101,7 +101,14 @@ public final class OriginalScreen {
                                      Supplier<Painter> displaySupplier, Supplier<Painter> chips) {
         Painter display = new LazyPainter(displaySupplier);
         WidgetGroup root = new WidgetGroup(0, 0, W, H);
-        root.addWidget(new ImageWidget(0, Y0, W, 240, t.tex("window")));
+        // EN: The Omega Terminal glass (TypeOmega Lib) with this screen's accent replaces the pixel-art window.
+        // PT: O vidro do Omega Terminal (TypeOmega Lib) com o acento desta tela substitui a janela em pixel art.
+        // ZH: 使用 TypeOmega Lib 的 Omega 终端玻璃面板（本界面强调色）替代像素风窗口。
+        root.addWidget(new ImageWidget(0, Y0, W, 240, new com.typeomega.lib.ui.terminal.GlassFrame(
+                com.typeomega.lib.ui.terminal.TerminalEra.mix(com.typeomega.lib.ui.terminal.TerminalEra.LINE,
+                        t.accent, 0.25),
+                (t.accent & 0x00FFFFFF) | 0x66000000, com.typeomega.lib.ui.terminal.TerminalEra.GLASS_DEEP, 7,
+                true)));
         root.addWidget(new Paint(0, Y0, 170, 16, () -> (g, x, y) -> text(g, machine.getBlockState().getBlock().getName()
                 .getString(), x + 8, y + 4, t.glow, true)));
         root.addWidget(new Paint(DX, DY, DW, DH, () -> (g, x, y) -> {

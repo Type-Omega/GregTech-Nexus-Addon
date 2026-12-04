@@ -1,6 +1,11 @@
 # Changelog
 
-## [Unreleased]
+## [0.6.4] - 2026-12-04
+
+### Changed
+- **Multiblock tooltips follow the TypeOmega Lib colour code** (parallels, speed, EU, heat, time, fluids, bonuses and drawbacks each with their own colour and HD icon).
+- **Original multiblock screens use the Omega Terminal glass frame** (rounded double border with each screen's accent) instead of the pixel-art window; their layouts are unchanged.
+- TypeOmega Lib 0.9.5.
 
 ### Added
 - **Russian translation** by Lendangame (PR #5): 3,233 of 4,447 texts; the file moved to `src/main/resources` (datagen regenerates `src/generated`), keys GTNA no longer has were dropped, and 10 entries with broken format codes fall back to English. Machine tooltips added since October are still in English.
