@@ -16,7 +16,9 @@ import static com.raishxn.gtna.common.data.tooltip.Fmt.pct;
 import static com.raishxn.gtna.common.data.tooltip.GTNATooltips.finish;
 import static com.raishxn.gtna.common.data.tooltip.GTNATooltips.own;
 import static com.raishxn.gtna.common.data.tooltip.GTNATooltips.start;
-import static com.typeomega.lib.tooltip.TooltipArg.value;
+import static com.typeomega.lib.tooltip.TooltipArg.eu;
+import static com.typeomega.lib.tooltip.TooltipArg.item;
+import static com.typeomega.lib.tooltip.TooltipArg.malus;
 
 /** The Bose-Einstein Condensate network, from the GTNH BEC tooltip pages (GT5-Unofficial, LGPL-3.0). */
 final class BECTooltips {
@@ -34,13 +36,13 @@ final class BECTooltips {
     private static List<Component> assembler() {
         String id = "bec_assembler";
         var b = start("bec_assembler").line(own(id, "purpose")).line(own(id, "nanites"))
-                .line(own(id, "lowest")).line(own(id, "max"), value(num(BECAssemblerMachine.MAX_NANITES)))
+                .line(own(id, "lowest")).line(own(id, "max"), item(num(BECAssemblerMachine.MAX_NANITES)))
                 .separator()
                 .warning(own(id, "stall"))
                 .line(own(id, "condensate"))
                 .warning(own(id, "void"))
                 .line(own(id, "slow"))
-                .warning(own(id, "clog"), value(BECIONodeMachine.MAX_UNREQUESTED_CONDENSATES));
+                .warning(own(id, "clog"), malus(BECIONodeMachine.MAX_UNREQUESTED_CONDENSATES));
         return finish(b, id);
     }
 
@@ -50,7 +52,7 @@ final class BECTooltips {
                 .line(own(id, "capacity")).line(own(id, "unit"))
                 .line(own(id, "split"))
                 .separator()
-                .warning(own(id, "overfill"), value(pct(BECStorageMachine.OVERFILL_LOSS)))
+                .warning(own(id, "overfill"), malus(pct(BECStorageMachine.OVERFILL_LOSS)))
                 .warning(own(id, "shutdown"))
                 .line(own(id, "detector"));
         return finish(b, id);
@@ -83,7 +85,7 @@ final class BECTooltips {
                 .line(own(id, "filters")).line(own(id, "no_filter")).line(own(id, "fluid_override"))
                 .separator()
                 .line(own(id, "toggle"))
-                .line(own(id, "power"), value(BECDiodeMachine.AMPS + "A " + GTValues.VN[GTValues.UIV]));
+                .line(own(id, "power"), eu(BECDiodeMachine.AMPS + "A " + GTValues.VN[GTValues.UIV]));
         return finish(b, id);
     }
 }

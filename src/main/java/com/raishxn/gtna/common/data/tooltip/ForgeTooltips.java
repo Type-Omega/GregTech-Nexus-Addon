@@ -21,8 +21,16 @@ import static com.raishxn.gtna.common.data.tooltip.GTNATooltips.finish;
 import static com.raishxn.gtna.common.data.tooltip.GTNATooltips.own;
 import static com.raishxn.gtna.common.data.tooltip.GTNATooltips.shared;
 import static com.raishxn.gtna.common.data.tooltip.GTNATooltips.start;
+import static com.typeomega.lib.tooltip.TooltipArg.bonus;
 import static com.typeomega.lib.tooltip.TooltipArg.configurable;
+import static com.typeomega.lib.tooltip.TooltipArg.eu;
+import static com.typeomega.lib.tooltip.TooltipArg.fluid;
 import static com.typeomega.lib.tooltip.TooltipArg.highlight;
+import static com.typeomega.lib.tooltip.TooltipArg.malus;
+import static com.typeomega.lib.tooltip.TooltipArg.parallels;
+import static com.typeomega.lib.tooltip.TooltipArg.perfectOverclock;
+import static com.typeomega.lib.tooltip.TooltipArg.speed;
+import static com.typeomega.lib.tooltip.TooltipArg.time;
 import static com.typeomega.lib.tooltip.TooltipArg.value;
 
 /**
@@ -53,15 +61,15 @@ final class ForgeTooltips {
                 .line(own(id, "tier"))
                 .line(own(id, "nanites"), nanite(1), nanite(2), nanite(3), nanite(4))
                 .line(own(id, "kept"))
-                .line(own(id, "perfect"), value(times(OverclockingLogic.PERFECT_DURATION_FACTOR_INV)),
-                        value(times(OverclockingLogic.STD_DURATION_FACTOR_INV)))
+                .line(own(id, "perfect"), perfectOverclock(times(OverclockingLogic.PERFECT_DURATION_FACTOR_INV)),
+                        speed(times(OverclockingLogic.STD_DURATION_FACTOR_INV)))
                 .warning(own(id, "low_tier"))
                 .separator()
                 .line(own(id, "t4"), value(max), nanite(max))
                 .line(own(id, "t4_drain"))
-                .line(own(id, "t4_parallel"), value(num(NanoForgeMachine.MAGMATTER_PER_PARALLEL) + " mB"),
+                .line(own(id, "t4_parallel"), fluid(num(NanoForgeMachine.MAGMATTER_PER_PARALLEL) + " mB"),
                         value(max))
-                .line(own(id, "t4_time"), value(num(NanoForgeMachine.DURATION_PER_PARALLEL)))
+                .line(own(id, "t4_time"), time(num(NanoForgeMachine.DURATION_PER_PARALLEL)))
                 .line(own(id, "t4_perfect"))
                 .warning(own(id, "t4_foreign"));
         return finish(b, id);
@@ -70,17 +78,17 @@ final class ForgeTooltips {
     private static List<Component> plasmaForge() {
         String id = "dimensionally_transcendent_plasma_forge";
         var b = start("plasma_forge").line(own(id, "purpose")).separator()
-                .line(own(id, "runtime"), value(num(PlasmaForgeMachine.MAX_EFFICIENCY_TICKS / 72_000) + " h"),
-                        value(pct(PlasmaForgeMachine.MAXIMUM_DISCOUNT)))
+                .line(own(id, "runtime"), time(num(PlasmaForgeMachine.MAX_EFFICIENCY_TICKS / 72_000) + " h"),
+                        bonus(pct(PlasmaForgeMachine.MAXIMUM_DISCOUNT)))
                 .line(own(id, "catalysts"))
-                .warning(own(id, "decay"), value(PlasmaForgeMachine.DECAY_PER_TICK + "x"))
-                .line(own(id, "cap"), value(num(PlasmaForgeMachine.MAX_EFFICIENCY_TICKS *
+                .warning(own(id, "decay"), malus(PlasmaForgeMachine.DECAY_PER_TICK + "x"))
+                .line(own(id, "cap"), time(num(PlasmaForgeMachine.MAX_EFFICIENCY_TICKS *
                         PlasmaForgeMachine.RUNNING_TIME_CAP / 72_000) + " h"))
                 .separator();
         CoilTooltips.ebfHeat(b, MegaAlloyBlastSmelterMachine.HEAT_PER_VOLTAGE_TIER,
                 MegaAlloyBlastSmelterMachine.HEAT_STEP, MegaAlloyBlastSmelterMachine.EU_DISCOUNT_PER_STEP);
-        b.line(own(id, "energy"), value(PlasmaForgeMachine.MAX_ENERGY_HATCHES),
-                value(PlasmaForgeMachine.MAX_LASER_HATCHES))
+        b.line(own(id, "energy"), eu(PlasmaForgeMachine.MAX_ENERGY_HATCHES),
+                eu(PlasmaForgeMachine.MAX_LASER_HATCHES))
                 .warning(own(id, "no_convergence"));
         return finish(b, id);
     }
@@ -89,10 +97,10 @@ final class ForgeTooltips {
         String id = "transcendent_plasma_mixer";
         var b = start("plasma_mixer").line(own(id, "purpose")).separator()
                 .line(shared("godforge.wireless"))
-                .line(own(id, "cost"), value(TranscendentPlasmaMixerMachine.DEFAULT_EU_MULTIPLIER + "x"))
+                .line(own(id, "cost"), eu(TranscendentPlasmaMixerMachine.DEFAULT_EU_MULTIPLIER + "x"))
                 .line(own(id, "upfront"))
                 .line(own(id, "parallel"), configurable(own(id, "parallel_hatch")),
-                        value(TranscendentPlasmaMixerMachine.MAX_PARALLEL_HATCHES))
+                        parallels(TranscendentPlasmaMixerMachine.MAX_PARALLEL_HATCHES))
                 .line(own(id, "scale"))
                 .line(own(id, "affordable"))
                 .warning(own(id, "no_overclock"))

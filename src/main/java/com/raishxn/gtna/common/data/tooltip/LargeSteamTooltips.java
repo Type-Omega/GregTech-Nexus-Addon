@@ -16,8 +16,11 @@ import static com.raishxn.gtna.common.data.tooltip.GTNATooltips.finish;
 import static com.raishxn.gtna.common.data.tooltip.GTNATooltips.own;
 import static com.raishxn.gtna.common.data.tooltip.GTNATooltips.shared;
 import static com.raishxn.gtna.common.data.tooltip.GTNATooltips.start;
+import static com.typeomega.lib.tooltip.TooltipArg.bonus;
 import static com.typeomega.lib.tooltip.TooltipArg.configurable;
+import static com.typeomega.lib.tooltip.TooltipArg.fluid;
 import static com.typeomega.lib.tooltip.TooltipArg.highlight;
+import static com.typeomega.lib.tooltip.TooltipArg.speed;
 import static com.typeomega.lib.tooltip.TooltipArg.value;
 
 /**
@@ -83,8 +86,8 @@ final class LargeSteamTooltips {
                 .line(own(id, "lock"), value(LargeSteamCircuitAssembler.ENGRAVING_NEEDED),
                         highlight(Component.translatable("gtna.machine." + id + ".engrave_circuit")))
                 .line(own(id, "parallel"), parallels(LargeSteamCircuitAssembler.MAX_PARALLELS))
-                .line(own(id, "multiply"), value(times(LargeSteamCircuitAssembler.OUTPUT_MULTIPLIER)),
-                        value(times(LargeSteamCircuitAssembler.DURATION_MULTIPLIER)))
+                .line(own(id, "multiply"), bonus(times(LargeSteamCircuitAssembler.OUTPUT_MULTIPLIER)),
+                        speed(times(LargeSteamCircuitAssembler.DURATION_MULTIPLIER)))
                 .separator();
         return finish(rules(b), id);
     }
@@ -92,8 +95,8 @@ final class LargeSteamTooltips {
     /** High pressure and the steam hatch, shared by every large steam multiblock. */
     static MultiblockTooltipBuilder rules(MultiblockTooltipBuilder b) {
         return b.line(shared("steam.high_pressure"), highlight(shared("steam.steel")),
-                value(times(1 / SteamMultiMachineBase.HIGH_PRESSURE_DURATION_MULTIPLIER)),
-                value(times(SteamMultiMachineBase.HIGH_PRESSURE_CONVERSION_MULTIPLIER)))
+                speed(times(1 / SteamMultiMachineBase.HIGH_PRESSURE_DURATION_MULTIPLIER)),
+                fluid(times(SteamMultiMachineBase.HIGH_PRESSURE_CONVERSION_MULTIPLIER)))
                 .line(shared("steam.hatch"), value(1));
     }
 

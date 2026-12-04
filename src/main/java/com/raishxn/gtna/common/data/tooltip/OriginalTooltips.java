@@ -17,6 +17,10 @@ import static com.raishxn.gtna.common.data.tooltip.Fmt.pct;
 import static com.raishxn.gtna.common.data.tooltip.GTNATooltips.finish;
 import static com.raishxn.gtna.common.data.tooltip.GTNATooltips.own;
 import static com.raishxn.gtna.common.data.tooltip.GTNATooltips.start;
+import static com.typeomega.lib.tooltip.TooltipArg.bonus;
+import static com.typeomega.lib.tooltip.TooltipArg.eu;
+import static com.typeomega.lib.tooltip.TooltipArg.heat;
+import static com.typeomega.lib.tooltip.TooltipArg.malus;
 import static com.typeomega.lib.tooltip.TooltipArg.value;
 
 /**
@@ -53,11 +57,11 @@ final class OriginalTooltips {
 
     private static List<Component> lance() {
         String id = "kinetic_orbital_lance";
-        var b = begin(id).line(own(id, "charge"), value(sci(LanceMachine.CHARGE_PER_SECOND) + " EU/s"))
-                .line(own(id, "bank"), value(sci(LanceCore.BASE_BANK) + " EU"))
+        var b = begin(id).line(own(id, "charge"), eu(sci(LanceMachine.CHARGE_PER_SECOND) + " EU/s"))
+                .line(own(id, "bank"), eu(sci(LanceCore.BASE_BANK) + " EU"))
                 .line(own(id, "budget"))
-                .line(own(id, "efficiency"), value(pct(LanceCore.BASE_EFFICIENCY)),
-                        value(pct(LanceCore.MAX_EFFICIENCY)))
+                .line(own(id, "efficiency"), bonus(pct(LanceCore.BASE_EFFICIENCY)),
+                        bonus(pct(LanceCore.MAX_EFFICIENCY)))
                 .line(own(id, "rails"))
                 .line(own(id, "shot"))
                 .line(own(id, "regimes"))
@@ -67,8 +71,8 @@ final class OriginalTooltips {
                 .line(own(id, "nexus"))
                 .line(own(id, "capsules"))
                 .separator()
-                .line(own(id, "heat"), value(sci(LanceCore.BARREL_HEAT_CAPACITY) + " EU/K"))
-                .warning(own(id, "misfire"), value(num(LanceCore.MISFIRE_TEMPERATURE) + " K"))
+                .line(own(id, "heat"), heat(sci(LanceCore.BARREL_HEAT_CAPACITY) + " EU/K"))
+                .warning(own(id, "misfire"), malus(num(LanceCore.MISFIRE_TEMPERATURE) + " K"))
                 .warning(own(id, "drift"))
                 .line(own(id, "liner"));
         return finish(b, id);
@@ -91,7 +95,7 @@ final class OriginalTooltips {
                 .line(own(id, "significance"))
                 .line(own(id, "yield"))
                 .line(own(id, "proposals"))
-                .line(own(id, "electrons"), value(num(ColliderCore.ELECTRON_BEAM_GEV) + " GeV"))
+                .line(own(id, "electrons"), eu(num(ColliderCore.ELECTRON_BEAM_GEV) + " GeV"))
                 .line(own(id, "helium"))
                 .line(own(id, "traps"))
                 .warning(own(id, "quench"))
@@ -118,8 +122,8 @@ final class OriginalTooltips {
     private static List<Component> fluxMatrix() {
         String id = "nexus_flux_matrix";
         var b = begin(id).line(own(id, "capacitors"))
-                .line(own(id, "efficiency"), value(pct(NexusFluxMatrixMachine.DEFAULT_EFFICIENCY)))
-                .line(own(id, "transfer"), value(num(NexusFluxMatrixMachine.BASE_TRANSFER) + " EU/t"))
+                .line(own(id, "efficiency"), bonus(pct(NexusFluxMatrixMachine.DEFAULT_EFFICIENCY)))
+                .line(own(id, "transfer"), eu(num(NexusFluxMatrixMachine.BASE_TRANSFER) + " EU/t"))
                 .line(own(id, "unlimited"), value(NexusFluxMatrixMachine.MAX_CAPACITORS))
                 .line(own(id, "team"))
                 .line(own(id, "balance"));

@@ -33,6 +33,13 @@ import static com.raishxn.gtna.common.data.tooltip.GTNATooltips.own;
 import static com.raishxn.gtna.common.data.tooltip.GTNATooltips.shared;
 import static com.raishxn.gtna.common.data.tooltip.GTNATooltips.start;
 import static com.raishxn.gtna.common.data.tooltip.HatchTooltips.tier;
+import static com.typeomega.lib.tooltip.TooltipArg.bonus;
+import static com.typeomega.lib.tooltip.TooltipArg.eu;
+import static com.typeomega.lib.tooltip.TooltipArg.fluid;
+import static com.typeomega.lib.tooltip.TooltipArg.malus;
+import static com.typeomega.lib.tooltip.TooltipArg.parallels;
+import static com.typeomega.lib.tooltip.TooltipArg.perfectOverclock;
+import static com.typeomega.lib.tooltip.TooltipArg.time;
 import static com.typeomega.lib.tooltip.TooltipArg.value;
 
 /**
@@ -117,7 +124,7 @@ final class GtoMiscTooltips {
 
     private static List<Component> artificialStar() {
         String id = "annihilate_generator";
-        var b = begin(id).line(own(id, "overclock"), value(times(4)), value(times(4)))
+        var b = begin(id).line(own(id, "overclock"), perfectOverclock(times(4)), eu(times(4)))
                 .line(own(id, "limit"))
                 .line(own(id, "output"));
         return finish(b, id);
@@ -127,38 +134,38 @@ final class GtoMiscTooltips {
         String id = "fuel_cell_generator";
         var b = begin(id).line(own(id, "absorption"))
                 .line(own(id, "decay"))
-                .line(own(id, "recovery"), value(num(FuelCellGeneratorMachine.RECOVERY_WATER) + " mB"),
-                        value(pct(FuelCellGeneratorMachine.DECAY_RECOVERY)))
+                .line(own(id, "recovery"), fluid(num(FuelCellGeneratorMachine.RECOVERY_WATER) + " mB"),
+                        bonus(pct(FuelCellGeneratorMachine.DECAY_RECOVERY)))
                 .line(own(id, "transfer"))
-                .line(own(id, "release"), value(FuelCellGeneratorMachine.MAX_RELEASE_PARALLEL))
-                .warning(own(id, "membrane"), value(pct(FuelCellGeneratorMachine.MEMBRANE_DAMAGE_CHANCE)))
+                .line(own(id, "release"), parallels(FuelCellGeneratorMachine.MAX_RELEASE_PARALLEL))
+                .warning(own(id, "membrane"), malus(pct(FuelCellGeneratorMachine.MEMBRANE_DAMAGE_CHANCE)))
                 .warning(own(id, "not_ported"));
         return finish(b, id);
     }
 
     private static List<Component> generatorArray() {
         String id = "generator_array";
-        var b = begin(id).line(own(id, "generators"), value(GeneratorArrayMachine.MAX_GENERATORS))
-                .line(own(id, "budget"), value(times(GeneratorArrayMachine.OUTPUT_MULTIPLIER)))
+        var b = begin(id).line(own(id, "generators"), parallels(GeneratorArrayMachine.MAX_GENERATORS))
+                .line(own(id, "budget"), bonus(times(GeneratorArrayMachine.OUTPUT_MULTIPLIER)))
                 .line(own(id, "parallel"))
-                .line(own(id, "wireless"), value(GeneratorArrayMachine.WIRELESS_LOSS_PERCENT + "%"))
+                .line(own(id, "wireless"), malus(GeneratorArrayMachine.WIRELESS_LOSS_PERCENT + "%"))
                 .line(shared("oc.generator"));
         return finish(b, id);
     }
 
     private static List<Component> turbine(String id, int tier, double output) {
-        var b = begin(id).line(shared("turbine.base"), value(num((long) (GTValues.V[tier] * output)) + " EU/t"),
-                value(tier(tier)), value(times(output)))
+        var b = begin(id).line(shared("turbine.base"), eu(num((long) (GTValues.V[tier] * output)) + " EU/t"),
+                eu(tier(tier)), bonus(times(output)))
                 .line(shared("turbine.cap"))
                 .line(shared("turbine.parallel"))
                 .line(shared("turbine.efficiency"))
                 .warning(shared("turbine.rotor"))
-                .line(shared("turbine.module"), value(times(GTNALargeTurbineMachine.MODULE_OUTPUT)),
-                        value(pct(GTNALargeTurbineMachine.MODULE_EFFICIENCY - 1)),
-                        value(times(GTNALargeTurbineMachine.MODULE_DAMAGE)))
-                .line(shared("turbine.high_speed"), value(times(GTNALargeTurbineMachine.HIGH_SPEED_OUTPUT_MULTIPLIER)),
-                        value(GTNALargeTurbineMachine.HIGH_SPEED_ROTOR_DAMAGE),
-                        value(times(GTNALargeTurbineMachine.HIGH_SPEED_MACHINE_FAULT)))
+                .line(shared("turbine.module"), bonus(times(GTNALargeTurbineMachine.MODULE_OUTPUT)),
+                        bonus(pct(GTNALargeTurbineMachine.MODULE_EFFICIENCY - 1)),
+                        malus(times(GTNALargeTurbineMachine.MODULE_DAMAGE)))
+                .line(shared("turbine.high_speed"), bonus(times(GTNALargeTurbineMachine.HIGH_SPEED_OUTPUT_MULTIPLIER)),
+                        malus(GTNALargeTurbineMachine.HIGH_SPEED_ROTOR_DAMAGE),
+                        malus(times(GTNALargeTurbineMachine.HIGH_SPEED_MACHINE_FAULT)))
                 .warning(shared("turbine.voids"))
                 .warning(shared("turbine.not_ported"));
         return finish(b, id);
@@ -184,7 +191,7 @@ final class GtoMiscTooltips {
         String id = "thermal_power_pump";
         var b = lines(begin(id), id, "biome", "formula")
                 .line(own(id, "rain"))
-                .line(own(id, "cycle"), value(seconds(ThermalPowerPumpMachine.CYCLE_TICKS)))
+                .line(own(id, "cycle"), time(seconds(ThermalPowerPumpMachine.CYCLE_TICKS)))
                 .warning(own(id, "nether"))
                 .line(own(id, "no_energy"));
         return finish(b, id);
@@ -202,7 +209,7 @@ final class GtoMiscTooltips {
 
     private static List<Component> brickKiln() {
         String id = "brick_kiln";
-        var b = begin(id).line(own(id, "parallel"), value(BrickKilnMachine.MAX_PARALLEL))
+        var b = begin(id).line(own(id, "parallel"), parallels(BrickKilnMachine.MAX_PARALLEL))
                 .line(own(id, "no_energy"))
                 .line(shared("oc.none"));
         return finish(b, id);
@@ -222,10 +229,10 @@ final class GtoMiscTooltips {
 
     private static List<Component> leapForward() {
         String id = "leap_forward_one_blast_furnace";
-        var b = begin(id).line(own(id, "parallel"), value(LeapForwardBlastFurnace.BASE_PARALLEL),
-                value(num(LeapForwardBlastFurnace.MAX_PARALLEL_CAP)))
-                .line(own(id, "time"), value(seconds(LeapForwardBlastFurnace.BASE_TICKS)),
-                        value(seconds(LeapForwardBlastFurnace.TICKS_PER_LAYER)))
+        var b = begin(id).line(own(id, "parallel"), parallels(LeapForwardBlastFurnace.BASE_PARALLEL),
+                parallels(num(LeapForwardBlastFurnace.MAX_PARALLEL_CAP)))
+                .line(own(id, "time"), time(seconds(LeapForwardBlastFurnace.BASE_TICKS)),
+                        time(seconds(LeapForwardBlastFurnace.TICKS_PER_LAYER)))
                 .line(own(id, "layers"))
                 .line(own(id, "no_energy"));
         return finish(b, id);
@@ -237,13 +244,13 @@ final class GtoMiscTooltips {
                 .line(own(id, "size"), value(LargeSteamSolarBoilerMachine.MAX_SIDE),
                         value(LargeSteamSolarBoilerMachine.MAX_BACK))
                 .warning(own(id, "night"))
-                .line(own(id, "cycle"), value(seconds(LargeSteamSolarBoilerMachine.TICK_INTERVAL)));
+                .line(own(id, "cycle"), time(seconds(LargeSteamSolarBoilerMachine.TICK_INTERVAL)));
         return finish(b, id);
     }
 
     private static List<Component> storageTank() {
         String id = "large_steam_storage_tank";
-        var b = begin(id).line(own(id, "capacity"), value(num(LargeSteamStorageTank.CAPACITY) + " mB"))
+        var b = begin(id).line(own(id, "capacity"), fluid(num(LargeSteamStorageTank.CAPACITY) + " mB"))
                 .line(own(id, "steam_only"));
         return finish(b, id);
     }
@@ -265,9 +272,9 @@ final class GtoMiscTooltips {
     private static List<Component> infinityDrill() {
         String id = "infinity_fluid_drilling_rig";
         var b = begin(id).line(own(id, "depletion"))
-                .line(own(id, "yield"), value(InfinityFluidDrillMachine.BASIS + "x"),
-                        value(tier(InfinityFluidDrillMachine.RIG_TIER)))
-                .line(own(id, "overclock"), value(tier(InfinityFluidDrillMachine.RIG_TIER)))
+                .line(own(id, "yield"), bonus(InfinityFluidDrillMachine.BASIS + "x"),
+                        eu(tier(InfinityFluidDrillMachine.RIG_TIER)))
+                .line(own(id, "overclock"), eu(tier(InfinityFluidDrillMachine.RIG_TIER)))
                 .warning(own(id, "not_ported"));
         return finish(b, id);
     }
@@ -292,8 +299,8 @@ final class GtoMiscTooltips {
     private static List<Component> pcbFactory() {
         String id = "pcb_factory";
         var b = begin(id).line(own(id, "tiers"))
-                .line(own(id, "caps"), value(num(PCBFactoryMachine.TIER_1_MAX_EUT) + " EU/t"),
-                        value(num(PCBFactoryMachine.TIER_2_MAX_EUT) + " EU/t"))
+                .line(own(id, "caps"), eu(num(PCBFactoryMachine.TIER_1_MAX_EUT) + " EU/t"),
+                        eu(num(PCBFactoryMachine.TIER_2_MAX_EUT) + " EU/t"))
                 .warning(own(id, "not_ported"));
         hatches(b, id);
         HatchTooltips.standardOc(b);
@@ -303,7 +310,7 @@ final class GtoMiscTooltips {
     private static List<Component> spaceElevator() {
         String id = "space_elevator";
         var b = begin(id).line(own(id, "tier"))
-                .line(own(id, "upkeep"), value(SpaceElevatorMachine.CYCLE_TICKS + " ticks"),
+                .line(own(id, "upkeep"), time(SpaceElevatorMachine.CYCLE_TICKS + " ticks"),
                         value(SpaceElevatorMachine.CWU_PER_TIER))
                 .line(own(id, "spools"), value(SpaceElevatorMachine.MAX_SPOOLS))
                 .line(own(id, "slots"))
@@ -324,7 +331,7 @@ final class GtoMiscTooltips {
     private static List<Component> supercomputer() {
         String id = "supercomputing_center";
         var b = lines(begin(id), id, "tiers", "mainframe")
-                .line(own(id, "cycle"), value(SupercomputingCenterMachine.CYCLE + " ticks"))
+                .line(own(id, "cycle"), time(SupercomputingCenterMachine.CYCLE + " ticks"))
                 .line(own(id, "cooling"))
                 .warning(own(id, "damage"))
                 .line(own(id, "decay"))

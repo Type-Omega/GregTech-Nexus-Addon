@@ -24,6 +24,11 @@ import static com.raishxn.gtna.common.data.tooltip.GTNATooltips.finish;
 import static com.raishxn.gtna.common.data.tooltip.GTNATooltips.own;
 import static com.raishxn.gtna.common.data.tooltip.GTNATooltips.shared;
 import static com.raishxn.gtna.common.data.tooltip.GTNATooltips.start;
+import static com.typeomega.lib.tooltip.TooltipArg.bonus;
+import static com.typeomega.lib.tooltip.TooltipArg.fluid;
+import static com.typeomega.lib.tooltip.TooltipArg.item;
+import static com.typeomega.lib.tooltip.TooltipArg.parallels;
+import static com.typeomega.lib.tooltip.TooltipArg.time;
 import static com.typeomega.lib.tooltip.TooltipArg.value;
 
 /**
@@ -68,7 +73,7 @@ final class SteamElevatorTooltips {
     /** Lines every module shares: the slot, the steam upkeep and its own IO. */
     private static MultiblockTooltipBuilder upkeep(MultiblockTooltipBuilder b, long steamPerTick) {
         return b.line(shared("elevator.attached"))
-                .line(shared("elevator.upkeep"), value(mb(steamPerTick)))
+                .line(shared("elevator.upkeep"), fluid(mb(steamPerTick)))
                 .warning(shared("elevator.no_steam"));
     }
 
@@ -103,9 +108,9 @@ final class SteamElevatorTooltips {
         var b = module("weather")
                 .line(shared("elevator.weather.circuit"), value(SteamWeatherModule.MODE_CLEAR + 1),
                         value(SteamWeatherModule.MODE_RAIN + 1), value(SteamWeatherModule.MODE_THUNDER + 1))
-                .line(shared("elevator.weather.cost"), value(mb(SteamWeatherModule.WEATHER_STEAM_COST)))
+                .line(shared("elevator.weather.cost"), fluid(mb(SteamWeatherModule.WEATHER_STEAM_COST)))
                 .line(shared("elevator.weather.duration"),
-                        value(num(SteamWeatherModule.durationFor(tier) / 72_000.0) + " h"))
+                        time(num(SteamWeatherModule.durationFor(tier) / 72_000.0) + " h"))
                 .line(shared("elevator.weather.keep"))
                 .line(shared("elevator.attached"))
                 .warning(shared("elevator.weather.not_ported"));
@@ -114,9 +119,9 @@ final class SteamElevatorTooltips {
 
     private static List<Component> oilDrill(int tier) {
         var b = module("oil_drill")
-                .line(shared("elevator.oil_drill.cycle"), value(seconds(SteamOilDrillModule.cycleTicksFor(tier))))
+                .line(shared("elevator.oil_drill.cycle"), time(seconds(SteamOilDrillModule.cycleTicksFor(tier))))
                 .line(shared("elevator.oil_drill.yield"), value(SteamOilDrillModule.rollsFor(tier)),
-                        value(mb(SteamOilDrillModule.baseYieldFor(tier))),
+                        fluid(mb(SteamOilDrillModule.baseYieldFor(tier))),
                         value(SteamOilDrillModule.MAX_ROLL_MULTIPLIER))
                 .line(shared("elevator.oil_drill.output"))
                 .warning(shared("elevator.oil_drill.no_vein"));
@@ -128,11 +133,11 @@ final class SteamElevatorTooltips {
         var b = module("entity_crusher")
                 .line(shared("elevator.entity_crusher.catalyst"))
                 .line(shared("elevator.entity_crusher.cycle"),
-                        value(seconds(SteamEntityCrusherModule.cycleTicksFor(tier))))
+                        time(seconds(SteamEntityCrusherModule.cycleTicksFor(tier))))
                 .line(shared("elevator.entity_crusher.double"),
-                        value(num(SteamEntityCrusherModule.BASE_DOUBLING_CHANCE) + "%"),
-                        value(num(SteamEntityCrusherModule.CHANCE_PER_SPAWNER) + "%"),
-                        value(num(SteamEntityCrusherModule.MAX_DOUBLING_CHANCE) + "%"))
+                        bonus(num(SteamEntityCrusherModule.BASE_DOUBLING_CHANCE) + "%"),
+                        bonus(num(SteamEntityCrusherModule.CHANCE_PER_SPAWNER) + "%"),
+                        bonus(num(SteamEntityCrusherModule.MAX_DOUBLING_CHANCE) + "%"))
                 .warning(shared("elevator.full"))
                 .line(shared("oc.none"));
         upkeep(b, SteamEntityCrusherModule.upkeepFor(tier)).warning(shared("elevator.entity_crusher.not_ported"));
@@ -155,10 +160,10 @@ final class SteamElevatorTooltips {
                 .line(shared("elevator.beacon.effects"), value(SteamBeaconModule.maxEffectsFor(tier)),
                         value(SteamBeaconModule.effectTypes()))
                 .line(shared("elevator.beacon.list"))
-                .line(shared("elevator.beacon.refresh"), value(seconds(SteamBeaconModule.REFRESH_TICKS)),
-                        value(seconds(SteamBeaconModule.EFFECT_DURATION)))
+                .line(shared("elevator.beacon.refresh"), time(seconds(SteamBeaconModule.REFRESH_TICKS)),
+                        time(seconds(SteamBeaconModule.EFFECT_DURATION)))
                 .line(shared("elevator.attached"))
-                .line(shared("elevator.beacon.upkeep"), value(mb(SteamBeaconModule.upkeepFor(1, tier))))
+                .line(shared("elevator.beacon.upkeep"), fluid(mb(SteamBeaconModule.upkeepFor(1, tier))))
                 .warning(shared("elevator.no_steam"))
                 .warning(shared("elevator.beacon.not_ported"));
         return tiered(b, "beacon", tier);
@@ -167,8 +172,8 @@ final class SteamElevatorTooltips {
     private static List<Component> greenhouse() {
         String id = "steam_elevator_greenhouse_module";
         var b = start("elevator_module").line(own(id, "purpose")).separator()
-                .line(own(id, "cycle"), value(seconds(SteamGreenhouseModule.CYCLE_TICKS)),
-                        value(mb(SteamGreenhouseModule.WATER_PER_OPERATION)), value(SteamGreenhouseModule.MAX_GROWN))
+                .line(own(id, "cycle"), time(seconds(SteamGreenhouseModule.CYCLE_TICKS)),
+                        fluid(mb(SteamGreenhouseModule.WATER_PER_OPERATION)), item(SteamGreenhouseModule.MAX_GROWN))
                 .line(own(id, "area"), value(SteamGreenhouseModule.RANGE),
                         value(SteamGreenhouseModule.VERTICAL_RANGE))
                 .line(shared("oc.none"));
@@ -185,13 +190,13 @@ final class SteamElevatorTooltips {
         var b = start("elevator_module").line(own(id, "purpose")).separator()
                 .line(own(id, "chains"))
                 .line(own(id, "fluids"))
-                .line(own(id, "parallel"), value(SteamOreProcessorModule.maxParallelFor(0)),
-                        value(SteamOreProcessorModule.maxParallelFor(SteamOreProcessorModule.MAX_MODE)))
-                .line(own(id, "times"), value(SteamOreProcessorModule.MAX_MODE), value(times.toString()))
+                .line(own(id, "parallel"), parallels(SteamOreProcessorModule.maxParallelFor(0)),
+                        parallels(SteamOreProcessorModule.maxParallelFor(SteamOreProcessorModule.MAX_MODE)))
+                .line(own(id, "times"), value(SteamOreProcessorModule.MAX_MODE), time(times.toString()))
                 .line(own(id, "inputs"))
                 .warning(shared("elevator.full"))
                 .line(shared("elevator.attached"))
-                .line(own(id, "upkeep"), value(mb(SteamOreProcessorModule.STEAM_UPKEEP)))
+                .line(own(id, "upkeep"), fluid(mb(SteamOreProcessorModule.STEAM_UPKEEP)))
                 .warning(shared("elevator.no_steam"));
         return finish(b, id);
     }
@@ -199,9 +204,9 @@ final class SteamElevatorTooltips {
     private static List<Component> apiary() {
         String id = "steam_elevator_apiary_module";
         var b = start("elevator_module").line(own(id, "purpose")).separator()
-                .line(own(id, "cycle"), value(seconds(SteamApiaryModule.CYCLE_TICKS)),
-                        value(SteamApiaryModule.COMBS_CONSUMED), value(mb(SteamApiaryModule.WATER_PER_CYCLE)),
-                        value(SteamApiaryModule.COMBS_PRODUCED), value(SteamApiaryModule.HONEY_PRODUCED))
+                .line(own(id, "cycle"), time(seconds(SteamApiaryModule.CYCLE_TICKS)),
+                        item(SteamApiaryModule.COMBS_CONSUMED), fluid(mb(SteamApiaryModule.WATER_PER_CYCLE)),
+                        item(SteamApiaryModule.COMBS_PRODUCED), item(SteamApiaryModule.HONEY_PRODUCED))
                 .line(own(id, "colony"), value(SteamApiaryModule.BASE_COLONY))
                 .warning(shared("elevator.full"));
         upkeep(b, SteamApiaryModule.STEAM_UPKEEP).warning(own(id, "not_ported"));
@@ -212,8 +217,8 @@ final class SteamElevatorTooltips {
         String id = "steam_elevator_bee_breeding_module";
         var b = start("elevator_module").line(own(id, "purpose")).separator()
                 .line(own(id, "queen"))
-                .line(own(id, "cycle"), value(seconds(SteamBeeBreedingModule.CYCLE_TICKS)),
-                        value(SteamBeeBreedingModule.FEED_CONSUMED))
+                .line(own(id, "cycle"), time(seconds(SteamBeeBreedingModule.CYCLE_TICKS)),
+                        item(SteamBeeBreedingModule.FEED_CONSUMED))
                 .warning(own(id, "idle"))
                 .warning(own(id, "requires"));
         upkeep(b, SteamBeeBreedingModule.STEAM_UPKEEP).warning(own(id, "not_ported"));

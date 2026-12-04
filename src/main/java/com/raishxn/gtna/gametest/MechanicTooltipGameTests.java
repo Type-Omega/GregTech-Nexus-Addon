@@ -368,7 +368,12 @@ public final class MechanicTooltipGameTests {
 
     private static String text(String path) {
         StringBuilder out = new StringBuilder();
-        for (Component line : GTNATooltips.build(path)) out.append(line.getString()).append('\n');
+        // EN: Strip PUA icon glyphs from D-474 TooltipArg helpers so substring assertions match the plain text.
+        // PT: Remove glifos PUA dos ícones do TooltipArg (D-474) para que as asserções de texto batam com o texto puro.
+        // ZH: 去除 D-474 TooltipArg 图标的 PUA 字符，使子串断言匹配纯文本。
+        for (Component line : GTNATooltips.build(path)) {
+            out.append(line.getString().replaceAll("[\uE000-\uF8FF]", "")).append('\n');
+        }
         return out.toString();
     }
 

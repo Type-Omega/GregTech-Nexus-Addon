@@ -4,6 +4,7 @@ import net.minecraft.network.chat.Component;
 
 import com.raishxn.gtna.common.machine.multiblock.electric.CoilWorkableElectricMultipleRecipesMachine;
 import com.typeomega.lib.tooltip.MultiblockTooltipBuilder;
+import com.typeomega.lib.tooltip.TooltipArg;
 
 import java.util.List;
 import java.util.Set;
@@ -14,7 +15,6 @@ import static com.raishxn.gtna.common.data.tooltip.GTNATooltips.own;
 import static com.raishxn.gtna.common.data.tooltip.GTNATooltips.shared;
 import static com.raishxn.gtna.common.data.tooltip.GTNATooltips.start;
 import static com.typeomega.lib.tooltip.TooltipArg.highlight;
-import static com.typeomega.lib.tooltip.TooltipArg.value;
 
 /**
  * GTOCore megafactories ported on GTNA's multiple-recipe bases ({@code WorkableElectricMultipleRecipesMachine} and
@@ -78,7 +78,7 @@ final class MegaTooltips {
         if (spec.kind() == COIL_PARALLEL || spec.kind() == COIL) heat(b);
         switch (spec.kind()) {
             case COIL_PARALLEL -> b.line(shared("mega.coil_parallel"),
-                    value(num(CoilWorkableElectricMultipleRecipesMachine.COIL_PARALLEL_STEP) + " K"));
+                    TooltipArg.heat(num(CoilWorkableElectricMultipleRecipesMachine.COIL_PARALLEL_STEP) + " K"));
             case UNLIMITED -> b.line(shared("mega.unlimited"));
             default -> {
                 if (!abilities.contains("parallel_hatch")) b.line(shared("mega.no_parallel"));
@@ -94,7 +94,7 @@ final class MegaTooltips {
     /** Heat of {@code CoilWorkableElectricMultipleRecipesMachine}: coil temperature plus a step per tier above MV. */
     static MultiblockTooltipBuilder heat(MultiblockTooltipBuilder b) {
         return b.line(shared("coil.heat"), highlight(shared("coil.heating_coil")),
-                value(num(CoilWorkableElectricMultipleRecipesMachine.HEAT_PER_TIER) + " K"))
+                TooltipArg.heat(num(CoilWorkableElectricMultipleRecipesMachine.HEAT_PER_TIER) + " K"))
                 .warning(shared("coil.too_cold"));
     }
 }

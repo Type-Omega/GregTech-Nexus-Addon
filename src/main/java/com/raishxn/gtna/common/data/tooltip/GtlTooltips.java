@@ -19,6 +19,11 @@ import static com.raishxn.gtna.common.data.tooltip.GTNATooltips.shared;
 import static com.raishxn.gtna.common.data.tooltip.GTNATooltips.start;
 import static com.raishxn.gtna.common.data.tooltip.HatchTooltips.tier;
 import static com.typeomega.lib.tooltip.TooltipArg.configurable;
+import static com.typeomega.lib.tooltip.TooltipArg.fluid;
+import static com.typeomega.lib.tooltip.TooltipArg.heat;
+import static com.typeomega.lib.tooltip.TooltipArg.parallels;
+import static com.typeomega.lib.tooltip.TooltipArg.speed;
+import static com.typeomega.lib.tooltip.TooltipArg.time;
 import static com.typeomega.lib.tooltip.TooltipArg.value;
 
 /**
@@ -58,7 +63,7 @@ final class GtlTooltips {
     private static List<Component> dirtForge() {
         String id = "dimensionally_transcendent_dirt_forge";
         var b = begin(id).line(own(id, "tick"))
-                .line(own(id, "parallel"), value(num(DimensionallyTranscendentDirtForgeMachine.MAX_PARALLEL)))
+                .line(own(id, "parallel"), parallels(num(DimensionallyTranscendentDirtForgeMachine.MAX_PARALLEL)))
                 .line(own(id, "no_energy"));
         HatchTooltips.special(b, id);
         return finish(b, id);
@@ -66,8 +71,8 @@ final class GtlTooltips {
 
     private static List<Component> steamBoiler() {
         String id = "dimensionally_transcendent_steam_boiler";
-        var b = begin(id).line(own(id, "steam"), value(num(GTNAMachines.DT_STEAM_BOILER_STEAM) + " mB"))
-                .line(own(id, "heat"), value(GTNAMachines.DT_STEAM_BOILER_HEAT_SPEED))
+        var b = begin(id).line(own(id, "steam"), fluid(num(GTNAMachines.DT_STEAM_BOILER_STEAM) + " mB"))
+                .line(own(id, "heat"), heat(GTNAMachines.DT_STEAM_BOILER_HEAT_SPEED))
                 .line(own(id, "fuel"))
                 .warning(own(id, "water"))
                 .line(own(id, "throttle"));
@@ -76,9 +81,9 @@ final class GtlTooltips {
 
     private static List<Component> steamOven() {
         String id = "dimensionally_transcendent_steam_oven";
-        var b = begin(id).line(own(id, "speed"), value(times(1 / DimensionallyTranscendentSteamOvenMachine.DURATION)))
+        var b = begin(id).line(own(id, "speed"), speed(times(1 / DimensionallyTranscendentSteamOvenMachine.DURATION)))
                 .line(own(id, "threads"), value(DimensionallyTranscendentSteamOvenMachine.THREADS))
-                .line(own(id, "parallel"), value(num(DimensionallyTranscendentSteamOvenMachine.MAX_PARALLEL)))
+                .line(own(id, "parallel"), parallels(num(DimensionallyTranscendentSteamOvenMachine.MAX_PARALLEL)))
                 .line(own(id, "steam"));
         return finish(b, id);
     }
@@ -156,7 +161,7 @@ final class GtlTooltips {
 
     private static List<Component> stoneFurnace() {
         String id = "primitive_stone_furnace";
-        var b = begin(id).line(own(id, "tick"), value(PrimitiveStoneFurnaceMachine.RECIPE_DURATION))
+        var b = begin(id).line(own(id, "tick"), time(PrimitiveStoneFurnaceMachine.RECIPE_DURATION))
                 .line(own(id, "unlimited"))
                 .line(own(id, "no_energy"));
         HatchTooltips.special(b, id);

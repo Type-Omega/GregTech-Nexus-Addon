@@ -24,7 +24,14 @@ import static com.raishxn.gtna.common.data.tooltip.GTNATooltips.finish;
 import static com.raishxn.gtna.common.data.tooltip.GTNATooltips.own;
 import static com.raishxn.gtna.common.data.tooltip.GTNATooltips.shared;
 import static com.raishxn.gtna.common.data.tooltip.GTNATooltips.start;
+import static com.typeomega.lib.tooltip.TooltipArg.eu;
+import static com.typeomega.lib.tooltip.TooltipArg.fluid;
+import static com.typeomega.lib.tooltip.TooltipArg.heat;
 import static com.typeomega.lib.tooltip.TooltipArg.highlight;
+import static com.typeomega.lib.tooltip.TooltipArg.item;
+import static com.typeomega.lib.tooltip.TooltipArg.parallels;
+import static com.typeomega.lib.tooltip.TooltipArg.speed;
+import static com.typeomega.lib.tooltip.TooltipArg.time;
 import static com.typeomega.lib.tooltip.TooltipArg.value;
 
 /**
@@ -64,7 +71,7 @@ final class GodforgeTooltips {
                 .line(own(id, "modules"), value(BASE_MODULES), value(MODULES_PER_RING), upgrade(GodforgeUpgrade.CD),
                         value(MODULES_PER_RING), upgrade(GodforgeUpgrade.END))
                 .line(shared("godforge.wireless"))
-                .line(own(id, "update"), value(num(ForgeOfGodsMachine.UPDATE_PERIOD / 20) + " s"))
+                .line(own(id, "update"), time(num(ForgeOfGodsMachine.UPDATE_PERIOD / 20) + " s"))
                 .separator()
                 .line(own(id, "startup"), value(num(STARTUP_FUEL_PER_FACTOR)), value(num(STARTUP_FUEL_GROWTH)))
                 .line(own(id, "fuel_cap"), value(BASE_FUEL_CAP))
@@ -72,7 +79,7 @@ final class GodforgeTooltips {
                 .line(own(id, "stellar_plasma"), value(num(STELLAR_PLASMA_PER_FACTOR)),
                         value(num(STELLAR_PLASMA_GROWTH)))
                 .line(own(id, "magmatter"), value(num(MAGMATTER_DIVISOR)))
-                .line(shared("godforge.heat"), value(num(BASE_HEAT) + " K"), value(num(HEAT_LOG_BASE)))
+                .line(shared("godforge.heat"), heat(num(BASE_HEAT) + " K"), value(num(HEAT_LOG_BASE)))
                 .line(own(id, "battery"))
                 .warning(own(id, "out_of_fuel"))
                 .separator()
@@ -97,10 +104,10 @@ final class GodforgeTooltips {
         };
         if (unlock != null) b.line(shared("godforge.unlock"), upgrade(unlock));
         b.line(shared("godforge.wireless"))
-                .line(shared("godforge.parallel"), value(num(stats.calculatedMaxParallel)))
-                .line(shared("godforge.voltage"), value(num(stats.processingVoltage) + " EU/t"))
-                .line(shared("godforge.overclock"), value(times(stats.overclockTimeFactor)),
-                        value(times(com.gregtechceu.gtceu.api.recipe.OverclockingLogic.STD_VOLTAGE_FACTOR)))
+                .line(shared("godforge.parallel"), parallels(num(stats.calculatedMaxParallel)))
+                .line(shared("godforge.voltage"), eu(num(stats.processingVoltage) + " EU/t"))
+                .line(shared("godforge.overclock"), speed(times(stats.overclockTimeFactor)),
+                        eu(times(com.gregtechceu.gtceu.api.recipe.OverclockingLogic.STD_VOLTAGE_FACTOR)))
                 .line(shared("godforge.threads"), value(GTValues.VN[stats.maxThreadHatchTier]));
         if (type == Type.SMELTING || type == Type.MOLTEN) heated(b, stats);
         switch (type) {
@@ -109,10 +116,10 @@ final class GodforgeTooltips {
             case PLASMA -> b.line(own(id, "plasma_tier"), value(stats.plasmaTier + 1),
                     upgrade(GodforgeUpgrade.SEDS), upgrade(GodforgeUpgrade.EE))
                     .line(own(id, "multi_step"), upgrade(GodforgeUpgrade.TPTP));
-            case EXOTIC -> b.line(own(id, "recipe"), value(GodforgeExoticModuleMachine.NUMBER_OF_INPUTS),
-                    value(Fmt.seconds(GodforgeExoticModuleMachine.RECIPE_DURATION)))
-                    .line(own(id, "output"), value(num(GodforgeExoticModuleMachine.QGP_PER_PARALLEL) + " mB"),
-                            value(num(GodforgeExoticModuleMachine.MAGMATTER_PER_PARALLEL) + " mB"))
+            case EXOTIC -> b.line(own(id, "recipe"), item(GodforgeExoticModuleMachine.NUMBER_OF_INPUTS),
+                    time(Fmt.seconds(GodforgeExoticModuleMachine.RECIPE_DURATION)))
+                    .line(own(id, "output"), fluid(num(GodforgeExoticModuleMachine.QGP_PER_PARALLEL) + " mB"),
+                            fluid(num(GodforgeExoticModuleMachine.MAGMATTER_PER_PARALLEL) + " mB"))
                     .line(own(id, "magmatter"), upgrade(GodforgeUpgrade.EE))
                     .warning(own(id, "isolated"), upgrade(GodforgeUpgrade.PA));
         }
