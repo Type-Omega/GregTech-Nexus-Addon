@@ -32,6 +32,12 @@ import static com.raishxn.gtna.data.recipe.GTNANaquadahReactorRecipes.OXYGEN_BOO
 import static com.raishxn.gtna.data.recipe.GTNANaquadahReactorRecipes.PLASMA_DURATION_FACTOR;
 import static com.raishxn.gtna.data.recipe.GTNANaquadahReactorRecipes.PLASMA_FUEL_PER_RUN;
 import static com.raishxn.gtna.data.recipe.GTNANaquadahReactorRecipes.PLASMA_PER_RUN;
+import static com.typeomega.lib.tooltip.TooltipArg.bonus;
+import static com.typeomega.lib.tooltip.TooltipArg.eu;
+import static com.typeomega.lib.tooltip.TooltipArg.fluid;
+import static com.typeomega.lib.tooltip.TooltipArg.malus;
+import static com.typeomega.lib.tooltip.TooltipArg.speed;
+import static com.typeomega.lib.tooltip.TooltipArg.time;
 import static com.typeomega.lib.tooltip.TooltipArg.value;
 
 /**
@@ -50,21 +56,21 @@ final class ReactorTooltips {
     }
 
     private static MultiblockTooltipBuilder runTime(MultiblockTooltipBuilder b, String key) {
-        return b.line(shared(key), value(seconds(NAQUADAH_DURATION)), value(seconds(ENRICHED_DURATION)));
+        return b.line(shared(key), time(seconds(NAQUADAH_DURATION)), time(seconds(ENRICHED_DURATION)));
     }
 
     private static MultiblockTooltipBuilder reactorHatches(MultiblockTooltipBuilder b) {
-        return b.line(shared("naquadah.hatches"), value(GTNANaquadahReactors.MAX_FLUID_INPUTS));
+        return b.line(shared("naquadah.hatches"), fluid(GTNANaquadahReactors.MAX_FLUID_INPUTS));
     }
 
     private static List<Component> largeNaquadah() {
         String id = "large_naquadah_reactor";
         var b = start("generator").line(own(id, "purpose")).separator()
-                .line(own(id, "hydrogen"), value(FUEL_PER_RUN + " mB"), value(HYDROGEN_PER_RUN + " mB"),
-                        value(eut(LARGE_TIER)));
+                .line(own(id, "hydrogen"), fluid(FUEL_PER_RUN + " mB"), fluid(HYDROGEN_PER_RUN + " mB"),
+                        eu(eut(LARGE_TIER)));
         runTime(b, "naquadah.time")
-                .line(own(id, "plasma"), value(PLASMA_FUEL_PER_RUN + " mB"), value(PLASMA_PER_RUN + " mB"),
-                        value(eut(LARGE_PLASMA_TIER)), value(PLASMA_DURATION_FACTOR + "x"))
+                .line(own(id, "plasma"), fluid(PLASMA_FUEL_PER_RUN + " mB"), fluid(PLASMA_PER_RUN + " mB"),
+                        eu(eut(LARGE_PLASMA_TIER)), speed(PLASMA_DURATION_FACTOR + "x"))
                 .line(own(id, "plasma_pair"))
                 .line(shared("oc.generator"));
         reactorHatches(b).line(own(id, "rotation"))
@@ -74,13 +80,13 @@ final class ReactorTooltips {
 
     private static List<Component> hyperNaquadah() {
         String id = "naquadah_hyper_reactor";
-        var b = start("generator").line(own(id, "purpose"), value(tier(HYPER_TIER))).separator()
-                .line(own(id, "hydrogen"), value(FUEL_PER_RUN + " mB"), value(HYDROGEN_PER_RUN + " mB"),
-                        value(eut(HYPER_TIER)), value(num(GTValues.V[HYPER_TIER] / GTValues.V[LARGE_TIER]) + "x"));
+        var b = start("generator").line(own(id, "purpose"), eu(tier(HYPER_TIER))).separator()
+                .line(own(id, "hydrogen"), fluid(FUEL_PER_RUN + " mB"), fluid(HYDROGEN_PER_RUN + " mB"),
+                        eu(eut(HYPER_TIER)), bonus(num(GTValues.V[HYPER_TIER] / GTValues.V[LARGE_TIER]) + "x"));
         runTime(b, "naquadah.time")
                 .separator()
-                .line(own(id, "boosters"), value(PLASMA_PER_RUN + " mB"), value(OXYGEN_BOOST + "x"),
-                        value(PLASMA_PER_RUN + " mB"), value(NITROGEN_BOOST + "x"))
+                .line(own(id, "boosters"), fluid(PLASMA_PER_RUN + " mB"), bonus(OXYGEN_BOOST + "x"),
+                        fluid(PLASMA_PER_RUN + " mB"), bonus(NITROGEN_BOOST + "x"))
                 .line(own(id, "best"))
                 .line(own(id, "parallel"))
                 .line(own(id, "scale"))
@@ -96,13 +102,13 @@ final class ReactorTooltips {
     private static List<Component> componentAssemblyLine() {
         String id = "component_assembly_line";
         var b = start("component_assembly").line(own(id, "purpose")).separator()
-                .line(own(id, "tier"), value(tier(ComponentAssemblyLineMachine.MAX_CASING_TIER)))
+                .line(own(id, "tier"), eu(tier(ComponentAssemblyLineMachine.MAX_CASING_TIER)))
                 .line(own(id, "same"))
                 .warning(own(id, "gate"));
         HatchTooltips.special(b, id);
         HatchTooltips.standardOc(b);
-        b.line(own(id, "energy"), value(ComponentAssemblyLineMachine.MAX_ENERGY_HATCHES),
-                value(ComponentAssemblyLineMachine.MAX_ENERGY_HATCHES))
+        b.line(own(id, "energy"), eu(ComponentAssemblyLineMachine.MAX_ENERGY_HATCHES),
+                eu(ComponentAssemblyLineMachine.MAX_ENERGY_HATCHES))
                 .warning(own(id, "not_ported"));
         return finish(b, id);
     }
@@ -111,13 +117,13 @@ final class ReactorTooltips {
         String id = "advanced_fusion_reactor";
         int max = GTValues.LuV + AdvancedFusionReactorMachine.TIER_EXTENSIONS;
         var b = start("fusion_reactor").line(own(id, "purpose")).separator()
-                .line(own(id, "tier"), value(tier(GTValues.LuV)), value(tier(max)))
+                .line(own(id, "tier"), eu(tier(GTValues.LuV)), eu(tier(max)))
                 .line(own(id, "order"))
-                .line(own(id, "buffer"), value(num(AdvancedFusionReactorMachine.BUFFER_PER_INPUT) + " EU"),
-                        value(tier(GTValues.LuV)))
+                .line(own(id, "buffer"), eu(num(AdvancedFusionReactorMachine.BUFFER_PER_INPUT) + " EU"),
+                        eu(tier(GTValues.LuV)))
                 .line(own(id, "startup"))
                 .warning(own(id, "too_big"))
-                .warning(own(id, "decay"), value(num(AdvancedFusionReactorMachine.HEAT_DECAY_PER_TICK) + " EU"))
+                .warning(own(id, "decay"), malus(num(AdvancedFusionReactorMachine.HEAT_DECAY_PER_TICK) + " EU"))
                 .line(own(id, "cross"))
                 .separator();
         // EN: Thread and Overclock Hatches only fit the cross-recipe extension, not the main pattern.

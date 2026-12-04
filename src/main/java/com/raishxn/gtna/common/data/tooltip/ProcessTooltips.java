@@ -24,7 +24,15 @@ import static com.raishxn.gtna.common.data.tooltip.GTNATooltips.own;
 import static com.raishxn.gtna.common.data.tooltip.GTNATooltips.shared;
 import static com.raishxn.gtna.common.data.tooltip.GTNATooltips.start;
 import static com.raishxn.gtna.common.data.tooltip.HatchTooltips.tier;
-import static com.typeomega.lib.tooltip.TooltipArg.value;
+import static com.typeomega.lib.tooltip.TooltipArg.bonus;
+import static com.typeomega.lib.tooltip.TooltipArg.eu;
+import static com.typeomega.lib.tooltip.TooltipArg.fluid;
+import static com.typeomega.lib.tooltip.TooltipArg.heat;
+import static com.typeomega.lib.tooltip.TooltipArg.item;
+import static com.typeomega.lib.tooltip.TooltipArg.malus;
+import static com.typeomega.lib.tooltip.TooltipArg.parallels;
+import static com.typeomega.lib.tooltip.TooltipArg.speed;
+import static com.typeomega.lib.tooltip.TooltipArg.time;
 
 /**
  * GTOCore processing ports with their own machine class (Blaze Blast Furnace, Cold Ice Freezer, Chemical Plant,
@@ -81,10 +89,10 @@ final class ProcessTooltips {
 
     /** Blaze Blast Furnace and Cold Ice Freezer: fixed parallels, half time, a fluid paid every second. */
     private static List<Component> fluidUpkeep(String id, boolean heated) {
-        var b = begin(id).line(shared("gto.fixed_bonus"), value(BlazeBlastFurnaceMachine.MAX_PARALLEL),
-                value(times(BlazeBlastFurnaceMachine.DURATION_MULTIPLIER)));
+        var b = begin(id).line(shared("gto.fixed_bonus"), parallels(BlazeBlastFurnaceMachine.MAX_PARALLEL),
+                speed(times(BlazeBlastFurnaceMachine.DURATION_MULTIPLIER)));
         if (heated) MegaTooltips.heat(b);
-        b.line(own(id, "upkeep"), value(BlazeBlastFurnaceMachine.UPKEEP_BASE + " mB"))
+        b.line(own(id, "upkeep"), fluid(BlazeBlastFurnaceMachine.UPKEEP_BASE + " mB"))
                 .warning(shared("gto.upkeep_stop"));
         if (!heated) b.line(own(id, "module"));
         HatchTooltips.standardOc(b);
@@ -93,7 +101,7 @@ final class ProcessTooltips {
 
     private static List<Component> chemicalPlant() {
         String id = "chemical_plant";
-        var b = begin(id).line(own(id, "coil"), value(pct(ChemicalPlantMachine.COIL_DISCOUNT_PER_TIER)));
+        var b = begin(id).line(own(id, "coil"), bonus(pct(ChemicalPlantMachine.COIL_DISCOUNT_PER_TIER)));
         hatches(b, id);
         HatchTooltips.perfectOc(b);
         return finish(b, id);
@@ -101,8 +109,8 @@ final class ProcessTooltips {
 
     private static List<Component> componentAssembler() {
         String id = "component_assembler";
-        var b = begin(id).line(own(id, "tier"), value(tier(ComponentAssemblerMachine.BASE_CASING_CAP)),
-                value(tier(ComponentAssemblerMachine.EXTENDED_CASING_CAP)))
+        var b = begin(id).line(own(id, "tier"), eu(tier(ComponentAssemblerMachine.BASE_CASING_CAP)),
+                eu(tier(ComponentAssemblerMachine.EXTENDED_CASING_CAP)))
                 .line(shared("component.same"))
                 .warning(shared("component.gate"));
         hatches(b, id);
@@ -114,10 +122,10 @@ final class ProcessTooltips {
         String id = "fishing_ground";
         var b = begin(id).line(own(id, "bait"))
                 .line(own(id, "loot"))
-                .line(own(id, "draws"), value(num(FishingGroundMachine.MAX_LOOT_DRAWS)),
-                        value(num(FishingGroundMachine.LOOT_EU_PER_DRAW) + " EU/t"),
-                        value(seconds(FishingGroundMachine.LOOT_DURATION)))
-                .warning(own(id, "tagged"), value(FishingGroundMachine.MAX_TAGGED_ITEMS));
+                .line(own(id, "draws"), item(num(FishingGroundMachine.MAX_LOOT_DRAWS)),
+                        eu(num(FishingGroundMachine.LOOT_EU_PER_DRAW) + " EU/t"),
+                        time(seconds(FishingGroundMachine.LOOT_DURATION)))
+                .warning(own(id, "tagged"), item(FishingGroundMachine.MAX_TAGGED_ITEMS));
         hatches(b, id);
         HatchTooltips.standardOc(b);
         return finish(b, id);
@@ -126,8 +134,8 @@ final class ProcessTooltips {
     private static List<Component> greenhouse() {
         String id = "greenhouse";
         var b = begin(id).line(own(id, "light"))
-                .warning(own(id, "dark"), value(GreenhouseMachine.DIM_LIGHT),
-                        value(GreenhouseMachine.DIM_REGRESS_TICKS + " ticks"));
+                .warning(own(id, "dark"), malus(GreenhouseMachine.DIM_LIGHT),
+                        time(GreenhouseMachine.DIM_REGRESS_TICKS + " ticks"));
         hatches(b, id);
         HatchTooltips.standardOc(b);
         return finish(b, id);
@@ -146,7 +154,7 @@ final class ProcessTooltips {
         var b = begin(id).line(own(id, "ball"))
                 .line(own(id, "wear"))
                 .warning(own(id, "broken"))
-                .line(own(id, "parallel"), value(IsaMillParallel.MAX_PARALLEL));
+                .line(own(id, "parallel"), parallels(IsaMillParallel.MAX_PARALLEL));
         HatchTooltips.special(b, id);
         HatchTooltips.perfectOc(b);
         return finish(b, id);
@@ -156,7 +164,7 @@ final class ProcessTooltips {
         String id = "vacuum_drying_furnace";
         var b = begin(id).line(own(id, "drying"));
         ebf(b).line(own(id, "dehydrator"),
-                value(num(CoilWorkableElectricMultipleRecipesMachine.COIL_PARALLEL_STEP) + " K"));
+                heat(num(CoilWorkableElectricMultipleRecipesMachine.COIL_PARALLEL_STEP) + " K"));
         hatches(b, id);
         return finish(b, id);
     }
@@ -171,7 +179,7 @@ final class ProcessTooltips {
 
     private static List<Component> cracker() {
         String id = "large_cracker";
-        var b = begin(id).line(own(id, "coil"), value(signed(-CRACKER_EU_PER_COIL_TIER)));
+        var b = begin(id).line(own(id, "coil"), bonus(signed(-CRACKER_EU_PER_COIL_TIER)));
         hatches(b, id);
         HatchTooltips.standardOc(b).warning(shared("voltage_gate"));
         return finish(b, id);
@@ -179,7 +187,7 @@ final class ProcessTooltips {
 
     private static List<Component> pyrolyse() {
         String id = "large_pyrolyse_oven";
-        var b = begin(id).line(own(id, "coil"), value(times(PYROLYSE_CUPRONICKEL_TIME)));
+        var b = begin(id).line(own(id, "coil"), speed(times(PYROLYSE_CUPRONICKEL_TIME)));
         hatches(b, id);
         HatchTooltips.standardOc(b).warning(shared("voltage_gate"));
         return finish(b, id);

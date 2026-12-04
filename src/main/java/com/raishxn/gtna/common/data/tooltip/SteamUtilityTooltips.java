@@ -17,6 +17,9 @@ import static com.raishxn.gtna.common.data.tooltip.GTNATooltips.start;
 import static com.raishxn.gtna.common.data.tooltip.LargeSteamTooltips.parallels;
 import static com.raishxn.gtna.common.data.tooltip.LargeSteamTooltips.rules;
 import static com.typeomega.lib.tooltip.TooltipArg.configurable;
+import static com.typeomega.lib.tooltip.TooltipArg.fluid;
+import static com.typeomega.lib.tooltip.TooltipArg.item;
+import static com.typeomega.lib.tooltip.TooltipArg.time;
 import static com.typeomega.lib.tooltip.TooltipArg.value;
 
 /**
@@ -59,7 +62,7 @@ final class SteamUtilityTooltips {
         var b = start("hydraulic_manufacturing").line(own(id, "purpose"))
                 .line(shared("steam.parallel"), parallels(spec.maxParallel()))
                 .line(shared("steam.parallel.buttons"), configurable("[+]"), configurable("[-]"))
-                .line(own(id, "steam"), value(SteamManufacturer.STEAM_PER_PARALLEL + " mB"))
+                .line(own(id, "steam"), fluid(SteamManufacturer.STEAM_PER_PARALLEL + " mB"))
                 .separator()
                 .line(shared("steam.fixed_casing"))
                 .line(shared("steam.hatch"), value(1));
@@ -89,8 +92,8 @@ final class SteamUtilityTooltips {
     private static List<Component> itemVault() {
         String id = "steam_item_vault";
         var b = start("item_storage")
-                .line(own(id, "purpose"), value(SteamItemVaultMachine.SLOTS), value(SteamItemVaultMachine.SLOT_LIMIT))
-                .line(own(id, "total"), value((long) SteamItemVaultMachine.SLOTS * SteamItemVaultMachine.SLOT_LIMIT))
+                .line(own(id, "purpose"), item(SteamItemVaultMachine.SLOTS), item(SteamItemVaultMachine.SLOT_LIMIT))
+                .line(own(id, "total"), item((long) SteamItemVaultMachine.SLOTS * SteamItemVaultMachine.SLOT_LIMIT))
                 .separator()
                 .line(shared("steam.hatch"), value(1));
         return finish(b, id);
@@ -99,7 +102,7 @@ final class SteamUtilityTooltips {
     private static List<Component> cactusWonder() {
         String id = "steam_cactus_wonder";
         var b = start("steam_producer").line(own(id, "purpose"))
-                .line(own(id, "offer"), value(SteamCactusWonder.CYCLE_TICKS / 20 + " s"))
+                .line(own(id, "offer"), time(SteamCactusWonder.CYCLE_TICKS / 20 + " s"))
                 .separator()
                 .warning(own(id, "cacti"));
         return finish(b, id);

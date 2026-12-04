@@ -10,7 +10,11 @@ import java.util.List;
 import static com.raishxn.gtna.common.data.tooltip.GTNATooltips.finish;
 import static com.raishxn.gtna.common.data.tooltip.GTNATooltips.own;
 import static com.raishxn.gtna.common.data.tooltip.GTNATooltips.start;
-import static com.typeomega.lib.tooltip.TooltipArg.value;
+import static com.typeomega.lib.tooltip.TooltipArg.bonus;
+import static com.typeomega.lib.tooltip.TooltipArg.fluid;
+import static com.typeomega.lib.tooltip.TooltipArg.parallels;
+import static com.typeomega.lib.tooltip.TooltipArg.speed;
+import static com.typeomega.lib.tooltip.TooltipArg.time;
 
 /**
  * GTNL steam-age machines outside the parallel-button family: the Infernal Coke Oven and the two Hyper Pressure
@@ -29,15 +33,15 @@ final class SteamReactorTooltips {
     private static List<Component> cokeOven() {
         String id = "infernal_coke_oven";
         var b = start("coke_oven").line(own(id, "purpose"))
-                .line(own(id, "speed"), value(InfernalCokeOven.SPEED_STEP_TICKS / 20 + " s"),
-                        value(Math.round(InfernalCokeOven.SPEED_STEP * 100) + "%"),
-                        value(LargeSteamTooltips.times(InfernalCokeOven.MAX_SPEED)))
-                .line(own(id, "parallel"), value(InfernalCokeOven.BASE_PARALLEL),
-                        value(InfernalCokeOven.PARALLEL_INCREASE),
-                        value(InfernalCokeOven.TICKS_PER_STAGE / 20 / 60 + " min"),
-                        value(InfernalCokeOven.MAX_PARALLEL_CAP))
-                .line(own(id, "steam"), value(InfernalCokeOven.BASE_STEAM_PER_TICK + " mB"),
-                        value(InfernalCokeOven.STEAM_INCREASE_PER_STAGE + " mB"))
+                .line(own(id, "speed"), time(InfernalCokeOven.SPEED_STEP_TICKS / 20 + " s"),
+                        bonus(Math.round(InfernalCokeOven.SPEED_STEP * 100) + "%"),
+                        speed(LargeSteamTooltips.times(InfernalCokeOven.MAX_SPEED)))
+                .line(own(id, "parallel"), parallels(InfernalCokeOven.BASE_PARALLEL),
+                        parallels(InfernalCokeOven.PARALLEL_INCREASE),
+                        time(InfernalCokeOven.TICKS_PER_STAGE / 20 / 60 + " min"),
+                        parallels(InfernalCokeOven.MAX_PARALLEL_CAP))
+                .line(own(id, "steam"), fluid(InfernalCokeOven.BASE_STEAM_PER_TICK + " mB"),
+                        fluid(InfernalCokeOven.STEAM_INCREASE_PER_STAGE + " mB"))
                 .separator()
                 .warning(own(id, "cooling"));
         return finish(b, id);
@@ -45,7 +49,7 @@ final class SteamReactorTooltips {
 
     private static List<Component> reactor(String id) {
         var b = start("high_pressure_reactor").line(own(id, "purpose"));
-        b.line(own(id, "parallel"), value(HyperPressureReactor.COMPACT_PARALLEL));
+        b.line(own(id, "parallel"), parallels(HyperPressureReactor.COMPACT_PARALLEL));
         b.separator().line(own("hyper_pressure_reactor", "energy"));
         return finish(b, id);
     }

@@ -19,6 +19,9 @@ import java.util.Set;
 import static com.raishxn.gtna.common.data.tooltip.Fmt.num;
 import static com.raishxn.gtna.common.data.tooltip.Fmt.times;
 import static com.raishxn.gtna.common.data.tooltip.GTNATooltips.shared;
+import static com.typeomega.lib.tooltip.TooltipArg.eu;
+import static com.typeomega.lib.tooltip.TooltipArg.perfectOverclock;
+import static com.typeomega.lib.tooltip.TooltipArg.speed;
 import static com.typeomega.lib.tooltip.TooltipArg.value;
 
 /**
@@ -31,14 +34,14 @@ final class HatchTooltips {
 
     /** GTCEu standard overclock: 2x faster for 4x EU per voltage tier above the recipe. */
     static MultiblockTooltipBuilder standardOc(MultiblockTooltipBuilder b) {
-        return b.line(shared("oc.standard"), value(times(OverclockingLogic.STD_DURATION_FACTOR_INV)),
-                value(times(OverclockingLogic.STD_VOLTAGE_FACTOR)));
+        return b.line(shared("oc.standard"), speed(times(OverclockingLogic.STD_DURATION_FACTOR_INV)),
+                eu(times(OverclockingLogic.STD_VOLTAGE_FACTOR)));
     }
 
     /** GTCEu perfect overclock: 4x faster for 4x EU per voltage tier above the recipe. */
     static MultiblockTooltipBuilder perfectOc(MultiblockTooltipBuilder b) {
-        return b.line(shared("oc.perfect"), value(times(OverclockingLogic.PERFECT_DURATION_FACTOR_INV)),
-                value(times(OverclockingLogic.STD_VOLTAGE_FACTOR)));
+        return b.line(shared("oc.perfect"), perfectOverclock(times(OverclockingLogic.PERFECT_DURATION_FACTOR_INV)),
+                eu(times(OverclockingLogic.STD_VOLTAGE_FACTOR)));
     }
 
     /** A machine whose recipes always run at their own EU/t and time. */
@@ -66,7 +69,7 @@ final class HatchTooltips {
         if (abilities.contains("accelerate_hatch")) b.line(shared("hatch.accelerate"));
         if (abilities.contains("overclock_hatch")) {
             b.line(shared("hatch.overclock"), value(OverclockHatchMath.MIN_DIVISOR),
-                    value(OverclockHatchMath.TIER_OFFSET), value(times(OverclockingLogic.STD_DURATION_FACTOR_INV)));
+                    value(OverclockHatchMath.TIER_OFFSET), speed(times(OverclockingLogic.STD_DURATION_FACTOR_INV)));
         }
         if (abilities.contains("output_boost_hatch")) b.line(shared("hatch.output_boost"));
         return b;
