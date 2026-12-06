@@ -127,13 +127,13 @@ public final class MigratedTooltipGameTests {
             List<String> plain = literals(shown(crusher));
             h.assertTrue(plain.contains(String.valueOf(LargeSteamSpecs.CRUSHER.maxParallel())),
                     "crusher shows its maximum parallel, got " + plain);
-            // 2 / 0.5 = 4x the bronze single block: 300% faster.
-            h.assertTrue(plain.contains("300%"), "crusher speed is compared with the single block, got " + plain);
+            // GTNL bronze crusher: 2 / 0.1 = 20x the bronze single block, 1900% faster.
+            h.assertTrue(plain.contains("1900%"), "crusher speed is compared with the single block, got " + plain);
             h.assertTrue(plain.contains("2x"), "high pressure shows its multipliers, got " + plain);
 
             GTNASteamBalance.setProvider(() -> new GTNASteamBalance.Variant("Journey", 1.5, 0.5));
             List<String> journey = literals(shown(crusher));
-            h.assertTrue(journey.contains("192") && journey.contains("700%"),
+            h.assertTrue(journey.contains("192") && journey.contains("384") && journey.contains("3900%"),
                     "the tooltip shows the balanced parallel and speed, got " + journey);
             h.assertFalse(journey.stream().anyMatch(s -> s.contains("Journey")), "a single variant has no label");
 

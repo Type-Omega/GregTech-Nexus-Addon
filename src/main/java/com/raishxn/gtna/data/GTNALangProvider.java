@@ -561,6 +561,8 @@ public class GTNALangProvider extends LanguageProvider {
         add("gtna.multiblock.unknown", "Unknown");
         add("gtna.multiblock.steam.high_pressure",
                 "High pressure mode active: 2x processing speed, 2x steam consumption");
+        add("gtna.multiblock.steam.overclock", "Steam overclock: %s / %s");
+        add("gtna.multiblock.steam.hv_mode", "HV recipes: %s");
         add("gtna.tooltip.steam.high_pressure",
                 "High pressure mode doubles processing speed and steam consumption");
 

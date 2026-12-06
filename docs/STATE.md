@@ -2,7 +2,7 @@
 
 Short, current snapshot for anyone (person or AI session) starting work on GTNA. Keep it under ~150 lines: replace outdated lines instead of appending. History lives in git commits and `CHANGELOG.md`; the old `CONTINUITY_LEDGER.md` was retired on 2026-10-16 and is still in git history (last commit with it: `75269ab`).
 
-Updated: 2026-11-25 · version **0.6.2** (+ unreleased changes on `main`) · Minecraft 1.20.1, Forge 47, GTCEu 7.5.3, requires **TypeOmega Lib 0.7.0+**.
+Updated: 2026-12-06 · version **0.6.5** · Minecraft 1.20.1, Forge 47, GTCEu 7.5.3, requires **TypeOmega Lib 0.7.0+**.
 
 ## What exists
 
@@ -14,7 +14,8 @@ Updated: 2026-11-25 · version **0.6.2** (+ unreleased changes on `main`) · Min
 - **Nexus Terminal v2** (D-439): `common/item/terminal/plan/` scans into a reusable plan (`NexusStructurePlanner`), reserves in batch (`NexusMaterials`, AE2 API), places per tick above 4096 cells (`NexusBuildJobs`), scans with world boxes, report, ME crafting, safe swap, dismantle and hatch plan; window of 4 tabs on the lib `ToolWindow`. Tests: `NexusTerminalPlanGameTests`, `NexusTerminalModesGameTests`.
 - **Large previews:** client mixins on the EMI page (`PatternPreviewInitMixin`, `PatternPreviewPageMixin`, `BlockPatternPredicatesMixin`) and on GTCEu's in-world hologram (`MultiblockInWorldPreviewMixin`, views per layer in `client/preview/`, optional block cap `client.hologramBlockCap`, default 0 = whole structure); data side in `preview/`, tests `PreviewPerformanceGameTests` and `PreviewMixinContractTest`. Timing: `-Dgtna.previewTiming=true`, lines `[GTNA perf]`.
 - **Item effects:** own model loaders (`gtna:halo`, `glow_edge`, `cosmic`, `eternal`, `unstable`); RenderBlender is no longer needed.
-- **Tests:** about 390 `@GameTest` methods plus unit tests (`runUnitTests`).
+- **Steam multiblocks** (D-483 of the pack): GTNL 1:1 numbers in `LargeSteamSpecs` (parallel bronze/steel, time divisor, EU factor, recipe tier = GTNL `getTierRecipes()` voltage tier) applied by `AdjustableSteamParallelMachine.applySpec`; steam overclock 0–4 in `SteamMultiMachineBase`; tooltips read the same specs. `SteamParityGameTests` holds GTNL's table on its own.
+- **Tests:** about 494 `@GameTest` methods plus unit tests (`runUnitTests`).
 
 ## Validation gate
 

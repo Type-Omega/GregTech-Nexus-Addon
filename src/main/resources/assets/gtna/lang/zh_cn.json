@@ -4440,5 +4440,18 @@
   "gtna.machine.wireless_charger.tooltip.upkeep": "维持费用：覆盖时 %s EU/t，另加实际输送的能量。",
   "gtna.machine.wireless_charger.tooltip.origin": "灵感来自 GTL Enhanced 的无线充电器。",
   "block.gtna.lv_wireless_charger": "LV 无线充电器",
-  "block.gtna.mv_wireless_charger": "MV 无线充电器"
+  "block.gtna.mv_wireless_charger": "MV 无线充电器",
+  "gtna.multiblock.steam.overclock": "蒸汽超频：%s / %s",
+  "gtna.multiblock.steam.hv_mode": "HV 配方：%s",
+  "gtna.tooltip.mb.steam.slower_recipe": "比标注的配方时间慢%s，以换取并行",
+  "gtna.tooltip.mb.steam.parallel.tiers": "青铜最多同时处理%s个物品，钢制%s个",
+  "gtna.tooltip.mb.steam.eu": "青铜收取配方 EU/t 的%s，钢制%s，以每 EU 2 mB 蒸汽支付",
+  "gtna.tooltip.mb.steam.recipe_tier": "青铜可运行最高%s配方，钢制最高%s",
+  "gtna.tooltip.mb.steam.overclock": "控制器内蒸汽超频，0 至%s级：每级速度%s，EU%s",
+  "gtna.machine.large_steam_mixer.tooltip.hv_mode": "控制器内 HV 模式：配方等级与 EU 系数 +1，时间减少四分之一，钢制 32 并行。加班费另计。",
+  "item.gtna.superdense_advanced_nitinol_plate": "超致密高级镍钛诺板",
+  "item.gtna.superdense_bedrockium_plate": "超致密基岩板",
+  "item.gtna.superdense_shirabon_plate": "超致密希拉邦板",
+  "item.gtna.superdense_space_time_plate": "超致密时空板",
+  "item.gtna.superdense_universium_plate": "超致密宇宙素板"
 }

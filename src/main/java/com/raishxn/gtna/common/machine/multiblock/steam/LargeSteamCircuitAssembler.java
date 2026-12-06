@@ -6,6 +6,7 @@ import com.gregtechceu.gtceu.api.machine.IMachineBlockEntity;
 import com.gregtechceu.gtceu.api.machine.feature.multiblock.IMultiPart;
 import com.gregtechceu.gtceu.api.machine.trait.NotifiableItemStackHandler;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
+import com.gregtechceu.gtceu.api.recipe.RecipeHelper;
 import com.gregtechceu.gtceu.api.recipe.content.Content;
 import com.gregtechceu.gtceu.api.recipe.content.ContentModifier;
 import com.gregtechceu.gtceu.api.recipe.modifier.ModifierFunction;
@@ -37,7 +38,7 @@ public class LargeSteamCircuitAssembler extends SteamMultiMachineBase {
     protected static final ManagedFieldHolder MANAGED_FIELD_HOLDER = new ManagedFieldHolder(
             LargeSteamCircuitAssembler.class, SteamMultiMachineBase.MANAGED_FIELD_HOLDER);
 
-    public static final int MAX_PARALLELS = 4;
+    public static final int MAX_PARALLELS = LargeSteamSpecs.CIRCUIT_ASSEMBLER.bronzeParallel();
     public static final int ENGRAVING_NEEDED = 16;
     public static final int OUTPUT_MULTIPLIER = 2;
     public static final int DURATION_MULTIPLIER = 4;
@@ -81,7 +82,13 @@ public class LargeSteamCircuitAssembler extends SteamMultiMachineBase {
             return null;
         }
 
-        int parallels = ParallelLogic.getParallelAmount(this, recipe, GTNASteamBalance.parallels(MAX_PARALLELS));
+        var spec = LargeSteamSpecs.CIRCUIT_ASSEMBLER;
+        int casingTier = getCasingTier();
+        if (RecipeHelper.getRecipeEUtTier(recipe) > spec.recipeTier(casingTier)) {
+            return null;
+        }
+        int parallels = ParallelLogic.getParallelAmount(this, recipe,
+                GTNASteamBalance.parallels(spec.parallelCap(casingTier)));
         if (parallels == 0) {
             return null;
         }
@@ -95,7 +102,10 @@ public class LargeSteamCircuitAssembler extends SteamMultiMachineBase {
         modified = ModifierFunction.builder()
                 .modifyAllContents(ContentModifier.multiplier(parallels))
                 .parallels(parallels)
-                .durationMultiplier(GTNASteamBalance.duration(multiplyMode ? DURATION_MULTIPLIER : 1))
+                .durationMultiplier(GTNASteamBalance.duration(
+                        (multiplyMode ? DURATION_MULTIPLIER : 1) * spec.durationMultiplier(casingTier)) *
+                        overclockDuration(getSteamOverclock()))
+                .eutMultiplier(parallels * spec.euMultiplier(casingTier) * overclockEu(getSteamOverclock()))
                 .build()
                 .apply(modified);
         return modified;
@@ -123,7 +133,13 @@ public class LargeSteamCircuitAssembler extends SteamMultiMachineBase {
     }
 
     @Override
+    public boolean supportsSteamOverclock() {
+        return true;
+    }
+
+    @Override
     public void handleDisplayClick(String componentData, ClickData clickData) {
+        super.handleDisplayClick(componentData, clickData);
         if (clickData.isRemote) {
             return;
         }

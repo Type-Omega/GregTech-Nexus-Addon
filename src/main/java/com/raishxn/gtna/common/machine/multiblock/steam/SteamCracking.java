@@ -31,8 +31,8 @@ public class SteamCracking extends SteamMultiMachineBase {
     protected static final ManagedFieldHolder MANAGED_FIELD_HOLDER = new ManagedFieldHolder(
             SteamCracking.class, SteamMultiMachineBase.MANAGED_FIELD_HOLDER);
 
-    public static final int BRONZE_PARALLEL = 8;
-    public static final int STEEL_PARALLEL = 16;
+    public static final int BRONZE_PARALLEL = LargeSteamSpecs.CRACKING.bronzeParallel();
+    public static final int STEEL_PARALLEL = LargeSteamSpecs.CRACKING.steelParallel();
 
     public SteamCracking(IMachineBlockEntity holder, Object... args) {
         super(holder, false, args);
@@ -59,7 +59,16 @@ public class SteamCracking extends SteamMultiMachineBase {
         return ModifierFunction.builder()
                 .modifyAllContents(ContentModifier.multiplier(parallels))
                 .parallels(parallels)
-                .durationMultiplier(GTNASteamBalance.duration(1))
+                // The steel half of the time comes from the base's high-pressure bonus (GTNL: / tierMachine).
+                .durationMultiplier(GTNASteamBalance.duration(1) *
+                        overclockDuration(steamMachine.getSteamOverclock()))
+                .eutMultiplier(parallels * LargeSteamSpecs.CRACKING.euMultiplier(steamMachine.getCasingTier()) *
+                        overclockEu(steamMachine.getSteamOverclock()))
                 .build();
+    }
+
+    @Override
+    public boolean supportsSteamOverclock() {
+        return true;
     }
 }

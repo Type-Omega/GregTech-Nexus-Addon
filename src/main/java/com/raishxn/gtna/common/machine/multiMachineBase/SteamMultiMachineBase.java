@@ -41,6 +41,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import com.raishxn.gtna.api.machine.feature.IPatternBufferModeHost;
 import com.raishxn.gtna.client.renderer.GTNATextures;
 import com.raishxn.gtna.common.data.GTNABlocks;
+import com.raishxn.gtna.common.machine.multiblock.steam.LargeSteamSpecs;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
@@ -76,6 +77,11 @@ public abstract class SteamMultiMachineBase extends WorkableMultiblockMachine
     @Nullable
     protected SteamEnergyRecipeHandler steamEnergy = null;
 
+    /** GTNL {@code recipeOcCount}: steam overclocks set in the controller, 0 to 4. */
+    @Persisted
+    @DescSynced
+    private int recipeOcCount;
+
     public SteamMultiMachineBase(IMachineBlockEntity holder, boolean isSteel, Object... args) {
         super(holder, args);
         this.isSteel = isSteel;
@@ -91,9 +97,46 @@ public abstract class SteamMultiMachineBase extends WorkableMultiblockMachine
         return isSteel || highPressure;
     }
 
-    /** Nominal mB of steam per EU, before the high-pressure bonus. Overridable per machine. */
+    /** GTNL {@code tierMachine}: 1 for a bronze structure, 2 for a steel (high-pressure) one. */
+    public int getCasingTier() {
+        return isHighPressure() ? STEEL_TIER : BRONZE_TIER;
+    }
+
+    /** Whether the controller offers GTNL's steam overclock. */
+    public boolean supportsSteamOverclock() {
+        return false;
+    }
+
+    public int getSteamOverclock() {
+        return supportsSteamOverclock() ? recipeOcCount : 0;
+    }
+
+    public void setSteamOverclock(int count) {
+        this.recipeOcCount = Math.max(0, Math.min(LargeSteamSpecs.MAX_STEAM_OVERCLOCK, count));
+    }
+
+    // EN: GTNL steam overclock: each step halves the time and quadruples the EU (getDurationModifier and
+    // EN: getEUtDiscount of GTNL's SteamMultiMachineBase), so the steam per item doubles.
+    // PT: Overclock a vapor do GTNL: cada passo corta o tempo pela metade e multiplica o EU por 4
+    // PT: (getDurationModifier e getEUtDiscount do SteamMultiMachineBase do GTNL); o vapor por item dobra.
+    // ZH: GTNL 蒸汽超频：每级时间减半、EU 乘 4（GTNL SteamMultiMachineBase 的 getDurationModifier 与
+    // ZH: getEUtDiscount），每件产物的蒸汽翻倍。
+    public static double overclockDuration(int count) {
+        return 1.0 / (1 << count);
+    }
+
+    public static double overclockEu(int count) {
+        return 1 << (2 * count);
+    }
+
+    // EN: GTCEu steam rate (SteamParallelMultiblockMachine.CONVERSION_RATE): 2 mB of steam per EU.
+    // PT: Taxa de vapor do GTCEu (SteamParallelMultiblockMachine.CONVERSION_RATE): 2 mB de vapor por EU.
+    // ZH: GTCEu 的蒸汽换算（SteamParallelMultiblockMachine.CONVERSION_RATE）：每 EU 2 mB 蒸汽。
+    public static final double STEAM_PER_EU = 2.0;
+
+    /** Nominal mB of steam per EU, before the high-pressure multiplier. Overridable per machine. */
     protected double getConversionRate() {
-        return 1.0;
+        return STEAM_PER_EU;
     }
 
     /** Steam per EU actually used by the handler: the nominal rate, doubled under high pressure. */
@@ -290,7 +333,34 @@ public abstract class SteamMultiMachineBase extends WorkableMultiblockMachine
                         GuiTextures.SLOT_STEAM.get(isHighPressure()), 7, 134, true));
     }
 
-    public void handleDisplayClick(String componentData, ClickData clickData) {}
+    public void handleDisplayClick(String componentData, ClickData clickData) {
+        if (clickData.isRemote || !supportsSteamOverclock()) {
+            return;
+        }
+        if ("steamOcSub".equals(componentData)) {
+            stepSteamOverclock(false);
+        } else if ("steamOcAdd".equals(componentData)) {
+            stepSteamOverclock(true);
+        }
+    }
+
+    /** The [+] and [-] buttons of the steam overclock line. */
+    public void stepSteamOverclock(boolean up) {
+        setSteamOverclock(recipeOcCount + (up ? 1 : -1));
+    }
+
+    /** The steam overclock line of the controller screen, with its [-] and [+] buttons. */
+    protected void addSteamOverclockText(List<Component> textList) {
+        if (!supportsSteamOverclock()) {
+            return;
+        }
+        textList.add(Component.translatable("gtna.multiblock.steam.overclock", recipeOcCount,
+                LargeSteamSpecs.MAX_STEAM_OVERCLOCK).withStyle(ChatFormatting.LIGHT_PURPLE)
+                .append(" ")
+                .append(ComponentPanelWidget.withButton(Component.literal("[-]"), "steamOcSub"))
+                .append(" ")
+                .append(ComponentPanelWidget.withButton(Component.literal("[+]"), "steamOcAdd")));
+    }
 
     @Override
     public @Nullable String gtna$resolvePatternBufferMode(com.gregtechceu.gtceu.api.recipe.GTRecipe recipe) {
@@ -333,6 +403,7 @@ public abstract class SteamMultiMachineBase extends WorkableMultiblockMachine
                 textList.add(Component.translatable("gtna.multiblock.steam.high_pressure")
                         .withStyle(ChatFormatting.AQUA));
             }
+            addSteamOverclockText(textList);
 
             if (!isWorkingEnabled()) {
                 textList.add(Component.translatable("gtceu.multiblock.work_paused"));

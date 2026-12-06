@@ -14,10 +14,35 @@
     "Termina as receitas %s mais rápido que o tempo listado",
     "完成配方比标注时间快%s"
   ],
+  "gtna.tooltip.mb.steam.slower_recipe": [
+    "Takes %s longer than the listed recipe time, in exchange for parallels",
+    "Leva %s a mais que o tempo listado da receita, em troca dos paralelos",
+    "比标注的配方时间慢%s，以换取并行"
+  ],
   "gtna.tooltip.mb.steam.parallel": [
     "Processes up to %s items at once",
     "Processa até %s itens de uma vez",
     "最多同时处理%s个物品"
+  ],
+  "gtna.tooltip.mb.steam.parallel.tiers": [
+    "Processes up to %s items at once in bronze, %s in steel",
+    "Processa até %s itens de uma vez no bronze, %s no aço",
+    "青铜最多同时处理%s个物品，钢制%s个"
+  ],
+  "gtna.tooltip.mb.steam.eu": [
+    "Bills %s of the recipe EU/t in bronze and %s in steel, paid in steam at 2 mB per EU",
+    "Cobra %s do EU/t da receita no bronze e %s no aço, pagos em vapor a 2 mB por EU",
+    "青铜收取配方 EU/t 的%s，钢制%s，以每 EU 2 mB 蒸汽支付"
+  ],
+  "gtna.tooltip.mb.steam.recipe_tier": [
+    "Accepts recipes up to %s in bronze and %s in steel",
+    "Aceita receitas até %s no bronze e %s no aço",
+    "青铜可运行最高%s配方，钢制最高%s"
+  ],
+  "gtna.tooltip.mb.steam.overclock": [
+    "Steam overclock in the controller, 0 to %s steps: each step gives %s speed for %s EU",
+    "Overclock a vapor no controlador, de 0 a %s passos: cada passo dá %s de velocidade por %s de EU",
+    "控制器内蒸汽超频，0 至%s级：每级速度%s，EU%s"
   ],
   "gtna.tooltip.mb.steam.parallel.buttons": [
     "Set the parallel in the controller: %s doubles it, %s halves it",
@@ -218,6 +243,11 @@
     "Mixes dusts and fluids in batches",
     "Mistura pós e fluidos em lotes",
     "成批混合粉末与流体"
+  ],
+  "gtna.machine.large_steam_mixer.tooltip.hv_mode": [
+    "HV mode in the controller: +1 recipe tier and EU factor, a quarter less time, 32 parallels in steel. Overtime is billed accordingly.",
+    "Modo HV no controlador: +1 no tier de receita e no fator de EU, um quarto a menos de tempo, 32 paralelos no aço. A hora extra é cobrada à parte.",
+    "控制器内 HV 模式：配方等级与 EU 系数 +1，时间减少四分之一，钢制 32 并行。加班费另计。"
   ],
   "gtna.machine.large_steam_mixer.tooltip.humor": [
     "Shaken, stirred and filed in triplicate.",

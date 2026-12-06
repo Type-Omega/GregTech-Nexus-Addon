@@ -286,7 +286,6 @@ public class GTNAMachines {
                     .rotationState(RotationState.NON_Y_AXIS)
                     .recipeType(GTRecipeTypes.MACERATOR_RECIPES)
                     .appearanceBlock(GTBlocks.CASING_BRONZE_BRICKS)
-                    .recipeModifier(LargeSteamCrusher::recipeModifier)
                     .workableCasingModel(
                             GTCEu.id("block/casings/solid/machine_casing_bronze_plated_bricks"),
                             GTCEu.id("block/multiblock/steam_grinder"))
@@ -316,7 +315,6 @@ public class GTNAMachines {
                     .multiblock("large_steam_furnace", LargeSteamFurnace::new)
                     .rotationState(RotationState.NON_Y_AXIS)
                     .recipeType(GTRecipeTypes.FURNACE_RECIPES)
-                    .recipeModifier(LargeSteamFurnace::recipeModifier)
                     .appearanceBlock(GTBlocks.CASING_BRONZE_BRICKS)
                     .pattern(definition -> FactoryBlockPattern.start()
                             .aisle(" CCCCC ", " AAAAA ", " DDDDD ", "  D D  ", "  D D  ", "  D D  ", "  D D  ",
@@ -356,7 +354,6 @@ public class GTNAMachines {
                     .multiblock("large_steam_alloy_smelter", LargeSteamAlloySmelter::new)
                     .rotationState(RotationState.NON_Y_AXIS)
                     .recipeType(GTRecipeTypes.ALLOY_SMELTER_RECIPES)
-                    .recipeModifier(LargeSteamAlloySmelter::recipeModifier)
                     .appearanceBlock(GTBlocks.CASING_BRONZE_BRICKS)
                     .pattern(definition -> FactoryBlockPattern.start()
                             .aisle(
@@ -392,7 +389,6 @@ public class GTNAMachines {
                     .multiblock("large_steam_hammer", LargeSteamHammer::new)
                     .rotationState(RotationState.NON_Y_AXIS)
                     .recipeType(GTRecipeTypes.FORGE_HAMMER_RECIPES)
-                    .recipeModifier(LargeSteamHammer::recipeModifier)
                     .appearanceBlock(GTBlocks.CASING_BRONZE_BRICKS)
                     .pattern(definition -> FactoryBlockPattern.start()
                             .aisle("  AAA  ", "  AAA  ", "   A   ", "       ", "       ", "       ", "       ",
@@ -437,7 +433,6 @@ public class GTNAMachines {
                     .multiblock("large_steam_compressor", LargeSteamCompressor::new)
                     .rotationState(RotationState.NON_Y_AXIS)
                     .recipeType(GTRecipeTypes.COMPRESSOR_RECIPES)
-                    .recipeModifier(LargeSteamCompressor::recipeModifier)
                     .appearanceBlock(GTBlocks.CASING_BRONZE_BRICKS)
                     .pattern(definition -> FactoryBlockPattern.start()
                             .aisle("  AAA  ", "  AAA  ", "       ", "       ", "       ", "  AAA  ", "  AAA  ")
@@ -468,7 +463,6 @@ public class GTNAMachines {
                     .multiblock("large_steam_extractor", LargeSteamExtractor::new)
                     .rotationState(RotationState.NON_Y_AXIS)
                     .recipeType(GTRecipeTypes.EXTRACTOR_RECIPES)
-                    .recipeModifier(LargeSteamExtractor::recipeModifier)
                     .appearanceBlock(GTBlocks.CASING_BRONZE_BRICKS)
                     .pattern(definition -> FactoryBlockPattern.start()
                             .aisle("C   C", "DDDDD", "DAAAD", "DDDDD", " DDD ")
@@ -496,7 +490,6 @@ public class GTNAMachines {
                     .multiblock("large_steam_ore_washer", LargeSteamOreWasher::new)
                     .rotationState(RotationState.NON_Y_AXIS)
                     .recipeType(GTRecipeTypes.ORE_WASHER_RECIPES)
-                    .recipeModifier(LargeSteamOreWasher::recipeModifier)
                     .appearanceBlock(GTBlocks.CASING_BRONZE_BRICKS)
                     .pattern(definition -> FactoryBlockPattern.start()
                             .aisle("BBBBB", "DBBBD", "DBBBD", "D   D", " DDD ", " BBB ")
@@ -563,8 +556,7 @@ public class GTNAMachines {
     public static final MultiblockMachineDefinition LARGE_STEAM_MIXER = registerMachine("largeSteamMixer",
             () -> REGISTRATE
                     .multiblock("large_steam_mixer",
-                            holder -> new AdjustableSteamParallelMachine(holder, GTRecipeTypes.MIXER_RECIPES,
-                                    LargeSteamSpecs.MIXER, true))
+                            LargeSteamMixer::new)
                     .rotationState(RotationState.NON_Y_AXIS)
                     .recipeType(GTRecipeTypes.MIXER_RECIPES)
                     .appearanceBlock(GTBlocks.CASING_BRONZE_BRICKS)
@@ -951,7 +943,6 @@ public class GTNAMachines {
                     .multiblock("steam_mega_compressor", MegaSteamCompressor::new)
                     .rotationState(RotationState.NON_Y_AXIS)
                     .recipeType(GTRecipeTypes.COMPRESSOR_RECIPES)
-                    .recipeModifier(MegaSteamCompressor::recipeModifier)
                     .appearanceBlock(GTBlocks.CASING_STEEL_SOLID)
                     .pattern(GTNAMachines::createMegaSteamCompressorPattern)
                     // Overlay ported from GTNL MegaSteamCompressor (iconsets/MegaSteamCompressor).
@@ -2045,7 +2036,6 @@ public class GTNAMachines {
             .multiblock("steam_cobbler", SteamCobbler::new)
             .rotationState(RotationState.NON_Y_AXIS)
             .recipeType(GTRecipeTypes.ROCK_BREAKER_RECIPES)
-            .recipeModifier(SteamCobbler::recipeModifier)
             .appearanceBlock(GTBlocks.CASING_BRONZE_BRICKS)
             .pattern(definition -> FactoryBlockPattern.start()
                     .aisle(
@@ -2152,7 +2142,6 @@ public class GTNAMachines {
                     .rotationState(RotationState.NON_Y_AXIS)
                     .recipeType(SUPERHEATER_RECIPES)
                     .appearanceBlock(GTNABlocks.STRONZE_WRAPPED_CASING)
-                    .recipeModifier(StoneSuperHeater::recipeModifier)
                     .pattern(definition -> FactoryBlockPattern.start()
                             .aisle(
                                     "AAA",
@@ -2267,7 +2256,6 @@ public class GTNAMachines {
                     .multiblock("steam_woodcutter", SteamWoodcutter::new)
                     .rotationState(RotationState.NON_Y_AXIS)
                     .recipeType(GTNARecipeType.WOODCUTTER_RECIPES)
-                    .recipeModifier(SteamWoodcutter::recipeModifier)
                     .appearanceBlock(GTNABlocks.BRONZE_REINFORCED_WOOD)
                     .pattern(definition -> FactoryBlockPattern.start()
                             .aisle(

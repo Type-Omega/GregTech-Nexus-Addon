@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.6.5] - 2026-12-06
+
+### Changed
+- **Steam multiblocks match GT: Not Leisure 1:1.** Parallel, time, EU and the highest recipe tier now come from each GTNL machine (`getMaxParallelRecipes`, `getDurationModifier`, `getEUtDiscount`, `getTierRecipes`) instead of GTNA's own numbers. A bronze structure starts at GTNL's bronze parallel; the [+] button reaches GTNL's steel parallel once the whole structure is steel (Large Steam Crusher 128 to 256). Time is the recipe time divided by GTNL's divisor and by the casing tier (bronze 1, steel 2); EU/t is GTNL's factor times the casing tier, billed for every parallel as in GT5, and paid at GTCEu's rate of 2 mB of steam per EU (doubled under high pressure).
+- **Steam multiblocks run recipes above LV** up to GTNL's tier for each machine (for example MV in a bronze Large Steam Crusher, HV in steel; LuV in the Large Steam Bath; EV in the Mega Steam Compressor). Recipes above it are refused.
+- Large Steam Furnace: 1/10 of the time and EU x 0.5. Large Steam Circuit Assembler: 16 parallels, LV recipes in bronze and HV in steel (the engraving and multiply mode stay). Mega Steam Compressor: 256 parallels, time and EU x1. Steam Cobbler follows GTNL's rock breaker (8 parallels, time x1.6 / tier, EU x1.25 x tier); Steam Lava Maker and Steam Manufacturer run 4 parallels; Steam Cracking bills EU x tier.
+- Tooltips list the parallel, EU factor and recipe tier in bronze and steel, all read from the same specs as the recipe logic.
+
+### Added
+- **Steam overclock** (GTNL `recipeOcCount`): 0 to 4 steps set with [-]/[+] in the controller screen, each halving the time and quadrupling the EU; saved with the machine.
+- **Large Steam Mixer HV mode**: a toggle in the controller adds 1 to the recipe tier and the EU factor, takes 0.25 off the time and allows 32 parallels in steel (GTNL `enableHVRecipe`).
+- Portuguese and Chinese names for every remaining block, item and screen line (pt_br and zh_cn now cover all 4,455 keys).
+- GameTests: every large steam machine is built from its preview in bronze and in steel and checked against GTNL's numbers; steam overclock 0 and 4; an MV recipe running in a bronze crusher; recipe tier refusal; Mixer HV mode; no formation without the Steam Input Hatch.
+
 ## [0.6.4] - 2026-12-04
 
 ### Changed

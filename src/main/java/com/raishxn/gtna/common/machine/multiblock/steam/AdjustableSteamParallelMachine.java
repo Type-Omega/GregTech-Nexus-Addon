@@ -3,6 +3,7 @@ package com.raishxn.gtna.common.machine.multiblock.steam;
 import com.gregtechceu.gtceu.api.machine.IMachineBlockEntity;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.GTRecipeType;
+import com.gregtechceu.gtceu.api.recipe.RecipeHelper;
 import com.gregtechceu.gtceu.api.recipe.content.ContentModifier;
 import com.gregtechceu.gtceu.api.recipe.modifier.ModifierFunction;
 import com.gregtechceu.gtceu.api.recipe.modifier.ParallelLogic;
@@ -24,14 +25,17 @@ import java.util.List;
 
 import javax.annotation.Nonnull;
 
+/**
+ * A steam multiblock driven by a {@link LargeSteamSpecs.Spec}: recipe tier cap, parallel (bronze start, steel cap),
+ * time and EU by casing tier, and GTNL's steam overclock.
+ */
 public class AdjustableSteamParallelMachine extends SteamMultiMachineBase implements ParallelMachine {
 
     protected static final ManagedFieldHolder MANAGED_FIELD_HOLDER = new ManagedFieldHolder(
             AdjustableSteamParallelMachine.class, SteamMultiMachineBase.MANAGED_FIELD_HOLDER);
 
     private final GTRecipeType recipeType;
-    private final int maxParallel;
-    private final double durationMultiplier;
+    protected final LargeSteamSpecs.Spec spec;
     private final boolean adjustable;
 
     @Persisted
@@ -39,24 +43,52 @@ public class AdjustableSteamParallelMachine extends SteamMultiMachineBase implem
 
     public AdjustableSteamParallelMachine(IMachineBlockEntity holder, GTRecipeType recipeType,
                                           LargeSteamSpecs.Spec spec, boolean adjustable, Object... args) {
-        this(holder, recipeType, spec.defaultParallel(), spec.maxParallel(), spec.durationMultiplier(), adjustable,
-                args);
+        super(holder, false, args);
+        this.recipeType = recipeType;
+        this.spec = spec;
+        this.targetParallel = spec.defaultParallel();
+        this.adjustable = adjustable;
     }
 
     public AdjustableSteamParallelMachine(IMachineBlockEntity holder, GTRecipeType recipeType, int defaultParallel,
                                           int maxParallel, double durationMultiplier, boolean adjustable,
                                           Object... args) {
-        super(holder, false, args);
-        this.recipeType = recipeType;
-        this.targetParallel = defaultParallel;
-        this.maxParallel = maxParallel;
-        this.durationMultiplier = durationMultiplier;
-        this.adjustable = adjustable;
+        this(holder, recipeType, LargeSteamSpecs.fixed(defaultParallel, maxParallel, durationMultiplier), adjustable,
+                args);
     }
 
     @Override
     public ManagedFieldHolder getFieldHolder() {
         return MANAGED_FIELD_HOLDER;
+    }
+
+    public LargeSteamSpecs.Spec getSpec() {
+        return spec;
+    }
+
+    @Override
+    public boolean supportsSteamOverclock() {
+        return spec.overclock();
+    }
+
+    /** Highest voltage tier of recipe this structure accepts (GTNL {@code getTierRecipes()}). */
+    public int getRecipeTierLimit() {
+        return spec.recipeTier(getCasingTier());
+    }
+
+    /** Parallel cap of the [+] button for the casing tier formed now. */
+    public int getParallelCap() {
+        return spec.parallelCap(getCasingTier());
+    }
+
+    /** Recipe time multiplier before the steam overclock. */
+    public double getRecipeDurationMultiplier() {
+        return spec.durationMultiplier(getCasingTier());
+    }
+
+    /** Recipe EU/t multiplier before the steam overclock. */
+    public double getRecipeEuMultiplier() {
+        return spec.euMultiplier(getCasingTier());
     }
 
     @Nullable
@@ -70,31 +102,56 @@ public class AdjustableSteamParallelMachine extends SteamMultiMachineBase implem
         if (recipe.getType() != recipeType) {
             return null;
         }
-        int parallels = ParallelLogic.getParallelAmount(this, recipe, GTNASteamBalance.parallels(targetParallel));
+        return applySpec(recipe);
+    }
+
+    // EN: GT5's parallel helper bills the EU/t of every parallel; GTCEu's modifyAllContents leaves EU/t alone, so
+    // EN: the parallels go into the EU multiplier.
+    // PT: O ParallelHelper do GT5 cobra o EU/t de cada paralelo; o modifyAllContents do GTCEu não mexe no EU/t,
+    // PT: então os paralelos entram no multiplicador de EU.
+    // ZH: GT5 的并行助手按每个并行计 EU/t；GTCEu 的 modifyAllContents 不改 EU/t，所以并行数计入 EU 倍率。
+    /** Tier cap, parallel, time, EU and steam overclock of the spec, applied to a copy of the recipe. */
+    @Nullable
+    protected GTRecipe applySpec(@Nonnull GTRecipe recipe) {
+        // EN: GTNL refuses a recipe above V[getTierRecipes()]; GTCEu's own steam multis stop at LV, GTNA's use the
+        // spec.
+        // PT: O GTNL recusa receita acima de V[getTierRecipes()]; as multis a vapor do GTCEu param no LV, as do GTNA
+        // PT: usam o spec.
+        // ZH: GTNL 拒绝高于 V[getTierRecipes()] 的配方；GTCEu 自带蒸汽多方块止于 LV，GTNA 的按 spec。
+        if (RecipeHelper.getRecipeEUtTier(recipe) > getRecipeTierLimit()) {
+            return null;
+        }
+        int parallels = ParallelLogic.getParallelAmount(this, recipe, GTNASteamBalance.parallels(getMaxParallel()));
         if (parallels == 0) {
             return null;
         }
-        GTRecipe threaded = ModifierFunction.builder()
+        int oc = getSteamOverclock();
+        GTRecipe modified = ModifierFunction.builder()
                 .modifyAllContents(ContentModifier.multiplier(parallels))
-                .durationMultiplier(GTNASteamBalance.duration(durationMultiplier))
+                .durationMultiplier(
+                        GTNASteamBalance.duration(getRecipeDurationMultiplier()) * overclockDuration(oc))
+                .eutMultiplier(parallels * getRecipeEuMultiplier() * overclockEu(oc))
                 .parallels(parallels)
                 .build()
                 .apply(recipe.copy());
-        // Applied here (not only in getRealRecipe) so the multiple-recipes logic, which calls
-        // createThreadedRecipe directly, also gets the high-pressure duration bonus.
-        return applyHighPressure(threaded);
+        // Machines not driven by GTNL numbers keep GTNA's 2x high-pressure speed.
+        return spec.tierScaled() ? modified : applyHighPressure(modified);
     }
 
     @Override
     public int getMaxParallel() {
-        return targetParallel;
+        return Math.max(1, Math.min(targetParallel, getParallelCap()));
+    }
+
+    public void setTargetParallel(int parallel) {
+        this.targetParallel = Math.max(1, Math.min(Math.max(spec.maxParallel(), getParallelCap()), parallel));
     }
 
     @Override
     public void addDisplayText(List<Component> textList) {
         super.addDisplayText(textList);
         if (adjustable && isFormed()) {
-            textList.add(Component.translatable("gtna.multiblock.parallel_amount", this.targetParallel)
+            textList.add(Component.translatable("gtna.multiblock.parallel_amount", getMaxParallel())
                     .withStyle(ChatFormatting.GOLD));
             textList.add(Component.literal("Parallels: ")
                     .append(ComponentPanelWidget.withButton(Component.literal("[-] "), "parallelSub"))
@@ -104,13 +161,20 @@ public class AdjustableSteamParallelMachine extends SteamMultiMachineBase implem
 
     @Override
     public void handleDisplayClick(String componentData, ClickData clickData) {
+        super.handleDisplayClick(componentData, clickData);
         if (!adjustable || clickData.isRemote) {
             return;
         }
         if ("parallelSub".equals(componentData)) {
-            this.targetParallel = Math.max(1, this.targetParallel / 2);
+            stepParallel(false);
         } else if ("parallelAdd".equals(componentData)) {
-            this.targetParallel = Math.min(maxParallel, Math.max(1, this.targetParallel * 2));
+            stepParallel(true);
         }
+    }
+
+    /** The [+] (doubles, up to the cap of the casing tier) and [-] (halves) buttons. */
+    public void stepParallel(boolean up) {
+        this.targetParallel = up ? Math.min(getParallelCap(), Math.max(1, getMaxParallel() * 2)) :
+                Math.max(1, getMaxParallel() / 2);
     }
 }

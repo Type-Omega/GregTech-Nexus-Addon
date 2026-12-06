@@ -1,5 +1,7 @@
 package com.raishxn.gtna.common.data.tooltip;
 
+import com.gregtechceu.gtceu.api.GTValues;
+
 import net.minecraft.network.chat.Component;
 
 import com.raishxn.gtna.common.machine.multiMachineBase.SteamMultiMachineBase;
@@ -26,7 +28,7 @@ import static com.typeomega.lib.tooltip.TooltipArg.value;
 /**
  * Large steam multiblocks ported from GT: Not Leisure. The lines start from GTNL's ("N% faster than single-block
  * machines of the same tier", "Can process up to N items at once", the high-pressure rule), with GTNA's numbers from
- * {@link LargeSteamSpecs} and the steam balance of the pack.
+ * {@link LargeSteamSpecs} (GTNL parity) and the steam balance of the pack.
  */
 final class LargeSteamTooltips {
 
@@ -49,7 +51,7 @@ final class LargeSteamTooltips {
         adjustable("large_steam_compressor", "compressor", LargeSteamSpecs.COMPRESSOR, true);
         adjustable("large_steam_extractor", "extractor", LargeSteamSpecs.EXTRACTOR, true);
         adjustable("large_steam_ore_washer", "ore_washer", LargeSteamSpecs.ORE_WASHER, false, "water");
-        adjustable("large_steam_mixer", "mixer", LargeSteamSpecs.MIXER, false);
+        adjustable("large_steam_mixer", "mixer", LargeSteamSpecs.MIXER, false, "hv_mode");
         adjustable("large_steam_centrifuge", "centrifuge", LargeSteamSpecs.CENTRIFUGE, false);
         adjustable("large_steam_thermal_centrifuge", "thermal_centrifuge", LargeSteamSpecs.THERMAL_CENTRIFUGE,
                 false);
@@ -69,14 +71,34 @@ final class LargeSteamTooltips {
         GTNATooltips.register(id, () -> {
             var b = start(type).line(own(id, "purpose"));
             double reference = hasSingleBlock ? SINGLE_BLOCK_DURATION : 1.0;
-            b.line(shared(hasSingleBlock ? "steam.faster" : "steam.faster_recipe"),
+            double bronze = spec.durationMultiplier(LargeSteamSpecs.BRONZE);
+            boolean faster = reference / bronze > 1;
+            b.line(shared(hasSingleBlock ? "steam.faster" : faster ? "steam.faster_recipe" : "steam.slower_recipe"),
                     balanced(LargeSteamTooltips::percent,
-                            v -> reference / v.duration(spec.durationMultiplier()) - 1));
-            b.line(shared("steam.parallel"), parallels(spec.maxParallel()));
+                            v -> Math.abs(reference / v.duration(bronze) - 1)));
+            specLines(b, spec);
             b.line(shared("steam.parallel.buttons"), configurable("[+]"), configurable("[-]"));
             for (String extra : extraLines) b.line(own(id, extra));
             return finish(rules(b.separator()), id);
         });
+    }
+
+    /** Parallel, EU and recipe tier in bronze and steel, and the steam overclock: all read from the spec. */
+    static MultiblockTooltipBuilder specLines(MultiblockTooltipBuilder b, LargeSteamSpecs.Spec spec) {
+        int bronze = LargeSteamSpecs.BRONZE, steel = LargeSteamSpecs.STEEL;
+        b.line(shared("steam.parallel.tiers"), parallels(spec.parallelCap(bronze)),
+                parallels(spec.parallelCap(steel)));
+        b.line(shared("steam.eu"), value(times(spec.euMultiplier(bronze))), value(times(spec.euMultiplier(steel))));
+        if (spec.bronzeTier() < GTValues.MAX) {
+            b.line(shared("steam.recipe_tier"), highlight(GTValues.VN[spec.recipeTier(bronze)]),
+                    highlight(GTValues.VN[spec.recipeTier(steel)]));
+        }
+        if (spec.overclock()) {
+            b.line(shared("steam.overclock"), configurable(String.valueOf(LargeSteamSpecs.MAX_STEAM_OVERCLOCK)),
+                    speed(times(1 / SteamMultiMachineBase.overclockDuration(1))),
+                    fluid(times(SteamMultiMachineBase.overclockEu(1))));
+        }
+        return b;
     }
 
     private static List<Component> circuitAssembler() {
@@ -86,6 +108,14 @@ final class LargeSteamTooltips {
                 .line(own(id, "lock"), value(LargeSteamCircuitAssembler.ENGRAVING_NEEDED),
                         highlight(Component.translatable("gtna.machine." + id + ".engrave_circuit")))
                 .line(own(id, "parallel"), parallels(LargeSteamCircuitAssembler.MAX_PARALLELS))
+                .line(shared("steam.eu"), value(times(LargeSteamSpecs.CIRCUIT_ASSEMBLER.euMultiplier(1))),
+                        value(times(LargeSteamSpecs.CIRCUIT_ASSEMBLER.euMultiplier(2))))
+                .line(shared("steam.recipe_tier"),
+                        highlight(GTValues.VN[LargeSteamSpecs.CIRCUIT_ASSEMBLER.bronzeTier()]),
+                        highlight(GTValues.VN[LargeSteamSpecs.CIRCUIT_ASSEMBLER.steelTier()]))
+                .line(shared("steam.overclock"), configurable(String.valueOf(LargeSteamSpecs.MAX_STEAM_OVERCLOCK)),
+                        speed(times(1 / SteamMultiMachineBase.overclockDuration(1))),
+                        fluid(times(SteamMultiMachineBase.overclockEu(1))))
                 .line(own(id, "multiply"), bonus(times(LargeSteamCircuitAssembler.OUTPUT_MULTIPLIER)),
                         speed(times(LargeSteamCircuitAssembler.DURATION_MULTIPLIER)))
                 .separator();

@@ -462,6 +462,7 @@ gtna.machine.large_steam_hammer.tooltip.purpose
 gtna.machine.large_steam_lathe.tooltip.humor
 gtna.machine.large_steam_lathe.tooltip.purpose
 gtna.machine.large_steam_mixer.tooltip.humor
+gtna.machine.large_steam_mixer.tooltip.hv_mode
 gtna.machine.large_steam_mixer.tooltip.purpose
 gtna.machine.large_steam_ore_washer.tooltip.humor
 gtna.machine.large_steam_ore_washer.tooltip.purpose
@@ -871,13 +872,18 @@ gtna.tooltip.mb.parallel_hatch
 gtna.tooltip.mb.space.parallel
 gtna.tooltip.mb.space.running
 gtna.tooltip.mb.space.time
+gtna.tooltip.mb.steam.eu
 gtna.tooltip.mb.steam.faster
 gtna.tooltip.mb.steam.faster_recipe
 gtna.tooltip.mb.steam.fixed_casing
 gtna.tooltip.mb.steam.hatch
 gtna.tooltip.mb.steam.high_pressure
+gtna.tooltip.mb.steam.overclock
 gtna.tooltip.mb.steam.parallel
 gtna.tooltip.mb.steam.parallel.buttons
+gtna.tooltip.mb.steam.parallel.tiers
+gtna.tooltip.mb.steam.recipe_tier
+gtna.tooltip.mb.steam.slower_recipe
 gtna.tooltip.mb.steam.steel
 gtna.tooltip.mb.turbine.base
 gtna.tooltip.mb.turbine.cap

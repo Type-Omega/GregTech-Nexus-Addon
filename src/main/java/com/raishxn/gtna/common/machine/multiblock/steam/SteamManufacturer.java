@@ -66,7 +66,7 @@ public class SteamManufacturer extends SteamMultiMachineBase implements IDisplay
         if (recipe.getType() != GTNARecipeType.HYDRAULIC_MANUFACTURING) {
             return ModifierFunction.NULL;
         }
-        int maxParallel = manufacturer.targetParallel;
+        int maxParallel = Math.min(manufacturer.targetParallel, LargeSteamSpecs.MANUFACTURER.maxParallel());
         int parallels = ParallelLogic.getParallelAmountWithoutEU(machine, recipe,
                 GTNASteamBalance.parallels(maxParallel));
         if (parallels == 0) return ModifierFunction.NULL;

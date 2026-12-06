@@ -2,9 +2,9 @@ package com.raishxn.gtna.common.data.tooltip;
 
 import net.minecraft.network.chat.Component;
 
+import com.raishxn.gtna.common.machine.multiMachineBase.SteamMultiMachineBase;
 import com.raishxn.gtna.common.machine.multiblock.steam.LargeSteamSpecs;
 import com.raishxn.gtna.common.machine.multiblock.steam.SteamCactusWonder;
-import com.raishxn.gtna.common.machine.multiblock.steam.SteamCracking;
 import com.raishxn.gtna.common.machine.multiblock.steam.SteamItemVaultMachine;
 import com.raishxn.gtna.common.machine.multiblock.steam.SteamManufacturer;
 
@@ -19,6 +19,7 @@ import static com.raishxn.gtna.common.data.tooltip.LargeSteamTooltips.rules;
 import static com.typeomega.lib.tooltip.TooltipArg.configurable;
 import static com.typeomega.lib.tooltip.TooltipArg.fluid;
 import static com.typeomega.lib.tooltip.TooltipArg.item;
+import static com.typeomega.lib.tooltip.TooltipArg.speed;
 import static com.typeomega.lib.tooltip.TooltipArg.time;
 import static com.typeomega.lib.tooltip.TooltipArg.value;
 
@@ -48,8 +49,13 @@ final class SteamUtilityTooltips {
         GTNATooltips.register(id, () -> {
             var b = start(type).line(own(id, "purpose"))
                     .line(shared("steam.parallel"), parallels(spec.maxParallel()))
-                    .line(shared("steam.parallel.buttons"), configurable("[+]"), configurable("[-]"))
-                    .separator()
+                    .line(shared("steam.parallel.buttons"), configurable("[+]"), configurable("[-]"));
+            if (spec.overclock()) {
+                b.line(shared("steam.overclock"), configurable(String.valueOf(LargeSteamSpecs.MAX_STEAM_OVERCLOCK)),
+                        speed(LargeSteamTooltips.times(1 / SteamMultiMachineBase.overclockDuration(1))),
+                        fluid(LargeSteamTooltips.times(SteamMultiMachineBase.overclockEu(1))));
+            }
+            b.separator()
                     .line(shared("steam.fixed_casing"))
                     .line(shared("steam.hatch"), value(1));
             return finish(b, id);
@@ -74,18 +80,16 @@ final class SteamUtilityTooltips {
         var spec = LargeSteamSpecs.MEGA_COMPRESSOR;
         var b = start("compressor").line(own(id, "purpose"))
                 .line(shared("steam.faster"), GTNATooltips.balanced(LargeSteamTooltips::percent,
-                        v -> LargeSteamTooltips.SINGLE_BLOCK_DURATION / v.duration(spec.durationMultiplier()) - 1))
-                .line(shared("steam.parallel"), parallels(spec.maxParallel()))
-                .separator();
+                        v -> LargeSteamTooltips.SINGLE_BLOCK_DURATION /
+                                v.duration(spec.durationMultiplier(LargeSteamSpecs.BRONZE)) - 1));
+        LargeSteamTooltips.specLines(b, spec).separator();
         return finish(rules(b), id);
     }
 
     private static List<Component> cracking() {
         String id = "steam_cracking";
-        var b = start("cracker").line(own(id, "purpose"))
-                .line(own(id, "parallel"), parallels(SteamCracking.BRONZE_PARALLEL),
-                        parallels(SteamCracking.STEEL_PARALLEL))
-                .separator();
+        var b = start("cracker").line(own(id, "purpose"));
+        LargeSteamTooltips.specLines(b, LargeSteamSpecs.CRACKING).separator();
         return finish(rules(b), id);
     }
 

@@ -2142,8 +2142,8 @@ public final class GTNAMachineGameTests {
                         "(a steam-capable part was not found, so the structure invalidated itself)");
         helper.assertTrue(!controller.isHighPressure(),
                 "a bronze-cased structure must not be in high pressure mode");
-        helper.assertTrue(controller.getEffectiveConversionRate() == 1.0,
-                "a bronze-cased structure must use the normal steam conversion rate");
+        helper.assertTrue(controller.getEffectiveConversionRate() == SteamMultiMachineBase.STEAM_PER_EU,
+                "a bronze-cased structure must use GTCEu's 2 mB of steam per EU");
         helper.assertTrue(!controller.getCapabilitiesFlat(IO.IN, EURecipeCapability.CAP).isEmpty(),
                 "the wireless hatch's steam tank must be exposed to the controller as an EU IN handler");
 
@@ -2582,8 +2582,8 @@ public final class GTNAMachineGameTests {
                 "the steel-cased structure must form and find the steam hatch as its steam source");
         helper.assertTrue(controller.isHighPressure(),
                 "a fully steel-cased structure must put the machine in high pressure mode");
-        helper.assertTrue(controller.getEffectiveConversionRate() == 2.0,
-                "high pressure mode must double the steam consumption (conversion rate 2.0)");
+        helper.assertTrue(controller.getEffectiveConversionRate() == 2 * SteamMultiMachineBase.STEAM_PER_EU,
+                "high pressure mode must double the steam consumption (4 mB per EU)");
         helper.succeed();
     }
 

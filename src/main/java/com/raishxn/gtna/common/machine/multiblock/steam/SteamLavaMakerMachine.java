@@ -54,7 +54,8 @@ public class SteamLavaMakerMachine extends SteamMultiMachineBase {
             return ModifierFunction.NULL;
         }
         int parallels = ParallelLogic.getParallelAmount(machine, recipe,
-                GTNASteamBalance.parallels(lavaMaker.targetParallel));
+                GTNASteamBalance
+                        .parallels(Math.min(lavaMaker.targetParallel, LargeSteamSpecs.LAVA_MAKER.maxParallel())));
         if (parallels == 0) {
             return ModifierFunction.NULL;
         }
