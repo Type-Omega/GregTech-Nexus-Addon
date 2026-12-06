@@ -4458,6 +4458,8 @@
   "block.gtna.mv_wireless_charger": "Carregador sem Fio MV",
   "gtna.multiblock.steam.overclock": "Overclock a vapor: %s / %s",
   "gtna.multiblock.steam.hv_mode": "Receitas HV: %s",
+  "gtna.multiblock.steam.steel_casing": "Carcaça de aço: receitas até %s, até %s paralelos",
+  "gtna.multiblock.steam.parallel_buttons": "Paralelos: ",
   "gtna.tooltip.mb.steam.slower_recipe": "Leva %s a mais que o tempo listado da receita, em troca dos paralelos",
   "gtna.tooltip.mb.steam.parallel.tiers": "Processa até %s itens de uma vez no bronze, %s no aço",
   "gtna.tooltip.mb.steam.eu": "Cobra %s do EU/t da receita no bronze e %s no aço, pagos em vapor a 2 mB por EU",

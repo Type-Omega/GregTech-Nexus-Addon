@@ -208,6 +208,23 @@ public final class SteamParityGameTests {
         h.succeed();
     }
 
+    /** A steel GTNL machine shows its steel recipe tier and parallel, not GTNA's flat "2x speed" line. */
+    @GameTest(template = "empty_16", timeoutTicks = 100)
+    public static void steamSteelCasingLine(GameTestHelper h) {
+        SteamRig rig = new SteamRig(h, GTNAMachines.LARGE_STEAM_CRUSHER);
+        rig.toSteel();
+        h.assertTrue(rig.form(), "steel crusher must form: " + rig.error());
+        var lines = new java.util.ArrayList<net.minecraft.network.chat.Component>();
+        ((AdjustableSteamParallelMachine) rig.controller).addDisplayText(lines);
+        java.util.function.Predicate<String> has = key -> lines.stream()
+                .anyMatch(c -> c.getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents t &&
+                        t.getKey().equals(key));
+        h.assertTrue(has.test("gtna.multiblock.steam.steel_casing"), "steel crusher must show the steel casing line");
+        h.assertFalse(has.test("gtna.multiblock.steam.high_pressure"), "steel crusher must not claim a flat 2x speed");
+        h.assertTrue(has.test("gtna.multiblock.steam.parallel_buttons"), "parallel buttons must be translated");
+        h.succeed();
+    }
+
     @GameTest(template = "empty_16", timeoutTicks = 100)
     public static void steamParityCrusher(GameTestHelper h) {
         checkBronzeAndSteel(h, GTNAMachines.LARGE_STEAM_CRUSHER, gtnl(128, 256, 10, 0.8, GTValues.MV, GTValues.HV));

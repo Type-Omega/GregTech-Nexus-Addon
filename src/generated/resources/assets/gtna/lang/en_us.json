@@ -2963,6 +2963,8 @@
   "gtna.multiblock.steam.high_pressure": "High pressure mode active: 2x processing speed, 2x steam consumption",
   "gtna.multiblock.steam.hv_mode": "HV recipes: %s",
   "gtna.multiblock.steam.overclock": "Steam overclock: %s / %s",
+  "gtna.multiblock.steam.parallel_buttons": "Parallels: ",
+  "gtna.multiblock.steam.steel_casing": "Steel casing: recipes up to %s, up to %s parallel",
   "gtna.multiblock.thread_line": "Thread %s: %s%s",
   "gtna.multiblock.unknown": "Unknown",
   "gtna.multiblock.vault.items": "Stored items: %s",

@@ -4443,6 +4443,8 @@
   "block.gtna.mv_wireless_charger": "MV 无线充电器",
   "gtna.multiblock.steam.overclock": "蒸汽超频：%s / %s",
   "gtna.multiblock.steam.hv_mode": "HV 配方：%s",
+  "gtna.multiblock.steam.steel_casing": "钢制外壳：配方最高 %s，最多 %s 并行",
+  "gtna.multiblock.steam.parallel_buttons": "并行：",
   "gtna.tooltip.mb.steam.slower_recipe": "比标注的配方时间慢%s，以换取并行",
   "gtna.tooltip.mb.steam.parallel.tiers": "青铜最多同时处理%s个物品，钢制%s个",
   "gtna.tooltip.mb.steam.eu": "青铜收取配方 EU/t 的%s，钢制%s，以每 EU 2 mB 蒸汽支付",

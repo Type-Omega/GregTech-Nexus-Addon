@@ -112,6 +112,13 @@ public class LargeSteamCircuitAssembler extends SteamMultiMachineBase {
     }
 
     @Override
+    protected void addHighPressureText(List<Component> textList) {
+        int casingTier = getCasingTier();
+        addSteelCasingText(textList, LargeSteamSpecs.CIRCUIT_ASSEMBLER.recipeTier(casingTier),
+                LargeSteamSpecs.CIRCUIT_ASSEMBLER.parallelCap(casingTier));
+    }
+
+    @Override
     public void addDisplayText(List<Component> textList) {
         super.addDisplayText(textList);
         if (isFormed()) {

@@ -298,6 +298,26 @@ public abstract class SteamMultiMachineBase extends WorkableMultiblockMachine
         return applyHighPressure(super.getRealRecipe(recipe));
     }
 
+    /** Status line of a steel (high pressure) structure; machines run on GTNL's tier numbers replace it. */
+    protected void addHighPressureText(List<Component> textList) {
+        if (isHighPressure()) {
+            textList.add(Component.translatable("gtna.multiblock.steam.high_pressure")
+                    .withStyle(ChatFormatting.AQUA));
+        }
+    }
+
+    /**
+     * Steel-casing line of a machine on GTNL's tier numbers: its gain is the recipe tier and parallel of the spec,
+     * not a flat 2x speed.
+     */
+    protected void addSteelCasingText(List<Component> textList, int recipeTier, int parallelCap) {
+        if (isHighPressure()) {
+            textList.add(Component.translatable("gtna.multiblock.steam.steel_casing",
+                    com.gregtechceu.gtceu.api.GTValues.VN[Math.min(recipeTier, com.gregtechceu.gtceu.api.GTValues.MAX)],
+                    parallelCap).withStyle(ChatFormatting.AQUA));
+        }
+    }
+
     /** GTNL parity: a steel-cased (high pressure) structure processes at double speed. */
     @Nullable
     protected GTRecipe applyHighPressure(@Nullable GTRecipe recipe) {
@@ -399,10 +419,7 @@ public abstract class SteamMultiMachineBase extends WorkableMultiblockMachine
                         steamEnergy.getCapacity()));
             }
 
-            if (isHighPressure()) {
-                textList.add(Component.translatable("gtna.multiblock.steam.high_pressure")
-                        .withStyle(ChatFormatting.AQUA));
-            }
+            addHighPressureText(textList);
             addSteamOverclockText(textList);
 
             if (!isWorkingEnabled()) {

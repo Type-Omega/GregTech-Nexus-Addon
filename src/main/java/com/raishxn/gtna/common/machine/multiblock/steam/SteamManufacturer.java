@@ -117,7 +117,7 @@ public class SteamManufacturer extends SteamMultiMachineBase implements IDisplay
         if (isFormed()) {
             // Only the interactive parallel line: the fancy UI already shows the target parallel, so a
             // second static "Parallels: N" line was a duplicate.
-            textList.add(Component.literal("Parallels: ")
+            textList.add(Component.translatable("gtna.multiblock.steam.parallel_buttons")
                     .append(ComponentPanelWidget.withButton(Component.literal("[-] "), "parallelSub"))
                     .append(ComponentPanelWidget.withButton(Component.literal("[+]"), "parallelAdd")));
         }

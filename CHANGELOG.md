@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.6.6] - 2026-12-06
+
+### Fixed
+- Steel steam multiblocks on GT: Not Leisure numbers no longer claim "2x speed, 2x steam" in the controller: they show their steel recipe tier and parallel instead (the gain comes from the casing tier).
+- The parallel buttons line of the steam multiblocks is translated (it was English in every language).
+
 ## [0.6.5] - 2026-12-06
 
 ### Changed

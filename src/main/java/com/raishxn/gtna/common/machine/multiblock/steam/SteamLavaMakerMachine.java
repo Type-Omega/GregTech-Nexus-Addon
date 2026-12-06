@@ -72,7 +72,7 @@ public class SteamLavaMakerMachine extends SteamMultiMachineBase {
         if (this.isFormed()) {
             textList.add(Component.translatable("gtna.multiblock.parallel_amount", this.targetParallel)
                     .withStyle(ChatFormatting.GOLD));
-            textList.add(Component.literal("Parallels: ")
+            textList.add(Component.translatable("gtna.multiblock.steam.parallel_buttons")
                     .append(ComponentPanelWidget.withButton(Component.literal("[-] "), "parallelSub"))
                     .append(ComponentPanelWidget.withButton(Component.literal("[+]"), "parallelAdd")));
         }
