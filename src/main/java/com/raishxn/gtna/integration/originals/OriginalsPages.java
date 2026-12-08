@@ -24,6 +24,7 @@ import com.raishxn.gtna.common.machine.multiblock.originals.LanceMachine;
 import com.raishxn.gtna.common.machine.multiblock.originals.RiftGateMachine;
 import com.raishxn.gtna.common.machine.multiblock.originals.StellarChamberMachine;
 import com.typeomega.lib.lang.Tr;
+import com.typeomega.lib.ui.ArrowWidget;
 import com.typeomega.lib.ui.InfoLines;
 import com.typeomega.lib.ui.PanelLayout;
 import org.jetbrains.annotations.Nullable;
@@ -85,24 +86,25 @@ public final class OriginalsPages {
 
     // ------------------------------------------------------------------ layouts, matched to the art
 
-    /** Ring with liquid helium at its centre; beam line splitting into the particle grid. */
+    /** Ring with liquid helium at its centre; Penning trap and detector busbar into the 4x3 particle grid. */
     public static final PanelLayout COLLIDER_LAYOUT = grid(PanelLayout.builder(160, 80)
-            .art(GTNACORE.id("textures/gui/recipe/collider.png"))
-            .mark("flow_right", 63, 17, 27, 46)
+            .animatedArt(GTNACORE.id("textures/gui/recipe/collider.png"))
+            .stage(ArrowWidget.Direction.RIGHT, 8, 8, 80, 64)
             .fluid(PanelLayout.Role.INPUT, 25, 31), 88, 13, 4, 3).build();
 
-    /** Open rift with SpaceTime at its heart; probe above and anchor below the beam; the biome's drops on the right. */
+    /** Open rift with SpaceTime at its heart; perspective warp rings tuned by probe and anchor into the drops. */
     public static final PanelLayout RIFT_LAYOUT = grid(PanelLayout.builder(160, 80)
-            .art(GTNACORE.id("textures/gui/recipe/rift_gate.png"))
-            .mark("flow_right", 69, 35, 37, 10)
+            .animatedArt(GTNACORE.id("textures/gui/recipe/rift_gate.png"))
+            .stage(ArrowWidget.Direction.RIGHT, 24, 8, 82, 64)
             .fluid(PanelLayout.Role.INPUT, 27, 31)
             .item(PanelLayout.Role.CATALYST, 76, 8)
             .item(PanelLayout.Role.CATALYST, 76, 54), 106, 22, 3, 2).build();
 
-    /** Projectile into the breech; the capsule comes back from the target with its cargo along the bottom. */
+    /** Projectile into the breech; ballistic arc to target and curved reentry arc into the 5-slot cargo bay. */
     public static final PanelLayout LANCE_LAYOUT = PanelLayout.builder(160, 80)
-            .art(GTNACORE.id("textures/gui/recipe/lance.png"))
-            .mark("flow_down", 143, 26, 15, 34)
+            .animatedArt(GTNACORE.id("textures/gui/recipe/lance.png"))
+            .stage(ArrowWidget.Direction.RIGHT, 22, 6, 102, 54, 0.0, 0.60)
+            .stage(ArrowWidget.Direction.DOWN, 142, 18, 17, 43, 0.60, 1.0)
             .item(PanelLayout.Role.INPUT, 4, 44)
             .item(PanelLayout.Role.OUTPUT, 70, 60)
             .item(PanelLayout.Role.OUTPUT, 88, 60)
@@ -111,11 +113,10 @@ public final class OriginalsPages {
             .item(PanelLayout.Role.OUTPUT, 142, 60)
             .build();
 
-    /** Star matter piped into the bands; what the star sheds on the right. */
+    /** Star matter piped into the armillary sphere; solar-flare bridge into the twin harvester bay. */
     public static final PanelLayout STELLAR_LAYOUT = PanelLayout.builder(160, 80)
-            .art(GTNACORE.id("textures/gui/recipe/stellar_chamber.png"))
-            .mark("flow_right", 22, 36, 23, 8)
-            .mark("flow_right", 99, 33, 25, 14)
+            .animatedArt(GTNACORE.id("textures/gui/recipe/stellar_chamber.png"))
+            .stage(ArrowWidget.Direction.RIGHT, 22, 12, 100, 56)
             .fluid(PanelLayout.Role.INPUT, 4, 31)
             .item(PanelLayout.Role.OUTPUT, 124, 31)
             .item(PanelLayout.Role.OUTPUT, 142, 31)
