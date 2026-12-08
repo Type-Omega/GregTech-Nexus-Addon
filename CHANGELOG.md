@@ -1,6 +1,6 @@
 # Changelog
 
-## [0.6.7] - unreleased
+## [0.6.7] - 2026-12-08
 
 ### Added
 - **Three recipe types after GTO's ideas**, for the Type Omega megastructures and any other machine:
