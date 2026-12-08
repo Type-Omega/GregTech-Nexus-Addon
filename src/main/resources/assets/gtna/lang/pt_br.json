@@ -4470,5 +4470,8 @@
   "item.gtna.superdense_bedrockium_plate": "Placa Superdensa de Bedrockium",
   "item.gtna.superdense_shirabon_plate": "Placa Superdensa de Shirabon",
   "item.gtna.superdense_space_time_plate": "Placa Superdensa de Espaço-Tempo",
-  "item.gtna.superdense_universium_plate": "Placa Superdensa de Universium"
+  "item.gtna.superdense_universium_plate": "Placa Superdensa de Universium",
+  "gtna.disassembly": "Desmontagem",
+  "gtna.dimensionally_transcendent_shock": "Choque Dimensionalmente Transcendente",
+  "gtna.bedrock_drilling_rig": "Sonda de Perfuração de Bedrock"
 }

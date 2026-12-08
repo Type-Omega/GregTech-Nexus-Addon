@@ -163,6 +163,7 @@ public class CommonProxy {
 
     private void registerRecipeTypes(GTCEuAPI.RegisterEvent<ResourceLocation, GTRecipeType> event) {
         GTNARecipeType.init();
+        com.raishxn.gtna.common.data.GTNAGtoMegaRecipeTypes.init();
         com.raishxn.gtna.common.data.GTNANaquadahRecipeTypes.init();
     }
 

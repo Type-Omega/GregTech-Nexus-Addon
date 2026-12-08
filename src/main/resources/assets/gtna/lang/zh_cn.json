@@ -4455,5 +4455,8 @@
   "item.gtna.superdense_bedrockium_plate": "超致密基岩板",
   "item.gtna.superdense_shirabon_plate": "超致密希拉邦板",
   "item.gtna.superdense_space_time_plate": "超致密时空板",
-  "item.gtna.superdense_universium_plate": "超致密宇宙素板"
+  "item.gtna.superdense_universium_plate": "超致密宇宙素板",
+  "gtna.disassembly": "拆解",
+  "gtna.dimensionally_transcendent_shock": "超维度震荡",
+  "gtna.bedrock_drilling_rig": "基岩素提取"
 }

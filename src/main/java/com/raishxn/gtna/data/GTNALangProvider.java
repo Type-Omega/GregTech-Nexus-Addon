@@ -1643,6 +1643,9 @@ public class GTNALangProvider extends LanguageProvider {
         add("gtna.naquadah_hyper_reactor", "Naquadah Hyper Reactor");
         add("gtna.fuel_cell_energy_absorption", "Fuel Cell Energy Absorption");
         add("gtna.data_analysis", "Data Analysis");
+        add("gtna.disassembly", "Disassembly");
+        add("gtna.dimensionally_transcendent_shock", "Dimensionally Transcendent Shock");
+        add("gtna.bedrock_drilling_rig", "Bedrock Drilling Rig");
         add("gtna.data_integration", "Data Integration");
         add("gtna.machine.supercomputing_center.tier", "Supercomputing Center Tier: %s");
         add("gtna.machine.supercomputing_center.incompatible",

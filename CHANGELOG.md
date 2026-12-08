@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.6.7] - unreleased
+
+### Added
+- **Three recipe types after GTO's ideas**, for the Type Omega megastructures and any other machine:
+  - **Disassembly**: every Assembler and Assembly Line recipe with one item out gets its reverse (the sure inputs back, same time and EU/t). Items made by more than one recipe, components (motors, pumps, robot arms, emitters, sensors, field generators, SMDs), frames and lamps get none, and neither do recipes behind a config condition.
+  - **Dimensionally Transcendent Shock**: the five Plasma Forge catalysts in a quarter of the Mixer's time.
+  - **Bedrock Drilling Rig**: Bedrockium dust mined from the bedrock at eight depths, wearing Neutronium drill heads.
+
 ## [0.6.6] - 2026-12-06
 
 ### Fixed

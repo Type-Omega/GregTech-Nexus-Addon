@@ -3231,5 +3231,8 @@
   "tagprefix.superdense_plate": "Сверхплотная пластина",
   "tagprefix.triple_ingot": "Тройной слиток",
   "tagprefix.triple_plate": "Тройная пластина",
-  "tagprefix.venus_stone": "Руда %s (Венера)"
+  "tagprefix.venus_stone": "Руда %s (Венера)",
+  "gtna.disassembly": "Разборка",
+  "gtna.dimensionally_transcendent_shock": "Трансцендентный пространственный удар",
+  "gtna.bedrock_drilling_rig": "Буровая установка коренной породы"
 }

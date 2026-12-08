@@ -29,7 +29,8 @@
     "gtceu.WorkableElectricMultiblockMachineMixin",
     "gtceu.GTRecipeLogicMixin",
     "gtceu.RecipeHelperMixin",
-    "kubejs.DataGeneratorMixin"
+    "kubejs.DataGeneratorMixin",
+    "gtceu.GTRecipesDisassemblyMixin"
   ],
   "client": [
     "client.SlotWidgetTooltipAccessor",

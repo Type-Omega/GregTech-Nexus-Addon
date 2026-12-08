@@ -76,6 +76,7 @@ public class GTNAGTAddon implements IGTAddon {
     @Override
     public void addRecipes(Consumer<FinishedRecipe> provider) {
         GTNAMaterialRecipes.register(provider);
+        com.raishxn.gtna.data.recipe.GTNABedrockDrillingRecipes.add(provider);
         GTNAItemRecipes.register(provider);
         com.raishxn.gtna.data.recipe.GTNAWirelessRecipes.register(provider);
         GTNAMachineRecipes.register(provider);
