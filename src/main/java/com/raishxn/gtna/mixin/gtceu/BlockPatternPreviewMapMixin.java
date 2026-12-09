@@ -43,7 +43,15 @@ public abstract class BlockPatternPreviewMapMixin {
         long cells = 0;
         for (int r : repetition) cells += r;
         cells *= (long) thumbLength * palmLength;
-        // Sparse megastructures occupy ~2-5% of their bounding box; cap initial allocation sensibly.
+        // EN: Sized up front so a 300k-cell megastructure does not rehash ~15 times per page (a third of the EMI
+        // opening
+        // time). Air cells are no longer inserted and sparse megastructures fill ~2-5% of their box, so 1/16 of the
+        // cells (at most 2^20) covers them without reserving the whole box.
+        // PT: Dimensionado de antemão para que uma mega de 300 mil células não refaça o hash ~15 vezes por página (um
+        // terço do tempo de abrir no EMI). Células de ar não entram mais e megas esparsas ocupam ~2-5% da caixa, então
+        // 1/16 das células (no máximo 2^20) as cobre sem reservar a caixa inteira.
+        // ZH: 预先确定大小，避免 30 万格巨型结构每页重新哈希约 15 次（占 EMI 打开时间的三分之一）。空气格不再插入，稀疏巨型结构
+        // 只占包围盒的约 2-5%，因此按格数的 1/16（最多 2^20）即可容纳，无需为整个包围盒预留空间。
         int estimated = (int) Math.min(Math.max(64L, cells / 16L), 1 << 20);
         return new Object2ObjectOpenCustomHashMap<>(estimated, BlockPosHashing.STRATEGY);
     }

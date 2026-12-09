@@ -52,7 +52,7 @@ public abstract class WorldSceneRendererHoverMixin {
     public abstract Vector3f unProject(int mouseX, int mouseY);
 
     @Shadow
-    protected abstract PositionedRect getPositionedRect(int x, int y, int width, int height);
+    public abstract PositionedRect getPositionedRect(int x, int y, int width, int height);
 
     @Unique
     private int gtna$lastMouseX = Integer.MIN_VALUE;

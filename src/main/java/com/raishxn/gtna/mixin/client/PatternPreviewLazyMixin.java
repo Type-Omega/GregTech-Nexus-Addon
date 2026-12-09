@@ -92,10 +92,16 @@ public abstract class PatternPreviewLazyMixin {
         }
     }
 
+    // EN: GTCEu 7.5.3 compiles the CACHE.computeIfAbsent lambda as lambda$new$2(captured definition, key); the handler
+    // must declare exactly those arguments or Mixin refuses the class when EMI opens a preview.
+    // PT: O GTCEu 7.5.3 compila o lambda do CACHE.computeIfAbsent como lambda$new$2(definição capturada, chave); o
+    // handler tem que declarar exatamente esses argumentos, senão o Mixin recusa a classe ao abrir a prévia no EMI.
+    // ZH: GTCEu 7.5.3 将 CACHE.computeIfAbsent 的 lambda 编译为 lambda$new$2(捕获的定义, 键)；处理方法必须声明完全相同的参数，
+    // 否则 EMI 打开预览时 Mixin 会拒绝该类。
     @Inject(method = "lambda$new$2", at = @At("HEAD"), cancellable = true)
-    private void gtna$lazyFirstPage(MultiblockMachineDefinition definition, HashSet<ItemStackKey> blockDrops,
-                                    MultiblockMachineDefinition key,
+    private void gtna$lazyFirstPage(MultiblockMachineDefinition definition, MultiblockMachineDefinition key,
                                     CallbackInfoReturnable<PatternPreviewWidget.MBPattern[]> cir) {
+        HashSet<ItemStackKey> blockDrops = new HashSet<>();
         blockDrops.add(new ItemStackKey(definition.asStack()));
         List<MultiblockShapeInfo> shapes = definition.getMatchingShapes();
         if (shapes.size() <= 1) return;
@@ -127,12 +133,22 @@ public abstract class PatternPreviewLazyMixin {
         if (patterns == null || page < 0 || page >= patterns.length) return;
         if (patterns[page] != null) return;
         List<MultiblockShapeInfo> shapes = GTNA$PENDING_SHAPES.get(patterns);
-        if (shapes == null || page >= shapes.size()) return;
+        if (shapes == null || page >= shapes.size()) {
+            // Evicted from the LRU while this widget is still open: keep a valid page.
+            patterns[page] = patterns[0];
+            return;
+        }
         HashSet<ItemStackKey> drops = GTNA$PENDING_DROPS.get(patterns);
         if (drops == null) drops = new HashSet<>();
         MultiblockShapeInfo shape = shapes.get(page);
-        if (shape != null) {
-            patterns[page] = initializePattern(shape, drops);
-        }
+        PatternPreviewWidget.MBPattern built = shape == null ? null : initializePattern(shape, drops);
+        // EN: GTCEu drops shapes without a controller (initializePattern returns null); the lazy array keeps its
+        // length,
+        // so such a page shows page 0 instead of leaving a null that setPage/updateLayer would dereference.
+        // PT: O GTCEu descarta formas sem controlador (initializePattern devolve null); o array preguiçoso mantém o
+        // tamanho, então essa página mostra a página 0 em vez de deixar um null que setPage/updateLayer acessariam.
+        // ZH: GTCEu 会丢弃没有控制器的形状（initializePattern 返回 null）；惰性数组长度不变，因此该页显示第 0 页，
+        // 而不是留下会被 setPage/updateLayer 解引用的 null。
+        patterns[page] = built != null ? built : patterns[0];
     }
 }

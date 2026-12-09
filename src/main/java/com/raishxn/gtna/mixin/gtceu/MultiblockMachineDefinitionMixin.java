@@ -35,6 +35,13 @@ public abstract class MultiblockMachineDefinitionMixin {
     @Shadow(remap = false)
     private Supplier<BlockPattern> patternFactory;
 
+    // EN: Soft reference: EMI builds the shapes of all ~250 multiblocks when it reloads, and keeping them all strongly
+    // made a 1.5 GB client run out of memory. The JVM now drops them under memory pressure and they are rebuilt.
+    // PT: Referência fraca (soft): o EMI monta as formas dos ~250 multiblocos ao recarregar, e guardar todas de forma
+    // forte fazia um cliente de 1,5 GB ficar sem memória. Agora a JVM as descarta quando falta memória e elas são
+    // refeitas.
+    // ZH: 软引用：EMI 重新加载时会构建约 250 个多方块的全部形状，强引用全部保留会让 1.5 GB 的客户端内存溢出。
+    // 现在内存紧张时 JVM 会释放它们，需要时再重建。
     @Unique
     private volatile SoftReference<List<MultiblockShapeInfo>> gtna$shapes;
 

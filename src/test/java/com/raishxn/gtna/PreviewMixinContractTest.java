@@ -5,13 +5,17 @@ import org.objectweb.asm.ClassVisitor;
 import org.objectweb.asm.FieldVisitor;
 import org.objectweb.asm.MethodVisitor;
 import org.objectweb.asm.Opcodes;
+import org.objectweb.asm.Type;
 
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 /**
@@ -54,12 +58,14 @@ public final class PreviewMixinContractTest {
 
     /**
      * Every {@code @Shadow} member of the mixin must exist in the target with the same descriptor and staticness, and
-     * every injector's {@code method} must name a method the target declares.
+     * every injector's {@code method} must name a method the target declares. An {@code @Inject} handler that declares
+     * target arguments must declare exactly the arguments of one overload of that method, as Mixin requires.
      */
     private static void shadowsAndInjectorsMatchTheirTargets(String mixin, String target) throws IOException {
         Set<String> targetFields = new HashSet<>();
         Set<String> targetMethods = new HashSet<>();
         Set<String> targetMethodNames = new HashSet<>();
+        Map<String, List<String>> targetArgsByName = new HashMap<>();
         new ClassReader(read(target)).accept(new ClassVisitor(Opcodes.ASM9) {
 
             @Override
@@ -73,6 +79,7 @@ public final class PreviewMixinContractTest {
                                              String[] exceptions) {
                 targetMethods.add(name + desc + ":" + ((access & Opcodes.ACC_STATIC) != 0));
                 targetMethodNames.add(name);
+                targetArgsByName.computeIfAbsent(name, n -> new ArrayList<>()).add(argsOf(desc));
                 return null;
             }
         }, ClassReader.SKIP_CODE);
@@ -96,7 +103,20 @@ public final class PreviewMixinContractTest {
             @Override
             public MethodVisitor visitMethod(int access, String name, String desc, String signature,
                                              String[] exceptions) {
+                List<String> injectTargets = new ArrayList<>();
                 return new MethodVisitor(Opcodes.ASM9) {
+
+                    @Override
+                    public void visitEnd() {
+                        String handlerArgs = handlerTargetArgs(desc);
+                        if (handlerArgs.isEmpty()) return;
+                        for (String target : injectTargets) {
+                            List<String> overloads = targetArgsByName.getOrDefault(target, List.of());
+                            if (!overloads.contains(handlerArgs))
+                                problems.add("@Inject " + name + " declares (" + handlerArgs + ") but " + target +
+                                        " takes " + overloads);
+                        }
+                    }
 
                     @Override
                     public org.objectweb.asm.AnnotationVisitor visitAnnotation(String annotation, boolean visible) {
@@ -115,6 +135,7 @@ public final class PreviewMixinContractTest {
 
                                     @Override
                                     public void visit(String n, Object value) {
+                                        if (annotation.endsWith("/Inject;")) injectTargets.add((String) value);
                                         if (!targetMethodNames.contains((String) value))
                                             problems.add("injector " + name + " names " + value +
                                                     ", which the target does not declare");
@@ -127,6 +148,20 @@ public final class PreviewMixinContractTest {
             }
         }, ClassReader.SKIP_CODE);
         check(problems.isEmpty(), mixin + ": " + problems);
+    }
+
+    private static String argsOf(String desc) {
+        return String.join(",", Arrays.stream(Type.getArgumentTypes(desc)).map(Type::getDescriptor).toList());
+    }
+
+    /** The handler's arguments before its CallbackInfo, i.e. the target arguments it claims to receive. */
+    private static String handlerTargetArgs(String desc) {
+        List<String> args = new ArrayList<>();
+        for (Type type : Type.getArgumentTypes(desc)) {
+            if (type.getDescriptor().startsWith("Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo")) break;
+            args.add(type.getDescriptor());
+        }
+        return String.join(",", args);
     }
 
     private static byte[] read(String internalName) throws IOException {
