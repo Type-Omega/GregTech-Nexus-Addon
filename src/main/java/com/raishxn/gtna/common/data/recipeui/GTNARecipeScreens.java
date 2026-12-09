@@ -119,7 +119,7 @@ public final class GTNARecipeScreens {
     private static PanelLayout disassemblyLayout() {
         var b = PanelLayout.builder(184, 92).art(art("disassembly"))
                 .item(PanelLayout.Role.INPUT, 4, 37)
-                .mark("flow_right", 23, 42, 45, 8);
+                .mark("flow_right", 22, 10, 48, 68);
         grid(b, PanelLayout.Kind.ITEM, PanelLayout.Role.OUTPUT, 70, 10, 4, 4);
         grid(b, PanelLayout.Kind.FLUID, PanelLayout.Role.OUTPUT, 162, 10, 1, 4);
         return b.build();
@@ -129,7 +129,7 @@ public final class GTNARecipeScreens {
         var b = PanelLayout.builder(196, 80).art(art("dimensionally_transcendent_shock"));
         grid(b, PanelLayout.Kind.ITEM, PanelLayout.Role.INPUT, 4, 13, 3, 3);
         grid(b, PanelLayout.Kind.FLUID, PanelLayout.Role.INPUT, 60, 13, 2, 3);
-        return b.mark("flow_right", 98, 35, 58, 10)
+        return b.mark("flow_right", 96, 14, 78, 52)
                 .item(PanelLayout.Role.OUTPUT, 174, 21)
                 .fluid(PanelLayout.Role.OUTPUT, 174, 41)
                 .build();
@@ -139,7 +139,7 @@ public final class GTNARecipeScreens {
         return PanelLayout.builder(160, 80).art(art("bedrock_drilling_rig"))
                 .item(PanelLayout.Role.INPUT, 4, 21)
                 .item(PanelLayout.Role.INPUT, 4, 41)
-                .mark("flow_right", 24, 36, 111, 8)
+                .mark("flow_right", 22, 18, 116, 44)
                 .item(PanelLayout.Role.OUTPUT, 138, 31)
                 .build();
     }
@@ -148,7 +148,7 @@ public final class GTNARecipeScreens {
         return PanelLayout.builder(160, 80).art(art("godforge_plasma"))
                 .item(PanelLayout.Role.INPUT, 4, 21)
                 .fluid(PanelLayout.Role.INPUT, 4, 41)
-                .mark("flow_right", 24, 36, 111, 8)
+                .mark("flow_right", 22, 18, 116, 44)
                 .fluid(PanelLayout.Role.OUTPUT, 138, 31)
                 .build();
     }
@@ -157,7 +157,7 @@ public final class GTNARecipeScreens {
         var b = PanelLayout.builder(180, 80).art(art("godforge_molten"));
         grid(b, PanelLayout.Kind.ITEM, PanelLayout.Role.INPUT, 4, 4, 2, 3);
         b.fluid(PanelLayout.Role.INPUT, 22, 60)
-                .mark("flow_right", 42, 36, 76, 8);
+                .mark("flow_right", 40, 8, 80, 64);
         grid(b, PanelLayout.Kind.ITEM, PanelLayout.Role.OUTPUT, 120, 13, 2, 3);
         grid(b, PanelLayout.Kind.FLUID, PanelLayout.Role.OUTPUT, 158, 22, 1, 2);
         return b.build();
@@ -167,7 +167,7 @@ public final class GTNARecipeScreens {
         var b = PanelLayout.builder(196, 88).art(art("plasma_forge"));
         grid(b, PanelLayout.Kind.ITEM, PanelLayout.Role.INPUT, 4, 17, 3, 3);
         grid(b, PanelLayout.Kind.FLUID, PanelLayout.Role.INPUT, 60, 17, 2, 3);
-        b.mark("flow_right", 98, 40, 56, 8);
+        b.mark("flow_right", 96, 18, 60, 52);
         grid(b, PanelLayout.Kind.ITEM, PanelLayout.Role.OUTPUT, 156, 25, 1, 2);
         grid(b, PanelLayout.Kind.FLUID, PanelLayout.Role.OUTPUT, 174, 25, 1, 2);
         return b.build();
@@ -177,7 +177,7 @@ public final class GTNARecipeScreens {
         var b = PanelLayout.builder(160, 80).art(art("nano_forge"));
         grid(b, PanelLayout.Kind.ITEM, PanelLayout.Role.INPUT, 4, 13, 2, 3);
         grid(b, PanelLayout.Kind.FLUID, PanelLayout.Role.INPUT, 42, 13, 1, 3);
-        return b.mark("flow_right", 62, 36, 73, 8)
+        return b.mark("flow_right", 60, 14, 78, 52)
                 .item(PanelLayout.Role.OUTPUT, 138, 31)
                 .build();
     }
@@ -186,7 +186,7 @@ public final class GTNARecipeScreens {
         var b = PanelLayout.builder(160, 80).art(art("electric_void_mining"));
         grid(b, PanelLayout.Kind.ITEM, PanelLayout.Role.INPUT, 4, 4, 1, 3);
         b.fluid(PanelLayout.Role.INPUT, 4, 60)
-                .mark("flow_right", 24, 36, 76, 8);
+                .mark("flow_right", 22, 8, 80, 64);
         grid(b, PanelLayout.Kind.ITEM, PanelLayout.Role.OUTPUT, 102, 13, 3, 3);
         return b.build();
     }
@@ -195,7 +195,7 @@ public final class GTNARecipeScreens {
         var b = PanelLayout.builder(160, 80).art(art("void_fluid_drilling"));
         grid(b, PanelLayout.Kind.ITEM, PanelLayout.Role.INPUT, 4, 13, 1, 3);
         grid(b, PanelLayout.Kind.FLUID, PanelLayout.Role.INPUT, 22, 22, 1, 2);
-        return b.mark("flow_right", 42, 36, 93, 8)
+        return b.mark("flow_right", 40, 20, 98, 40)
                 .fluid(PanelLayout.Role.OUTPUT, 138, 31)
                 .build();
     }
@@ -203,7 +203,7 @@ public final class GTNARecipeScreens {
     private static PanelLayout dysonSphereLayout() {
         return PanelLayout.builder(160, 80).art(art("dyson_sphere"))
                 .item(PanelLayout.Role.INPUT, 4, 31)
-                .mark("flow_right", 24, 36, 51, 8)
+                .mark("flow_right", 22, 28, 66, 24)
                 .build();
     }
 
@@ -211,14 +211,14 @@ public final class GTNARecipeScreens {
         return PanelLayout.builder(160, 80).art(art(artName))
                 .fluid(PanelLayout.Role.INPUT, 4, 21)
                 .fluid(PanelLayout.Role.INPUT, 4, 41)
-                .mark("flow_right", 24, 36, 49, 8)
+                .mark("flow_right", 22, 20, 52, 40)
                 .build();
     }
 
     private static PanelLayout artificialStarLayout() {
         return PanelLayout.builder(160, 80).art(art("annihilate_generator"))
                 .item(PanelLayout.Role.INPUT, 4, 31)
-                .mark("flow_right", 24, 36, 111, 8)
+                .mark("flow_right", 22, 28, 116, 24)
                 .item(PanelLayout.Role.OUTPUT, 138, 31)
                 .build();
     }
@@ -227,7 +227,7 @@ public final class GTNARecipeScreens {
         var b = PanelLayout.builder(160, 80).art(art(artName));
         grid(b, PanelLayout.Kind.ITEM, PanelLayout.Role.INPUT, 4, 13, 1, 3);
         grid(b, PanelLayout.Kind.FLUID, PanelLayout.Role.INPUT, 22, 13, 1, 3);
-        return b.mark("flow_right", 42, 36, 93, 8)
+        return b.mark("flow_right", 40, 14, 98, 52)
                 .item(PanelLayout.Role.OUTPUT, 138, 22)
                 .fluid(PanelLayout.Role.OUTPUT, 138, 40)
                 .build();
@@ -237,7 +237,7 @@ public final class GTNARecipeScreens {
         var b = PanelLayout.builder(160, 80).art(art("sintering_furnace"));
         grid(b, PanelLayout.Kind.ITEM, PanelLayout.Role.INPUT, 4, 22, 2, 2);
         grid(b, PanelLayout.Kind.FLUID, PanelLayout.Role.INPUT, 42, 13, 1, 3);
-        return b.mark("flow_right", 62, 36, 73, 8)
+        return b.mark("flow_right", 60, 14, 78, 52)
                 .item(PanelLayout.Role.OUTPUT, 138, 31)
                 .build();
     }
@@ -246,7 +246,7 @@ public final class GTNARecipeScreens {
         var b = PanelLayout.builder(196, 80).art(art("rare_earth_centrifugal"))
                 .item(PanelLayout.Role.INPUT, 4, 21)
                 .fluid(PanelLayout.Role.INPUT, 4, 41)
-                .mark("flow_right", 24, 36, 32, 8);
+                .mark("flow_right", 22, 14, 38, 52);
         grid(b, PanelLayout.Kind.ITEM, PanelLayout.Role.OUTPUT, 60, 13, 6, 3);
         return b.fluid(PanelLayout.Role.OUTPUT, 174, 31).build();
     }
@@ -255,7 +255,7 @@ public final class GTNARecipeScreens {
         return PanelLayout.builder(160, 80).art(art("hyper_reactor"))
                 .fluid(PanelLayout.Role.INPUT, 4, 21)
                 .fluid(PanelLayout.Role.INPUT, 4, 41)
-                .mark("flow_right", 24, 36, 49, 8)
+                .mark("flow_right", 22, 20, 48, 40)
                 .build();
     }
 
@@ -263,7 +263,7 @@ public final class GTNARecipeScreens {
         var b = PanelLayout.builder(180, 80).art(art("hydraulic_manufacturing"));
         grid(b, PanelLayout.Kind.ITEM, PanelLayout.Role.INPUT, 4, 13, 3, 3);
         grid(b, PanelLayout.Kind.FLUID, PanelLayout.Role.INPUT, 60, 13, 1, 3);
-        return b.mark("flow_right", 80, 36, 73, 8)
+        return b.mark("flow_right", 78, 8, 78, 64)
                 .item(PanelLayout.Role.OUTPUT, 156, 4)
                 .item(PanelLayout.Role.OUTPUT, 156, 24)
                 .fluid(PanelLayout.Role.OUTPUT, 156, 48)
