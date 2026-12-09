@@ -68,6 +68,7 @@ import java.util.Locale;
 public class GTNAMultipleRecipesLogic extends RecipeLogic {
 
     private final List<GTNARecipeUtils.ActiveRecipe> activeRecipes = new ArrayList<>();
+    private boolean pendingLoadState;
 
     public GTNAMultipleRecipesLogic(MetaMachine machine) {
         super((IRecipeLogicMachine) machine);
@@ -672,6 +673,28 @@ public class GTNAMultipleRecipesLogic extends RecipeLogic {
             activeRecipes.add(new GTNARecipeUtils.ActiveRecipe(recipe, savedProgress, maxProgress,
                     makeChanceCaches()));
         }
+        // EN: Block entity NBT loads before setLevel(). setStatus() here reaches isRecipeLogicAvailable(), which builds
+        // the controller's MultiblockState with a null level and keeps it: every async pattern check then threw an
+        // NPE (~14,700 per 10 min on the reference factory). Apply the status once the machine is in its level.
+        // PT: O NBT do bloco carrega antes do setLevel(). setStatus() aqui chega a isRecipeLogicAvailable(), que cria o
+        // MultiblockState do controlador com nível nulo e o guarda: toda checagem assíncrona do padrão lançava NPE
+        // (~14.700 a cada 10 min na fábrica de referência). O status é aplicado quando a máquina já está no nível.
+        // ZH: 方块实体 NBT 在 setLevel() 之前加载。此处调用 setStatus() 会进入 isRecipeLogicAvailable()，以空 level
+        // 创建并保留控制器的 MultiblockState，之后每次异步结构检查都抛出 NPE（参考工厂每 10 分钟约 14,700 次）。
+        // 因此在机器进入 level 后再应用状态。
+        if (machine.self().getLevel() == null) {
+            pendingLoadState = true;
+            return;
+        }
         updateAggregateState(false, !activeRecipes.isEmpty());
+    }
+
+    @Override
+    public void onMachineLoad() {
+        super.onMachineLoad();
+        if (pendingLoadState) {
+            pendingLoadState = false;
+            updateAggregateState(false, !activeRecipes.isEmpty());
+        }
     }
 }

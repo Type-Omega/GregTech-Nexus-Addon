@@ -6,6 +6,7 @@
 - **Multiblock preview in EMI:** pages of structures with many aisle variations (ME Storage, Flux Matrix) are built when opened instead of all at once; the preview cache keeps the last 12 multiblocks and frees their blocks from the preview world; `BlockPattern#getPreview` no longer stores air cells; hovering a sparse megastructure traces only its occupied cells (3D DDA) instead of testing every block; the cursor ray is recomputed only when the mouse, camera or scene changes. Needs TypeOmega Lib 0.9.11.
 
 ### Fixed
+- Multi-recipe controllers (Integrated Ore Processor, coil multi-recipe machines and the others on `GTNAMultipleRecipesLogic`) saved formed no longer build their pattern state while their NBT loads, before the block entity has a level: that state kept a null level and GTCEu's async pattern check threw a `NullPointerException` on every pass (2,011 "Error while assembling multiblock" lines in the first minute on the reference factory, 0 after). `GTNARecipeLogicLoadGameTests` covers it.
 - The lazy page hook declared the wrong arguments for GTCEu's `lambda$new$2`, which would stop the client when a preview opened; `PreviewMixinContractTest` now checks `@Inject` handler arguments against the GTCEu bytecode.
 - A page whose shape has no controller, or whose pending shapes were dropped from the cache while open, shows page 0 instead of failing.
 
