@@ -34,9 +34,13 @@
   ],
   "client": [
     "client.SlotWidgetTooltipAccessor",
+    "client.MBPatternAccessor",
     "client.PatternPreviewInitMixin",
+    "client.PatternPreviewLazyMixin",
+    "client.PatternPreviewOverlayMixin",
     "client.PatternPreviewPageMixin",
     "client.PatternPreviewZoomMixin",
+    "client.WorldSceneRendererHoverMixin",
     "client.MultiblockInWorldPreviewMixin",
     "client.PatternPreviewTimingMixin",
     "client.ClientLevelUniversiumMixin",

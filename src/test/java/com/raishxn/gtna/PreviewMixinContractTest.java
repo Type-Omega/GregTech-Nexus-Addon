@@ -23,6 +23,9 @@ public final class PreviewMixinContractTest {
 
     private static final String HOLOGRAM = "com/gregtechceu/gtceu/client/renderer/MultiblockInWorldPreviewRenderer";
     private static final String WIDGET = "com/gregtechceu/gtceu/api/gui/widget/PatternPreviewWidget";
+    private static final String WIDGET_INNER = "com/gregtechceu/gtceu/api/gui/widget/PatternPreviewWidget$1";
+    private static final String WORLD_RENDERER = "com/lowdragmc/lowdraglib/client/scene/WorldSceneRenderer";
+    private static final String DEFINITION = "com/gregtechceu/gtceu/api/machine/MultiblockMachineDefinition";
     private static final String PATTERN = "com/gregtechceu/gtceu/api/pattern/BlockPattern";
     private static final String CHECK_PATTERN = "checkPatternAt";
     private static final String CHECK_PATTERN_DESC = "(Lcom/gregtechceu/gtceu/api/pattern/MultiblockState;" +
@@ -40,6 +43,13 @@ public final class PreviewMixinContractTest {
         shadowsAndInjectorsMatchTheirTargets("com/raishxn/gtna/mixin/client/MultiblockInWorldPreviewMixin", HOLOGRAM);
         shadowsAndInjectorsMatchTheirTargets("com/raishxn/gtna/mixin/client/PatternPreviewInitMixin", WIDGET);
         shadowsAndInjectorsMatchTheirTargets("com/raishxn/gtna/mixin/client/PatternPreviewPageMixin", WIDGET);
+        shadowsAndInjectorsMatchTheirTargets("com/raishxn/gtna/mixin/client/PatternPreviewLazyMixin", WIDGET);
+        shadowsAndInjectorsMatchTheirTargets("com/raishxn/gtna/mixin/client/PatternPreviewOverlayMixin", WIDGET_INNER);
+        shadowsAndInjectorsMatchTheirTargets("com/raishxn/gtna/mixin/client/WorldSceneRendererHoverMixin",
+                WORLD_RENDERER);
+        shadowsAndInjectorsMatchTheirTargets("com/raishxn/gtna/mixin/gtceu/BlockPatternPreviewMapMixin", PATTERN);
+        shadowsAndInjectorsMatchTheirTargets("com/raishxn/gtna/mixin/gtceu/MultiblockMachineDefinitionMixin",
+                DEFINITION);
     }
 
     /**
@@ -271,12 +281,17 @@ public final class PreviewMixinContractTest {
         int clientStart = json.indexOf("\"client\"");
         String common = json.substring(0, clientStart);
         String client = json.substring(clientStart);
-        for (String mixin : List.of("client.PatternPreviewInitMixin", "client.PatternPreviewPageMixin",
-                "client.MultiblockInWorldPreviewMixin")) {
+        for (String mixin : List.of("client.PatternPreviewInitMixin", "client.PatternPreviewLazyMixin",
+                "client.PatternPreviewOverlayMixin", "client.PatternPreviewPageMixin",
+                "client.WorldSceneRendererHoverMixin", "client.MultiblockInWorldPreviewMixin")) {
             check(client.contains("\"" + mixin + "\""), mixin + " is not in the client mixin list");
         }
         check(common.contains("\"gtceu.BlockPatternPredicatesMixin\""),
                 "BlockPatternPredicatesMixin is not registered");
+        check(common.contains("\"gtceu.BlockPatternPreviewMapMixin\""),
+                "BlockPatternPreviewMapMixin is not registered");
+        check(common.contains("\"gtceu.MultiblockMachineDefinitionMixin\""),
+                "MultiblockMachineDefinitionMixin is not registered");
         check(!json.contains("PatternPreviewAirMixin"), "the old PatternPreviewAirMixin is still registered");
     }
 

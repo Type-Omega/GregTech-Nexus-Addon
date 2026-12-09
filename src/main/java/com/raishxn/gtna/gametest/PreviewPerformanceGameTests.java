@@ -18,6 +18,7 @@ import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
 import com.raishxn.gtna.GTNACORE;
+import com.raishxn.gtna.common.data.GTNAMachines;
 import com.raishxn.gtna.common.data.GTNAOriginals;
 import com.raishxn.gtna.config.ClientConfig;
 import com.raishxn.gtna.preview.HologramBuild;
@@ -26,6 +27,7 @@ import com.raishxn.gtna.preview.HologramScan;
 import com.raishxn.gtna.preview.PatternParts;
 import com.raishxn.gtna.preview.PatternPreviewScan;
 import com.typeomega.lib.data.BlockPosHashMap;
+import com.typeomega.lib.preview.LazyShapeList;
 import com.typeomega.lib.preview.PreviewLayers;
 import com.typeomega.lib.test.Previews;
 
@@ -262,6 +264,39 @@ public final class PreviewPerformanceGameTests {
             h.assertTrue(predicates instanceof BlockPosHashMap<?> map && !map.isEmpty(),
                     "the saved predicates are " + (predicates == null ? "missing" : predicates.getClass()));
         }
+        h.succeed();
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 200)
+    public static void matchingShapesAreLazyForMultiPageStructures(GameTestHelper h) {
+        var shapes = GTNAMachines.ME_STORAGE.getMatchingShapes();
+        h.assertTrue(shapes instanceof LazyShapeList<?>, "ME_STORAGE shapes should be LazyShapeList, got " +
+                shapes.getClass().getName());
+        h.assertTrue(shapes.size() > 1, "ME_STORAGE should have > 1 page, got " + shapes.size());
+        LazyShapeList<?> lazy = (LazyShapeList<?>) shapes;
+        var first = shapes.get(0);
+        h.assertTrue(first != null, "page 0 materialized");
+        h.assertTrue(lazy.isLoaded(0), "page 0 should be marked loaded");
+        h.assertFalse(lazy.isLoaded(1), "page 1 must remain unmaterialized until accessed");
+        h.succeed();
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 200)
+    public static void sparseGetPreviewFillsEmptyCellsAndPreservesBounds(GameTestHelper h) {
+        var chamber = GTNAOriginals.STELLAR_CONTAINMENT_CHAMBER;
+        BlockInfo[][][] blocks = chamber.getMatchingShapes().get(0).getBlocks();
+        h.assertTrue(blocks.length == 93 && blocks[0].length == 93 && blocks[0][0].length == 93,
+                "unexpected chamber dimensions: " + blocks.length + "x" + blocks[0].length + "x" + blocks[0][0].length);
+        int solid = 0;
+        for (BlockInfo[][] plane : blocks) {
+            for (BlockInfo[] col : plane) {
+                for (BlockInfo cell : col) {
+                    h.assertTrue(cell != null, "sparse getPreview left null cell instead of BlockInfo.EMPTY");
+                    if (!cell.getBlockState().isAir()) solid++;
+                }
+            }
+        }
+        h.assertTrue(solid == 21823, "expected 21823 solid blocks in chamber, got " + solid);
         h.succeed();
     }
 }

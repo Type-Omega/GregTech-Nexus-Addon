@@ -2,30 +2,29 @@ package com.raishxn.gtna.mixin.gtceu;
 
 import com.gregtechceu.gtceu.api.pattern.BlockPattern;
 
+import com.lowdragmc.lowdraglib.utils.BlockInfo;
+
 import com.typeomega.lib.data.BlockPosHashing;
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenCustomHashMap;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
+import org.spongepowered.asm.mixin.injection.Redirect;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.Map;
 
 /**
- * {@code BlockPattern.getPreview} (the shape every multiblock preview starts from) maps every cell of the bounding
- * box by {@code BlockPos} in a {@code HashMap}; vanilla's position hash collides heavily, so huge structures turn the
- * buckets into trees (seconds for the lance). The same map with a mixed 64-bit hash.
- * <p>
- * EN: The map is also sized up front from the pattern (repeated aisles x thumb x palm). Growing from 16 entries, a
- * 300k-cell megastructure rehashed about 15 times per page: a third of the time EMI spent opening those pages.
- * Iteration order was never defined (GTCEu used a HashMap), so the unlinked map keeps behaviour.
- * PT: O mapa também é criado no tamanho certo a partir do padrão (corredores repetidos x thumb x palm). Crescendo a
- * partir de 16 entradas, uma megaestrutura de 300 mil células refazia o hash umas 15 vezes por página: um terço do
- * tempo que o EMI levava para abrir essas páginas. A ordem de iteração nunca foi definida (o GTCEu usava HashMap),
- * então o mapa sem ligação mantém o comportamento.
- * ZH: 映射还根据结构预先确定大小（重复通道数 x thumb x palm）。从 16 个条目开始增长时，30 万格的巨型结构每页约重新哈希
- * 15 次，占 EMI 打开这些页面时间的三分之一。迭代顺序从未被定义（GTCEu 使用 HashMap），因此使用非链接映射不改变行为。
+ * EN: Sizes {@code BlockPattern#getPreview}'s map with {@link BlockPosHashing}, skips inserting {@link BlockInfo#EMPTY}
+ * EN: cells (e.g. {@code any()} spaces — 98% of sparse megastructures), and pre-fills the resulting 3D array with
+ * EN: {@link BlockInfo#EMPTY}.
+ * PT: Dimensiona o mapa de {@code BlockPattern#getPreview} com {@link BlockPosHashing}, evita inserir células
+ * PT: {@link BlockInfo#EMPTY} (espaços {@code any()}), e preenche as lacunas da matriz 3D com {@link BlockInfo#EMPTY}.
+ * ZH: 使用 {@link BlockPosHashing} 预分配 {@code BlockPattern#getPreview} 的映射，跳过 {@link BlockInfo#EMPTY} 单元，
+ * ZH: 并用 {@link BlockInfo#EMPTY} 填充三维数组中的空位。
  */
 @Mixin(value = BlockPattern.class, remap = false)
 public abstract class BlockPatternPreviewMapMixin {
@@ -33,6 +32,7 @@ public abstract class BlockPatternPreviewMapMixin {
     @Shadow
     @Final
     protected int thumbLength;
+
     @Shadow
     @Final
     protected int palmLength;
@@ -43,6 +43,29 @@ public abstract class BlockPatternPreviewMapMixin {
         long cells = 0;
         for (int r : repetition) cells += r;
         cells *= (long) thumbLength * palmLength;
-        return new Object2ObjectOpenCustomHashMap<>((int) Math.min(cells, 1 << 26), BlockPosHashing.STRATEGY);
+        // Sparse megastructures occupy ~2-5% of their bounding box; cap initial allocation sensibly.
+        int estimated = (int) Math.min(Math.max(64L, cells / 16L), 1 << 20);
+        return new Object2ObjectOpenCustomHashMap<>(estimated, BlockPosHashing.STRATEGY);
+    }
+
+    @Redirect(method = "getPreview",
+              at = @At(value = "INVOKE",
+                       target = "Ljava/util/Map;put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"))
+    private Object gtna$skipEmptyCells(Map<Object, Object> map, Object key, Object value) {
+        if (value == BlockInfo.EMPTY) return null;
+        return map.put(key, value);
+    }
+
+    @Inject(method = "getPreview", at = @At("RETURN"))
+    private void gtna$fillEmptyCells(int[] repetition, CallbackInfoReturnable<BlockInfo[][][]> cir) {
+        BlockInfo[][][] result = cir.getReturnValue();
+        if (result == null) return;
+        for (BlockInfo[][] plane : result) {
+            for (BlockInfo[] col : plane) {
+                for (int i = 0; i < col.length; i++) {
+                    if (col[i] == null) col[i] = BlockInfo.EMPTY;
+                }
+            }
+        }
     }
 }
