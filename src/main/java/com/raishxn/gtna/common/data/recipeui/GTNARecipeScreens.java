@@ -23,7 +23,8 @@ import java.util.function.BiConsumer;
 
 /**
  * Illustrated GTNH-style recipe screens (D-435) for the flagship GTNA recipe types:
- * D-528 megastructure types, Godforge / Plasma / Nano Forges, Void miners/drills,
+ * D-528 megastructure types, Godforge / Plasma / Nano Forges, Void miners/drills, vapor deposition, sintering,
+ * rare earth centrifuging, the Hyper Reactor,
  * Dyson, Naquadah Reactors, Artificial Star, and Hydraulic Manufacturing.
  */
 public final class GTNARecipeScreens {
@@ -61,6 +62,14 @@ public final class GTNARecipeScreens {
                 naquadahLayout("naquadah_hyper_reactor"), 0, (r, l) -> {});
         register(GTNARecipeType.ARTIFICIAL_STAR_RECIPES, artificialStarLayout(), 0, (r, l) -> {});
         register(GTNARecipeType.HYDRAULIC_MANUFACTURING, hydraulicLayout(), 0, (r, l) -> {});
+
+        register(GTNARecipeType.CHEMICAL_VAPOR_DEPOSITION_RECIPES, vaporLayout("chemical_vapor_deposition"), 0,
+                (r, l) -> {});
+        register(GTNARecipeType.PHYSICAL_VAPOR_DEPOSITION_RECIPES, vaporLayout("physical_vapor_deposition"), 0,
+                (r, l) -> {});
+        register(GTNARecipeType.SINTERING_FURNACE_RECIPES, sinteringLayout(), 1, GTNARecipeScreens::tempLine);
+        register(GTNARecipeType.RARE_EARTH_CENTRIFUGAL_RECIPES, rareEarthLayout(), 0, (r, l) -> {});
+        register(GTNARecipeType.HYPER_REACTOR_RECIPES, hyperReactorLayout(), 0, (r, l) -> {});
     }
 
     private static void register(GTRecipeType type, PanelLayout layout, int extraLines,
@@ -211,6 +220,42 @@ public final class GTNARecipeScreens {
                 .item(PanelLayout.Role.INPUT, 4, 31)
                 .mark("flow_right", 24, 36, 111, 8)
                 .item(PanelLayout.Role.OUTPUT, 138, 31)
+                .build();
+    }
+
+    private static PanelLayout vaporLayout(String artName) {
+        var b = PanelLayout.builder(160, 80).art(art(artName));
+        grid(b, PanelLayout.Kind.ITEM, PanelLayout.Role.INPUT, 4, 13, 1, 3);
+        grid(b, PanelLayout.Kind.FLUID, PanelLayout.Role.INPUT, 22, 13, 1, 3);
+        return b.mark("flow_right", 42, 36, 93, 8)
+                .item(PanelLayout.Role.OUTPUT, 138, 22)
+                .fluid(PanelLayout.Role.OUTPUT, 138, 40)
+                .build();
+    }
+
+    private static PanelLayout sinteringLayout() {
+        var b = PanelLayout.builder(160, 80).art(art("sintering_furnace"));
+        grid(b, PanelLayout.Kind.ITEM, PanelLayout.Role.INPUT, 4, 22, 2, 2);
+        grid(b, PanelLayout.Kind.FLUID, PanelLayout.Role.INPUT, 42, 13, 1, 3);
+        return b.mark("flow_right", 62, 36, 73, 8)
+                .item(PanelLayout.Role.OUTPUT, 138, 31)
+                .build();
+    }
+
+    private static PanelLayout rareEarthLayout() {
+        var b = PanelLayout.builder(196, 80).art(art("rare_earth_centrifugal"))
+                .item(PanelLayout.Role.INPUT, 4, 21)
+                .fluid(PanelLayout.Role.INPUT, 4, 41)
+                .mark("flow_right", 24, 36, 32, 8);
+        grid(b, PanelLayout.Kind.ITEM, PanelLayout.Role.OUTPUT, 60, 13, 6, 3);
+        return b.fluid(PanelLayout.Role.OUTPUT, 174, 31).build();
+    }
+
+    private static PanelLayout hyperReactorLayout() {
+        return PanelLayout.builder(160, 80).art(art("hyper_reactor"))
+                .fluid(PanelLayout.Role.INPUT, 4, 21)
+                .fluid(PanelLayout.Role.INPUT, 4, 41)
+                .mark("flow_right", 24, 36, 49, 8)
                 .build();
     }
 

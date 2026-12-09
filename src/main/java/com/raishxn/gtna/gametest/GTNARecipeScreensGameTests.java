@@ -37,7 +37,7 @@ public final class GTNARecipeScreensGameTests {
     @GameTest(template = TEMPLATE, timeoutTicks = 40)
     public static void gtnaRecipeScreensMountAndFitEveryRecipe(GameTestHelper h) {
         var layouts = GTNARecipeScreens.layouts();
-        h.assertTrue(layouts.size() == 14, "expected 14 GTNA illustrated recipe screens, got " + layouts.size());
+        h.assertTrue(layouts.size() == 19, "expected 19 GTNA illustrated recipe screens, got " + layouts.size());
         var recipes = h.getLevel().getServer().getRecipeManager().getRecipes();
 
         for (var entry : layouts.entrySet()) {
