@@ -120,9 +120,9 @@
     "磨损的衬管由衬管仓自动更换：硅岩合金寿命5e13 EU，中子素2e14"
   ],
   "gtna.machine.kinetic_orbital_lance.tooltip.humor": [
-    "Asteroid mining, the loud way. Type Omega notified the neighbours by memo.",
-    "Mineração de asteroides do jeito barulhento. A Type Omega avisou os vizinhos por memorando.",
-    "用最响的方式开采小行星。Type Omega已发备忘录通知邻居。"
+    "Asteroid mining, the loud way. The neighbours received a memo.",
+    "Mineração de asteroides do jeito barulhento. Os vizinhos receberam um memorando.",
+    "用最响亮的方式开采小行星。邻居们收到了备忘录。"
   ],
   "gtna.machine.dimensional_rift_gate.tooltip.purpose": [
     "Opens rifts to seeded dimensions; tune frequency, phase and amplitude until the rift holds",
@@ -195,9 +195,9 @@
     "不协和的和弦挖得更深，但消耗更多奇异物质"
   ],
   "gtna.machine.dimensional_rift_gate.tooltip.humor": [
-    "Every seed is somewhere. Most of them bite. Type Omega insures none of them.",
-    "Toda semente está em algum lugar. A maioria morde. A Type Omega não segura nenhuma.",
-    "每个种子都在某处，大多会咬人。Type Omega一个都不承保。"
+    "Every seed is somewhere. Most of them bite. No insurance covers them.",
+    "Cada semente está em algum lugar. A maioria morde. Nenhum seguro cobre.",
+    "每颗种子都在某处，大多会咬人。任何保险都不予承保。"
   ],
   "gtna.machine.antimatter_collider_ring.tooltip.purpose": [
     "Accelerates counter-rotating beams and collides them for exotic particles",
@@ -260,9 +260,9 @@
     "断电的陷阱会湮灭其中的反物质"
   ],
   "gtna.machine.antimatter_collider_ring.tooltip.humor": [
-    "Two beams, one ring, zero room for error in the Type Omega safety manual.",
-    "Dois feixes, um anel, zero margem para erro no manual de segurança da Type Omega.",
-    "两束粒子，一个环，Type Omega安全手册里没有犯错余地。"
+    "Two beams, one ring, zero room for error in the safety manual.",
+    "Dois feixes, um anel, zero margem para erro no manual de segurança.",
+    "两束粒子，一个环，安全手册里没有犯错余地。"
   ],
   "gtna.machine.stellar_containment_chamber.tooltip.purpose": [
     "Holds a neutron star in field bands and extracts its spin energy into the Nexus network",
@@ -335,9 +335,9 @@
     "星震时场带断电会损坏约束"
   ],
   "gtna.machine.stellar_containment_chamber.tooltip.humor": [
-    "It spins seven hundred times a second. Type Omega asks you not to touch it.",
-    "Gira setecentas vezes por segundo. A Type Omega pede que não toque.",
-    "每秒自转七百圈。Type Omega请您勿触碰。"
+    "It spins seven hundred times a second. Maintenance asks you not to touch it.",
+    "Gira setecentas vezes por segundo. A manutenção pede que não toque.",
+    "每秒自转七百圈。维修部请您勿触碰。"
   ],
   "gtna.machine.nexus_flux_matrix.tooltip.purpose": [
     "A massive wireless energy storage that feeds the team's Nexus network",
@@ -375,9 +375,9 @@
     "存入的能量作为网络余额保留"
   ],
   "gtna.machine.nexus_flux_matrix.tooltip.humor": [
-    "Infinite power, if Type Omega approves the battery budget.",
-    "Energia infinita, se a Type Omega aprovar o orçamento das baterias.",
-    "无限能量，前提是Type Omega批准电池预算。"
+    "Infinite power, if Accounting approves the battery budget.",
+    "Energia infinita, se a Contabilidade aprovar o orçamento das baterias.",
+    "无限能量，前提是会计部批准电池预算。"
   ],
   "gtna.machine.nexus_me_hypercore.tooltip.purpose": [
     "An ME computer lattice whose modules form one shared crafting CPU",
@@ -415,9 +415,9 @@
     "需要且仅需一个合成CPU接口"
   ],
   "gtna.machine.nexus_me_hypercore.tooltip.humor": [
-    "Can it run Crysis? Type Omega had it craft Crysis instead.",
-    "Roda Crysis? A Type Omega mandou ele fabricar o Crysis.",
-    "能运行孤岛危机吗？Type Omega让它直接合成了一份。"
+    "Can it run Crysis? It was told to autocraft Crysis instead.",
+    "Roda Crysis? Mandaram ela autocraftar Crysis em vez disso.",
+    "能跑《孤岛危机》吗？它被要求直接自动合成一套《孤岛危机》。"
   ],
   "gtna.machine.duration_tester.tooltip.purpose": [
     "A test machine for the Duration and Accelerate Hatches with Assembler and Circuit Assembler recipes",
@@ -430,8 +430,8 @@
     "仅供开发，不用于生存模式"
   ],
   "gtna.machine.duration_tester.tooltip.humor": [
-    "If you are reading this, you found the Type Omega dev room.",
-    "Se você está lendo isto, achou a sala de dev da Type Omega.",
-    "如果你读到了这行字，说明你找到了Type Omega的开发室。"
+    "If you are reading this, you found the developer test room.",
+    "Se você está lendo isto, achou a sala de testes dos desenvolvedores.",
+    "如果你看到这句话，说明你找到了开发者测试室。"
   ]
 }

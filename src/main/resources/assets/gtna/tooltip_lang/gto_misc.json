@@ -235,9 +235,9 @@
     "将超能燃料转化为海量EU"
   ],
   "gtna.machine.hyper_reactor.tooltip.humor": [
-    "Burns hyper fuel. Type Omega declines to say what is hyper about it.",
-    "Queima combustível hiper. A Type Omega não diz o que ele tem de hiper.",
-    "燃烧超能燃料，Type Omega拒绝透露“超能”在哪。"
+    "Burns hyper fuel. The manual declines to say what is hyper about it.",
+    "Queima combustível hiper. O manual não diz o que ele tem de hiper.",
+    "燃烧超能燃料，手册拒绝透露“超能”在哪。"
   ],
   "gtna.machine.advanced_hyper_reactor.tooltip.purpose": [
     "Burns concentrated hyper fuels with boosters set per recipe",
@@ -245,9 +245,9 @@
     "燃烧浓缩超能燃料，增幅按配方设定"
   ],
   "gtna.machine.advanced_hyper_reactor.tooltip.humor": [
-    "The Hyper Reactor, after a long talk with Type Omega's engineers.",
-    "O Hyper Reactor, depois de uma longa conversa com os engenheiros da Type Omega.",
-    "超能反应堆与Type Omega工程师长谈之后的产物。"
+    "The Hyper Reactor, after a long talk with the chief engineers.",
+    "O Hyper Reactor, depois de uma longa conversa com os engenheiros-chefes.",
+    "超能反应堆与总工程师长谈之后的产物。"
   ],
   "gtna.machine.annihilate_generator.tooltip.purpose": [
     "An artificial star that generates power from annihilation recipes",
@@ -270,9 +270,9 @@
     "通过动力仓或激光源仓输出"
   ],
   "gtna.machine.annihilate_generator.tooltip.humor": [
-    "Let there be light. Type Omega bills it by the lumen.",
-    "Faça-se a luz. A Type Omega cobra por lúmen.",
-    "要有光。Type Omega按流明计费。"
+    "Let there be light. Accounting bills it by the lumen.",
+    "Faça-se a luz. A contabilidade cobra por lúmen.",
+    "要有光。会计部按流明计费。"
   ],
   "gtna.machine.fuel_cell_generator.tooltip.purpose": [
     "Three modes on one structure: absorption, transfer and release",
@@ -315,9 +315,9 @@
     "未移植GTO的离子活性传感器"
   ],
   "gtna.machine.fuel_cell_generator.tooltip.humor": [
-    "Burns fuel in a special electrolyte. Type Omega's chemists call it a battery with ambition.",
-    "Queima combustível num eletrólito especial. Os químicos da Type Omega chamam de bateria ambiciosa.",
-    "在特殊电解液中“燃烧”燃料。Type Omega化学家称之为有野心的电池。"
+    "Burns fuel in a special electrolyte. The chemists call it a battery with ambition.",
+    "Queima combustível num eletrólito especial. Os químicos chamam de bateria ambiciosa.",
+    "在特殊电解液中“燃烧”燃料。化学家称之为有野心的电池。"
   ],
   "gtna.machine.generator_array.tooltip.purpose": [
     "Runs steam turbine, gas turbine and combustion fuels with generators placed in it",
@@ -345,9 +345,9 @@
     "无线模式将EU送入团队Nexus网络，损耗%s"
   ],
   "gtna.machine.generator_array.tooltip.humor": [
-    "Four generators in one box. Type Omega counts it as one asset.",
-    "Quatro geradores numa caixa. A Type Omega conta como um ativo.",
-    "一箱四台发电机，Type Omega只算一项资产。"
+    "Four generators in one box. The ledger counts it as one asset.",
+    "Quatro geradores numa caixa. O inventário conta como um único ativo.",
+    "一箱四台发电机，账本上只算一项资产。"
   ],
   "gtna.machine.rocket_large_turbine.tooltip.purpose": [
     "Burns rocket fuels in a large turbine",
@@ -355,9 +355,9 @@
     "在大型涡轮中燃烧火箭燃料"
   ],
   "gtna.machine.rocket_large_turbine.tooltip.humor": [
-    "A rocket engine bolted to the floor. Type Omega Facilities would like a word.",
-    "Um motor de foguete parafusado no chão. A Manutenção da Type Omega quer conversar.",
-    "一台用螺栓固定在地上的火箭发动机。Type Omega后勤部想谈谈。"
+    "A rocket engine bolted to the floor. Facilities would like a word.",
+    "Um motor de foguete parafusado no chão. A Manutenção Predial quer conversar.",
+    "把火箭发动机栓在地板上。设施管理部想找你聊聊。"
   ],
   "gtna.machine.supercritical_steam_turbine.tooltip.purpose": [
     "Expands supercritical steam in a large turbine",
@@ -365,9 +365,9 @@
     "在大型涡轮中膨胀超临界蒸汽"
   ],
   "gtna.machine.supercritical_steam_turbine.tooltip.humor": [
-    "Steam past its critical point. Type Omega's insurers past theirs.",
-    "Vapor além do ponto crítico. As seguradoras da Type Omega, além do delas.",
-    "蒸汽越过临界点，Type Omega的保险公司也越过了。"
+    "Steam past its critical point. The insurers past theirs.",
+    "Vapor além do ponto crítico. Os seguradores além do deles.",
+    "蒸汽超过了临界点，保险公司也超过了临界点。"
   ],
   "gtna.machine.lightning_rod.tooltip.purpose": [
     "Runs Arc Generator recipes, calling lightning to its tip while it works",
@@ -380,9 +380,9 @@
     "闪电仅为视觉效果，每1至10秒落在杆顶"
   ],
   "gtna.machine.lightning_rod.tooltip.humor": [
-    "Calls lightning on purpose. The neighbours have questions for Type Omega.",
-    "Chama raios de propósito. Os vizinhos têm perguntas para a Type Omega.",
-    "故意招来闪电。邻居们对Type Omega有些疑问。"
+    "Calls lightning on purpose. The neighbours have questions.",
+    "Chama raios de propósito. Os vizinhos têm perguntas.",
+    "故意引雷。邻居们有不少疑问。"
   ],
   "gtna.machine.dyson_sphere_launch_silo.tooltip.purpose": [
     "Puts Dyson swarm modules in orbit of the planet it stands on",
@@ -415,9 +415,9 @@
     "每颗行星最多%s个模块"
   ],
   "gtna.machine.dyson_sphere_launch_silo.tooltip.humor": [
-    "Launches a sun-catcher into orbit. Type Omega owns the orbit now.",
-    "Lança um coletor solar em órbita. A órbita agora é da Type Omega.",
-    "把集日器送入轨道。现在轨道归Type Omega了。"
+    "Launches a sun-catcher into orbit. You own the orbit now.",
+    "Lança um coletor solar em órbita. A órbita agora é sua.",
+    "把捕日器发射入轨。现在这片轨道归你了。"
   ],
   "gtna.machine.dyson_sphere_receiving_station.tooltip.purpose": [
     "Turns the planet's Dyson swarm into laser power",
@@ -460,9 +460,9 @@
     "GTO的行星距离与极寒之凛冰冷却液已被替换"
   ],
   "gtna.machine.dyson_sphere_receiving_station.tooltip.humor": [
-    "Collects a star's output by the gigawatt. Type Omega invoices the star.",
-    "Recolhe a produção de uma estrela por gigawatt. A Type Omega fatura a estrela.",
-    "以吉瓦为单位收集恒星的能量，Type Omega给恒星开发票。"
+    "Collects a star's output by the gigawatt. Invoices the star separately.",
+    "Colhe a saída de uma estrela aos gigawatts. Fatura a estrela à parte.",
+    "以吉瓦为单位接收恒星输出。恒星账单另算。"
   ],
   "gtna.machine.thermal_power_pump.tooltip.purpose": [
     "Condenses steam back into water at a rate set by the biome",
@@ -500,9 +500,9 @@
     "无需能源仓"
   ],
   "gtna.machine.thermal_power_pump.tooltip.humor": [
-    "Turns steam back into water. Type Omega calls it the circle of life.",
-    "Transforma vapor de volta em água. A Type Omega chama de ciclo da vida.",
-    "把蒸汽变回水。Type Omega称之为生命循环。"
+    "Turns steam back into water. Thermodynamics calls it the circle of life.",
+    "Devolve vapor em água. A termodinâmica chama de ciclo da vida.",
+    "把蒸汽变回水。热力学称之为生命循环。"
   ],
   "gtna.machine.liquefaction_furnace.tooltip.purpose": [
     "Melts items into fluids once the coils reach the recipe temperature",
@@ -515,9 +515,9 @@
     "扩展塔增加一个并行仓与一个加速仓位"
   ],
   "gtna.machine.liquefaction_furnace.tooltip.humor": [
-    "Everything is a liquid if Type Omega heats it enough.",
-    "Tudo é líquido se a Type Omega esquentar o bastante.",
-    "只要Type Omega加热够久，万物皆可液化。"
+    "Everything is a liquid if the coils get hot enough.",
+    "Tudo vira líquido se as bobinas esquentarem o bastante.",
+    "只要线圈够热，万物皆可为液。"
   ],
   "gtna.machine.brick_kiln.tooltip.purpose": [
     "Fires bricks and ceramics from compressed clay and coal",
@@ -535,9 +535,9 @@
     "无需能源仓"
   ],
   "gtna.machine.brick_kiln.tooltip.humor": [
-    "Bricks: the original building block, now under Type Omega management.",
-    "Tijolos: o bloco de construção original, agora sob gestão da Type Omega.",
-    "砖块：最初的建筑基石，现由Type Omega管理。"
+    "Bricks: the original building block, now under industrial management.",
+    "Tijolos: o bloco de construção original, agora sob gestão industrial.",
+    "砖块：最初的建材，如今已纳入工业管理。"
   ],
   "gtna.machine.primitive_distillation_tower.tooltip.purpose": [
     "A primitive steam distillation tower for early oil and fluid separation",
@@ -560,9 +560,9 @@
     "以蒸汽运行，无需能源仓"
   ],
   "gtna.machine.primitive_distillation_tower.tooltip.humor": [
-    "Moonshine technology, scaled up for oil by Type Omega.",
-    "Tecnologia de alambique, ampliada para petróleo pela Type Omega.",
-    "私酿技术，被Type Omega放大用于炼油。"
+    "Moonshine technology, scaled up for crude oil.",
+    "Tecnologia de alambique, ampliada para petróleo bruto.",
+    "私酿蒸馏技术，放大版用于原油。"
   ],
   "gtna.machine.void_miner_steam_gate_aged.tooltip.purpose": [
     "Harvests Raw Gold, Copper, Iron, Cobalt and Coal from the steam dimensions",
@@ -595,9 +595,9 @@
     "增幅倍率可在GTNA配置中修改"
   ],
   "gtna.machine.void_miner_steam_gate_aged.tooltip.humor": [
-    "Mining a dimension made of steam. Type Omega Legal says do not ask.",
-    "Minerando uma dimensão feita de vapor. O Jurídico da Type Omega diz: não pergunte.",
-    "在蒸汽构成的维度里采矿。Type Omega法务部说：别问。"
+    "Mining a dimension made of steam. Legal says do not ask.",
+    "Minerando uma dimensão feita de vapor. O Jurídico disse para não perguntar.",
+    "在蒸汽构成的维度里采矿。法务部说别问。"
   ],
   "gtna.machine.leap_forward_one_blast_furnace.tooltip.purpose": [
     "A primitive blast furnace that grows: each extra layer doubles the parallels",
@@ -625,9 +625,9 @@
     "无需能源仓"
   ],
   "gtna.machine.leap_forward_one_blast_furnace.tooltip.humor": [
-    "A great leap forward in primitive technology, approved by the Type Omega board.",
-    "Um grande salto à frente na tecnologia primitiva, aprovado pelo conselho da Type Omega.",
-    "原始科技的大跃进，经Type Omega董事会批准。"
+    "A great leap forward in primitive technology, approved by the board.",
+    "Um grande salto em tecnologia primitiva, aprovado pelo conselho.",
+    "原始技术的大跃进，已获董事会批准。"
   ],
   "gtna.machine.large_steam_solar_boiler.tooltip.purpose": [
     "An expandable solar steam field made of solar boiling cells",
@@ -655,9 +655,9 @@
     "每%s统计一次单元"
   ],
   "gtna.machine.large_steam_solar_boiler.tooltip.humor": [
-    "Free steam, courtesy of a very large star and the Type Omega solar division.",
-    "Vapor de graça, cortesia de uma estrela enorme e da divisão solar da Type Omega.",
-    "免费蒸汽，由一颗巨大恒星与Type Omega太阳能部门提供。"
+    "Free steam, courtesy of a very large star and some shiny mirrors.",
+    "Vapor grátis, cortesia de uma estrela bem grande e alguns espelhos.",
+    "免费蒸汽，感谢一颗很大的恒星和几面亮镜子。"
   ],
   "gtna.machine.large_steam_storage_tank.tooltip.purpose": [
     "An industrial steam reservoir that buffers your boilers",
@@ -675,9 +675,9 @@
     "仅储存蒸汽"
   ],
   "gtna.machine.large_steam_storage_tank.tooltip.humor": [
-    "Hot air, stored responsibly by Type Omega.",
-    "Ar quente, guardado com responsabilidade pela Type Omega.",
-    "热空气，由Type Omega负责任地储存。"
+    "Hot air, stored responsibly under pressure.",
+    "Ar quente, guardado com responsabilidade sob pressão.",
+    "热气腾腾，按规程加压储存。"
   ],
   "gtna.machine.me_storage.tooltip.purpose": [
     "An expandable ME storage multiblock: repeat the core slice to add sections",
@@ -705,9 +705,9 @@
     "需要且仅需一个访问仓或IO端口仓"
   ],
   "gtna.machine.me_storage.tooltip.humor": [
-    "More bytes than you will ever need, according to Type Omega's sales team.",
-    "Mais bytes do que você vai precisar, segundo as vendas da Type Omega.",
-    "据Type Omega销售团队说，字节多到你用不完。"
+    "More bytes than you will ever need, according to the sales brochure.",
+    "Mais bytes do que você vai precisar, segundo o folheto de vendas.",
+    "字节多到用不完——至少宣传册上是这么写的。"
   ],
   "gtna.machine.nexus_molecular_forge.tooltip.purpose": [
     "An ultra-fast AE2 forge that builds the jobs of Nexus Craft Pattern Hatches in giant batches",
@@ -740,9 +740,9 @@
     "并行数取决于AE2合成CPU"
   ],
   "gtna.machine.nexus_molecular_forge.tooltip.humor": [
-    "Ingredients? Where Type Omega is going, it does not need ingredients.",
-    "Ingredientes? Para onde a Type Omega vai, não precisa de ingredientes.",
-    "材料？Type Omega要去的地方不需要材料。"
+    "Ingredients? Where we are going, we do not need ingredients.",
+    "Ingredientes? Para onde vamos, não precisamos de ingredientes.",
+    "原料？我们要去的地方，不需要原料。"
   ],
   "gtna.machine.infinity_fluid_drilling_rig.tooltip.purpose": [
     "Drills fluids from self-regenerating veins under the bedrock",
@@ -770,9 +770,9 @@
     "未移植GTO钻井控制中心的倍率"
   ],
   "gtna.machine.infinity_fluid_drilling_rig.tooltip.humor": [
-    "Better than infinite water. Type Omega Legal says it is barely legal.",
-    "Melhor que água infinita. O Jurídico da Type Omega diz que é quase legal.",
-    "比无限水还好。Type Omega法务部说这勉强合法。"
+    "Better than infinite water. Legal says it is barely compliant.",
+    "Melhor que água infinita. O Jurídico diz que passa por pouco.",
+    "比无限水还离谱。法务部称勉强合规。"
   ],
   "gtna.machine.industrial_slaughterhouse.tooltip.purpose": [
     "Rolls mob loot by circuit mode, scaling with the energy tier",
@@ -815,9 +815,9 @@
     "低于模式等级时运行无产出"
   ],
   "gtna.machine.industrial_slaughterhouse.tooltip.humor": [
-    "Animal welfare was not in Type Omega's budget this quarter.",
-    "Bem-estar animal não entrou no orçamento da Type Omega neste trimestre.",
-    "本季度Type Omega预算里没有动物福利这一项。"
+    "Animal welfare was not in the maintenance budget this quarter.",
+    "Bem-estar animal não entrou no orçamento de manutenção deste trimestre.",
+    "本季度维护预算里没有包含动物福利。"
   ],
   "gtna.machine.pcb_factory.tooltip.purpose": [
     "Etches printed circuit boards in bulk; larger structures unlock higher boards",
@@ -840,9 +840,9 @@
     "GTO以纳米蜂群选择等级，GTNA改用螺丝刀"
   ],
   "gtna.machine.pcb_factory.tooltip.humor": [
-    "Prints boards by the thousand. The etchant smells like Type Omega progress.",
-    "Imprime placas aos milhares. O ácido cheira a progresso da Type Omega.",
-    "成千上万地印板。蚀刻液闻起来像Type Omega的进步。"
+    "Prints boards by the thousand. The etchant smells like progress.",
+    "Imprime placas aos milhares. O ácido tem cheiro de progresso.",
+    "成千上万地印制电路板。蚀刻液的味道就像进步的味道。"
   ],
   "gtna.machine.space_elevator.tooltip.purpose": [
     "A cable to orbit that powers the modules in its twelve slots",
@@ -885,9 +885,9 @@
     "未移植GTO的空间站联动（1.5倍算力）与星球传送"
   ],
   "gtna.machine.space_elevator.tooltip.humor": [
-    "A very long elevator. Type Omega asks you to mind the doors on the way up.",
-    "Um elevador muito comprido. A Type Omega pede: cuidado com as portas na subida.",
-    "一部很长的电梯。Type Omega提醒您上行时注意车门。"
+    "A very long elevator. Please mind the doors on the way up.",
+    "Um elevador muito longo. Cuidado com as portas na subida.",
+    "一部非常长的电梯。上行时请小心夹手。"
   ],
   "gtna.machine.assembler_module.tooltip.purpose": [
     "Assembles parts in orbit for the Space Elevator",
@@ -900,9 +900,9 @@
     "高于动力模块MK的配方不会启动"
   ],
   "gtna.machine.assembler_module.tooltip.humor": [
-    "Plug it into a Space Elevator and look up. Type Omega handles the paperwork.",
-    "Conecte num Space Elevator e olhe para cima. A Type Omega cuida da papelada.",
-    "插上太空电梯抬头看。文书工作由Type Omega处理。"
+    "Plug it into a Space Elevator and look up. Orbit handles the rest.",
+    "Encaixe num Elevador Espacial e olhe para cima. A órbita cuida do resto.",
+    "插上太空电梯抬头看，轨道会处理好剩下的一切。"
   ],
   "gtna.machine.resource_collection_module.tooltip.purpose": [
     "Sends drones to mine asteroids and collect gases",
@@ -910,9 +910,9 @@
     "派出无人机开采小行星并收集气体"
   ],
   "gtna.machine.resource_collection_module.tooltip.humor": [
-    "Asteroid mining, minus the movie heroics and plus a Type Omega contract.",
-    "Mineração de asteroides, sem o heroísmo de filme e com um contrato da Type Omega.",
-    "小行星采矿，没有电影里的英雄主义，多了一份Type Omega合同。"
+    "Asteroid mining, minus the movie heroics and plus a shipping manifest.",
+    "Mineração de asteroides, sem o heroísmo de cinema e com manifesto de carga.",
+    "小行星采矿：去掉了电影里的英雄主义，加上了货运清单。"
   ],
   "gtna.machine.space_probe_surface_reception.tooltip.purpose": [
     "Catches cosmic particles with a dish pointed at the open sky",
@@ -930,9 +930,9 @@
     "天线上方9x9区域被遮挡时停止，每秒检测"
   ],
   "gtna.machine.space_probe_surface_reception.tooltip.humor": [
-    "Listens to the cosmos and bottles what it hears for Type Omega.",
-    "Escuta o cosmos e engarrafa o que ouve para a Type Omega.",
-    "倾听宇宙，把听到的装瓶交给Type Omega。"
+    "Listens to the cosmos and bottles what it hears.",
+    "Escuta o cosmos e engarrafa o que ouve.",
+    "聆听宇宙，并把听到的装进罐里。"
   ],
   "gtna.machine.supercomputing_center.tooltip.purpose": [
     "A tiered HPCA: HPCA, NICH or GWCA components supply CWU/t",
@@ -980,9 +980,9 @@
     "GTO以控制器槽中的主机选择等级，GTNA改用螺丝刀"
   ],
   "gtna.machine.supercomputing_center.tooltip.humor": [
-    "Three generations of computers under one Type Omega roof. Mind the heat.",
-    "Três gerações de computadores sob o mesmo teto da Type Omega. Cuidado com o calor.",
-    "三代计算机同处Type Omega屋檐下，小心发热。"
+    "Three generations of computers under one roof, all running hot.",
+    "Três gerações de computadores sob o mesmo teto, todos fervendo.",
+    "三代计算机共处一室，全都在发烫。"
   ],
   "gtna.machine.data_center.tooltip.purpose": [
     "A large Data Bank that shares research data with Assembly Lines over optical cables",
@@ -1010,9 +1010,9 @@
     "每个数据仓1,920 EU/t，带光学接收时30,720 EU/t"
   ],
   "gtna.machine.data_center.tooltip.humor": [
-    "Every research note, cooled and served at the speed of light by Type Omega.",
-    "Toda anotação de pesquisa, resfriada e servida à velocidade da luz pela Type Omega.",
-    "每条研究笔记都由Type Omega冷却并以光速送达。"
+    "Every research note, cooled and served at the speed of light.",
+    "Cada nota de pesquisa, resfriada e servida na velocidade da luz.",
+    "每份研究笔记都经冷却，以光速送达。"
   ],
   "gtna.machine.analysis_and_research_center.tooltip.purpose": [
     "Turns scan data into research data with computation",
@@ -1040,8 +1040,8 @@
     "未移植GTO的分析/研究支架部件，配方由整合包提供"
   ],
   "gtna.machine.analysis_and_research_center.tooltip.humor": [
-    "Feed it scans, get insight. Sometimes the insight Type Omega wanted.",
-    "Dê escaneamentos, receba ideias. Às vezes a ideia que a Type Omega queria.",
-    "喂它扫描数据，得到见解。有时正是Type Omega想要的见解。"
+    "Feed it scans, get insight. Sometimes the insight you actually wanted.",
+    "Alimente com leituras, receba dados. Às vezes até os que você queria.",
+    "喂进扫描，吐出洞见——偶尔正好是你想要的那种。"
   ]
 }

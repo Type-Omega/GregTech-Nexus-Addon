@@ -876,6 +876,7 @@ gtna.tooltip.mb.steam.eu
 gtna.tooltip.mb.steam.faster
 gtna.tooltip.mb.steam.faster_recipe
 gtna.tooltip.mb.steam.fixed_casing
+gtna.tooltip.mb.steam.fixed_rates
 gtna.tooltip.mb.steam.hatch
 gtna.tooltip.mb.steam.high_pressure
 gtna.tooltip.mb.steam.overclock

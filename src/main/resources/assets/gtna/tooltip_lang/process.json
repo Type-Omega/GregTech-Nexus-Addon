@@ -130,9 +130,9 @@
     "液态烈焰：每秒2^(电压等级−2)×%s，配方开始时先支付一次"
   ],
   "gtna.machine.blaze_blast_furnace.tooltip.humor": [
-    "An intern kept a blaze spawner in here. It worked; Type Omega promoted the blaze.",
-    "Um estagiário guardou um spawner de blaze aqui. Funcionou; a Type Omega promoveu o blaze.",
-    "有实习生在这里养了个烈焰人刷怪笼。效果不错，Type Omega给烈焰人升了职。"
+    "An intern kept a blaze spawner in here. It worked; the blaze got promoted.",
+    "Um estagiário guardou um spawner de blaze aqui. Funcionou; o blaze foi promovido.",
+    "有实习生在这里养了个烈焰人刷怪笼。效果不错，烈焰人升了职。"
   ],
   "gtna.machine.cold_ice_freezer.tooltip.purpose": [
     "Freezes Vacuum Freezer recipes in huge batches with Liquid Ice",
@@ -150,9 +150,9 @@
     "辅助塔解锁雾化冷凝模式"
   ],
   "gtna.machine.cold_ice_freezer.tooltip.humor": [
-    "Born from a liquid ice leak. Type Omega HR is still looking for the intern.",
-    "Nasceu de um vazamento de gelo líquido. O RH da Type Omega ainda procura o estagiário.",
-    "源于一次液态冰泄漏。Type Omega人事部仍在寻找那位实习生。"
+    "Born from a liquid ice leak. HR is still looking for the intern.",
+    "Nasceu de um vazamento de gelo líquido. O RH ainda procura o estagiário.",
+    "源于一次液态冰泄漏。人事部仍在寻找那位实习生。"
   ],
   "gtna.machine.chemical_plant.tooltip.purpose": [
     "Runs Large Chemical Reactor recipes in bulk with heating coils",
@@ -165,9 +165,9 @@
     "EU与耗时×(1−线圈等级×%s)"
   ],
   "gtna.machine.chemical_plant.tooltip.humor": [
-    "The chairman poses with a microscope for the Type Omega brochure. Nobody is fooled.",
-    "O presidente posa com um microscópio para o folheto da Type Omega. Ninguém se engana.",
-    "董事长为Type Omega宣传册举着显微镜摆拍，没人被骗到。"
+    "The director poses with a microscope for the brochure. Nobody is fooled.",
+    "O diretor posa com um microscópio para o folheto. Ninguém se engana.",
+    "主管为宣传册举着显微镜摆拍，没人被骗到。"
   ],
   "gtna.machine.component_assembler.tooltip.purpose": [
     "Assembles batches of electric components from materials and circuits",
@@ -180,9 +180,9 @@
     "等级 = 部件装配外壳等级，最高%s，建成扩展后最高%s"
   ],
   "gtna.machine.component_assembler.tooltip.humor": [
-    "Your first Type Omega salary will not cover one of its parts.",
-    "Seu primeiro salário na Type Omega não paga uma peça dela.",
-    "你在Type Omega的第一份工资买不起它的一个零件。"
+    "Your first engineering salary will not cover one of its parts.",
+    "Seu primeiro salário de engenheiro não paga uma peça dela.",
+    "你的第一份工程师工资买不起它的一个零件。"
   ],
   "gtna.machine.fishing_ground.tooltip.purpose": [
     "A smart fishing farm: fishes with bait or rolls vanilla fishing loot",
@@ -210,9 +210,9 @@
     "每轮最多%s件附魔或带名称的物品"
   ],
   "gtna.machine.fishing_ground.tooltip.humor": [
-    "Like eating fish? The whole Type Omega office does now, by memo.",
-    "Gosta de comer peixe? O escritório inteiro da Type Omega gosta agora, por memorando.",
-    "爱吃鱼吗？根据备忘录，Type Omega全体员工现在都爱吃。"
+    "Like eating fish? The whole office does now, by memo.",
+    "Gosta de comer peixe? O escritório inteiro gosta agora, por memorando.",
+    "爱吃鱼吗？根据备忘录，全体员工现在都爱吃。"
   ],
   "gtna.machine.greenhouse.tooltip.purpose": [
     "Grows crops from a kept seed or plant, water and optional fertilizer",
@@ -230,9 +230,9 @@
     "完全黑暗时进度清零；光照低于%s时每秒倒退%s"
   ],
   "gtna.machine.greenhouse.tooltip.humor": [
-    "Photosynthesis as a service, billed monthly by Type Omega.",
-    "Fotossíntese como serviço, cobrada mensalmente pela Type Omega.",
-    "光合作用即服务，由Type Omega按月计费。"
+    "Photosynthesis as a service, billed monthly.",
+    "Fotossíntese como serviço, cobrada mensalmente.",
+    "光合作用即服务，按月计费。"
   ],
   "gtna.machine.large_greenhouse.tooltip.purpose": [
     "Grows crops and trees in two selectable recipe modes",
@@ -240,9 +240,9 @@
     "在两种可选配方模式下种植作物与树木"
   ],
   "gtna.machine.large_greenhouse.tooltip.humor": [
-    "Who needs the sun? Type Omega has lamps and ambition.",
-    "Quem precisa do sol? A Type Omega tem lâmpadas e ambição.",
-    "谁还需要太阳？Type Omega有灯，也有野心。"
+    "Who needs the sun? We have lamps and ambition.",
+    "Quem precisa do sol? Temos lâmpadas e ambição.",
+    "谁还需要太阳？我们有灯和野心。"
   ],
   "gtna.machine.isa_mill.tooltip.purpose": [
     "Wet-grinds ores and raw ores into Milled products",
@@ -270,9 +270,9 @@
     "并行数：最多%s"
   ],
   "gtna.machine.isa_mill.tooltip.humor": [
-    "Despite its green paint, Type Omega's ISA Mill is not eco-friendly at all.",
-    "Apesar da tinta verde, o Moinho ISA da Type Omega não tem nada de ecológico.",
-    "尽管涂成绿色，Type Omega的艾萨研磨机一点也不环保。"
+    "Despite its green paint, the ISA Mill is not eco-friendly at all.",
+    "Apesar da tinta verde, o Moinho ISA não tem nada de ecológico.",
+    "别看刷着绿漆，ISA磨机一点也不环保。"
   ],
   "gtna.machine.industrial_flotation_cell.tooltip.purpose": [
     "Froth-floats Milled ore with ethylxanthate and turpentine into ore foam",
@@ -280,9 +280,9 @@
     "用乙基黄药与松节油将研磨矿浮选为矿物泡沫"
   ],
   "gtna.machine.industrial_flotation_cell.tooltip.humor": [
-    "Smells like essential balm. Type Omega lists fewer mosquitoes as a feature.",
-    "Cheira a bálsamo. A Type Omega lista menos mosquitos como recurso.",
-    "闻起来像清凉油。Type Omega把蚊子变少列为功能之一。"
+    "Smells like essential balm. Safety lists fewer mosquitoes as a feature.",
+    "Cheira a bálsamo essencial. A segurança lista menos mosquitos como recurso.",
+    "闻起来像风油精。安全部把“蚊子变少”写进了功能列表。"
   ],
   "gtna.machine.vacuum_drying_furnace.tooltip.purpose": [
     "Dries flotation foams back into dusts, or runs the Dehydrator",
@@ -300,9 +300,9 @@
     "脱水机模式：2^(线圈温度/%s)并行，标准超频"
   ],
   "gtna.machine.vacuum_drying_furnace.tooltip.humor": [
-    "Turns foam back into dust. Type Omega calls it magic, with vacuum.",
-    "Transforma espuma de volta em pó. A Type Omega chama de mágica, com vácuo.",
-    "把泡沫变回粉末。Type Omega称之为真空魔法。"
+    "Turns foam back into dust. Engineering calls it magic, with vacuum.",
+    "Transforma espuma de volta em pó. A Engenharia chama de mágica, a vácuo.",
+    "把泡沫变回粉末。工程部称之为真空魔法。"
   ],
   "gtna.machine.evaporation_plant.tooltip.purpose": [
     "Evaporates brine and other fluids in a tall tower of up to five stages",
@@ -315,9 +315,9 @@
     "每层一个流体输出仓"
   ],
   "gtna.machine.evaporation_plant.tooltip.humor": [
-    "Patience, salt and a very tall Type Omega tower.",
-    "Paciência, sal e uma torre muito alta da Type Omega.",
-    "耐心、盐，还有一座很高的Type Omega塔。"
+    "Patience, salt and a very tall steel tower.",
+    "Paciência, sal e uma torre de aço muito alta.",
+    "耐心、盐和一座很高的钢塔。"
   ],
   "gtna.machine.large_cracker.tooltip.purpose": [
     "Runs Cracker recipes in bulk with heating coils",
@@ -330,9 +330,9 @@
     "线圈每高于白铜一级：耗能%s"
   ],
   "gtna.machine.large_cracker.tooltip.humor": [
-    "Cracking hydrocarbons like the Type Omega Sunday crossword.",
-    "Craqueando hidrocarbonetos como a cruzadinha de domingo da Type Omega.",
-    "裂解烃类就像Type Omega周日填字游戏。"
+    "Cracking hydrocarbons like the Sunday crossword.",
+    "Quebrando hidrocarbonetos como palavras cruzadas de domingo.",
+    "像解周日填字游戏一样裂解烃类。"
   ],
   "gtna.machine.large_pyrolyse_oven.tooltip.purpose": [
     "Runs Pyrolyse Oven recipes in bulk",
@@ -345,9 +345,9 @@
     "白铜线圈耗时%s，线圈等级N耗时为2/(N+1)"
   ],
   "gtna.machine.large_pyrolyse_oven.tooltip.humor": [
-    "Wood goes in, chemistry comes out, smoke goes into the Type Omega quarterly report.",
-    "Entra madeira, sai química, a fumaça vai para o relatório trimestral da Type Omega.",
-    "木头进，化学品出，烟雾进了Type Omega季度报告。"
+    "Wood goes in, chemistry comes out, smoke goes into the quarterly report.",
+    "Entra madeira, sai química, e a fumaça vai para o relatório trimestral.",
+    "木头进去，化工品出来，烟雾计入季度报告。"
   ],
   "gtna.machine.reaction_furnace.tooltip.purpose": [
     "Runs high-temperature reactions; its coils set the heat like a blast furnace",
@@ -355,9 +355,9 @@
     "运行高温反应，线圈如高炉一样决定温度"
   ],
   "gtna.machine.reaction_furnace.tooltip.humor": [
-    "Hot enough to make chemistry happen, whether it signed the Type Omega contract or not.",
-    "Quente o bastante para a química acontecer, tenha ela assinado o contrato da Type Omega ou não.",
-    "热到化学反应不得不发生，不管它签没签Type Omega的合同。"
+    "Hot enough to make chemistry happen, whether the reactants signed off or not.",
+    "Quente o bastante para forçar a reação, quer os reagentes queiram ou não.",
+    "热到足以让化学反应发生，不管反应物签没签字。"
   ],
   "gtna.machine.engraving_laser_plant.tooltip.purpose": [
     "A photon engraving plant for Laser Engraver and Precision Laser recipes",
@@ -370,9 +370,9 @@
     "精密激光蚀刻配方不使用并行"
   ],
   "gtna.machine.engraving_laser_plant.tooltip.humor": [
-    "Precise enough to engrave QR codes on viruses. Type Omega Marketing asked for it.",
-    "Preciso o bastante para gravar QR codes em vírus. O Marketing da Type Omega pediu.",
-    "精确到能在病毒上刻二维码。这是Type Omega市场部的要求。"
+    "Precise enough to engrave QR codes on viruses. Marketing asked for it.",
+    "Precisa para gravar QR code em vírus. O Marketing pediu.",
+    "精细到能在病毒上刻二维码。市场部要求的。"
   ],
   "gtna.machine.large_incubator.tooltip.purpose": [
     "Grows cultures in a sealed, filtered chamber",
@@ -400,9 +400,9 @@
     "未移植GTO的辐射仓"
   ],
   "gtna.machine.large_incubator.tooltip.humor": [
-    "A greenhouse for things Type Omega Legal prefers to keep behind glass.",
-    "Uma estufa para coisas que o Jurídico da Type Omega prefere manter atrás do vidro.",
-    "培养那些Type Omega法务部希望隔着玻璃的东西。"
+    "A greenhouse for things Legal prefers to keep behind glass.",
+    "Uma estufa para coisas que o Jurídico prefere manter atrás do vidro.",
+    "一座温室，专门养法务部希望留在玻璃后面的东西。"
   ],
   "gtna.machine.giant_sintering_array.tooltip.purpose": [
     "Fuses powders into dense blocks below their melting point",
@@ -410,9 +410,9 @@
     "在熔点以下将粉末烧结为致密块"
   ],
   "gtna.machine.giant_sintering_array.tooltip.humor": [
-    "Powder in, solid out. No melting allowed by Type Omega policy.",
-    "Entra pó, sai sólido. A política da Type Omega não permite derreter.",
-    "粉进块出。按Type Omega规定，禁止熔化。"
+    "Powder in, solid out. No melting allowed by plant policy.",
+    "Entra pó, sai sólido. Derreter é proibido pela política da usina.",
+    "粉末进，固体出。厂规禁止熔化。"
   ],
   "gtna.machine.integrated_vapor_deposition_system.tooltip.purpose": [
     "Deposits thin films from gas and vapor for chips and coatings",
@@ -420,9 +420,9 @@
     "以气体与蒸气沉积薄膜，用于芯片与涂层"
   ],
   "gtna.machine.integrated_vapor_deposition_system.tooltip.humor": [
-    "Grows films one atom at a time. Type Omega's fabs pay billions for less.",
-    "Cresce filmes um átomo por vez. As fábricas da Type Omega pagam bilhões por menos.",
-    "一次长一个原子的薄膜。Type Omega的晶圆厂为更少的东西花了数十亿。"
+    "Grows films one atom at a time. Cleanroom fabs pay billions for less.",
+    "Cresce filmes átomo por átomo. Fabs comuns pagam bilhões por menos.",
+    "一次生长一个原子的薄膜。普通晶圆厂花几十亿还做不到这样。"
   ],
   "gtna.machine.compound_extreme_cooling_unit.tooltip.purpose": [
     "Three coolers in one: vacuum freezing, atomization and plasma condensation",
@@ -435,8 +435,8 @@
     "等离子冷凝模式需要更大的等离子结构，切换模式时重新检测"
   ],
   "gtna.machine.compound_extreme_cooling_unit.tooltip.humor": [
-    "Freezes, atomizes and condenses plasma. Type Omega issues the coat.",
-    "Congela, atomiza e condensa plasma. A Type Omega fornece o casaco.",
-    "冷冻、雾化、冷凝等离子体。外套由Type Omega发放。"
+    "Freezes, atomizes and condenses plasma. Winter coat issued at the door.",
+    "Congela, atomiza e condensa plasma. Casaco entregue na portaria.",
+    "冷冻、雾化并冷凝等离子体。门口配发棉大衣。"
   ]
 }

@@ -22,6 +22,7 @@ import static com.typeomega.lib.tooltip.TooltipArg.bonus;
 import static com.typeomega.lib.tooltip.TooltipArg.configurable;
 import static com.typeomega.lib.tooltip.TooltipArg.fluid;
 import static com.typeomega.lib.tooltip.TooltipArg.highlight;
+import static com.typeomega.lib.tooltip.TooltipArg.malus;
 import static com.typeomega.lib.tooltip.TooltipArg.speed;
 import static com.typeomega.lib.tooltip.TooltipArg.value;
 
@@ -117,7 +118,7 @@ final class LargeSteamTooltips {
                         speed(times(1 / SteamMultiMachineBase.overclockDuration(1))),
                         fluid(times(SteamMultiMachineBase.overclockEu(1))))
                 .line(own(id, "multiply"), bonus(times(LargeSteamCircuitAssembler.OUTPUT_MULTIPLIER)),
-                        speed(times(LargeSteamCircuitAssembler.DURATION_MULTIPLIER)))
+                        malus(times(LargeSteamCircuitAssembler.DURATION_MULTIPLIER)))
                 .separator();
         return finish(rules(b), id);
     }

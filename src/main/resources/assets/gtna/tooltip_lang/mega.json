@@ -170,9 +170,9 @@
     "在六座并列的反应塔中裂化与热解复杂分子"
   ],
   "gtna.machine.cracker_hub.tooltip.humor": [
-    "Make sure the safety valves work. Then Type Omega Compliance checks again.",
-    "Confira se as válvulas de segurança funcionam. Depois o Compliance da Type Omega confere de novo.",
-    "请确认安全阀正常。然后Type Omega合规部会再查一遍。"
+    "Make sure the safety valves work. Then Compliance checks again.",
+    "Confira as válvulas de segurança. Depois a Conformidade confere de novo.",
+    "先检查安全阀，然后合规部门会再检查一遍。"
   ],
   "gtna.machine.crystal_builder.tooltip.purpose": [
     "Grows defect-free crystals under ultra-high pressure",
@@ -185,9 +185,9 @@
     "未移植GTO的结晶配方类型"
   ],
   "gtna.machine.crystal_builder.tooltip.humor": [
-    "The Braggs' dream factory, one perfect lattice at a time, per Type Omega spec.",
-    "A fábrica dos sonhos dos Bragg, uma rede perfeita por vez, conforme a especificação da Type Omega.",
-    "布拉格父子的梦想工厂，按Type Omega规格一次一个完美晶格。"
+    "The Braggs' dream factory, one perfect lattice at a time.",
+    "A fábrica dos sonhos de Bragg, uma rede cristalina perfeita por vez.",
+    "布拉格父子的梦工厂，一次造出一块完美晶格。"
   ],
   "gtna.machine.desulfurizer.tooltip.purpose": [
     "Strips sulfur from sulfuric fuels and gases, ready for refining",
@@ -200,9 +200,9 @@
     "GTO的无限线圈并行改为2^(线圈温度/900)"
   ],
   "gtna.machine.desulfurizer.tooltip.humor": [
-    "Sulfur out, clean fuel in. Type Omega's environmental report says thanks.",
-    "Sai o enxofre, fica o combustível limpo. O relatório ambiental da Type Omega agradece.",
-    "硫出，净燃料留。Type Omega环境报告表示感谢。"
+    "Sulfur out, clean fuel in. The environmental report says thanks.",
+    "Sai enxofre, entra combustível limpo. O relatório ambiental agradece.",
+    "硫出去，洁净燃料进来。环境报告表示感谢。"
   ],
   "gtna.machine.dimensional_focus_engraving_array.tooltip.purpose": [
     "Engraves endgame wafers and chips with dimensionally focused lasers",
@@ -210,9 +210,9 @@
     "以维度聚焦激光蚀刻终局晶圆与芯片"
   ],
   "gtna.machine.dimensional_focus_engraving_array.tooltip.humor": [
-    "Focuses a laser through a fold in space. Type Omega calls it 4D precision.",
-    "Foca o laser por uma dobra no espaço. A Type Omega chama de precisão 4D.",
-    "让激光穿过空间褶皱聚焦。Type Omega称之为四维精度。"
+    "Focuses a laser through a fold in space. Engineers call it 4D precision.",
+    "Foca o laser por uma dobra do espaço. Os engenheiros chamam de precisão 4D.",
+    "穿过空间褶皱聚焦激光。工程师称之为四维精度。"
   ],
   "gtna.machine.gemini_containment_system.tooltip.purpose": [
     "Twin packaging lines that seal items at megafactory scale",
@@ -225,9 +225,9 @@
     "未移植GTO的解包配方类型"
   ],
   "gtna.machine.gemini_containment_system.tooltip.humor": [
-    "Packs at twin speed. Pauli and the Type Omega logistics team approve.",
-    "Empacota em velocidade dupla. Pauli e a logística da Type Omega aprovam.",
-    "双倍速打包。泡利与Type Omega物流部都认可。"
+    "Packs at twin speed. Pauli and the logistics team approve.",
+    "Embala em velocidade dupla. Pauli e a equipe de logística aprovam.",
+    "成双成对地高速打包。泡利与物流团队一致赞成。"
   ],
   "gtna.machine.giant_electrochemical_workstation.tooltip.purpose": [
     "A giant electrolysis hall with heated cells and corrosion-proof piping",
@@ -240,9 +240,9 @@
     "未移植GTO的电镀配方类型与GCYM升级超频"
   ],
   "gtna.machine.giant_electrochemical_workstation.tooltip.humor": [
-    "Enough current to split water, salt and the patience of Type Omega's auditors.",
-    "Corrente que separa água, sal e a paciência dos auditores da Type Omega.",
-    "电流足以分解水、盐，以及Type Omega审计员的耐心。"
+    "Enough current to split water, salt and the patience of the auditors.",
+    "Corrente suficiente para dividir água, sal e a paciência dos auditores.",
+    "电流大到足以电解水、盐，以及审计员的耐心。"
   ],
   "gtna.machine.heavy_rolling.tooltip.purpose": [
     "Heated rolling mills that bend plates at industrial scale",
@@ -255,9 +255,9 @@
     "GTO的轧制与多辊轧机配方类型改为卷板机配方"
   ],
   "gtna.machine.heavy_rolling.tooltip.humor": [
-    "Rolls metal like dough. Very hot, very heavy, Type Omega-certified dough.",
-    "Lamina metal como massa. Massa muito quente, pesada e certificada pela Type Omega.",
-    "像擀面一样轧金属。很烫、很重、经Type Omega认证的面团。"
+    "Rolls metal like dough. Very hot, very heavy, industrial-grade dough.",
+    "Estica metal como massa de pão. Massa muito quente e muito pesada.",
+    "把金属像面团一样擀开——滚烫、沉重、工业级面团。"
   ],
   "gtna.machine.magnetic_energy_reaction_furnace.tooltip.purpose": [
     "Plasma arcs held by magnetic fields melt and recycle matter",
@@ -265,9 +265,9 @@
     "磁场约束的等离子电弧熔炼并回收物质"
   ],
   "gtna.machine.magnetic_energy_reaction_furnace.tooltip.humor": [
-    "Smells like ozone. Type Omega HR insists that is a perk.",
-    "Cheira a ozônio. O RH da Type Omega insiste que é um benefício.",
-    "一股臭氧味。Type Omega人事部坚称这是员工福利。"
+    "Smells like ozone. HR insists that is a perk.",
+    "Cheira a ozônio. O RH insiste que isso é benefício.",
+    "闻起来像臭氧。人事部坚称这是员工福利。"
   ],
   "gtna.machine.mega_brewer.tooltip.purpose": [
     "Brews and ferments in giant temperature-controlled tanks",
@@ -275,9 +275,9 @@
     "在巨型温控罐中酿造与发酵"
   ],
   "gtna.machine.mega_brewer.tooltip.humor": [
-    "Thousand-ton brewing. Type Omega's break room has never smelled better.",
-    "Cervejaria de mil toneladas. A copa da Type Omega nunca cheirou tão bem.",
-    "千吨级酿造。Type Omega茶水间从未如此香气四溢。"
+    "Thousand-ton brewing. The break room has never smelled better.",
+    "Fermentação de mil toneladas. A copa nunca cheirou tão bem.",
+    "千吨级酿造。茶水间从未如此芬芳。"
   ],
   "gtna.machine.mega_vacuum_drying_furnace.tooltip.purpose": [
     "Dries ore foams into pure dusts in vacuum at megafactory scale",
@@ -285,9 +285,9 @@
     "以巨型工厂规模在真空中将矿石泡沫干燥为纯净粉"
   ],
   "gtna.machine.mega_vacuum_drying_furnace.tooltip.humor": [
-    "Zero oxidation, zero contamination, zero patience required by Type Omega.",
-    "Zero oxidação, zero contaminação, zero paciência exigida pela Type Omega.",
-    "零氧化、零污染、Type Omega对耐心零要求。"
+    "Zero oxidation, zero contamination, zero patience required.",
+    "Zero oxidação, zero contaminação, zero paciência necessária.",
+    "零氧化，零污染，零耐心要求。"
   ],
   "gtna.machine.mega_wiremill.tooltip.purpose": [
     "Draws metal into perfect wires under thousands of tons of pressure",
@@ -300,9 +300,9 @@
     "未移植GTO的纤维挤出配方类型"
   ],
   "gtna.machine.mega_wiremill.tooltip.humor": [
-    "From bulky ingots to hair-thin wires. Type Omega sells the hair separately.",
-    "De lingotes pesados a fios finos como cabelo. A Type Omega vende o cabelo à parte.",
-    "从笨重锭材到发丝细线。头发由Type Omega另售。"
+    "From bulky ingots to hair-thin wires. Spools sold separately.",
+    "De lingotes brutos a fios mais finos que cabelo. Carretéis à parte.",
+    "从粗重铸锭拉成发丝细线。线轴另售。"
   ],
   "gtna.machine.nyarlathoteps_tentacle.tooltip.purpose": [
     "An Assembly Line with many arms, able to run several recipes side by side",
@@ -315,9 +315,9 @@
     "未移植GTO的超时空装配线与电路装配线配方类型"
   ],
   "gtna.machine.nyarlathoteps_tentacle.tooltip.humor": [
-    "The Crawling Chaos builds your circuits. Type Omega negotiated the price.",
-    "O Caos Rastejante monta seus circuitos. A Type Omega negociou o preço.",
-    "伏行之混沌为你组装电路，价格由Type Omega谈妥。"
+    "The Crawling Chaos builds your circuits. Somebody negotiated the price.",
+    "O Caos Rastejante monta seus circuitos. Alguém negociou o preço.",
+    "蠕行混沌帮你造电路。总有人谈妥了价钱。"
   ],
   "gtna.machine.particle_stream_matrix_filling_machine.tooltip.purpose": [
     "Fills containers with particle streams at megafactory scale",
@@ -325,9 +325,9 @@
     "以巨型工厂规模将粒子流注入容器"
   ],
   "gtna.machine.particle_stream_matrix_filling_machine.tooltip.humor": [
-    "Even photons fit in a can now. Type Omega patented the lid.",
-    "Até fótons cabem numa lata agora. A Type Omega patenteou a tampa.",
-    "连光子都能装罐了，Type Omega为罐盖申请了专利。"
+    "Even photons fit in a can now. Patents pending on the lid.",
+    "Até fótons cabem numa lata agora. Patente pendente na tampa.",
+    "连光子现在都能装罐了。罐盖专利申请中。"
   ],
   "gtna.machine.phase_change_cube.tooltip.purpose": [
     "Melts solids into fluids and freezes them back",
@@ -335,9 +335,9 @@
     "将固体熔为流体，再冻结回固体"
   ],
   "gtna.machine.phase_change_cube.tooltip.humor": [
-    "Six faces, six phase changes. A Rubik's Cube for matter, Type Omega edition.",
-    "Seis faces, seis mudanças de fase. Um cubo mágico da matéria, edição Type Omega.",
-    "六个面，六种相变。物质魔方，Type Omega特别版。"
+    "Six faces, six phase changes. A Rubik's Cube for matter.",
+    "Seis faces, seis mudanças de fase. Um cubo mágico para a matéria.",
+    "六个面，六种相变。物质界的魔方。"
   ],
   "gtna.machine.hyperdimensional_plasma_fusion_core.tooltip.purpose": [
     "Runs Plasma Forge recipes with coil heat, side by side",
@@ -350,9 +350,9 @@
     "未移植GTO等离子锻炉的催化剂折扣与恒星锻炉配方类型"
   ],
   "gtna.machine.hyperdimensional_plasma_fusion_core.tooltip.humor": [
-    "A Plasma Forge that learned to multitask. Type Omega bills the universe for it.",
-    "Uma Forja de Plasma que aprendeu a multitarefa. A Type Omega manda a conta ao universo.",
-    "学会多任务的等离子锻炉。Type Omega把账单寄给了宇宙。"
+    "A Plasma Forge that learned to multitask. The universe gets the bill.",
+    "Uma Forja de Plasma que aprendeu a fazer várias coisas. O universo paga a conta.",
+    "学会多线程的等离子锻炉。账单寄给宇宙。"
   ],
   "gtna.machine.super_blast_smelter.tooltip.purpose": [
     "Smelts and alloys at star-core heat: Electric Blast Furnace and Alloy Blast Smelter recipes",
@@ -360,9 +360,9 @@
     "以恒星核心的温度冶炼与合金：电力高炉与合金冶炼炉配方"
   ],
   "gtna.machine.super_blast_smelter.tooltip.humor": [
-    "Smelting everything at artificial-sun temperatures. Type Omega supplies the sun.",
-    "Fundindo tudo em temperaturas de sol artificial. A Type Omega fornece o sol.",
-    "以人造太阳的温度冶炼万物，太阳由Type Omega提供。"
+    "Smelting everything at artificial-sun temperatures. Sunglasses recommended.",
+    "Fundindo tudo em temperaturas de sol artificial. Óculos escuros recomendados.",
+    "以人造太阳的高温熔炼万物。建议佩戴墨镜。"
   ],
   "gtna.machine.extreme_compressor.tooltip.purpose": [
     "A planet-grade hydraulic press that squeezes ingots, dusts and plates",
@@ -375,9 +375,9 @@
     "未移植GTO的气体压缩与热压配方类型"
   ],
   "gtna.machine.extreme_compressor.tooltip.humor": [
-    "Megaton press. Even the hardest metal learns Type Omega manners.",
-    "Prensa de megatons. Até o metal mais duro aprende os modos da Type Omega.",
-    "百万吨压机。再硬的金属也得学会Type Omega的规矩。"
+    "Megaton press. Even the hardest metal learns good manners.",
+    "Prensa de megatoneladas. Até o metal mais duro aprende boas maneiras.",
+    "兆吨级压机。再硬的金属也得学会礼貌。"
   ],
   "gtna.machine.giant_flotation_tank.tooltip.purpose": [
     "Sorts ore particles with bubbles at megafactory scale",
@@ -385,9 +385,9 @@
     "以巨型工厂规模用气泡分选矿物颗粒"
   ],
   "gtna.machine.giant_flotation_tank.tooltip.humor": [
-    "Billions of bubbles, each one a tiny Type Omega elevator for ore.",
-    "Bilhões de bolhas, cada uma um elevadorzinho de minério da Type Omega.",
-    "数十亿气泡，每个都是Type Omega的迷你矿石电梯。"
+    "Billions of bubbles, each one a tiny elevator for ore.",
+    "Bilhões de bolhas, cada uma um elevadorzinho para minério.",
+    "数十亿气泡，每一个都是矿石的小型电梯。"
   ],
   "gtna.machine.hand_of_arachne.tooltip.purpose": [
     "A giant loom that weaves fibres and cables",
@@ -395,9 +395,9 @@
     "编织纤维与线缆的巨型织机"
   ],
   "gtna.machine.hand_of_arachne.tooltip.humor": [
-    "Eight arms, zero tangles. Arachne applied to Type Omega and was turned down.",
-    "Oito braços, nenhum nó. Aracne se candidatou na Type Omega e foi recusada.",
-    "八只手，零缠绕。阿拉克涅应聘Type Omega被拒了。"
+    "Eight arms, zero tangles. Arachne herself asked for an internship.",
+    "Oito braços, zero nós. A própria Aracne pediu estágio.",
+    "八只手臂，零打结。阿拉克涅本人都想来实习。"
   ],
   "gtna.machine.high_energy_laser_lathe.tooltip.purpose": [
     "Turns rods and bolts with photon blades",
@@ -405,9 +405,9 @@
     "以光子刃车削杆件与螺栓"
   ],
   "gtna.machine.high_energy_laser_lathe.tooltip.humor": [
-    "Laser blades turn rods. Type Omega bills the sawdust as a hologram.",
-    "Lâminas de laser torneiam hastes. A Type Omega cobra a serragem como holograma.",
-    "激光刃车削杆件，Type Omega把木屑当全息影像收费。"
+    "Laser blades turn rods. The sawdust is billed as a hologram.",
+    "Lâminas de laser torneiam hastes. A serragem é cobrada como holograma.",
+    "激光刀片车削金属棒。木屑按全息图计费。"
   ],
   "gtna.machine.holy_separator.tooltip.purpose": [
     "An altar-like centrifuge that separates materials by density",
@@ -415,9 +415,9 @@
     "祭坛般的离心机，按密度分离物质"
   ],
   "gtna.machine.holy_separator.tooltip.humor": [
-    "Centrifugation as a sacred ritual. Type Omega provides the liturgy.",
-    "Centrifugação como ritual sagrado. A Type Omega fornece a liturgia.",
-    "将离心视作神圣仪式，祷文由Type Omega提供。"
+    "Centrifugation as a sacred ritual. Keep hands clear of the altar.",
+    "Centrifugação como ritual sagrado. Mantenha as mãos longe do altar.",
+    "把离心当成神圣仪式。请勿把手伸向祭坛。"
   ],
   "gtna.machine.integrated_assembler.tooltip.purpose": [
     "A hyperspatial assembly hall that builds anything from chips to engines",
@@ -430,9 +430,9 @@
     "未移植GTO的层压配方类型"
   ],
   "gtna.machine.integrated_assembler.tooltip.humor": [
-    "Make complexity simple, make the impossible routine. Type Omega's motto, trademarked.",
-    "Torne o complexo simples e o impossível rotina. Lema da Type Omega, marca registrada.",
-    "化繁为简，化不可能为日常。Type Omega注册商标的座右铭。"
+    "Make complexity simple, make the impossible routine.",
+    "Tornar o complexo simples, tornar o impossível rotina.",
+    "化繁为简，化不可能为日常。"
   ],
   "gtna.machine.kerr_newman_homogenizer.tooltip.purpose": [
     "Mixes at the edge of a charged, spinning singularity",
@@ -440,9 +440,9 @@
     "在带电旋转奇点的边缘进行搅拌"
   ],
   "gtna.machine.kerr_newman_homogenizer.tooltip.humor": [
-    "A spinning black hole stirs better than any spoon. Type Omega still issues spoons.",
-    "Um buraco negro girando mexe melhor que qualquer colher. A Type Omega ainda distribui colheres.",
-    "旋转黑洞比任何勺子都搅得好。Type Omega仍照常发勺子。"
+    "A spinning black hole stirs better than any spoon.",
+    "Um buraco negro girando mistura melhor que qualquer colher.",
+    "旋转的黑洞比任何勺子都拌得匀。"
   ],
   "gtna.machine.nanites_circuit_assembly_factory.tooltip.purpose": [
     "Assembles circuits with nanites at megafactory scale",
@@ -450,9 +450,9 @@
     "以巨型工厂规模用纳米蜂群组装电路"
   ],
   "gtna.machine.nanites_circuit_assembly_factory.tooltip.humor": [
-    "No furnace roar, no robot arms. Just nanites on a Type Omega payroll.",
-    "Sem rugido de fornalha, sem braço robótico. Só nanitas na folha de pagamento da Type Omega.",
-    "没有炉鸣，没有机械臂，只有领Type Omega工资的纳米蜂群。"
+    "No furnace roar, no robot arms. Just nanites on overtime.",
+    "Sem rugido de fornalha, sem braços robóticos. Só nanites fazendo hora extra.",
+    "没有熔炉轰鸣，没有机械臂。只有加班加点的纳米机器人。"
   ],
   "gtna.machine.neutronium_wire_cutting.tooltip.purpose": [
     "Cuts with neutron-degenerate threads at atomic precision",
@@ -460,9 +460,9 @@
     "以中子简并丝线实现原子级精度切割"
   ],
   "gtna.machine.neutronium_wire_cutting.tooltip.humor": [
-    "Neutron star matter cuts like butter. Type Omega supplies the butter.",
-    "Matéria de estrela de nêutrons corta como manteiga. A Type Omega fornece a manteiga.",
-    "中子星物质切起来像黄油，黄油由Type Omega提供。"
+    "Neutron star matter cuts like butter. Bring extra butter.",
+    "Matéria de estrela de nêutrons corta feito manteiga. Traga manteiga extra.",
+    "中子星物质切起来像黄油一样顺滑。请自备黄油。"
   ],
   "gtna.machine.rare_earth_centrifugal.tooltip.purpose": [
     "Splits rare earth concentrates into their elements in one spin",
@@ -470,9 +470,9 @@
     "一次离心即可将稀土精矿分离为各元素"
   ],
   "gtna.machine.rare_earth_centrifugal.tooltip.humor": [
-    "Spins rare earths until every lanthanide finds its Type Omega-labelled jar.",
-    "Gira as terras raras até cada lantanídeo achar o seu pote com etiqueta da Type Omega.",
-    "旋转稀土，直到每种镧系元素都找到贴着Type Omega标签的罐子。"
+    "Spins rare earths until every lanthanide finds its own jar.",
+    "Gira terras raras até cada lantanídeo achar seu próprio pote.",
+    "旋转稀土，直到每种镧系元素都乖乖进自己的罐子。"
   ],
   "gtna.machine.superconducting_electromagnetism.tooltip.purpose": [
     "Polarizes and separates magnetically in a zero-resistance field",
@@ -480,9 +480,9 @@
     "在零电阻超导磁场中磁化与磁选"
   ],
   "gtna.machine.superconducting_electromagnetism.tooltip.humor": [
-    "Maxwell's equations, now in industrial size and Type Omega blue.",
-    "As equações de Maxwell, agora em tamanho industrial e no azul da Type Omega.",
-    "麦克斯韦方程组，工业尺寸，Type Omega蓝。"
+    "Maxwell's equations, now in industrial size and cobalt blue.",
+    "Equações de Maxwell, agora em tamanho industrial e azul-cobalto.",
+    "麦克斯韦方程组，现已推出工业尺寸与钴蓝色款。"
   ],
   "gtna.machine.superconducting_magnetic_presser.tooltip.purpose": [
     "Shapes metal with railgun-grade electromagnetic force",
@@ -490,9 +490,9 @@
     "以轨道炮级电磁力冲压成型金属"
   ],
   "gtna.machine.superconducting_magnetic_presser.tooltip.humor": [
-    "Accelerates coins to Mach 3. Type Omega Finance would like them back.",
-    "Acelera moedas a Mach 3. O Financeiro da Type Omega quer elas de volta.",
-    "能把硬币加速到三倍音速。Type Omega财务部希望能收回。"
+    "Accelerates coins to Mach 3. Finance would like them back.",
+    "Acelera moedas a Mach 3. O Financeiro gostaria delas de volta.",
+    "把硬币加速到3马赫。财务部希望能把它们收回来。"
   ],
   "gtna.machine.star_ultimate_material_forge_factory.tooltip.purpose": [
     "Forges ultimate materials inside a contained star",
@@ -500,8 +500,8 @@
     "在受控恒星中锻造终极物质"
   ],
   "gtna.machine.star_ultimate_material_forge_factory.tooltip.humor": [
-    "A star in a box, hammering out the last materials. Type Omega owns the box.",
-    "Uma estrela numa caixa, forjando os últimos materiais. A caixa é da Type Omega.",
-    "盒中恒星锻造最后的物质，盒子归Type Omega所有。"
+    "A star in a box, hammering out the last materials.",
+    "Uma estrela numa caixa, forjando os últimos materiais.",
+    "盒中恒星，锤炼出最后的材料。"
   ]
 }

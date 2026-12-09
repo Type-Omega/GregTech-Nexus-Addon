@@ -45,9 +45,9 @@
     "未移植GTO的发电机超频：动力仓等级不会提高产出"
   ],
   "gtna.machine.large_naquadah_reactor.tooltip.humor": [
-    "Naquadah in, gigawatts out. Type Omega relocated the neighbours free of charge.",
-    "Entra naquadah, sai gigawatt. A Type Omega realocou os vizinhos sem custo.",
-    "硅岩进，吉瓦出。Type Omega已免费为邻居安排搬迁。"
+    "Naquadah in, gigawatts out. The neighbours were relocated free of charge.",
+    "Entra naquadah, sai gigawatt. Os vizinhos foram realocados sem custo.",
+    "硅岩进，吉瓦出。邻居们已被免费安排搬迁。"
   ],
   "gtna.machine.naquadah_hyper_reactor.tooltip.purpose": [
     "The strongest naquadah reactor: the Large reactor's fuels and run times, at %s",
@@ -100,9 +100,9 @@
     "仓室位于控制器周围的环上"
   ],
   "gtna.machine.naquadah_hyper_reactor.tooltip.humor": [
-    "Four suns in a bottle. Type Omega Legal advises against shaking it.",
-    "Quatro sóis numa garrafa. O Jurídico da Type Omega desaconselha agitar.",
-    "瓶中四日。Type Omega法务部建议请勿摇晃。"
+    "Four suns in a bottle. Legal advises against shaking it.",
+    "Quatro sóis numa garrafa. O Jurídico desaconselha agitar.",
+    "瓶中四日。法务部建议请勿摇晃。"
   ],
   "gtna.machine.component_assembly_line.tooltip.purpose": [
     "Assembles motors, pumps, sensors and other components in bulk on a tier-cased line",
@@ -135,9 +135,9 @@
     "未移植GTO的多配方：每次只运行一个配方"
   ],
   "gtna.machine.component_assembly_line.tooltip.humor": [
-    "Industry's closest approach to divine creation, per the Type Omega annual report.",
-    "Segundo o relatório anual da Type Omega, o mais perto que a indústria chegou da criação divina.",
-    "据Type Omega年报，这是工业最接近神之造物的作品。"
+    "Industry's closest approach to divine creation, per the annual report.",
+    "Segundo o relatório anual, o mais perto que a indústria chegou da criação divina.",
+    "据年报称，这是工业最接近神之造物的作品。"
   ],
   "gtna.machine.advanced_fusion_reactor.tooltip.purpose": [
     "A fusion reactor that climbs tiers as its extensions are built",
@@ -190,8 +190,8 @@
     "未移植GTO的控制仓；普通与无线能源仓可与激光仓并用"
   ],
   "gtna.machine.advanced_fusion_reactor.tooltip.humor": [
-    "It simulates the eternal light. Type Omega bills it by the lumen.",
-    "Ele simula a luz eterna. A Type Omega cobra por lúmen.",
-    "它模拟永恒之光。Type Omega按流明计费。"
+    "It simulates the eternal light. Accounting bills it by the lumen.",
+    "Ele simula a luz eterna. A Contabilidade cobra por lúmen.",
+    "它模拟永恒之光。会计部按流明计费。"
   ]
 }

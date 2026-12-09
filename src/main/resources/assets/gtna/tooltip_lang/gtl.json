@@ -90,9 +90,9 @@
     "无需能源仓"
   ],
   "gtna.machine.dimensionally_transcendent_dirt_forge.tooltip.humor": [
-    "Someone looked at the DTPF and thought: what if dirt? Type Omega approved it.",
-    "Alguém olhou a DTPF e pensou: e se fosse terra? A Type Omega aprovou.",
-    "有人看着超维度等离子锻炉想：要是用泥土呢？Type Omega批准了。"
+    "Someone looked at the DTPF and thought: what if dirt? Management approved it.",
+    "Alguém olhou a DTPF e pensou: e se fosse terra? A Diretoria aprovou.",
+    "有人看着超维度等离子锻炉想：要是用泥土呢？管理层批准了。"
   ],
   "gtna.machine.dimensionally_transcendent_steam_boiler.tooltip.purpose": [
     "A GTCEu large boiler that bends space for steam throughput",
@@ -125,9 +125,9 @@
     "可在界面中将节流阀设为25%至100%"
   ],
   "gtna.machine.dimensionally_transcendent_steam_boiler.tooltip.humor": [
-    "Bends spacetime to boil water. Type Omega calls that prioritising.",
-    "Dobra o espaço-tempo para ferver água. A Type Omega chama isso de priorizar.",
-    "扭曲时空来烧开水，Type Omega称之为分清主次。"
+    "Bends spacetime to boil water. Engineering calls that prioritising.",
+    "Dobra o espaço-tempo para ferver água. A Engenharia chama isso de priorizar.",
+    "扭曲时空来烧开水，工程部称之为分清主次。"
   ],
   "gtna.machine.dimensionally_transcendent_steam_oven.tooltip.purpose": [
     "A steam oven pushed far beyond sane thermal limits",
@@ -155,9 +155,9 @@
     "以蒸汽仓的蒸汽运行"
   ],
   "gtna.machine.dimensionally_transcendent_steam_oven.tooltip.humor": [
-    "Preheat to 350 degrees. Then add infinity, per Type Omega's recipe.",
-    "Preaqueça a 350 graus. Depois adicione infinito, pela receita da Type Omega.",
-    "预热到350度，再按Type Omega的食谱加入无限。"
+    "Preheat to 350 degrees. Then add infinity, per the kitchen manual.",
+    "Preaqueça a 350 graus. Depois adicione infinito, conforme o manual da cozinha.",
+    "预热到350度，再按厨房手册加入无限。"
   ],
   "gtna.machine.electric_void_miner.tooltip.purpose": [
     "Mines vein programs for raw ores using energy and Drilling Fluid",
@@ -190,9 +190,9 @@
     "每次运行需要钻井液"
   ],
   "gtna.machine.electric_void_miner.tooltip.humor": [
-    "Mining nothing and getting everything. Type Omega made physics optional.",
-    "Minerando o nada e obtendo tudo. A Type Omega tornou a física opcional.",
-    "采的是虚无，得的是万物。Type Omega让物理学变成了可选项。"
+    "Mining nothing and getting everything. Physics has been made optional.",
+    "Minerando o nada e obtendo tudo. A física virou opcional.",
+    "采的是虚无，得的是万物。物理学已变成可选项。"
   ],
   "gtna.machine.incubator.tooltip.purpose": [
     "Cultivates vein essences from seeds and ore samples using scanned world data",
@@ -215,9 +215,9 @@
     "默认配方：每次培养产出64个精华"
   ],
   "gtna.machine.incubator.tooltip.humor": [
-    "Growing ore veins in a petri dish. Type Omega calls it science.",
-    "Cultivando veios de minério numa placa de Petri. A Type Omega chama de ciência.",
-    "在培养皿里种矿脉，Type Omega称之为科学。"
+    "Growing ore veins in a petri dish. The lab calls it science.",
+    "Cultivando veios de minério numa placa de Petri. O laboratório chama de ciência.",
+    "在培养皿里种矿脉，实验室称之为科学。"
   ],
   "gtna.machine.void_fluid_drilling_rig.tooltip.purpose": [
     "Keeps producing a fluid after its natural deposit was extracted and recorded",
@@ -250,9 +250,9 @@
     "条件在检索、开始及每个周期中持续检查"
   ],
   "gtna.machine.void_fluid_drilling_rig.tooltip.humor": [
-    "The well ran dry. The void did not, according to Type Omega geology.",
-    "O poço secou. O vazio não, segundo a geologia da Type Omega.",
-    "油井干了，据Type Omega地质部说，虚空没干。"
+    "The well ran dry. The void did not, according to the geology survey.",
+    "O poço secou. O vazio não, segundo o levantamento geológico.",
+    "油井干了，据地质勘探报告说，虚空没干。"
   ],
   "gtna.machine.integrated_ore_processor.tooltip.purpose": [
     "The whole ore line in one machine; the circuit picks one of seven routes",
@@ -260,9 +260,9 @@
     "一台机器完成整条矿石处理，电路选择七条路线之一"
   ],
   "gtna.machine.integrated_ore_processor.tooltip.humor": [
-    "The entire ore processing line in one box. Type Omega sells the box.",
-    "A linha inteira de processamento de minério numa caixa. A Type Omega vende a caixa.",
-    "整条矿石处理产线装进一个盒子，盒子由Type Omega出售。"
+    "The entire ore processing line in one box. Battery not included.",
+    "A linha inteira de processamento de minério numa caixa. Baterias não inclusas.",
+    "整条矿石处理产线装进一个盒子，不含电池。"
   ],
   "gtna.machine.advanced_integrated_ore_processor.tooltip.purpose": [
     "The endgame ore processor: every route, several different recipes at once",
@@ -280,9 +280,9 @@
     "仅接受激光靶仓"
   ],
   "gtna.machine.advanced_integrated_ore_processor.tooltip.humor": [
-    "Why process one ore when Type Omega can process all of them?",
-    "Por que processar um minério quando a Type Omega pode processar todos?",
-    "既然Type Omega能处理所有矿石，何必只处理一种？"
+    "Why process one ore when one machine can process all of them?",
+    "Por que processar um minério quando uma máquina pode processar todos?",
+    "既然一台机器能处理所有矿石，何必只处理一种？"
   ],
   "gtna.machine.mega_distillery.tooltip.purpose": [
     "Runs Distillery, Distillation Tower and Evaporation recipes at megafactory scale",
@@ -295,9 +295,9 @@
     "蒸馏产物可输出至任意流体输出仓"
   ],
   "gtna.machine.mega_distillery.tooltip.humor": [
-    "Every fraction of the barrel, accounted for by Type Omega Accounting.",
-    "Cada fração do barril, contabilizada pela Contabilidade da Type Omega.",
-    "桶里的每个馏分，都由Type Omega会计部入账。"
+    "Every fraction of the barrel, accounted for by the accounting office.",
+    "Cada fração do barril, contabilizada pela contabilidade.",
+    "桶里的每个馏分，都由会计部入账。"
   ],
   "gtna.machine.universal_factory.tooltip.purpose": [
     "Processes many different recipe types at once with threads and parallels",
@@ -345,9 +345,9 @@
     "预热、批次与特殊仓须在GTNA配置中启用"
   ],
   "gtna.machine.universal_factory.tooltip.humor": [
-    "One factory to rule them all, with Type Omega holding the ring.",
-    "Uma fábrica para a todos governar, com a Type Omega segurando o anel.",
-    "一座工厂统御一切，魔戒在Type Omega手里。"
+    "One factory to rule them all, one bus to bind them.",
+    "Uma fábrica para a todos governar, um barramento para uni-los.",
+    "一座工厂统御一切，一条总线绑定万物。"
   ],
   "gtna.machine.primitive_stone_furnace.tooltip.purpose": [
     "A primitive stone furnace that smelts with no energy",
@@ -370,8 +370,8 @@
     "无需能源仓"
   ],
   "gtna.machine.primitive_stone_furnace.tooltip.humor": [
-    "Carved by hand, powered by nothing, audited by Type Omega anyway.",
-    "Esculpida à mão, movida a nada, auditada pela Type Omega mesmo assim.",
-    "手工雕刻，无需能源，Type Omega照样要审计。"
+    "Carved by hand, powered by nothing, audited by Compliance anyway.",
+    "Esculpida à mão, movida a nada, auditada pela Conformidade mesmo assim.",
+    "手工雕刻，无需能源，合规部门照样要审计。"
   ]
 }

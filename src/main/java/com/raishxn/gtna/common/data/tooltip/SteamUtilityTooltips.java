@@ -50,6 +50,12 @@ final class SteamUtilityTooltips {
             var b = start(type).line(own(id, "purpose"))
                     .line(shared("steam.parallel"), parallels(spec.maxParallel()))
                     .line(shared("steam.parallel.buttons"), configurable("[+]"), configurable("[-]"));
+            if (spec.durationMultiplier(LargeSteamSpecs.BRONZE) != 1.0 ||
+                    spec.euMultiplier(LargeSteamSpecs.BRONZE) != 1.0) {
+                b.line(shared("steam.fixed_rates"),
+                        value(LargeSteamTooltips.times(spec.durationMultiplier(LargeSteamSpecs.BRONZE))),
+                        value(LargeSteamTooltips.times(spec.euMultiplier(LargeSteamSpecs.BRONZE))));
+            }
             if (spec.overclock()) {
                 b.line(shared("steam.overclock"), configurable(String.valueOf(LargeSteamSpecs.MAX_STEAM_OVERCLOCK)),
                         speed(LargeSteamTooltips.times(1 / SteamMultiMachineBase.overclockDuration(1))),

@@ -187,6 +187,33 @@ public final class MigratedTooltipGameTests {
         h.succeed();
     }
 
+    /** GTNA is a generic addon: no lang key or multiblock tooltip may cite Type Omega or GTIA. */
+    @GameTest(template = TEMPLATE, timeoutTicks = 40)
+    public static void gtnaLangAndTooltipsDoNotMentionTypeOmega(GameTestHelper h) {
+        List<String> leaks = new ArrayList<>();
+        for (String locale : new String[] { "en_us", "pt_br", "zh_cn" }) {
+            JsonObject obj = lang(locale);
+            for (var entry : obj.entrySet()) {
+                String v = entry.getValue().getAsString().toLowerCase(java.util.Locale.ROOT);
+                if (v.contains("type omega") || v.contains("typeomega") || v.contains("gtia")) {
+                    leaks.add(locale + ":" + entry.getKey());
+                }
+            }
+        }
+        for (String path : GTNATooltips.paths()) {
+            MachineDefinition definition = GTRegistries.MACHINES.get(new ResourceLocation(GTNACORE.MOD_ID, path));
+            if (definition == null) continue;
+            for (Component line : shown(definition)) {
+                String text = line.getString().toLowerCase(java.util.Locale.ROOT);
+                if (text.contains("type omega") || text.contains("typeomega") || text.contains("gtia")) {
+                    leaks.add("tooltip:" + path);
+                }
+            }
+        }
+        h.assertTrue(leaks.isEmpty(), "GTNA leaks modpack name: " + leaks);
+        h.succeed();
+    }
+
     /** Machines of the tooltip preview page (design/core in the pack workspace). */
     private static final String[] PREVIEW = { "large_steam_crusher", "steam_manufacturer", "mega_alloy_blast_smelter",
             "nano_forge", "eye_of_harmony", "forge_of_gods", "kinetic_orbital_lance", "large_naquadah_reactor",

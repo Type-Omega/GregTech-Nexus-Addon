@@ -230,39 +230,39 @@
     "未移植GTNL的无线蒸汽模式：需要蒸汽仓（无线蒸汽输入仓亦可）"
   ],
   "gtna.machine.steam_elevator.tooltip.humor": [
-    "Stairway to the Sky? Type Omega reminds you to hold on to your top hat.",
-    "Escadaria para o céu? A Type Omega lembra: segure a cartola.",
-    "通往天空的阶梯？Type Omega提醒您扶好礼帽。"
+    "Stairway to the Sky? Please hold on to your top hat.",
+    "Escadaria para o céu? Por favor, segure a cartola.",
+    "通往天空的阶梯？请扶好您的礼帽。"
   ],
   "gtna.machine.steam_elevator_flight_module_i.tooltip.humor": [
-    "I believe I can fly. Steam billed by Type Omega per metre.",
-    "Eu acredito que posso voar. Vapor cobrado pela Type Omega por metro.",
-    "我相信我能飞。蒸汽由Type Omega按米计费。"
+    "I believe I can fly. Steam billed by the metre.",
+    "Eu acredito que posso voar. Vapor cobrado por metro.",
+    "我相信我能飞。蒸汽按米计费。"
   ],
   "gtna.machine.steam_elevator_flight_module_ii.tooltip.humor": [
-    "Twice the range, twice the bragging rights, one Type Omega invoice.",
-    "O dobro do alcance, o dobro da ostentação, uma fatura da Type Omega.",
-    "双倍范围，双倍炫耀，一张Type Omega账单。"
+    "Twice the range, twice the bragging rights, one hefty boiler bill.",
+    "O dobro do alcance, o dobro da ostentação, uma conta pesada de caldeira.",
+    "双倍范围，双倍炫耀，一张厚厚的锅炉账单。"
   ],
   "gtna.machine.steam_elevator_flight_module_iii.tooltip.humor": [
-    "Icarus would have loved this. Type Omega's insurance would not.",
-    "Ícaro teria adorado. O seguro da Type Omega, não.",
-    "伊卡洛斯会爱上它，Type Omega的保险部门不会。"
+    "Icarus would have loved this. The insurance adjuster would not.",
+    "Ícaro teria adorado. O perito do seguro, não.",
+    "伊卡洛斯会爱上它，保险理赔员不会。"
   ],
   "gtna.machine.steam_elevator_weather_module_i.tooltip.humor": [
-    "Rain dance, but with pipes and a Type Omega service contract.",
-    "Dança da chuva, mas com canos e um contrato de serviço da Type Omega.",
-    "求雨舞，配上管道和Type Omega服务合同。"
+    "Rain dance, but with brass pipes and a service contract.",
+    "Dança da chuva, mas com canos de latão e contrato de manutenção.",
+    "求雨舞，配上黄铜管道和服务合同。"
   ],
   "gtna.machine.steam_elevator_weather_module_ii.tooltip.humor": [
-    "The forecast is whatever Type Omega's client wants it to be.",
-    "A previsão do tempo é o que o cliente da Type Omega quiser.",
-    "天气预报就是Type Omega客户想要的样子。"
+    "The forecast is whatever the plant manager wants it to be.",
+    "A previsão do tempo é o que o gerente da usina quiser.",
+    "天气预报就是厂长想要的样子。"
   ],
   "gtna.machine.steam_elevator_weather_module_iii.tooltip.humor": [
-    "Thor called. Type Omega put him on hold.",
-    "Thor ligou. A Type Omega o deixou na espera.",
-    "雷神来电，Type Omega让他稍候。"
+    "Thor called. Reception put him on hold.",
+    "Thor ligou. A recepção o deixou na espera.",
+    "雷神来电，前台让他稍候。"
   ],
   "gtna.machine.steam_elevator_greenhouse_module.tooltip.purpose": [
     "Speeds up the bone-mealable crops around it",
@@ -285,9 +285,9 @@
     "未移植GTNL的CropsNH农场（种子与掉落表）"
   ],
   "gtna.machine.steam_elevator_greenhouse_module.tooltip.humor": [
-    "The farmer's secret to fortune, now under a Type Omega licence.",
-    "O segredo da fortuna do fazendeiro, agora sob licença da Type Omega.",
-    "农夫的致富秘诀，现由Type Omega授权。"
+    "The farmer's secret to fortune, now on a high-pressure boiler.",
+    "O segredo da fortuna do fazendeiro, agora numa caldeira de alta pressão.",
+    "农夫的致富秘诀，如今装上了高压锅炉。"
   ],
   "gtna.machine.steam_elevator_oil_drill_module_i.tooltip.humor": [
     "Extracts oil with steam power.",
@@ -305,19 +305,19 @@
     "上知天文，下至地里"
   ],
   "gtna.machine.steam_elevator_entity_crusher_module_i.tooltip.humor": [
-    "Smelting mobs with high-temperature steam. Type Omega calls it pest control.",
-    "Derretendo mobs com vapor de alta temperatura. A Type Omega chama de controle de pragas.",
-    "用高温蒸汽熔炼生物，Type Omega称之为害虫防治。"
+    "Smelting mobs with high-temperature steam. Maintenance calls it pest control.",
+    "Derretendo mobs com vapor de alta temperatura. A manutenção chama de controle de pragas.",
+    "用高温蒸汽熔炼生物，维修部称之为害虫防治。"
   ],
   "gtna.machine.steam_elevator_entity_crusher_module_ii.tooltip.humor": [
-    "Faster crushing. The mobs did not vote for this; Type Omega's board did.",
-    "Esmagamento mais rápido. Os mobs não votaram nisso; o conselho da Type Omega, sim.",
-    "粉碎更快。生物没投赞成票，Type Omega董事会投了。"
+    "Faster crushing. The mobs did not vote for this; the board did.",
+    "Esmagamento mais rápido. Os mobs não votaram nisso; o conselho, sim.",
+    "粉碎更快。生物没投赞成票，董事会投了。"
   ],
   "gtna.machine.steam_elevator_entity_crusher_module_iii.tooltip.humor": [
-    "Industrial-grade mob disposal. Very efficient. Type Omega declines to comment.",
-    "Descarte de mobs em escala industrial. Muito eficiente. A Type Omega não comenta.",
-    "工业级生物处理，非常高效。Type Omega不予置评。"
+    "Industrial-grade mob disposal. Very efficient. Management declines to comment.",
+    "Descarte de mobs em escala industrial. Muito eficiente. A gerência não comenta.",
+    "工业级生物处理，非常高效。管理层不予置评。"
   ],
   "gtna.machine.steam_elevator_ore_processor_module.tooltip.purpose": [
     "Runs a whole ore-processing chain inside one module",
@@ -355,9 +355,9 @@
     "蒸汽维持：每tick %s×2^电路，先取自身蒸汽仓，再取楼梯"
   ],
   "gtna.machine.steam_elevator_ore_processor_module.tooltip.humor": [
-    "The whole ore line in one box. Type Omega patented the box.",
-    "A linha de minério inteira numa caixa. A Type Omega patenteou a caixa.",
-    "整条矿石产线装进一个盒子，Type Omega为盒子申请了专利。"
+    "The whole ore line in one box. Patent pending on the box.",
+    "A linha de minério inteira numa caixa. Patente pendente na caixa.",
+    "整条矿石产线装进一个盒子，盒子专利申请中。"
   ],
   "gtna.machine.steam_elevator_monster_repellent_module_i.tooltip.humor": [
     "It drives away monsters with loud noise.",
@@ -410,9 +410,9 @@
     "林业蜜蜂及其产物表改为原版蜜脾"
   ],
   "gtna.machine.steam_elevator_apiary_module.tooltip.humor": [
-    "High pressure makes the bees work harder. Type Omega HR says the union is pending.",
-    "Pressão alta faz as abelhas trabalharem mais. O RH da Type Omega diz que o sindicato está pendente.",
-    "高压让蜜蜂更卖力。Type Omega人事部称工会尚在审批。"
+    "High pressure makes the bees work harder. HR says the union is pending.",
+    "Pressão alta faz as abelhas trabalharem mais. O RH diz que o sindicato está pendente.",
+    "高压让蜜蜂更卖力。人事部称工会尚在审批。"
   ],
   "gtna.machine.steam_elevator_bee_breeding_module.tooltip.purpose": [
     "Copies a Productive Bees bee",
@@ -445,8 +445,8 @@
     "GTNL的林业蜂后与蜂王浆改为Productive Bees刷怪蛋与蜂蜜零食"
   ],
   "gtna.machine.steam_elevator_bee_breeding_module.tooltip.humor": [
-    "Let the bees feel the scorching love, as specified in the Type Omega handbook.",
-    "Que as abelhas sintam o amor escaldante, como manda o manual da Type Omega.",
-    "让蜜蜂感受炽热的爱，正如Type Omega手册所规定。"
+    "Let the bees feel the scorching love, as specified in the apiary handbook.",
+    "Que as abelhas sintam o amor escaldante, como manda o manual do apiário.",
+    "让蜜蜂感受炽热的爱，正如蜂场手册所规定。"
   ]
 }

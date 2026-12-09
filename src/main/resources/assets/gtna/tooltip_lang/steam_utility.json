@@ -44,6 +44,11 @@
     "Os blocos não têm versão de aço: sempre em baixa pressão",
     "外壳没有钢制版本：始终为低压"
   ],
+  "gtna.tooltip.mb.steam.fixed_rates": [
+    "Recipe time: %s, EU/t: %s",
+    "Tempo da receita: %s, EU/t: %s",
+    "配方耗时：%s，EU/t：%s"
+  ],
   "gtna.machine.steam_cobbler.tooltip.purpose": [
     "Breaks rock in bulk with the water and magma built into it",
     "Quebra rocha em massa com a água e o magma da própria estrutura",
