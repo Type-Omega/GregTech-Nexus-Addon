@@ -8,6 +8,8 @@ import com.raishxn.gtna.common.machine.multiblock.noenergy.PrimitiveStoneFurnace
 import com.raishxn.gtna.common.machine.multiblock.steam.DimensionallyTranscendentSteamOvenMachine;
 import com.raishxn.gtna.config.GTNABalance;
 import com.typeomega.lib.tooltip.MultiblockTooltipBuilder;
+import com.typeomega.lib.tooltip.TooltipIcon;
+import com.typeomega.lib.tooltip.TooltipTheme;
 
 import java.util.List;
 
@@ -19,12 +21,12 @@ import static com.raishxn.gtna.common.data.tooltip.GTNATooltips.shared;
 import static com.raishxn.gtna.common.data.tooltip.GTNATooltips.start;
 import static com.raishxn.gtna.common.data.tooltip.HatchTooltips.tier;
 import static com.typeomega.lib.tooltip.TooltipArg.configurable;
-import static com.typeomega.lib.tooltip.TooltipArg.fluid;
 import static com.typeomega.lib.tooltip.TooltipArg.heat;
 import static com.typeomega.lib.tooltip.TooltipArg.parallels;
 import static com.typeomega.lib.tooltip.TooltipArg.speed;
+import static com.typeomega.lib.tooltip.TooltipArg.steam;
+import static com.typeomega.lib.tooltip.TooltipArg.thread;
 import static com.typeomega.lib.tooltip.TooltipArg.time;
-import static com.typeomega.lib.tooltip.TooltipArg.value;
 
 /**
  * GregTech Leisure (GTLCore, licence not confirmed, so the text is GTNA's own from the code) and GTLsupb ports:
@@ -36,22 +38,23 @@ final class GtlTooltips {
     private GtlTooltips() {}
 
     static void register() {
-        GTNATooltips.register("dimensionally_transcendent_dirt_forge", GtlTooltips::dirtForge);
-        GTNATooltips.register("dimensionally_transcendent_steam_boiler", GtlTooltips::steamBoiler);
-        GTNATooltips.register("dimensionally_transcendent_steam_oven", GtlTooltips::steamOven);
-        GTNATooltips.register("electric_void_miner", GtlTooltips::voidMiner);
-        GTNATooltips.register("incubator", GtlTooltips::incubator);
-        GTNATooltips.register("void_fluid_drilling_rig", GtlTooltips::fluidRig);
-        GTNATooltips.register("integrated_ore_processor", () -> ore("integrated_ore_processor", false));
-        GTNATooltips.register("advanced_integrated_ore_processor",
+        GTNATooltips.register("dimensionally_transcendent_dirt_forge", TooltipTheme.BIO, GtlTooltips::dirtForge);
+        GTNATooltips.register("dimensionally_transcendent_steam_boiler", TooltipTheme.STEAM, GtlTooltips::steamBoiler);
+        GTNATooltips.register("dimensionally_transcendent_steam_oven", TooltipTheme.STEAM, GtlTooltips::steamOven);
+        GTNATooltips.register("electric_void_miner", TooltipTheme.ELECTRIC, GtlTooltips::voidMiner);
+        GTNATooltips.register("incubator", TooltipTheme.BIO, GtlTooltips::incubator);
+        GTNATooltips.register("void_fluid_drilling_rig", TooltipTheme.ELECTRIC, GtlTooltips::fluidRig);
+        GTNATooltips.register("integrated_ore_processor", TooltipTheme.ELECTRIC,
+                () -> ore("integrated_ore_processor", false));
+        GTNATooltips.register("advanced_integrated_ore_processor", TooltipTheme.ELECTRIC,
                 () -> ore("advanced_integrated_ore_processor", true));
-        GTNATooltips.register("mega_distillery", GtlTooltips::megaDistillery);
-        GTNATooltips.register("universal_factory", GtlTooltips::universalFactory);
-        GTNATooltips.register("primitive_stone_furnace", GtlTooltips::stoneFurnace);
+        GTNATooltips.register("mega_distillery", TooltipTheme.ELECTRIC, GtlTooltips::megaDistillery);
+        GTNATooltips.register("universal_factory", TooltipTheme.MEGA, GtlTooltips::universalFactory);
+        GTNATooltips.register("primitive_stone_furnace", TooltipTheme.THERMAL, GtlTooltips::stoneFurnace);
     }
 
     private static MultiblockTooltipBuilder begin(String id) {
-        return start(id).line(own(id, "purpose")).separator();
+        return start(id).line(own(id, "purpose")).section(TooltipIcon.PARALLELS, shared("sec.operation"));
     }
 
     private static MultiblockTooltipBuilder hatches(MultiblockTooltipBuilder b, String id) {
@@ -71,7 +74,7 @@ final class GtlTooltips {
 
     private static List<Component> steamBoiler() {
         String id = "dimensionally_transcendent_steam_boiler";
-        var b = begin(id).line(own(id, "steam"), fluid(num(GTNAMachines.DT_STEAM_BOILER_STEAM) + " mB"))
+        var b = begin(id).line(own(id, "steam"), steam(num(GTNAMachines.DT_STEAM_BOILER_STEAM) + " mB"))
                 .line(own(id, "heat"), heat(GTNAMachines.DT_STEAM_BOILER_HEAT_SPEED))
                 .line(own(id, "fuel"))
                 .warning(own(id, "water"))
@@ -82,7 +85,7 @@ final class GtlTooltips {
     private static List<Component> steamOven() {
         String id = "dimensionally_transcendent_steam_oven";
         var b = begin(id).line(own(id, "speed"), speed(times(1 / DimensionallyTranscendentSteamOvenMachine.DURATION)))
-                .line(own(id, "threads"), value(DimensionallyTranscendentSteamOvenMachine.THREADS))
+                .line(own(id, "threads"), thread(DimensionallyTranscendentSteamOvenMachine.THREADS))
                 .line(own(id, "parallel"), parallels(num(DimensionallyTranscendentSteamOvenMachine.MAX_PARALLEL)))
                 .line(own(id, "steam"));
         return finish(b, id);

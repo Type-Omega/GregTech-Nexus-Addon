@@ -115,8 +115,9 @@ public class NexusTerminalBehavior implements IItemUIFactory, IAddInformation {
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltipComponents,
                                 TooltipFlag isAdvanced) {
         // ── Usage instructions ────────────────────────────────────────────────
-        tooltipComponents.add(Component.translatable("item.gtna.nexus_structure_terminal.tooltip.use")
-                .withStyle(ChatFormatting.GRAY));
+        tooltipComponents.add(Component.empty().withStyle(ChatFormatting.GRAY)
+                .append(com.typeomega.lib.tooltip.TooltipIcon.STAR.glyph())
+                .append(Component.translatable("item.gtna.nexus_structure_terminal.tooltip.use")));
         tooltipComponents.add(Component.translatable("item.gtna.nexus_structure_terminal.tooltip.shift_use")
                 .withStyle(ChatFormatting.GRAY));
 

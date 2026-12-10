@@ -9,6 +9,8 @@ import com.raishxn.gtna.common.machine.multiblock.electric.AdvancedFusionReactor
 import com.raishxn.gtna.common.machine.multiblock.electric.ComponentAssemblyLineMachine;
 import com.raishxn.gtna.common.machine.multiblock.electric.HyperReactorMachine;
 import com.typeomega.lib.tooltip.MultiblockTooltipBuilder;
+import com.typeomega.lib.tooltip.TooltipIcon;
+import com.typeomega.lib.tooltip.TooltipTheme;
 
 import java.util.List;
 
@@ -19,7 +21,6 @@ import static com.raishxn.gtna.common.data.tooltip.GTNATooltips.own;
 import static com.raishxn.gtna.common.data.tooltip.GTNATooltips.shared;
 import static com.raishxn.gtna.common.data.tooltip.GTNATooltips.start;
 import static com.raishxn.gtna.common.data.tooltip.HatchTooltips.eut;
-import static com.raishxn.gtna.common.data.tooltip.HatchTooltips.tier;
 import static com.raishxn.gtna.data.recipe.GTNANaquadahReactorRecipes.ENRICHED_DURATION;
 import static com.raishxn.gtna.data.recipe.GTNANaquadahReactorRecipes.FUEL_PER_RUN;
 import static com.raishxn.gtna.data.recipe.GTNANaquadahReactorRecipes.HYDROGEN_PER_RUN;
@@ -37,6 +38,7 @@ import static com.typeomega.lib.tooltip.TooltipArg.eu;
 import static com.typeomega.lib.tooltip.TooltipArg.fluid;
 import static com.typeomega.lib.tooltip.TooltipArg.malus;
 import static com.typeomega.lib.tooltip.TooltipArg.speed;
+import static com.typeomega.lib.tooltip.TooltipArg.tier;
 import static com.typeomega.lib.tooltip.TooltipArg.time;
 import static com.typeomega.lib.tooltip.TooltipArg.value;
 
@@ -49,10 +51,10 @@ final class ReactorTooltips {
     private ReactorTooltips() {}
 
     static void register() {
-        GTNATooltips.register("large_naquadah_reactor", ReactorTooltips::largeNaquadah);
-        GTNATooltips.register("naquadah_hyper_reactor", ReactorTooltips::hyperNaquadah);
-        GTNATooltips.register("component_assembly_line", ReactorTooltips::componentAssemblyLine);
-        GTNATooltips.register("advanced_fusion_reactor", ReactorTooltips::advancedFusion);
+        GTNATooltips.register("large_naquadah_reactor", TooltipTheme.THERMAL, ReactorTooltips::largeNaquadah);
+        GTNATooltips.register("naquadah_hyper_reactor", TooltipTheme.THERMAL, ReactorTooltips::hyperNaquadah);
+        GTNATooltips.register("component_assembly_line", TooltipTheme.ELECTRIC, ReactorTooltips::componentAssemblyLine);
+        GTNATooltips.register("advanced_fusion_reactor", TooltipTheme.MEGA, ReactorTooltips::advancedFusion);
     }
 
     private static MultiblockTooltipBuilder runTime(MultiblockTooltipBuilder b, String key) {
@@ -65,7 +67,8 @@ final class ReactorTooltips {
 
     private static List<Component> largeNaquadah() {
         String id = "large_naquadah_reactor";
-        var b = start("generator").line(own(id, "purpose")).separator()
+        var b = start("generator").line(own(id, "purpose"))
+                .section(TooltipIcon.HEAT, shared("sec.power"))
                 .line(own(id, "hydrogen"), fluid(FUEL_PER_RUN + " mB"), fluid(HYDROGEN_PER_RUN + " mB"),
                         eu(eut(LARGE_TIER)));
         runTime(b, "naquadah.time")
@@ -80,7 +83,8 @@ final class ReactorTooltips {
 
     private static List<Component> hyperNaquadah() {
         String id = "naquadah_hyper_reactor";
-        var b = start("generator").line(own(id, "purpose"), eu(tier(HYPER_TIER))).separator()
+        var b = start("generator").line(own(id, "purpose"), tier(HYPER_TIER))
+                .section(TooltipIcon.HEAT, shared("sec.power"))
                 .line(own(id, "hydrogen"), fluid(FUEL_PER_RUN + " mB"), fluid(HYDROGEN_PER_RUN + " mB"),
                         eu(eut(HYPER_TIER)), bonus(num(GTValues.V[HYPER_TIER] / GTValues.V[LARGE_TIER]) + "x"));
         runTime(b, "naquadah.time")
@@ -101,8 +105,9 @@ final class ReactorTooltips {
 
     private static List<Component> componentAssemblyLine() {
         String id = "component_assembly_line";
-        var b = start("component_assembly").line(own(id, "purpose")).separator()
-                .line(own(id, "tier"), eu(tier(ComponentAssemblyLineMachine.MAX_CASING_TIER)))
+        var b = start("component_assembly").line(own(id, "purpose"))
+                .section(TooltipIcon.CASING, shared("sec.operation"))
+                .line(own(id, "tier"), tier(ComponentAssemblyLineMachine.MAX_CASING_TIER))
                 .line(own(id, "same"))
                 .warning(own(id, "gate"));
         HatchTooltips.special(b, id);
@@ -116,11 +121,12 @@ final class ReactorTooltips {
     private static List<Component> advancedFusion() {
         String id = "advanced_fusion_reactor";
         int max = GTValues.LuV + AdvancedFusionReactorMachine.TIER_EXTENSIONS;
-        var b = start("fusion_reactor").line(own(id, "purpose")).separator()
-                .line(own(id, "tier"), eu(tier(GTValues.LuV)), eu(tier(max)))
+        var b = start("fusion_reactor").line(own(id, "purpose"))
+                .section(TooltipIcon.HEAT, shared("sec.power"))
+                .line(own(id, "tier"), tier(GTValues.LuV), tier(max))
                 .line(own(id, "order"))
                 .line(own(id, "buffer"), eu(num(AdvancedFusionReactorMachine.BUFFER_PER_INPUT) + " EU"),
-                        eu(tier(GTValues.LuV)))
+                        tier(GTValues.LuV))
                 .line(own(id, "startup"))
                 .warning(own(id, "too_big"))
                 .warning(own(id, "decay"), malus(num(AdvancedFusionReactorMachine.HEAT_DECAY_PER_TICK) + " EU"))

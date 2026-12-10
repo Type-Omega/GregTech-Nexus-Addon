@@ -11,6 +11,8 @@ import com.raishxn.gtna.common.machine.multiblock.electric.GreenhouseMachine;
 import com.raishxn.gtna.common.machine.multiblock.electric.IsaMillParallel;
 import com.raishxn.gtna.common.machine.multiblock.electric.MegaAlloyBlastSmelterMachine;
 import com.typeomega.lib.tooltip.MultiblockTooltipBuilder;
+import com.typeomega.lib.tooltip.TooltipIcon;
+import com.typeomega.lib.tooltip.TooltipTheme;
 
 import java.util.List;
 
@@ -49,30 +51,34 @@ final class ProcessTooltips {
     public static final double PYROLYSE_CUPRONICKEL_TIME = 4.0 / 3.0;
 
     static void register() {
-        GTNATooltips.register("blaze_blast_furnace", () -> fluidUpkeep("blaze_blast_furnace", true));
-        GTNATooltips.register("cold_ice_freezer", () -> fluidUpkeep("cold_ice_freezer", false));
-        GTNATooltips.register("chemical_plant", ProcessTooltips::chemicalPlant);
-        GTNATooltips.register("component_assembler", ProcessTooltips::componentAssembler);
-        GTNATooltips.register("fishing_ground", ProcessTooltips::fishingGround);
-        GTNATooltips.register("greenhouse", ProcessTooltips::greenhouse);
-        GTNATooltips.register("large_greenhouse", () -> simple("large_greenhouse", false));
-        GTNATooltips.register("isa_mill", ProcessTooltips::isaMill);
-        GTNATooltips.register("industrial_flotation_cell", () -> simple("industrial_flotation_cell", true));
-        GTNATooltips.register("vacuum_drying_furnace", ProcessTooltips::vacuumDrying);
-        GTNATooltips.register("evaporation_plant", ProcessTooltips::evaporation);
-        GTNATooltips.register("large_cracker", ProcessTooltips::cracker);
-        GTNATooltips.register("large_pyrolyse_oven", ProcessTooltips::pyrolyse);
-        GTNATooltips.register("reaction_furnace", ProcessTooltips::reactionFurnace);
-        GTNATooltips.register("engraving_laser_plant", ProcessTooltips::engraving);
-        GTNATooltips.register("large_incubator", ProcessTooltips::incubator);
-        GTNATooltips.register("giant_sintering_array", () -> glass("giant_sintering_array", true));
-        GTNATooltips.register("integrated_vapor_deposition_system",
+        GTNATooltips.register("blaze_blast_furnace", TooltipTheme.THERMAL,
+                () -> fluidUpkeep("blaze_blast_furnace", true));
+        GTNATooltips.register("cold_ice_freezer", TooltipTheme.ELECTRIC,
+                () -> fluidUpkeep("cold_ice_freezer", false));
+        GTNATooltips.register("chemical_plant", TooltipTheme.ELECTRIC, ProcessTooltips::chemicalPlant);
+        GTNATooltips.register("component_assembler", TooltipTheme.ELECTRIC, ProcessTooltips::componentAssembler);
+        GTNATooltips.register("fishing_ground", TooltipTheme.BIO, ProcessTooltips::fishingGround);
+        GTNATooltips.register("greenhouse", TooltipTheme.BIO, ProcessTooltips::greenhouse);
+        GTNATooltips.register("large_greenhouse", TooltipTheme.BIO, () -> simple("large_greenhouse", false));
+        GTNATooltips.register("isa_mill", TooltipTheme.ELECTRIC, ProcessTooltips::isaMill);
+        GTNATooltips.register("industrial_flotation_cell", TooltipTheme.ELECTRIC,
+                () -> simple("industrial_flotation_cell", true));
+        GTNATooltips.register("vacuum_drying_furnace", TooltipTheme.THERMAL, ProcessTooltips::vacuumDrying);
+        GTNATooltips.register("evaporation_plant", TooltipTheme.ELECTRIC, ProcessTooltips::evaporation);
+        GTNATooltips.register("large_cracker", TooltipTheme.THERMAL, ProcessTooltips::cracker);
+        GTNATooltips.register("large_pyrolyse_oven", TooltipTheme.THERMAL, ProcessTooltips::pyrolyse);
+        GTNATooltips.register("reaction_furnace", TooltipTheme.THERMAL, ProcessTooltips::reactionFurnace);
+        GTNATooltips.register("engraving_laser_plant", TooltipTheme.ELECTRIC, ProcessTooltips::engraving);
+        GTNATooltips.register("large_incubator", TooltipTheme.BIO, ProcessTooltips::incubator);
+        GTNATooltips.register("giant_sintering_array", TooltipTheme.THERMAL,
+                () -> glass("giant_sintering_array", true));
+        GTNATooltips.register("integrated_vapor_deposition_system", TooltipTheme.ELECTRIC,
                 () -> glass("integrated_vapor_deposition_system", false));
-        GTNATooltips.register("compound_extreme_cooling_unit", ProcessTooltips::cooling);
+        GTNATooltips.register("compound_extreme_cooling_unit", TooltipTheme.ELECTRIC, ProcessTooltips::cooling);
     }
 
     private static MultiblockTooltipBuilder begin(String id) {
-        return start(id).line(own(id, "purpose")).separator();
+        return start(id).line(own(id, "purpose")).section(TooltipIcon.PARALLELS, shared("sec.operation"));
     }
 
     /** Special hatches, and "one recipe at a time" when the pattern has no Thread Hatch. */

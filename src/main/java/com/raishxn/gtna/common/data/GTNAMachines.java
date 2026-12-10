@@ -148,8 +148,11 @@ public class GTNAMachines {
                     .modelProperty(GTMachineModelProperties.IS_STEEL_MACHINE, false)
                     .modelProperty(IS_FORMED, false)
                     .tooltips(
-                            Component.translatable("gtna.machine.wireless_steam_input.tooltip_desc")
-                                    .withStyle(ChatFormatting.GRAY))
+                            Component.empty()
+                                    .append(com.typeomega.lib.tooltip.TooltipIcon.WIRELESS.glyph())
+                                    .append(com.typeomega.lib.tooltip.TooltipIcon.STEAM.glyph())
+                                    .append(Component.translatable("gtna.machine.wireless_steam_input.tooltip_desc")
+                                            .withStyle(ChatFormatting.GRAY)))
                     .tooltipBuilder(wirelessSteamTooltip(false, true))
                     .register());
 
@@ -163,8 +166,11 @@ public class GTNAMachines {
                     .modelProperty(GTMachineModelProperties.IS_STEEL_MACHINE, true)
                     .modelProperty(IS_FORMED, false)
                     .tooltips(
-                            Component.translatable("gtna.machine.wireless_steam_input.tooltip_desc")
-                                    .withStyle(ChatFormatting.GRAY))
+                            Component.empty()
+                                    .append(com.typeomega.lib.tooltip.TooltipIcon.WIRELESS.glyph())
+                                    .append(com.typeomega.lib.tooltip.TooltipIcon.STEAM.glyph())
+                                    .append(Component.translatable("gtna.machine.wireless_steam_input.tooltip_desc")
+                                            .withStyle(ChatFormatting.GRAY)))
                     .tooltipBuilder(wirelessSteamTooltip(true, true))
                     .register());
 
@@ -180,8 +186,11 @@ public class GTNAMachines {
                     .modelProperty(GTMachineModelProperties.IS_STEEL_MACHINE, false)
                     .modelProperty(IS_FORMED, false)
                     .tooltips(
-                            Component.translatable("gtna.machine.wireless_steam_output.tooltip_desc")
-                                    .withStyle(ChatFormatting.GRAY),
+                            Component.empty()
+                                    .append(com.typeomega.lib.tooltip.TooltipIcon.WIRELESS.glyph())
+                                    .append(com.typeomega.lib.tooltip.TooltipIcon.STEAM.glyph())
+                                    .append(Component.translatable("gtna.machine.wireless_steam_output.tooltip_desc")
+                                            .withStyle(ChatFormatting.GRAY)),
                             Component.translatable("gtna.machine.wireless_steam_output.tooltip_usage")
                                     .withStyle(ChatFormatting.GOLD))
                     .tooltipBuilder(wirelessSteamTooltip(false, false))
@@ -197,8 +206,11 @@ public class GTNAMachines {
                     .modelProperty(GTMachineModelProperties.IS_STEEL_MACHINE, true)
                     .modelProperty(IS_FORMED, false)
                     .tooltips(
-                            Component.translatable("gtna.machine.wireless_steam_output.tooltip_desc")
-                                    .withStyle(ChatFormatting.GRAY),
+                            Component.empty()
+                                    .append(com.typeomega.lib.tooltip.TooltipIcon.WIRELESS.glyph())
+                                    .append(com.typeomega.lib.tooltip.TooltipIcon.STEAM.glyph())
+                                    .append(Component.translatable("gtna.machine.wireless_steam_output.tooltip_desc")
+                                            .withStyle(ChatFormatting.GRAY)),
                             Component.translatable("gtna.machine.wireless_steam_output.tooltip_usage")
                                     .withStyle(ChatFormatting.GOLD))
                     .tooltipBuilder(wirelessSteamTooltip(true, false))
@@ -247,7 +259,8 @@ public class GTNAMachines {
                     .modelProperty(GTMachineModelProperties.IS_STEEL_MACHINE, false)
                     .colorOverlaySteamHullModel(OVERLAY_STEAM_OUT)
                     .tooltips(Component.translatable("gtna.machine.output_boost_steam_output_bus.boost",
-                            OutputBoostHatchPartMachine.getMultiplierForTier(GTValues.ULV)))
+                            com.typeomega.lib.tooltip.TooltipArg.efficiency(
+                                    OutputBoostHatchPartMachine.getMultiplierForTier(GTValues.ULV))))
                     .register());
 
     public static final MachineDefinition OUTPUT_BOOST_STEAM_FLUID_HATCH = registerHatch("outputBoostSteamFluidHatch",
@@ -261,7 +274,8 @@ public class GTNAMachines {
                     .modelProperty(GTMachineModelProperties.IS_STEEL_MACHINE, false)
                     .colorOverlaySteamHullModel(OVERLAY_OUT)
                     .tooltips(Component.translatable("gtna.machine.output_boost_steam_fluid_hatch.boost",
-                            OutputBoostHatchPartMachine.getMultiplierForTier(GTValues.ULV)))
+                            com.typeomega.lib.tooltip.TooltipArg.efficiency(
+                                    OutputBoostHatchPartMachine.getMultiplierForTier(GTValues.ULV))))
                     .register());
 
     public static final MachineDefinition INDUSTRIAL_PLATFORM_DEPLOYMENT_TOOLS = registerMachine(

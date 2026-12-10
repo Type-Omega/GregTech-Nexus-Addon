@@ -1,4 +1,34 @@
 {
+  "gtna.tooltip.mb.sec.operation": [
+    "Operation",
+    "Operação",
+    "运行"
+  ],
+  "gtna.tooltip.mb.sec.steam": [
+    "Steam & Scaling",
+    "Vapor & Escalamento",
+    "蒸汽与缩放"
+  ],
+  "gtna.tooltip.mb.sec.coils": [
+    "Coils & Heat",
+    "Bobinas & Calor",
+    "线圈与热量"
+  ],
+  "gtna.tooltip.mb.sec.limits": [
+    "Limits",
+    "Limites",
+    "限制"
+  ],
+  "gtna.tooltip.mb.sec.modules": [
+    "Modules & Upgrades",
+    "Módulos & Melhorias",
+    "模块与升级"
+  ],
+  "gtna.tooltip.mb.sec.power": [
+    "Power & Fuel",
+    "Energia & Combustível",
+    "能源与燃料"
+  ],
   "gtna.tooltip.mb.oc.standard": [
     "Overclock: %s faster per voltage tier above the recipe, for %s the EU",
     "Overclock: %s mais rápido por tier de voltagem acima da receita, por %s o EU",

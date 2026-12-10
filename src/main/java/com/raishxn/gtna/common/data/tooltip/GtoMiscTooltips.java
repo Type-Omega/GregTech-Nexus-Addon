@@ -21,6 +21,8 @@ import com.raishxn.gtna.common.machine.multiblock.noenergy.ThermalPowerPumpMachi
 import com.raishxn.gtna.common.machine.multiblock.steam.LargeSteamSolarBoilerMachine;
 import com.raishxn.gtna.common.machine.multiblock.steam.LargeSteamStorageTank;
 import com.typeomega.lib.tooltip.MultiblockTooltipBuilder;
+import com.typeomega.lib.tooltip.TooltipIcon;
+import com.typeomega.lib.tooltip.TooltipTheme;
 
 import java.util.List;
 
@@ -51,43 +53,45 @@ final class GtoMiscTooltips {
     private GtoMiscTooltips() {}
 
     static void register() {
-        GTNATooltips.register("hyper_reactor", () -> hyper("hyper_reactor"));
-        GTNATooltips.register("advanced_hyper_reactor", () -> hyper("advanced_hyper_reactor"));
-        GTNATooltips.register("annihilate_generator", GtoMiscTooltips::artificialStar);
-        GTNATooltips.register("fuel_cell_generator", GtoMiscTooltips::fuelCell);
-        GTNATooltips.register("generator_array", GtoMiscTooltips::generatorArray);
-        GTNATooltips.register("rocket_large_turbine", () -> turbine("rocket_large_turbine",
+        GTNATooltips.register("hyper_reactor", TooltipTheme.THERMAL, () -> hyper("hyper_reactor"));
+        GTNATooltips.register("advanced_hyper_reactor", TooltipTheme.MEGA, () -> hyper("advanced_hyper_reactor"));
+        GTNATooltips.register("annihilate_generator", TooltipTheme.MEGA, GtoMiscTooltips::artificialStar);
+        GTNATooltips.register("fuel_cell_generator", TooltipTheme.ELECTRIC, GtoMiscTooltips::fuelCell);
+        GTNATooltips.register("generator_array", TooltipTheme.ELECTRIC, GtoMiscTooltips::generatorArray);
+        GTNATooltips.register("rocket_large_turbine", TooltipTheme.THERMAL, () -> turbine("rocket_large_turbine",
                 GTNALargeTurbineMachine.ROCKET_TIER, GTNALargeTurbineMachine.SPECIAL_OUTPUT));
-        GTNATooltips.register("supercritical_steam_turbine", () -> turbine("supercritical_steam_turbine",
-                GTNALargeTurbineMachine.SUPERCRITICAL_TIER, GTNALargeTurbineMachine.NORMAL_OUTPUT));
-        GTNATooltips.register("lightning_rod", () -> plain("lightning_rod", "bolt"));
-        GTNATooltips.register("dyson_sphere_launch_silo", GtoMiscTooltips::launchSilo);
-        GTNATooltips.register("dyson_sphere_receiving_station", GtoMiscTooltips::receivingStation);
-        GTNATooltips.register("thermal_power_pump", GtoMiscTooltips::thermalPump);
-        GTNATooltips.register("liquefaction_furnace", GtoMiscTooltips::liquefaction);
-        GTNATooltips.register("brick_kiln", GtoMiscTooltips::brickKiln);
-        GTNATooltips.register("primitive_distillation_tower", GtoMiscTooltips::distillation);
-        GTNATooltips.register("void_miner_steam_gate_aged", GtoMiscTooltips::steamVoidMiner);
-        GTNATooltips.register("leap_forward_one_blast_furnace", GtoMiscTooltips::leapForward);
-        GTNATooltips.register("large_steam_solar_boiler", GtoMiscTooltips::solarBoiler);
-        GTNATooltips.register("large_steam_storage_tank", GtoMiscTooltips::storageTank);
-        GTNATooltips.register("me_storage", GtoMiscTooltips::meStorage);
-        GTNATooltips.register("nexus_molecular_forge", GtoMiscTooltips::molecularForge);
-        GTNATooltips.register("infinity_fluid_drilling_rig", GtoMiscTooltips::infinityDrill);
-        GTNATooltips.register("industrial_slaughterhouse", GtoMiscTooltips::slaughterhouse);
-        GTNATooltips.register("pcb_factory", GtoMiscTooltips::pcbFactory);
-        GTNATooltips.register("space_elevator", GtoMiscTooltips::spaceElevator);
-        GTNATooltips.register("assembler_module", () -> spaceModule("assembler_module"));
-        GTNATooltips.register("resource_collection_module", () -> spaceModule("resource_collection_module"));
-        GTNATooltips.register("space_probe_surface_reception", () -> plain("space_probe_surface_reception",
-                "space", "sky"));
-        GTNATooltips.register("supercomputing_center", GtoMiscTooltips::supercomputer);
-        GTNATooltips.register("data_center", GtoMiscTooltips::dataCenter);
-        GTNATooltips.register("analysis_and_research_center", GtoMiscTooltips::analysisCenter);
+        GTNATooltips.register("supercritical_steam_turbine", TooltipTheme.STEAM,
+                () -> turbine("supercritical_steam_turbine", GTNALargeTurbineMachine.SUPERCRITICAL_TIER,
+                        GTNALargeTurbineMachine.NORMAL_OUTPUT));
+        GTNATooltips.register("lightning_rod", TooltipTheme.ELECTRIC, () -> plain("lightning_rod", "bolt"));
+        GTNATooltips.register("dyson_sphere_launch_silo", TooltipTheme.MEGA, GtoMiscTooltips::launchSilo);
+        GTNATooltips.register("dyson_sphere_receiving_station", TooltipTheme.MEGA, GtoMiscTooltips::receivingStation);
+        GTNATooltips.register("thermal_power_pump", TooltipTheme.STEAM, GtoMiscTooltips::thermalPump);
+        GTNATooltips.register("liquefaction_furnace", TooltipTheme.THERMAL, GtoMiscTooltips::liquefaction);
+        GTNATooltips.register("brick_kiln", TooltipTheme.THERMAL, GtoMiscTooltips::brickKiln);
+        GTNATooltips.register("primitive_distillation_tower", TooltipTheme.STEAM, GtoMiscTooltips::distillation);
+        GTNATooltips.register("void_miner_steam_gate_aged", TooltipTheme.STEAM, GtoMiscTooltips::steamVoidMiner);
+        GTNATooltips.register("leap_forward_one_blast_furnace", TooltipTheme.THERMAL, GtoMiscTooltips::leapForward);
+        GTNATooltips.register("large_steam_solar_boiler", TooltipTheme.STEAM, GtoMiscTooltips::solarBoiler);
+        GTNATooltips.register("large_steam_storage_tank", TooltipTheme.STEAM, GtoMiscTooltips::storageTank);
+        GTNATooltips.register("me_storage", TooltipTheme.ELECTRIC, GtoMiscTooltips::meStorage);
+        GTNATooltips.register("nexus_molecular_forge", TooltipTheme.MEGA, GtoMiscTooltips::molecularForge);
+        GTNATooltips.register("infinity_fluid_drilling_rig", TooltipTheme.ELECTRIC, GtoMiscTooltips::infinityDrill);
+        GTNATooltips.register("industrial_slaughterhouse", TooltipTheme.BIO, GtoMiscTooltips::slaughterhouse);
+        GTNATooltips.register("pcb_factory", TooltipTheme.ELECTRIC, GtoMiscTooltips::pcbFactory);
+        GTNATooltips.register("space_elevator", TooltipTheme.MEGA, GtoMiscTooltips::spaceElevator);
+        GTNATooltips.register("assembler_module", TooltipTheme.MEGA, () -> spaceModule("assembler_module"));
+        GTNATooltips.register("resource_collection_module", TooltipTheme.MEGA,
+                () -> spaceModule("resource_collection_module"));
+        GTNATooltips.register("space_probe_surface_reception", TooltipTheme.MEGA,
+                () -> plain("space_probe_surface_reception", "space", "sky"));
+        GTNATooltips.register("supercomputing_center", TooltipTheme.ELECTRIC, GtoMiscTooltips::supercomputer);
+        GTNATooltips.register("data_center", TooltipTheme.ELECTRIC, GtoMiscTooltips::dataCenter);
+        GTNATooltips.register("analysis_and_research_center", TooltipTheme.ELECTRIC, GtoMiscTooltips::analysisCenter);
     }
 
     private static MultiblockTooltipBuilder begin(String id) {
-        return start(id).line(own(id, "purpose")).separator();
+        return start(id).line(own(id, "purpose")).section(TooltipIcon.PARALLELS, shared("sec.operation"));
     }
 
     private static MultiblockTooltipBuilder lines(MultiblockTooltipBuilder b, String id, String... keys) {

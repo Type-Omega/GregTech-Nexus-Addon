@@ -8,6 +8,9 @@ import com.raishxn.gtna.common.machine.multiMachineBase.SteamMultiMachineBase;
 import com.raishxn.gtna.common.machine.multiblock.steam.LargeSteamCircuitAssembler;
 import com.raishxn.gtna.common.machine.multiblock.steam.LargeSteamSpecs;
 import com.typeomega.lib.tooltip.MultiblockTooltipBuilder;
+import com.typeomega.lib.tooltip.TooltipArg;
+import com.typeomega.lib.tooltip.TooltipIcon;
+import com.typeomega.lib.tooltip.TooltipTheme;
 
 import java.text.NumberFormat;
 import java.util.List;
@@ -20,10 +23,13 @@ import static com.raishxn.gtna.common.data.tooltip.GTNATooltips.shared;
 import static com.raishxn.gtna.common.data.tooltip.GTNATooltips.start;
 import static com.typeomega.lib.tooltip.TooltipArg.bonus;
 import static com.typeomega.lib.tooltip.TooltipArg.configurable;
-import static com.typeomega.lib.tooltip.TooltipArg.fluid;
+import static com.typeomega.lib.tooltip.TooltipArg.efficiency;
 import static com.typeomega.lib.tooltip.TooltipArg.highlight;
+import static com.typeomega.lib.tooltip.TooltipArg.lock;
 import static com.typeomega.lib.tooltip.TooltipArg.malus;
 import static com.typeomega.lib.tooltip.TooltipArg.speed;
+import static com.typeomega.lib.tooltip.TooltipArg.steam;
+import static com.typeomega.lib.tooltip.TooltipArg.tier;
 import static com.typeomega.lib.tooltip.TooltipArg.value;
 
 /**
@@ -64,12 +70,13 @@ final class LargeSteamTooltips {
         adjustable("large_steam_wiremill", "wiremill", LargeSteamSpecs.WIREMILL, false);
         adjustable("large_steam_sifter", "sifter", LargeSteamSpecs.SIFTER, false);
         adjustable("large_steam_forming_press", "forming_press", LargeSteamSpecs.FORMING_PRESS, false);
-        GTNATooltips.register("large_steam_circuit_assembler", LargeSteamTooltips::circuitAssembler);
+        GTNATooltips.register("large_steam_circuit_assembler", TooltipTheme.STEAM,
+                LargeSteamTooltips::circuitAssembler);
     }
 
     private static void adjustable(String id, String type, LargeSteamSpecs.Spec spec, boolean hasSingleBlock,
                                    String... extraLines) {
-        GTNATooltips.register(id, () -> {
+        GTNATooltips.register(id, TooltipTheme.STEAM, () -> {
             var b = start(type).line(own(id, "purpose"));
             double reference = hasSingleBlock ? SINGLE_BLOCK_DURATION : 1.0;
             double bronze = spec.durationMultiplier(LargeSteamSpecs.BRONZE);
@@ -77,10 +84,12 @@ final class LargeSteamTooltips {
             b.line(shared(hasSingleBlock ? "steam.faster" : faster ? "steam.faster_recipe" : "steam.slower_recipe"),
                     balanced(LargeSteamTooltips::percent,
                             v -> Math.abs(reference / v.duration(bronze) - 1)));
+            b.section(TooltipIcon.STEAM, shared("sec.steam"));
             specLines(b, spec);
             b.line(shared("steam.parallel.buttons"), configurable("[+]"), configurable("[-]"));
             for (String extra : extraLines) b.line(own(id, extra));
-            return finish(rules(b.separator()), id);
+            return finish(rules(b.section(TooltipIcon.WARNING, shared("sec.limits"),
+                    net.minecraft.ChatFormatting.RED)), id);
         });
     }
 
@@ -89,15 +98,16 @@ final class LargeSteamTooltips {
         int bronze = LargeSteamSpecs.BRONZE, steel = LargeSteamSpecs.STEEL;
         b.line(shared("steam.parallel.tiers"), parallels(spec.parallelCap(bronze)),
                 parallels(spec.parallelCap(steel)));
-        b.line(shared("steam.eu"), value(times(spec.euMultiplier(bronze))), value(times(spec.euMultiplier(steel))));
+        b.line(shared("steam.eu"), efficiency(times(spec.euMultiplier(bronze))),
+                efficiency(times(spec.euMultiplier(steel))));
         if (spec.bronzeTier() < GTValues.MAX) {
-            b.line(shared("steam.recipe_tier"), highlight(GTValues.VN[spec.recipeTier(bronze)]),
-                    highlight(GTValues.VN[spec.recipeTier(steel)]));
+            b.line(shared("steam.recipe_tier"), tier(spec.recipeTier(bronze)),
+                    tier(spec.recipeTier(steel)));
         }
         if (spec.overclock()) {
             b.line(shared("steam.overclock"), configurable(String.valueOf(LargeSteamSpecs.MAX_STEAM_OVERCLOCK)),
                     speed(times(1 / SteamMultiMachineBase.overclockDuration(1))),
-                    fluid(times(SteamMultiMachineBase.overclockEu(1))));
+                    steam(times(SteamMultiMachineBase.overclockEu(1))));
         }
         return b;
     }
@@ -106,20 +116,21 @@ final class LargeSteamTooltips {
         String id = "large_steam_circuit_assembler";
         var b = start("circuit_assembler")
                 .line(own(id, "purpose"))
-                .line(own(id, "lock"), value(LargeSteamCircuitAssembler.ENGRAVING_NEEDED),
+                .line(own(id, "lock"), lock(LargeSteamCircuitAssembler.ENGRAVING_NEEDED),
                         highlight(Component.translatable("gtna.machine." + id + ".engrave_circuit")))
+                .section(TooltipIcon.STEAM, shared("sec.steam"))
                 .line(own(id, "parallel"), parallels(LargeSteamCircuitAssembler.MAX_PARALLELS))
-                .line(shared("steam.eu"), value(times(LargeSteamSpecs.CIRCUIT_ASSEMBLER.euMultiplier(1))),
-                        value(times(LargeSteamSpecs.CIRCUIT_ASSEMBLER.euMultiplier(2))))
+                .line(shared("steam.eu"), efficiency(times(LargeSteamSpecs.CIRCUIT_ASSEMBLER.euMultiplier(1))),
+                        efficiency(times(LargeSteamSpecs.CIRCUIT_ASSEMBLER.euMultiplier(2))))
                 .line(shared("steam.recipe_tier"),
-                        highlight(GTValues.VN[LargeSteamSpecs.CIRCUIT_ASSEMBLER.bronzeTier()]),
-                        highlight(GTValues.VN[LargeSteamSpecs.CIRCUIT_ASSEMBLER.steelTier()]))
+                        tier(LargeSteamSpecs.CIRCUIT_ASSEMBLER.bronzeTier()),
+                        tier(LargeSteamSpecs.CIRCUIT_ASSEMBLER.steelTier()))
                 .line(shared("steam.overclock"), configurable(String.valueOf(LargeSteamSpecs.MAX_STEAM_OVERCLOCK)),
                         speed(times(1 / SteamMultiMachineBase.overclockDuration(1))),
-                        fluid(times(SteamMultiMachineBase.overclockEu(1))))
+                        steam(times(SteamMultiMachineBase.overclockEu(1))))
                 .line(own(id, "multiply"), bonus(times(LargeSteamCircuitAssembler.OUTPUT_MULTIPLIER)),
                         malus(times(LargeSteamCircuitAssembler.DURATION_MULTIPLIER)))
-                .separator();
+                .section(TooltipIcon.WARNING, shared("sec.limits"), net.minecraft.ChatFormatting.RED);
         return finish(rules(b), id);
     }
 
@@ -127,13 +138,13 @@ final class LargeSteamTooltips {
     static MultiblockTooltipBuilder rules(MultiblockTooltipBuilder b) {
         return b.line(shared("steam.high_pressure"), highlight(shared("steam.steel")),
                 speed(times(1 / SteamMultiMachineBase.HIGH_PRESSURE_DURATION_MULTIPLIER)),
-                fluid(times(SteamMultiMachineBase.HIGH_PRESSURE_CONVERSION_MULTIPLIER)))
+                steam(times(SteamMultiMachineBase.HIGH_PRESSURE_CONVERSION_MULTIPLIER)))
                 .line(shared("steam.hatch"), value(1));
     }
 
     static Component parallels(int base) {
-        return balanced(n -> NumberFormat.getIntegerInstance(Locale.ROOT).format((long) n),
-                v -> v.parallels(base));
+        return TooltipArg.parallels(balanced(n -> NumberFormat.getIntegerInstance(Locale.ROOT).format((long) n),
+                v -> v.parallels(base)));
     }
 
     static String percent(double fraction) {

@@ -5,6 +5,8 @@ import net.minecraft.network.chat.Component;
 import com.raishxn.gtna.common.machine.multiblock.electric.CoilWorkableElectricMultipleRecipesMachine;
 import com.typeomega.lib.tooltip.MultiblockTooltipBuilder;
 import com.typeomega.lib.tooltip.TooltipArg;
+import com.typeomega.lib.tooltip.TooltipIcon;
+import com.typeomega.lib.tooltip.TooltipTheme;
 
 import java.util.List;
 import java.util.Set;
@@ -14,7 +16,6 @@ import static com.raishxn.gtna.common.data.tooltip.GTNATooltips.finish;
 import static com.raishxn.gtna.common.data.tooltip.GTNATooltips.own;
 import static com.raishxn.gtna.common.data.tooltip.GTNATooltips.shared;
 import static com.raishxn.gtna.common.data.tooltip.GTNATooltips.start;
-import static com.typeomega.lib.tooltip.TooltipArg.highlight;
 
 /**
  * GTOCore megafactories ported on GTNA's multiple-recipe bases ({@code WorkableElectricMultipleRecipesMachine} and
@@ -68,13 +69,20 @@ final class MegaTooltips {
             new Spec("star_ultimate_material_forge_factory", UNLIMITED, false));
 
     static void register() {
-        for (Spec spec : SPECS) GTNATooltips.register(spec.id(), () -> build(spec));
+        for (Spec spec : SPECS) {
+            TooltipTheme theme = switch (spec.id()) {
+                case "super_blast_smelter", "mega_vacuum_drying_furnace", "magnetic_energy_reaction_furnace" -> TooltipTheme.THERMAL;
+                case "hyperdimensional_plasma_fusion_core", "star_ultimate_material_forge_factory", "nyarlathoteps_tentacle" -> TooltipTheme.MEGA;
+                default -> TooltipTheme.ELECTRIC;
+            };
+            GTNATooltips.register(spec.id(), theme, () -> build(spec));
+        }
     }
 
     private static List<Component> build(Spec spec) {
         String id = spec.id();
         Set<String> abilities = HatchTooltips.abilities(id);
-        var b = start(id).line(own(id, "purpose")).separator();
+        var b = start(id).line(own(id, "purpose")).section(TooltipIcon.PARALLELS, shared("sec.operation"));
         if (spec.kind() == COIL_PARALLEL || spec.kind() == COIL) heat(b);
         switch (spec.kind()) {
             case COIL_PARALLEL -> b.line(shared("mega.coil_parallel"),
@@ -93,7 +101,7 @@ final class MegaTooltips {
 
     /** Heat of {@code CoilWorkableElectricMultipleRecipesMachine}: coil temperature plus a step per tier above MV. */
     static MultiblockTooltipBuilder heat(MultiblockTooltipBuilder b) {
-        return b.line(shared("coil.heat"), highlight(shared("coil.heating_coil")),
+        return b.line(shared("coil.heat"), TooltipArg.coil(shared("coil.heating_coil")),
                 TooltipArg.heat(num(CoilWorkableElectricMultipleRecipesMachine.HEAT_PER_TIER) + " K"))
                 .warning(shared("coil.too_cold"));
     }

@@ -7,6 +7,8 @@ import com.raishxn.gtna.common.machine.multiblock.steam.LargeSteamSpecs;
 import com.raishxn.gtna.common.machine.multiblock.steam.SteamCactusWonder;
 import com.raishxn.gtna.common.machine.multiblock.steam.SteamItemVaultMachine;
 import com.raishxn.gtna.common.machine.multiblock.steam.SteamManufacturer;
+import com.typeomega.lib.tooltip.TooltipIcon;
+import com.typeomega.lib.tooltip.TooltipTheme;
 
 import java.util.List;
 
@@ -17,9 +19,9 @@ import static com.raishxn.gtna.common.data.tooltip.GTNATooltips.start;
 import static com.raishxn.gtna.common.data.tooltip.LargeSteamTooltips.parallels;
 import static com.raishxn.gtna.common.data.tooltip.LargeSteamTooltips.rules;
 import static com.typeomega.lib.tooltip.TooltipArg.configurable;
-import static com.typeomega.lib.tooltip.TooltipArg.fluid;
 import static com.typeomega.lib.tooltip.TooltipArg.item;
 import static com.typeomega.lib.tooltip.TooltipArg.speed;
+import static com.typeomega.lib.tooltip.TooltipArg.steam;
 import static com.typeomega.lib.tooltip.TooltipArg.time;
 import static com.typeomega.lib.tooltip.TooltipArg.value;
 
@@ -38,16 +40,17 @@ final class SteamUtilityTooltips {
         fixedCasing("stone_superheater", "superheater", LargeSteamSpecs.SUPERHEATER);
         fixedCasing("steam_woodcutter", "woodcutter", LargeSteamSpecs.WOODCUTTER);
         fixedCasing("steam_lava_maker", "lava_maker", LargeSteamSpecs.LAVA_MAKER);
-        GTNATooltips.register("steam_manufacturer", SteamUtilityTooltips::manufacturer);
-        GTNATooltips.register("steam_mega_compressor", SteamUtilityTooltips::megaCompressor);
-        GTNATooltips.register("steam_cracking", SteamUtilityTooltips::cracking);
-        GTNATooltips.register("steam_item_vault", SteamUtilityTooltips::itemVault);
-        GTNATooltips.register("steam_cactus_wonder", SteamUtilityTooltips::cactusWonder);
+        GTNATooltips.register("steam_manufacturer", TooltipTheme.STEAM, SteamUtilityTooltips::manufacturer);
+        GTNATooltips.register("steam_mega_compressor", TooltipTheme.STEAM, SteamUtilityTooltips::megaCompressor);
+        GTNATooltips.register("steam_cracking", TooltipTheme.STEAM, SteamUtilityTooltips::cracking);
+        GTNATooltips.register("steam_item_vault", TooltipTheme.STEAM, SteamUtilityTooltips::itemVault);
+        GTNATooltips.register("steam_cactus_wonder", TooltipTheme.STEAM, SteamUtilityTooltips::cactusWonder);
     }
 
     private static void fixedCasing(String id, String type, LargeSteamSpecs.Spec spec) {
-        GTNATooltips.register(id, () -> {
+        GTNATooltips.register(id, TooltipTheme.STEAM, () -> {
             var b = start(type).line(own(id, "purpose"))
+                    .section(TooltipIcon.STEAM, shared("sec.steam"))
                     .line(shared("steam.parallel"), parallels(spec.maxParallel()))
                     .line(shared("steam.parallel.buttons"), configurable("[+]"), configurable("[-]"));
             if (spec.durationMultiplier(LargeSteamSpecs.BRONZE) != 1.0 ||
@@ -59,7 +62,7 @@ final class SteamUtilityTooltips {
             if (spec.overclock()) {
                 b.line(shared("steam.overclock"), configurable(String.valueOf(LargeSteamSpecs.MAX_STEAM_OVERCLOCK)),
                         speed(LargeSteamTooltips.times(1 / SteamMultiMachineBase.overclockDuration(1))),
-                        fluid(LargeSteamTooltips.times(SteamMultiMachineBase.overclockEu(1))));
+                        steam(LargeSteamTooltips.times(SteamMultiMachineBase.overclockEu(1))));
             }
             b.separator()
                     .line(shared("steam.fixed_casing"))
@@ -72,9 +75,10 @@ final class SteamUtilityTooltips {
         String id = "steam_manufacturer";
         var spec = LargeSteamSpecs.MANUFACTURER;
         var b = start("hydraulic_manufacturing").line(own(id, "purpose"))
+                .section(TooltipIcon.STEAM, shared("sec.steam"))
                 .line(shared("steam.parallel"), parallels(spec.maxParallel()))
                 .line(shared("steam.parallel.buttons"), configurable("[+]"), configurable("[-]"))
-                .line(own(id, "steam"), fluid(SteamManufacturer.STEAM_PER_PARALLEL + " mB"))
+                .line(own(id, "steam"), steam(SteamManufacturer.STEAM_PER_PARALLEL + " mB"))
                 .separator()
                 .line(shared("steam.fixed_casing"))
                 .line(shared("steam.hatch"), value(1));

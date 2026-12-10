@@ -14,6 +14,8 @@ import com.raishxn.gtna.common.machine.multiblock.module.steamElevator.SteamOilD
 import com.raishxn.gtna.common.machine.multiblock.module.steamElevator.SteamOreProcessorModule;
 import com.raishxn.gtna.common.machine.multiblock.module.steamElevator.SteamWeatherModule;
 import com.typeomega.lib.tooltip.MultiblockTooltipBuilder;
+import com.typeomega.lib.tooltip.TooltipIcon;
+import com.typeomega.lib.tooltip.TooltipTheme;
 
 import java.util.List;
 import java.util.StringJoiner;
@@ -28,6 +30,7 @@ import static com.typeomega.lib.tooltip.TooltipArg.bonus;
 import static com.typeomega.lib.tooltip.TooltipArg.fluid;
 import static com.typeomega.lib.tooltip.TooltipArg.item;
 import static com.typeomega.lib.tooltip.TooltipArg.parallels;
+import static com.typeomega.lib.tooltip.TooltipArg.steam;
 import static com.typeomega.lib.tooltip.TooltipArg.time;
 import static com.typeomega.lib.tooltip.TooltipArg.value;
 
@@ -42,23 +45,32 @@ final class SteamElevatorTooltips {
     private static final String[] ROMAN = { "", "i", "ii", "iii" };
 
     static void register() {
-        GTNATooltips.register("steam_elevator", SteamElevatorTooltips::elevator);
+        GTNATooltips.register("steam_elevator", TooltipTheme.STEAM, SteamElevatorTooltips::elevator);
         for (int t = 1; t <= 3; t++) {
             int tier = t;
-            GTNATooltips.register("steam_elevator_flight_module_" + ROMAN[t], () -> flight(tier));
-            GTNATooltips.register("steam_elevator_weather_module_" + ROMAN[t], () -> weather(tier));
+            GTNATooltips.register("steam_elevator_flight_module_" + ROMAN[t], TooltipTheme.STEAM,
+                    () -> flight(tier));
+            GTNATooltips.register("steam_elevator_weather_module_" + ROMAN[t], TooltipTheme.STEAM,
+                    () -> weather(tier));
             // EN: Oil drill I to III are module tiers 2 to 4 (GTNL tiers).
             // PT: As sondas de petróleo I a III são os tiers de módulo 2 a 4 (tiers do GTNL).
             // ZH: 石油钻机模块I至III对应模块等级2至4（GTNL等级）。
-            GTNATooltips.register("steam_elevator_oil_drill_module_" + ROMAN[t], () -> oilDrill(tier + 1));
-            GTNATooltips.register("steam_elevator_entity_crusher_module_" + ROMAN[t], () -> crusher(tier));
-            GTNATooltips.register("steam_elevator_monster_repellent_module_" + ROMAN[t], () -> repellent(tier));
-            GTNATooltips.register("steam_elevator_beacon_module_" + ROMAN[t], () -> beacon(tier));
+            GTNATooltips.register("steam_elevator_oil_drill_module_" + ROMAN[t], TooltipTheme.STEAM,
+                    () -> oilDrill(tier + 1));
+            GTNATooltips.register("steam_elevator_entity_crusher_module_" + ROMAN[t], TooltipTheme.STEAM,
+                    () -> crusher(tier));
+            GTNATooltips.register("steam_elevator_monster_repellent_module_" + ROMAN[t], TooltipTheme.STEAM,
+                    () -> repellent(tier));
+            GTNATooltips.register("steam_elevator_beacon_module_" + ROMAN[t], TooltipTheme.STEAM,
+                    () -> beacon(tier));
         }
-        GTNATooltips.register("steam_elevator_greenhouse_module", SteamElevatorTooltips::greenhouse);
-        GTNATooltips.register("steam_elevator_ore_processor_module", SteamElevatorTooltips::oreProcessor);
-        GTNATooltips.register("steam_elevator_apiary_module", SteamElevatorTooltips::apiary);
-        GTNATooltips.register("steam_elevator_bee_breeding_module", SteamElevatorTooltips::beeBreeding);
+        GTNATooltips.register("steam_elevator_greenhouse_module", TooltipTheme.BIO,
+                SteamElevatorTooltips::greenhouse);
+        GTNATooltips.register("steam_elevator_ore_processor_module", TooltipTheme.STEAM,
+                SteamElevatorTooltips::oreProcessor);
+        GTNATooltips.register("steam_elevator_apiary_module", TooltipTheme.BIO, SteamElevatorTooltips::apiary);
+        GTNATooltips.register("steam_elevator_bee_breeding_module", TooltipTheme.BIO,
+                SteamElevatorTooltips::beeBreeding);
     }
 
     private static String mb(long amount) {
@@ -67,13 +79,14 @@ final class SteamElevatorTooltips {
 
     /** Builder of a module with its purpose line; {@code family} names the shared texts of tiered modules. */
     private static MultiblockTooltipBuilder module(String family) {
-        return start("elevator_module").line(shared("elevator." + family + ".purpose")).separator();
+        return start("elevator_module").line(shared("elevator." + family + ".purpose"))
+                .section(TooltipIcon.STEAM, shared("sec.steam"));
     }
 
     /** Lines every module shares: the slot, the steam upkeep and its own IO. */
     private static MultiblockTooltipBuilder upkeep(MultiblockTooltipBuilder b, long steamPerTick) {
         return b.line(shared("elevator.attached"))
-                .line(shared("elevator.upkeep"), fluid(mb(steamPerTick)))
+                .line(shared("elevator.upkeep"), steam(mb(steamPerTick)))
                 .warning(shared("elevator.no_steam"));
     }
 

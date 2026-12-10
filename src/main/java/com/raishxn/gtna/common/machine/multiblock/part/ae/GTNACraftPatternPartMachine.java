@@ -7,10 +7,14 @@ import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
 import com.gregtechceu.gtceu.api.machine.TickableSubscription;
 import com.gregtechceu.gtceu.api.machine.feature.multiblock.IMultiController;
 import com.gregtechceu.gtceu.api.transfer.item.CustomItemStackHandler;
+import com.gregtechceu.gtceu.integration.ae2.gui.widget.AETextInputButtonWidget;
 import com.gregtechceu.gtceu.integration.ae2.gui.widget.slot.AEPatternViewSlotWidget;
 import com.gregtechceu.gtceu.integration.ae2.machine.MEBusPartMachine;
 import com.gregtechceu.gtceu.utils.ItemStackHashStrategy;
 
+import com.lowdragmc.lowdraglib.gui.texture.GuiTextureGroup;
+import com.lowdragmc.lowdraglib.gui.texture.TextTexture;
+import com.lowdragmc.lowdraglib.gui.widget.ButtonWidget;
 import com.lowdragmc.lowdraglib.gui.widget.LabelWidget;
 import com.lowdragmc.lowdraglib.gui.widget.WidgetGroup;
 import com.lowdragmc.lowdraglib.syncdata.ITagSerializable;
@@ -69,6 +73,10 @@ public class GTNACraftPatternPartMachine extends MEBusPartMachine implements ICr
     @DescSynced
     @Setter
     private String customName = "";
+
+    @Persisted
+    @DescSynced
+    private int currentPage;
 
     @Getter
     @Persisted
@@ -245,35 +253,92 @@ public class GTNACraftPatternPartMachine extends MEBusPartMachine implements ICr
 
     @Override
     public WidgetGroup createUIWidget() {
-        int rows = Math.max(1, (int) Math.ceil(maxPatternCount / 9.0));
-        int columns = Math.min(9, maxPatternCount);
-        int gridWidth = 18 * columns + 16;
-        int gridHeight = 18 * rows + 16;
-        WidgetGroup group = new WidgetGroup(0, 0, gridWidth, gridHeight + 18);
-        int index = 0;
-        for (int y = 0; y < rows; y++) {
-            for (int x = 0; x < 9 && index < maxPatternCount; x++) {
-                PatternSlotWidget slotWidget = new PatternSlotWidget(patternInventory, index, 8 + x * 18, 14 + y * 18);
-                int slotIndex = index++;
-                slotWidget.setOccupiedTexture(GuiTextures.SLOT);
-                slotWidget.setItemHook(stack -> {
-                    if (!stack.isEmpty() && stack.getItem() instanceof EncodedPatternItem encodedPatternItem) {
-                        ItemStack output = encodedPatternItem.getOutput(stack);
-                        if (!output.isEmpty()) {
-                            return output;
-                        }
-                    }
-                    return stack;
-                });
-                slotWidget.setChangeListener(() -> onPatternChange(slotIndex));
-                slotWidget.setBackground(GuiTextures.SLOT, GuiTextures.PATTERN_OVERLAY);
-                group.addWidget(slotWidget);
+        int rows = PatternBufferLayout.rowsFor(maxPatternCount);
+        int pageHeight = PatternBufferLayout.pageHeightFor(maxPatternCount);
+        int pageCount = Math.max(1, (int) Math.ceil(maxPatternCount / (double) PatternBufferLayout.PATTERNS_PER_PAGE));
+        currentPage = Math.max(0, Math.min(currentPage, pageCount - 1));
+
+        java.util.List<WidgetGroup> pages = new java.util.ArrayList<>(pageCount);
+        WidgetGroup group = new WidgetGroup(0, 0, PatternBufferLayout.PAGE_WIDTH, pageHeight) {
+
+            @Override
+            public void detectAndSendChanges() {
+                for (int p = 0; p < pages.size(); p++) {
+                    boolean visible = p == currentPage;
+                    pages.get(p).setVisible(visible);
+                    pages.get(p).setActive(visible);
+                }
+                super.detectAndSendChanges();
             }
-        }
+
+            @Override
+            public void updateScreen() {
+                for (int p = 0; p < pages.size(); p++) {
+                    boolean visible = p == currentPage;
+                    pages.get(p).setVisible(visible);
+                    pages.get(p).setActive(visible);
+                }
+                super.updateScreen();
+            }
+        };
+        group.setBackground(GuiTextures.BACKGROUND);
+
         group.addWidget(new LabelWidget(
-                8,
-                2,
+                PatternBufferLayout.PATTERN_GRID_X,
+                PatternBufferLayout.PATTERN_HEADER_Y,
                 () -> this.isOnline ? "gtceu.gui.me_network.online" : "gtceu.gui.me_network.offline"));
+        group.addWidget(new AETextInputButtonWidget(
+                PatternBufferLayout.RENAME_FIELD_X, PatternBufferLayout.RENAME_FIELD_Y,
+                PatternBufferLayout.RENAME_FIELD_WIDTH, PatternBufferLayout.RENAME_FIELD_HEIGHT)
+                .setText(customName)
+                .setOnConfirm(this::setCustomName)
+                .setButtonTooltips(Component.translatable("gui.gtceu.rename.desc")));
+
+        for (int page = 0; page < pageCount; page++) {
+            WidgetGroup pageGroup = new WidgetGroup(0, 0, PatternBufferLayout.PAGE_WIDTH, pageHeight);
+            int firstSlot = page * PatternBufferLayout.PATTERNS_PER_PAGE;
+            int pageRows = PatternBufferLayout.rowsFor(maxPatternCount - firstSlot);
+            int index = firstSlot;
+            for (int y = 0; y < pageRows; y++) {
+                for (int x = 0; x < PatternBufferLayout.PATTERN_COLUMNS && index < maxPatternCount &&
+                        index < firstSlot + PatternBufferLayout.PATTERNS_PER_PAGE; x++) {
+                    int slotIndex = index++;
+                    PatternSlotWidget slotWidget = new PatternSlotWidget(patternInventory, slotIndex,
+                            PatternBufferLayout.PATTERN_GRID_X + x * PatternBufferLayout.PATTERN_CELL,
+                            PatternBufferLayout.PATTERN_GRID_Y + y * PatternBufferLayout.PATTERN_CELL);
+                    slotWidget.setOccupiedTexture(GuiTextures.SLOT);
+                    slotWidget.setItemHook(stack -> {
+                        if (!stack.isEmpty() && stack.getItem() instanceof EncodedPatternItem encodedPatternItem) {
+                            ItemStack output = encodedPatternItem.getOutput(stack);
+                            if (!output.isEmpty()) return output;
+                        }
+                        return stack;
+                    });
+                    slotWidget.setChangeListener(() -> onPatternChange(slotIndex));
+                    slotWidget.setBackground(GuiTextures.SLOT, GuiTextures.PATTERN_OVERLAY);
+                    pageGroup.addWidget(slotWidget);
+                }
+            }
+            boolean visible = page == currentPage;
+            pageGroup.setVisible(visible);
+            pageGroup.setActive(visible);
+            pages.add(pageGroup);
+            group.addWidget(pageGroup);
+        }
+
+        int navY = PatternBufferLayout.navRowY(rows);
+        group.addWidget(new ButtonWidget(PatternBufferLayout.NAV_LEFT_X, navY,
+                PatternBufferLayout.NAV_BUTTON_WIDTH, PatternBufferLayout.NAV_BUTTON_HEIGHT,
+                new GuiTextureGroup(GuiTextures.BUTTON, new TextTexture("<<")), clickData -> {
+                    if (!clickData.isRemote && currentPage > 0) currentPage--;
+                }).setHoverTooltips(Component.translatable("gtna.machine.pattern_buffer.previous_page")));
+        group.addWidget(new LabelWidget((PatternBufferLayout.PAGE_WIDTH - 12) / 2, navY + 2,
+                () -> (currentPage + 1) + " / " + pageCount));
+        group.addWidget(new ButtonWidget(PatternBufferLayout.NAV_RIGHT_X, navY,
+                PatternBufferLayout.NAV_BUTTON_WIDTH, PatternBufferLayout.NAV_BUTTON_HEIGHT,
+                new GuiTextureGroup(GuiTextures.BUTTON, new TextTexture(">>")), clickData -> {
+                    if (!clickData.isRemote && currentPage + 1 < pageCount) currentPage++;
+                }).setHoverTooltips(Component.translatable("gtna.machine.pattern_buffer.next_page")));
         return group;
     }
 

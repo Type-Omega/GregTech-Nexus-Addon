@@ -69,11 +69,13 @@ public class CoordinateCardBehavior implements IInteractionItem, IAddInformation
     @Override
     public void appendHoverText(ItemStack itemStack, @Nullable Level level, List<Component> list,
                                 TooltipFlag tooltipFlag) {
-        list.add(GTNATooltips.desc("item.gtna.coordinate_card.tooltip.1"));
+        list.add(Component.empty().append(com.typeomega.lib.tooltip.TooltipIcon.GUIDE.glyph())
+                .append(GTNATooltips.desc("item.gtna.coordinate_card.tooltip.1")));
         CompoundTag tag = itemStack.getTag();
         if (tag != null && tag.contains("x") && tag.contains("y") && tag.contains("z")) {
-            list.add(GTNATooltips.info("item.gtna.coordinate_card.tooltip.2",
-                    tag.getInt("x"), tag.getInt("y"), tag.getInt("z")));
+            list.add(Component.empty().append(com.typeomega.lib.tooltip.TooltipIcon.WIRELESS.glyph())
+                    .append(GTNATooltips.info("item.gtna.coordinate_card.tooltip.2",
+                            tag.getInt("x"), tag.getInt("y"), tag.getInt("z"))));
         }
     }
 

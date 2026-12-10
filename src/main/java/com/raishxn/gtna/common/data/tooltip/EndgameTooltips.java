@@ -3,6 +3,8 @@ package com.raishxn.gtna.common.data.tooltip;
 import net.minecraft.network.chat.Component;
 
 import com.raishxn.gtna.common.machine.multiblock.noenergy.EyeOfHarmonyMachine;
+import com.typeomega.lib.tooltip.TooltipIcon;
+import com.typeomega.lib.tooltip.TooltipTheme;
 
 import java.util.List;
 
@@ -13,6 +15,7 @@ import static com.raishxn.gtna.common.data.tooltip.Fmt.pct;
 import static com.raishxn.gtna.common.data.tooltip.Fmt.signed;
 import static com.raishxn.gtna.common.data.tooltip.GTNATooltips.finish;
 import static com.raishxn.gtna.common.data.tooltip.GTNATooltips.own;
+import static com.raishxn.gtna.common.data.tooltip.GTNATooltips.shared;
 import static com.raishxn.gtna.common.data.tooltip.GTNATooltips.start;
 import static com.typeomega.lib.tooltip.TooltipArg.bonus;
 import static com.typeomega.lib.tooltip.TooltipArg.configurable;
@@ -32,12 +35,13 @@ final class EndgameTooltips {
     private EndgameTooltips() {}
 
     static void register() {
-        GTNATooltips.register("eye_of_harmony", EndgameTooltips::eyeOfHarmony);
+        GTNATooltips.register("eye_of_harmony", TooltipTheme.MEGA, EndgameTooltips::eyeOfHarmony);
     }
 
     private static List<Component> eyeOfHarmony() {
         String id = "eye_of_harmony";
-        var b = start("spacetime_manipulator").line(own(id, "purpose")).separator()
+        var b = start("spacetime_manipulator").line(own(id, "purpose"))
+                .section(TooltipIcon.STAR, shared("sec.operation"))
                 .line(own(id, "fields"), value(MAX_FIELD_TIER + 1))
                 .line(own(id, "compression"), highlight(own(id, "compression_name")),
                         bonus(change(COMPRESSION_TIME_FACTOR)))

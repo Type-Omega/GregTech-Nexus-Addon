@@ -97,7 +97,8 @@ public class TesseractTargetMarkerBehavior implements IInteractionItem, IAddInfo
 
     @Override
     public void appendHoverText(ItemStack itemStack, Level level, List<Component> tooltip, TooltipFlag tooltipFlag) {
-        tooltip.add(GTNATooltips.desc("item.gtna.tesseract_target_marker.tooltip.1"));
+        tooltip.add(Component.empty().append(com.typeomega.lib.tooltip.TooltipIcon.WIRELESS.glyph())
+                .append(GTNATooltips.desc("item.gtna.tesseract_target_marker.tooltip.1")));
         tooltip.add(GTNATooltips.structure("item.gtna.tesseract_target_marker.tooltip.2"));
         tooltip.add(GTNATooltips.info("item.gtna.tesseract_target_marker.tooltip.3", getAllTargets(itemStack).size()));
     }

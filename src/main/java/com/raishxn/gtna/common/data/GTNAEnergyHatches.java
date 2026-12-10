@@ -12,6 +12,8 @@ import net.minecraft.network.chat.Component;
 import com.raishxn.gtna.common.machine.multiblock.energy.NexusFluxMatrixMachine;
 import com.raishxn.gtna.common.machine.multiblock.part.energy.WirelessDynamoHatchPartMachine;
 import com.raishxn.gtna.common.machine.multiblock.part.energy.WirelessEnergyHatchPartMachine;
+import com.typeomega.lib.tooltip.TooltipArg;
+import com.typeomega.lib.tooltip.TooltipIcon;
 
 import java.util.Locale;
 
@@ -46,9 +48,14 @@ public class GTNAEnergyHatches {
                             .texture("all", com.raishxn.gtna.GTNACORE.id("block/casings/wireless_terminate_casing"));
                     builder.forAllStatesModels(state -> model);
                 })
-                .tooltips(Component.translatable("gtna.network_terminal." + (output ? "output" : "input")),
-                        Component.translatable("gtna.network_terminal.limit"),
-                        Component.translatable("gtna.network_terminal.binding"))
+                .tooltips(
+                        Component.empty().append(TooltipIcon.WIRELESS.glyph()).append(TooltipIcon.STAR.glyph())
+                                .append(Component
+                                        .translatable("gtna.network_terminal." + (output ? "output" : "input"))),
+                        Component.empty().append(TooltipIcon.EU.glyph())
+                                .append(Component.translatable("gtna.network_terminal.limit")),
+                        Component.empty().append(TooltipIcon.LOCK.glyph())
+                                .append(Component.translatable("gtna.network_terminal.binding")))
                 .register();
     }
 
@@ -107,11 +114,13 @@ public class GTNAEnergyHatches {
                     builder.partialState().setModel(model);
                 })
                 .tooltips(
-                        Component.translatable("gtna.machine.wireless_energy_hatch.tooltip"),
-                        Component.translatable("gtna.machine.wireless_energy_hatch.tier_info", upperTierName,
-                                String.valueOf(amps)),
-                        Component.translatable("gtna.machine.wireless_hatch.capacity", capacityStr),
-                        Component.translatable("gtna.machine.wireless_hatch.auto_bind"))
+                        Component.empty().append(TooltipIcon.WIRELESS.glyph())
+                                .append(Component.translatable("gtna.machine.wireless_energy_hatch.tooltip")),
+                        Component.translatable("gtna.machine.wireless_energy_hatch.tier_info",
+                                TooltipArg.tier(tier, upperTierName), TooltipArg.multiAmp(amps + "A")),
+                        Component.translatable("gtna.machine.wireless_hatch.capacity", TooltipArg.eu(capacityStr)),
+                        Component.empty().append(TooltipIcon.LOCK.glyph())
+                                .append(Component.translatable("gtna.machine.wireless_hatch.auto_bind")))
                 .register();
 
         WIRELESS_DYNAMO_HATCHES[tier][ampExp] = REGISTRATE
@@ -134,10 +143,11 @@ public class GTNAEnergyHatches {
                     builder.partialState().setModel(model);
                 })
                 .tooltips(
-                        Component.translatable("gtna.machine.wireless_dynamo_hatch.tooltip"),
-                        Component.translatable("gtna.machine.wireless_dynamo_hatch.tier_info", upperTierName,
-                                String.valueOf(amps)),
-                        Component.translatable("gtna.machine.wireless_hatch.capacity", capacityStr),
+                        Component.empty().append(TooltipIcon.WIRELESS.glyph())
+                                .append(Component.translatable("gtna.machine.wireless_dynamo_hatch.tooltip")),
+                        Component.translatable("gtna.machine.wireless_dynamo_hatch.tier_info",
+                                TooltipArg.tier(tier, upperTierName), TooltipArg.multiAmp(amps + "A")),
+                        Component.translatable("gtna.machine.wireless_hatch.capacity", TooltipArg.eu(capacityStr)),
                         Component.translatable("gtna.machine.wireless_hatch.auto_bind"))
                 .register();
     }

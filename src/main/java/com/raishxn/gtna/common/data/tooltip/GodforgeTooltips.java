@@ -1,7 +1,5 @@
 package com.raishxn.gtna.common.data.tooltip;
 
-import com.gregtechceu.gtceu.api.GTValues;
-
 import net.minecraft.network.chat.Component;
 
 import com.raishxn.gtna.api.machine.feature.godforge.GodforgeData;
@@ -13,6 +11,8 @@ import com.raishxn.gtna.api.machine.feature.godforge.GodforgeUpgrade;
 import com.raishxn.gtna.common.machine.multiblock.godforge.ForgeOfGodsMachine;
 import com.raishxn.gtna.common.machine.multiblock.godforge.GodforgeExoticModuleMachine;
 import com.typeomega.lib.tooltip.MultiblockTooltipBuilder;
+import com.typeomega.lib.tooltip.TooltipIcon;
+import com.typeomega.lib.tooltip.TooltipTheme;
 
 import java.util.List;
 
@@ -31,6 +31,8 @@ import static com.typeomega.lib.tooltip.TooltipArg.highlight;
 import static com.typeomega.lib.tooltip.TooltipArg.item;
 import static com.typeomega.lib.tooltip.TooltipArg.parallels;
 import static com.typeomega.lib.tooltip.TooltipArg.speed;
+import static com.typeomega.lib.tooltip.TooltipArg.thread;
+import static com.typeomega.lib.tooltip.TooltipArg.tier;
 import static com.typeomega.lib.tooltip.TooltipArg.time;
 import static com.typeomega.lib.tooltip.TooltipArg.value;
 
@@ -43,11 +45,15 @@ final class GodforgeTooltips {
     private GodforgeTooltips() {}
 
     static void register() {
-        GTNATooltips.register("forge_of_gods", GodforgeTooltips::forge);
-        GTNATooltips.register("godforge_smelting_module", () -> module("godforge_smelting_module", Type.SMELTING));
-        GTNATooltips.register("godforge_molten_module", () -> module("godforge_molten_module", Type.MOLTEN));
-        GTNATooltips.register("godforge_plasma_module", () -> module("godforge_plasma_module", Type.PLASMA));
-        GTNATooltips.register("godforge_exotic_module", () -> module("godforge_exotic_module", Type.EXOTIC));
+        GTNATooltips.register("forge_of_gods", TooltipTheme.MEGA, GodforgeTooltips::forge);
+        GTNATooltips.register("godforge_smelting_module", TooltipTheme.MEGA,
+                () -> module("godforge_smelting_module", Type.SMELTING));
+        GTNATooltips.register("godforge_molten_module", TooltipTheme.MEGA,
+                () -> module("godforge_molten_module", Type.MOLTEN));
+        GTNATooltips.register("godforge_plasma_module", TooltipTheme.MEGA,
+                () -> module("godforge_plasma_module", Type.PLASMA));
+        GTNATooltips.register("godforge_exotic_module", TooltipTheme.MEGA,
+                () -> module("godforge_exotic_module", Type.EXOTIC));
     }
 
     static Component upgrade(GodforgeUpgrade upgrade) {
@@ -67,7 +73,8 @@ final class GodforgeTooltips {
 
     private static List<Component> forge() {
         String id = "forge_of_gods";
-        var b = start("stellar_forge").line(own(id, "purpose")).separator()
+        var b = start("stellar_forge").line(own(id, "purpose"))
+                .section(TooltipIcon.STAR, shared("sec.operation"))
                 .line(own(id, "modules"), value(BASE_MODULES), value(MODULES_PER_RING), upgrade(GodforgeUpgrade.CD),
                         value(MODULES_PER_RING), upgrade(GodforgeUpgrade.END))
                 .line(shared("godforge.wireless"))
@@ -108,7 +115,7 @@ final class GodforgeTooltips {
                 .line(shared("godforge.voltage"), eu(num(stats.processingVoltage) + " EU/t"))
                 .line(shared("godforge.overclock"), speed(times(stats.overclockTimeFactor)),
                         eu(times(com.gregtechceu.gtceu.api.recipe.OverclockingLogic.STD_VOLTAGE_FACTOR)))
-                .line(shared("godforge.threads"), value(GTValues.VN[stats.maxThreadHatchTier]));
+                .line(shared("godforge.threads"), thread(tier(stats.maxThreadHatchTier)));
         if (type == Type.SMELTING || type == Type.MOLTEN) heated(b, stats);
         switch (type) {
             case SMELTING -> b.warning(own(id, "voltage_cap"));

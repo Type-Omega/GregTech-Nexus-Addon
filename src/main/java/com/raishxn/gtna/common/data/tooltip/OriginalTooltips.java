@@ -9,6 +9,8 @@ import com.raishxn.gtna.common.machine.multiblock.energy.NexusFluxMatrixMachine;
 import com.raishxn.gtna.common.machine.multiblock.energy.NexusMEHyperCoreMachine;
 import com.raishxn.gtna.common.machine.multiblock.originals.LanceMachine;
 import com.typeomega.lib.tooltip.MultiblockTooltipBuilder;
+import com.typeomega.lib.tooltip.TooltipIcon;
+import com.typeomega.lib.tooltip.TooltipTheme;
 
 import java.util.List;
 
@@ -16,6 +18,7 @@ import static com.raishxn.gtna.common.data.tooltip.Fmt.num;
 import static com.raishxn.gtna.common.data.tooltip.Fmt.pct;
 import static com.raishxn.gtna.common.data.tooltip.GTNATooltips.finish;
 import static com.raishxn.gtna.common.data.tooltip.GTNATooltips.own;
+import static com.raishxn.gtna.common.data.tooltip.GTNATooltips.shared;
 import static com.raishxn.gtna.common.data.tooltip.GTNATooltips.start;
 import static com.typeomega.lib.tooltip.TooltipArg.bonus;
 import static com.typeomega.lib.tooltip.TooltipArg.eu;
@@ -33,17 +36,17 @@ final class OriginalTooltips {
     private OriginalTooltips() {}
 
     static void register() {
-        GTNATooltips.register("kinetic_orbital_lance", OriginalTooltips::lance);
-        GTNATooltips.register("dimensional_rift_gate", OriginalTooltips::rift);
-        GTNATooltips.register("antimatter_collider_ring", OriginalTooltips::collider);
-        GTNATooltips.register("stellar_containment_chamber", OriginalTooltips::stellar);
-        GTNATooltips.register("nexus_flux_matrix", OriginalTooltips::fluxMatrix);
-        GTNATooltips.register("nexus_me_hypercore", OriginalTooltips::hypercore);
-        GTNATooltips.register("duration_tester", OriginalTooltips::durationTester);
+        GTNATooltips.register("kinetic_orbital_lance", TooltipTheme.MEGA, OriginalTooltips::lance);
+        GTNATooltips.register("dimensional_rift_gate", TooltipTheme.MEGA, OriginalTooltips::rift);
+        GTNATooltips.register("antimatter_collider_ring", TooltipTheme.MEGA, OriginalTooltips::collider);
+        GTNATooltips.register("stellar_containment_chamber", TooltipTheme.MEGA, OriginalTooltips::stellar);
+        GTNATooltips.register("nexus_flux_matrix", TooltipTheme.ELECTRIC, OriginalTooltips::fluxMatrix);
+        GTNATooltips.register("nexus_me_hypercore", TooltipTheme.ELECTRIC, OriginalTooltips::hypercore);
+        GTNATooltips.register("duration_tester", TooltipTheme.ELECTRIC, OriginalTooltips::durationTester);
     }
 
     private static MultiblockTooltipBuilder begin(String id) {
-        return start(id).line(own(id, "purpose")).separator();
+        return start(id).line(own(id, "purpose")).section(TooltipIcon.STAR, shared("sec.operation"));
     }
 
     private static MultiblockTooltipBuilder lines(MultiblockTooltipBuilder b, String id, String... keys) {

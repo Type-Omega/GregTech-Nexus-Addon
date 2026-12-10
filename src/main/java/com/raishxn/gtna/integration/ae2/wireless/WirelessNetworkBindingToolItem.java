@@ -257,7 +257,9 @@ public final class WirelessNetworkBindingToolItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.translatable("gtna.wireless.tooltip.tool.select").withStyle(ChatFormatting.GRAY));
+        tooltip.add(Component.empty().withStyle(ChatFormatting.GRAY)
+                .append(com.typeomega.lib.tooltip.TooltipIcon.GUIDE.glyph())
+                .append(Component.translatable("gtna.wireless.tooltip.tool.select")));
         tooltip.add(Component.translatable("gtna.wireless.tooltip.tool.pick").withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.translatable("gtna.wireless.tooltip.tool.bind").withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.translatable("gtna.wireless.tooltip.tool.rebind").withStyle(ChatFormatting.GRAY));
@@ -266,8 +268,12 @@ public final class WirelessNetworkBindingToolItem extends Item {
         tooltip.add(Component.translatable("gtna.wireless.tooltip.tool.disconnect").withStyle(ChatFormatting.GRAY));
         CompoundTag tag = stack.getTag();
         tooltip.add(tag != null && tag.hasUUID(TAG_NETWORK) ?
-                Component.translatable("gtna.wireless.tooltip.tool.network", savedNetworkName(tag))
-                        .withStyle(ChatFormatting.AQUA) :
-                Component.translatable("gtna.wireless.tooltip.tool.empty").withStyle(ChatFormatting.YELLOW));
+                Component.empty().withStyle(ChatFormatting.AQUA)
+                        .append(com.typeomega.lib.tooltip.TooltipIcon.WIRELESS.glyph())
+                        .append(Component.translatable("gtna.wireless.tooltip.tool.network",
+                                savedNetworkName(tag))) :
+                Component.empty().withStyle(ChatFormatting.YELLOW)
+                        .append(com.typeomega.lib.tooltip.TooltipIcon.LOCK.glyph())
+                        .append(Component.translatable("gtna.wireless.tooltip.tool.empty")));
     }
 }

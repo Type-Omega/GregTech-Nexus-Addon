@@ -20,6 +20,7 @@ import static com.raishxn.gtna.common.data.tooltip.Fmt.num;
 import static com.raishxn.gtna.common.data.tooltip.Fmt.times;
 import static com.raishxn.gtna.common.data.tooltip.GTNATooltips.shared;
 import static com.typeomega.lib.tooltip.TooltipArg.eu;
+import static com.typeomega.lib.tooltip.TooltipArg.overclock;
 import static com.typeomega.lib.tooltip.TooltipArg.perfectOverclock;
 import static com.typeomega.lib.tooltip.TooltipArg.speed;
 import static com.typeomega.lib.tooltip.TooltipArg.value;
@@ -34,7 +35,7 @@ final class HatchTooltips {
 
     /** GTCEu standard overclock: 2x faster for 4x EU per voltage tier above the recipe. */
     static MultiblockTooltipBuilder standardOc(MultiblockTooltipBuilder b) {
-        return b.line(shared("oc.standard"), speed(times(OverclockingLogic.STD_DURATION_FACTOR_INV)),
+        return b.line(shared("oc.standard"), overclock(times(OverclockingLogic.STD_DURATION_FACTOR_INV)),
                 eu(times(OverclockingLogic.STD_VOLTAGE_FACTOR)));
     }
 

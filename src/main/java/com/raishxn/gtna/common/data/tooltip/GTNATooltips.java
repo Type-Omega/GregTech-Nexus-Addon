@@ -17,6 +17,8 @@ import com.typeomega.lib.lang.Tr;
 import com.typeomega.lib.tooltip.MultiblockTooltip;
 import com.typeomega.lib.tooltip.MultiblockTooltipBuilder;
 import com.typeomega.lib.tooltip.StructureInfo;
+import com.typeomega.lib.tooltip.TooltipBorders;
+import com.typeomega.lib.tooltip.TooltipTheme;
 import com.typeomega.lib.tooltip.structure.GtceuPatterns;
 import org.slf4j.Logger;
 
@@ -71,7 +73,12 @@ public final class GTNATooltips {
     }
 
     static void register(String path, Supplier<List<Component>> tooltip) {
+        register(path, TooltipTheme.ELECTRIC, tooltip);
+    }
+
+    static void register(String path, TooltipTheme theme, Supplier<List<Component>> tooltip) {
         if (TOOLTIPS.put(path, tooltip) != null) throw new IllegalStateException(path + " tooltip registered twice");
+        TooltipBorders.register(new ResourceLocation(GTNACORE.MOD_ID, path), theme);
     }
 
     public static boolean has(String path) {

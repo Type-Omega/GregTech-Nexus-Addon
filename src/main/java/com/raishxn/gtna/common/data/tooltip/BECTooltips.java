@@ -8,6 +8,7 @@ import com.raishxn.gtna.common.machine.multiblock.electric.bec.BECAssemblerMachi
 import com.raishxn.gtna.common.machine.multiblock.electric.bec.BECDiodeMachine;
 import com.raishxn.gtna.common.machine.multiblock.electric.bec.BECIONodeMachine;
 import com.raishxn.gtna.common.machine.multiblock.electric.bec.BECStorageMachine;
+import com.typeomega.lib.tooltip.TooltipTheme;
 
 import java.util.List;
 
@@ -26,11 +27,11 @@ final class BECTooltips {
     private BECTooltips() {}
 
     static void register() {
-        GTNATooltips.register("bec_assembler", BECTooltips::assembler);
-        GTNATooltips.register("bec_storage", BECTooltips::storage);
-        GTNATooltips.register("bec_generator", BECTooltips::generator);
-        GTNATooltips.register("bec_io_node", BECTooltips::ioNode);
-        GTNATooltips.register("bec_diode", BECTooltips::diode);
+        GTNATooltips.register("bec_assembler", TooltipTheme.MEGA, BECTooltips::assembler);
+        GTNATooltips.register("bec_storage", TooltipTheme.MEGA, BECTooltips::storage);
+        GTNATooltips.register("bec_generator", TooltipTheme.MEGA, BECTooltips::generator);
+        GTNATooltips.register("bec_io_node", TooltipTheme.MEGA, BECTooltips::ioNode);
+        GTNATooltips.register("bec_diode", TooltipTheme.MEGA, BECTooltips::diode);
     }
 
     private static List<Component> assembler() {

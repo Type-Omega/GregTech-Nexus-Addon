@@ -505,11 +505,14 @@ public class GTNAMachines2 {
                     builder.partialState().setModel(model);
                 })
                 .tooltips(
-                        Component.translatable("gtna.machine.accelerate_hatch.main_function"),
-                        Component.translatable("gtna.machine.accelerate_hatch.range", minPercentage + "%"),
+                        Component.empty().append(com.typeomega.lib.tooltip.TooltipIcon.SPEED.glyph())
+                                .append(Component.translatable("gtna.machine.accelerate_hatch.main_function")),
+                        Component.translatable("gtna.machine.accelerate_hatch.range",
+                                com.typeomega.lib.tooltip.TooltipArg.speed(minPercentage + "%")),
                         Component.translatable("gtna.machine.accelerate_hatch.weakness"),
                         Component.translatable("gtna.machine.accelerate_hatch.compat"),
-                        Component.translatable("gtceu.part_sharing.disabled"))
+                        Component.empty().append(com.typeomega.lib.tooltip.TooltipIcon.LOCK.glyph())
+                                .append(Component.translatable("gtceu.part_sharing.disabled")))
                 .register();
     }
 
@@ -553,10 +556,13 @@ public class GTNAMachines2 {
                         builder.partialState().setModel(model);
                     })
                     .tooltips(
-                            Component.translatable("gtna.machine.thread_hatch.tooltip", threads),
-                            Component.translatable("gtna.machine.thread_hatch.range", threads),
+                            Component.translatable("gtna.machine.thread_hatch.tooltip",
+                                    com.typeomega.lib.tooltip.TooltipArg.thread(threads)),
+                            Component.translatable("gtna.machine.thread_hatch.range",
+                                    com.typeomega.lib.tooltip.TooltipArg.thread(threads)),
                             Component.translatable("gtna.machine.thread_hatch.requires"),
-                            Component.translatable("gtceu.part_sharing.disabled"))
+                            Component.empty().append(com.typeomega.lib.tooltip.TooltipIcon.LOCK.glyph())
+                                    .append(Component.translatable("gtceu.part_sharing.disabled")))
                     .register();
         }
     }
@@ -705,9 +711,12 @@ public class GTNAMachines2 {
                 })
                 .tooltips(
                         Component.translatable("gtna.machine.output_boost_hatch.main_function"),
-                        Component.translatable("gtna.machine.output_boost_hatch.multiplier", multiplier),
-                        Component.translatable("gtna.machine.restricted_part.tier_lock", GTValues.VNF[tier]),
-                        Component.translatable("gtceu.part_sharing.disabled"))
+                        Component.translatable("gtna.machine.output_boost_hatch.multiplier",
+                                com.typeomega.lib.tooltip.TooltipArg.bonus(multiplier)),
+                        Component.translatable("gtna.machine.restricted_part.tier_lock",
+                                com.typeomega.lib.tooltip.TooltipArg.tier(tier)),
+                        Component.empty().append(com.typeomega.lib.tooltip.TooltipIcon.LOCK.glyph())
+                                .append(Component.translatable("gtceu.part_sharing.disabled")))
                 .register();
     }
 
@@ -732,8 +741,10 @@ public class GTNAMachines2 {
                 })
                 .tooltips(
                         Component.translatable("gtna.machine.infinite_input_bus.tooltip"),
-                        Component.translatable("gtna.machine.restricted_part.tier_lock", GTValues.VNF[tier]),
-                        Component.translatable("gtceu.part_sharing.disabled"))
+                        Component.translatable("gtna.machine.restricted_part.tier_lock",
+                                com.typeomega.lib.tooltip.TooltipArg.tier(tier)),
+                        Component.empty().append(com.typeomega.lib.tooltip.TooltipIcon.LOCK.glyph())
+                                .append(Component.translatable("gtceu.part_sharing.disabled")))
                 .register();
     }
 
@@ -758,8 +769,10 @@ public class GTNAMachines2 {
                 })
                 .tooltips(
                         Component.translatable("gtna.machine.infinite_input_hatch.tooltip"),
-                        Component.translatable("gtna.machine.restricted_part.tier_lock", GTValues.VNF[tier]),
-                        Component.translatable("gtceu.part_sharing.disabled"))
+                        Component.translatable("gtna.machine.restricted_part.tier_lock",
+                                com.typeomega.lib.tooltip.TooltipArg.tier(tier)),
+                        Component.empty().append(com.typeomega.lib.tooltip.TooltipIcon.LOCK.glyph())
+                                .append(Component.translatable("gtceu.part_sharing.disabled")))
                 .register();
     }
 
@@ -785,9 +798,12 @@ public class GTNAMachines2 {
                 })
                 .tooltips(
                         Component.translatable("gtna.machine.output_boost_hatch.main_function"),
-                        Component.translatable("gtna.machine.output_boost_bus.tooltip", multiplier),
-                        Component.translatable("gtna.machine.restricted_part.tier_lock", GTValues.VNF[tier]),
-                        Component.translatable("gtceu.part_sharing.disabled"))
+                        Component.translatable("gtna.machine.output_boost_bus.tooltip",
+                                com.typeomega.lib.tooltip.TooltipArg.bonus(multiplier)),
+                        Component.translatable("gtna.machine.restricted_part.tier_lock",
+                                com.typeomega.lib.tooltip.TooltipArg.tier(tier)),
+                        Component.empty().append(com.typeomega.lib.tooltip.TooltipIcon.LOCK.glyph())
+                                .append(Component.translatable("gtceu.part_sharing.disabled")))
                 .register();
     }
 
@@ -814,9 +830,12 @@ public class GTNAMachines2 {
                 })
                 .tooltips(
                         Component.translatable("gtna.machine.output_boost_hatch.main_function"),
-                        Component.translatable("gtna.machine.output_boost_hatch.multiplier", multiplier),
-                        Component.translatable("gtna.machine.restricted_part.tier_lock", GTValues.VNF[tier]),
-                        Component.translatable("gtceu.part_sharing.disabled"))
+                        Component.translatable("gtna.machine.output_boost_hatch.multiplier",
+                                com.typeomega.lib.tooltip.TooltipArg.bonus(multiplier)),
+                        Component.translatable("gtna.machine.restricted_part.tier_lock",
+                                com.typeomega.lib.tooltip.TooltipArg.tier(tier)),
+                        Component.empty().append(com.typeomega.lib.tooltip.TooltipIcon.LOCK.glyph())
+                                .append(Component.translatable("gtceu.part_sharing.disabled")))
                 .register();
     }
 
@@ -861,12 +880,15 @@ public class GTNAMachines2 {
                         builder.partialState().setModel(model);
                     })
                     .tooltips(
-                            Component.translatable("gtna.machine.overclock_hatch.main_function"),
+                            Component.empty().append(com.typeomega.lib.tooltip.TooltipIcon.OVERCLOCK.glyph())
+                                    .append(Component.translatable("gtna.machine.overclock_hatch.main_function")),
                             Component.translatable("gtna.machine.overclock_hatch.not_installed"),
-                            Component.translatable("gtna.machine.overclock_hatch.installed", percent, divisor),
+                            Component.translatable("gtna.machine.overclock_hatch.installed",
+                                    com.typeomega.lib.tooltip.TooltipArg.overclock(percent), divisor),
                             Component.translatable("gtna.machine.overclock_hatch.desc"),
                             Component.translatable("gtna.machine.overclock_hatch.note"),
-                            Component.translatable("gtceu.part_sharing.disabled"))
+                            Component.empty().append(com.typeomega.lib.tooltip.TooltipIcon.LOCK.glyph())
+                                    .append(Component.translatable("gtceu.part_sharing.disabled")))
                     .register();
         }
     }
