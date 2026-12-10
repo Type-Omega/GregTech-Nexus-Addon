@@ -3,6 +3,8 @@
 ## [0.6.8] - 2026-12-09
 
 ### Changed
+- **Recipe screens:** all 19 GTNA recipe screens redrawn in a monochrome schematic style, with illustrated screens added for 18 more recipe types (vapor deposition, sintering, rare earth centrifugal, hyper reactor and others).
+- Tooltips use neutral wording; steam machine tooltips show the right rates.
 - **Multiblock preview in EMI:** pages of structures with many aisle variations (ME Storage, Flux Matrix) are built when opened instead of all at once; the preview cache keeps the last 12 multiblocks and frees their blocks from the preview world; `BlockPattern#getPreview` no longer stores air cells; hovering a sparse megastructure traces only its occupied cells (3D DDA) instead of testing every block; the cursor ray is recomputed only when the mouse, camera or scene changes. Needs TypeOmega Lib 0.9.11.
 
 ### Fixed
