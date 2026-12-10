@@ -148,8 +148,20 @@ public final class GTNADisassembly {
         if (!(ingredient instanceof SizedIngredient sized)) return null;
         Ingredient inner = sized.getInner();
         if (inner.getClass() != Ingredient.class) return null;
-        ItemStack[] stacks = inner.getItems();
-        if (stacks.length != 1 || stacks[0].isEmpty() || stacks[0].hasTag()) return null;
-        return stacks[0].copyWithCount(sized.getAmount());
+        // EN: Read the JSON, never getItems(): this runs before tags are bound, and getItems() caches the empty tag
+        // EN: result inside the shared Ingredient, which left ~6,900 recipes with empty inputs on dedicated servers.
+        // EN: Tag inputs were empty here anyway, so they still give no disassembly.
+        // PT: Lê o JSON, nunca getItems(): isto roda antes de as tags existirem, e getItems() guarda o resultado vazio
+        // PT: no Ingredient compartilhado, o que deixava ~6.900 receitas sem entrada em servidor dedicado. Entrada de
+        // PT: tag já vinha vazia aqui, então continua sem desmontagem.
+        // ZH: 读取 JSON，绝不调用 getItems()：此处在标签绑定之前运行，getItems() 会把空的标签结果缓存进共享的
+        // ZH: Ingredient，导致专用服务器上约 6900 个配方输入为空。标签输入在这里本来就是空的，因此仍不生成拆解。
+        if (!(inner.toJson() instanceof com.google.gson.JsonObject json) || !json.has("item") || json.has("tag") ||
+                json.has("nbt"))
+            return null;
+        var item = net.minecraftforge.registries.ForgeRegistries.ITEMS
+                .getValue(new net.minecraft.resources.ResourceLocation(json.get("item").getAsString()));
+        if (item == null || item == net.minecraft.world.item.Items.AIR) return null;
+        return new ItemStack(item, sized.getAmount());
     }
 }

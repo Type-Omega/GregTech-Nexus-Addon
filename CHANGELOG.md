@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.6.9] - 2026-12-10
+
+### Fixed
+- **Empty recipe inputs on dedicated servers (since 0.6.7):** the disassembly generator read `Ingredient#getItems()` while GTCEu was still adding recipes, before tags are bound. Vanilla caches that result inside the shared `Ingredient`, so about 6,900 crafting, assembler and other recipes kept empty (barrier) inputs for the whole session on a dedicated server, among them the iron bucket, the diamond helmet and steel-rod recipes. The generator now reads the ingredient's JSON instead; the 1,356 disassembly recipes are unchanged.
+
 ## [0.6.8] - 2026-12-09
 
 ### Changed
