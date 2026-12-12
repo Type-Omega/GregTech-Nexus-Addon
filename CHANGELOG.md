@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.6.11] - 2026-12-12
+
+### Changed
+- **Vajra:** new 3D held model (Type Omega Arc Lance, made in 3dixel) with its own texture atlas; the Echoite Vajra name animates with an arc-plasma shader.
+- Built against TypeOmega Lib 0.9.13.
+
 ## [0.6.9] - 2026-12-10
 
 ### Fixed

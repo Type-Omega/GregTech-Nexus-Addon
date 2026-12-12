@@ -2103,7 +2103,7 @@
   "gtna.woodcutter": "伐木机",
   "gtna.world_data_scanner": "世界信息扫描仪",
   "gui.gtna.craft_confirm.nexus_planner": "Nexus规划器 · %s",
-  "item.gtceu.tool.vajra": "金刚杵全能工具",
+  "item.gtceu.tool.vajra": "电弧长矛全能工具",
   "item.gtna.annihilation_constrainer": "湮灭约束器",
   "item.gtna.apatite_vein_essence": "磷灰石精华",
   "item.gtna.astral_array_fabricator": "星阵制造器",
@@ -2336,7 +2336,7 @@
   "item.gtna.triple_end_steel_plate": "三重末影钢板",
   "item.gtna.triple_trinaquadalloy_plate": "三重三元硅岩合金板",
   "item.gtna.universium_nanites": "宇宙素纳米机器人",
-  "item.gtna.vajra": "金刚杵",
+  "item.gtna.vajra": "电弧长矛",
   "item.gtna.venus_vein_essence": "金星矿脉精华",
   "item.gtna.white_dwarf_matter_nanites": "白矮星物质纳米机器人",
   "item.gtna.zirconia_ceramic_brick": "氧化锆陶瓷砖",
@@ -4459,5 +4459,11 @@
   "gtna.disassembly": "拆解",
   "gtna.dimensionally_transcendent_shock": "超维度震荡",
   "gtna.bedrock_drilling_rig": "基岩素提取",
-  "gtna.tooltip.mb.steam.fixed_rates": "配方耗时：%s，EU/t：%s"
+  "gtna.tooltip.mb.steam.fixed_rates": "配方耗时：%s，EU/t：%s",
+  "gtna.tooltip.mb.sec.operation": "运行",
+  "gtna.tooltip.mb.sec.steam": "蒸汽与缩放",
+  "gtna.tooltip.mb.sec.coils": "线圈与热量",
+  "gtna.tooltip.mb.sec.limits": "限制",
+  "gtna.tooltip.mb.sec.modules": "模块与升级",
+  "gtna.tooltip.mb.sec.power": "能源与燃料"
 }

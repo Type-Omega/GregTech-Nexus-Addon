@@ -1251,7 +1251,7 @@ public class GTNALangProvider extends LanguageProvider {
         add("block.gtna.wireless_steam_output_hatch_steel", "Wireless Steam Output Hatch Steel");
         add("item.gtna.structure_detect", "Structure Writer");
         add("item.gtna.debug_structure_writer", "Debug Structure Writer");
-        add("item.gtna.vajra", "Vajra");
+        add("item.gtna.vajra", "Arc Lance");
         add("item.gtna.hydraulic_motor", "Hydraulic Motor");
         add("item.gtna.hydraulic_piston", "Hydraulic Piston");
         add("item.gtna.hydraulic_pump", "Hydraulic Pump");
@@ -1512,7 +1512,7 @@ public class GTNALangProvider extends LanguageProvider {
         add("gtna.steam_void_ore", "Steam Void Ore");
         add("gtna.lava_maker", "Lava Maker");
         add("gtna.cactus_wonder", "Cactus Wonder");
-        add("item.gtceu.tool.vajra", "Vajra Omnitool");
+        add("item.gtceu.tool.vajra", "Arc Lance Omnitool");
         add("block.gtna.steam_woodcutter", "Steam Woodcutter");
         add("gtna.woodcutter", "Woodcutter");
         add("gtna.nano_forge", "Nano Forge");

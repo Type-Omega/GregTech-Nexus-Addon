@@ -2380,7 +2380,7 @@
   "gtna.terminal.nexus.replace_mode.hint": "§7Troca os blocos existentes pelo tier configurado",
   "gtna.terminal.nexus.use_ae.hint": "§7Puxa materiais da rede ME",
   "gui.gtna.craft_confirm.nexus_planner": "Planejador Nexus · %s",
-  "item.gtceu.tool.vajra": "Ferramenta Universal Vajra",
+  "item.gtceu.tool.vajra": "Lança de Arco Universal",
   "item.gtna.boron_carbide_ceramics_brick": "Tijolo de Cerâmica de Carbeto de Boro",
   "item.gtna.boron_carbide_ceramics_flake": "Lasca de Cerâmica de Carbeto de Boro",
   "item.gtna.boron_carbide_ceramics_rough_blank": "Peça Bruta de Cerâmica de Carbeto de Boro",
@@ -2438,7 +2438,7 @@
   "item.gtna.triple_echoite_plate": "Placa Tripla de Echoite",
   "item.gtna.triple_end_steel_plate": "Placa Tripla de Aço do End",
   "item.gtna.triple_trinaquadalloy_plate": "Placa Tripla de Trinaquadalloy",
-  "item.gtna.vajra": "Vajra",
+  "item.gtna.vajra": "Lança de Arco",
   "item.gtna.zirconia_ceramic_brick": "Tijolo de Cerâmica de Zircônia",
   "item.gtna.zirconia_ceramic_flake": "Lasca de Cerâmica de Zircônia",
   "item.gtna.zirconia_ceramic_rough_blank": "Peça Bruta de Cerâmica de Zircônia",
@@ -4474,5 +4474,11 @@
   "gtna.disassembly": "Desmontagem",
   "gtna.dimensionally_transcendent_shock": "Choque Dimensionalmente Transcendente",
   "gtna.bedrock_drilling_rig": "Sonda de Perfuração de Bedrock",
-  "gtna.tooltip.mb.steam.fixed_rates": "Tempo da receita: %s, EU/t: %s"
+  "gtna.tooltip.mb.steam.fixed_rates": "Tempo da receita: %s, EU/t: %s",
+  "gtna.tooltip.mb.sec.operation": "Operação",
+  "gtna.tooltip.mb.sec.steam": "Vapor & Escalamento",
+  "gtna.tooltip.mb.sec.coils": "Bobinas & Calor",
+  "gtna.tooltip.mb.sec.limits": "Limites",
+  "gtna.tooltip.mb.sec.modules": "Módulos & Melhorias",
+  "gtna.tooltip.mb.sec.power": "Energia & Combustível"
 }

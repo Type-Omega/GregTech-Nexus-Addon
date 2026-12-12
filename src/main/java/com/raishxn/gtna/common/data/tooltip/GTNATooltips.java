@@ -14,8 +14,10 @@ import com.raishxn.gtna.api.machine.multiblock.GTNAPartAbility;
 import com.raishxn.gtna.api.steam.GTNASteamBalance;
 import com.raishxn.gtna.common.data.GTNASources;
 import com.typeomega.lib.lang.Tr;
+import com.typeomega.lib.tooltip.AnimatedItemNames;
 import com.typeomega.lib.tooltip.MultiblockTooltip;
 import com.typeomega.lib.tooltip.MultiblockTooltipBuilder;
+import com.typeomega.lib.tooltip.ShaderTextEffect;
 import com.typeomega.lib.tooltip.StructureInfo;
 import com.typeomega.lib.tooltip.TooltipBorders;
 import com.typeomega.lib.tooltip.TooltipTheme;
@@ -70,6 +72,8 @@ public final class GTNATooltips {
         GtoMiscTooltips.register();
         GtlTooltips.register();
         OriginalTooltips.register();
+        AnimatedItemNames.registerShader(new ResourceLocation(GTNACORE.MOD_ID, "echoite_vajra"),
+                ShaderTextEffect.ARC_PLASMA);
     }
 
     static void register(String path, Supplier<List<Component>> tooltip) {
