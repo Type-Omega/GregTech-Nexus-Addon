@@ -11,6 +11,18 @@
   </p>
 </div>
 
+## 🚀 Host Your GTNA Factory
+
+Building wireless steam networks, modular multiblocks, and large-scale AE2 setups with friends? Use code **`RAISHXN`** on **MintServers** for **25% OFF** unlimited hosting.
+
+<div align="center">
+  <a href="https://mintservers.com/aff/raishxn">
+    <img src="https://raw.githubusercontent.com/Type-Omega/GregTech-Nexus-Addon/main/docs/assets/mintservers-banner.png" alt="MintServers Official Partner - 25% OFF with code RAISHXN" />
+  </a>
+</div>
+
+---
+
 ## What GTNA is building
 
 GregTech Nexus Addon expands **GregTech CEu Modern for Minecraft 1.20.1** into a connected
