@@ -9,6 +9,7 @@
 - **Universal Factory thread cap:** `maxThreads` in `config/gtna/balance/universal_factory.json` caps recipe threads in every scaling mode (0 = no cap, the default).
 
 ### Fixed
+- Require TypeOmega Lib 0.9.14 for animated item names and shader text effects. The tooltip coverage test now counts icon-prefixed warnings once per row.
 - **Raw `gtceu.recipe_logic.insufficient_input` text** on waiting threaded machines (the key does not exist; GTCEu uses `insufficient_in`).
 - **PCB Factory tier cap and Advanced Fusion start heat** now apply (see recipe threads below).
 

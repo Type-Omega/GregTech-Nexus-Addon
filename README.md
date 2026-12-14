@@ -57,7 +57,7 @@ in-game validation and upcoming priorities. Features under development may chang
 ## Version and dependencies
 
 Development currently targets **Minecraft 1.20.1**, **Forge 47.4**, **GTCEu 7.5.3** and requires
-**[TypeOmega Lib](https://github.com/Type-Omega/TypeOmega-Lib)** 0.5.0 or newer (since GTNA 0.6.1). See
+**[TypeOmega Lib](https://github.com/Type-Omega/TypeOmega-Lib)** 0.9.14 or newer. See
 [gradle.properties](gradle.properties) and [build.gradle](build.gradle) for the exact dependency versions used by
 this checkout. Download builds from
 [GitHub Releases](https://github.com/Type-Omega/GregTech-Nexus-Addon/releases).
