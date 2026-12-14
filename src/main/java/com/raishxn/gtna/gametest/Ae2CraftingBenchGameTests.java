@@ -1,5 +1,7 @@
 package com.raishxn.gtna.gametest;
 
+import com.gregtechceu.gtceu.api.recipe.GTRecipe;
+import com.gregtechceu.gtceu.api.recipe.RecipeHelper;
 import com.gregtechceu.gtceu.common.data.GTItems;
 
 import net.minecraft.core.BlockPos;
@@ -158,11 +160,31 @@ public final class Ae2CraftingBenchGameTests {
         var stock = new ArrayList<ItemStack>();
         var recipes = helper.getLevel().getRecipeManager().getAllRecipesFor(RecipeType.CRAFTING);
         for (var motor : List.of(GTItems.ELECTRIC_MOTOR_LV, GTItems.ELECTRIC_MOTOR_MV, GTItems.ELECTRIC_MOTOR_HV)) {
-            var recipe = recipes.stream()
+            var crafting = recipes.stream()
                     .filter(r -> r.getResultItem(helper.getLevel().registryAccess()).is(motor.asItem()))
-                    .sorted(java.util.Comparator.comparing(r -> r.getId().toString())).findFirst().orElseThrow();
-            var inputs = recipe.getIngredients().stream().filter(i -> !i.isEmpty()).map(i -> i.getItems()[0].copy())
-                    .toArray(ItemStack[]::new);
+                    .min(java.util.Comparator.comparing(r -> r.getId().toString()));
+            ItemStack[] inputs;
+            if (crafting.isPresent()) {
+                inputs = crafting.get().getIngredients().stream().filter(i -> !i.isEmpty())
+                        .map(i -> i.getItems()[0].copy())
+                        .toArray(ItemStack[]::new);
+            } else {
+                // EN: The pack moves the first LV motor from the crafting table to the Steam Manufacturer.
+                // PT: O pack move o primeiro motor LV da bancada para o Fabricador a Vapor.
+                // ZH: 整合包将首个 LV 电动马达从工作台移至蒸汽制造机。
+                var recipe = helper.getLevel().getRecipeManager().getRecipes().stream()
+                        .filter(r -> r.getId().getPath().endsWith("steam_manufacturer/electric_motor_lv_iron"))
+                        .filter(GTRecipe.class::isInstance).map(GTRecipe.class::cast)
+                        .filter(r -> RecipeHelper.getOutputItems(r).stream()
+                                .anyMatch(stack -> stack.is(motor.asItem())))
+                        .min(java.util.Comparator.comparing(r -> r.getId().toString()))
+                        .orElseThrow(() -> new AssertionError("No recipe for " + motor.asItem()));
+                inputs = RecipeHelper.getInputItems(recipe).stream().map(ItemStack::copy).toArray(ItemStack[]::new);
+                helper.assertTrue(
+                        inputs.length == 4 && java.util.Arrays.stream(inputs).mapToInt(ItemStack::getCount).sum() == 9,
+                        "unexpected LV motor ingredients for " + recipe.getId());
+                GTNACORE.LOGGER.info("[AE2 bench] motor recipe={}", recipe.getId());
+            }
             stock.addAll(List.of(inputs));
             patterns.add(new Pattern(inputs, new ItemStack[] { motor.asStack() }));
         }
