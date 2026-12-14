@@ -1,0 +1,280 @@
+package com.raishxn.gtna.gametest;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraftforge.gametest.GameTestHolder;
+import net.minecraftforge.gametest.PrefixGameTestTemplate;
+
+import appeng.api.crafting.PatternDetailsHelper;
+import appeng.api.networking.IGrid;
+import appeng.api.networking.IGridNode;
+import appeng.api.networking.crafting.CalculationStrategy;
+import appeng.api.networking.crafting.ICraftingPlan;
+import appeng.api.networking.crafting.ICraftingSimulationRequester;
+import appeng.api.networking.security.IActionSource;
+import appeng.api.stacks.AEItemKey;
+import appeng.api.stacks.GenericStack;
+import appeng.api.storage.StorageHelper;
+import appeng.blockentity.crafting.PatternProviderBlockEntity;
+import appeng.blockentity.storage.DriveBlockEntity;
+import appeng.core.definitions.AEBlocks;
+import appeng.core.definitions.AEItems;
+import appeng.me.helpers.BaseActionSource;
+import com.raishxn.gtna.GTNACORE;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.Future;
+
+/**
+ * EN: D1 benchmark of AE2's crafting calculation (the baseline before any rewrite). Each case builds a real ME
+ * network with pattern providers, stocks the base items, asks the crafting service for a plan and logs how many
+ * server ticks and milliseconds the plan took. Heavy batch: run with {@code -Ptests=heavy} or {@code all}.
+ * PT: benchmark D1 do cálculo de crafting do AE2 (a linha de base antes de reescrever). Cada caso monta uma rede ME
+ * real com pattern providers, estoca os itens base, pede um plano e registra quantos ticks e milissegundos levou.
+ * ZH: D1：AE2 合成计算的基准（重写之前的基线）。每个用例搭建真实 ME 网络与样板供应器，存入基础物品，请求合成计划，
+ * 并记录所用的服务器刻数和毫秒数。
+ */
+@PrefixGameTestTemplate(false)
+@GameTestHolder("gtna")
+public final class Ae2CraftingBenchGameTests {
+
+    private static final String TEMPLATE = "empty_16";
+    private static final String BATCH = "heavy";
+    private static final int PLAN_TIMEOUT_TICKS = 4000;
+
+    private Ae2CraftingBenchGameTests() {}
+
+    /** One pattern: {@code output <- inputs} (processing pattern, items only). */
+    private record Pattern(ItemStack[] inputs, ItemStack[] outputs) {}
+
+    /** Linear chain: item[i+1] <- item[i], 32 steps deep. */
+    @GameTest(template = TEMPLATE, timeoutTicks = PLAN_TIMEOUT_TICKS + 400, batch = BATCH)
+    public static void ae2BenchLinearChain32(GameTestHelper helper) {
+        List<Item> items = items(33);
+        List<Pattern> patterns = new ArrayList<>();
+        for (int i = 0; i < 32; i++) {
+            patterns.add(new Pattern(new ItemStack[] { new ItemStack(items.get(i)) },
+                    new ItemStack[] { new ItemStack(items.get(i + 1)) }));
+        }
+        new Bench(helper, "linear_chain_32", patterns, List.of(new ItemStack(items.get(0), 64)),
+                items.get(32), 64).start();
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = PLAN_TIMEOUT_TICKS + 400, batch = BATCH)
+    public static void ae2BenchLattice8(GameTestHelper helper) {
+        lattice(helper, 8);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = PLAN_TIMEOUT_TICKS + 400, batch = BATCH)
+    public static void ae2BenchLattice12(GameTestHelper helper) {
+        lattice(helper, 12);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = PLAN_TIMEOUT_TICKS + 400, batch = BATCH)
+    public static void ae2BenchLattice16(GameTestHelper helper) {
+        lattice(helper, 16);
+    }
+
+    /**
+     * EN: catalyst: X <- A + C, returning C. One C in stock; AE2's tree treats C as consumed per craft.
+     * PT: catalisador: X <- A + C, devolvendo C. Só um C no estoque; a árvore do AE2 trata C como gasto a cada craft.
+     * ZH: 催化剂：X <- A + C 并返还 C。库存仅 1 个 C；AE2 的树把 C 当作每次合成都消耗。
+     */
+    @GameTest(template = TEMPLATE, timeoutTicks = PLAN_TIMEOUT_TICKS + 400, batch = BATCH)
+    public static void ae2BenchCatalyst(GameTestHelper helper) {
+        List<Item> items = items(3);
+        Item a = items.get(0), c = items.get(1), x = items.get(2);
+        List<Pattern> patterns = List.of(new Pattern(
+                new ItemStack[] { new ItemStack(a), new ItemStack(c) },
+                new ItemStack[] { new ItemStack(x), new ItemStack(c) }));
+        new Bench(helper, "catalyst", patterns, List.of(new ItemStack(a, 64), new ItemStack(c, 1)), x, 16)
+                .start();
+    }
+
+    /**
+     * Width-2 lattice: a_k and b_k both need a_(k-1) + b_(k-1). The plan is a DAG with 2*depth patterns, but
+     * AE2 expands it into a tree, so the node count grows like 2^depth.
+     */
+    private static void lattice(GameTestHelper helper, int depth) {
+        List<Item> items = items(2 * (depth + 1));
+        List<Pattern> patterns = new ArrayList<>();
+        for (int k = 1; k <= depth; k++) {
+            ItemStack[] in = { new ItemStack(items.get(2 * (k - 1))), new ItemStack(items.get(2 * (k - 1) + 1)) };
+            patterns.add(new Pattern(in, new ItemStack[] { new ItemStack(items.get(2 * k)) }));
+            patterns.add(new Pattern(in, new ItemStack[] { new ItemStack(items.get(2 * k + 1)) }));
+        }
+        int base = 1 << (depth - 1);
+        new Bench(helper, "lattice_" + depth, patterns,
+                List.of(new ItemStack(items.get(0), base), new ItemStack(items.get(1), base)),
+                items.get(2 * depth), 1).start();
+    }
+
+    /** The first {@code count} vanilla items (stable registry order), used only as distinct AE2 keys. */
+    private static List<Item> items(int count) {
+        List<Item> out = new ArrayList<>();
+        for (Item item : BuiltInRegistries.ITEM) {
+            var id = BuiltInRegistries.ITEM.getKey(item);
+            if (item == Items.AIR || !"minecraft".equals(id.getNamespace())) continue;
+            if (new ItemStack(item).getMaxStackSize() < 64) continue;
+            out.add(item);
+            if (out.size() == count) break;
+        }
+        return out;
+    }
+
+    /** Tick-driven run: wait for the grid, stock, plan, log. */
+    private static final class Bench {
+
+        private final GameTestHelper helper;
+        private final String name;
+        private final List<Pattern> patterns;
+        private final List<ItemStack> stock;
+        private final AEItemKey target;
+        private final long amount;
+        private final IActionSource source = new BaseActionSource();
+        private final List<BlockPos> providers = new ArrayList<>();
+
+        private IGrid grid;
+        private Future<ICraftingPlan> plan;
+        private long startNanos;
+        private long startTick;
+        private boolean finished;
+        private int stocked;
+        private long insertedOfCurrent;
+
+        Bench(GameTestHelper helper, String name, List<Pattern> patterns, List<ItemStack> stock, Item target,
+              long amount) {
+            this.helper = helper;
+            this.name = name;
+            this.patterns = patterns;
+            this.stock = stock;
+            this.target = AEItemKey.of(target);
+            this.amount = amount;
+        }
+
+        void start() {
+            // A row of full-block AE2 nodes: energy cell, drive, then one provider per 9 patterns.
+            BlockPos energy = new BlockPos(1, 2, 1);
+            BlockPos drive = energy.east();
+            helper.setBlock(energy, AEBlocks.CREATIVE_ENERGY_CELL.block());
+            helper.setBlock(drive, AEBlocks.DRIVE.block());
+            if (helper.getBlockEntity(drive) instanceof DriveBlockEntity d) {
+                d.getInternalInventory().setItemDirect(0, AEItems.ITEM_CELL_256K.stack());
+                d.getInternalInventory().setItemDirect(1, AEItems.ITEM_CELL_256K.stack());
+            }
+            int count = (patterns.size() + 8) / 9;
+            for (int p = 0; p < count; p++) {
+                BlockPos pos = drive.east(p + 1);
+                helper.setBlock(pos, AEBlocks.PATTERN_PROVIDER.block());
+                providers.add(pos);
+                if (!(helper.getBlockEntity(pos) instanceof PatternProviderBlockEntity provider)) {
+                    helper.fail("no pattern provider at " + pos);
+                    return;
+                }
+                var inv = provider.getLogic().getPatternInv();
+                for (int slot = 0; slot < 9 && p * 9 + slot < patterns.size(); slot++) {
+                    Pattern pattern = patterns.get(p * 9 + slot);
+                    inv.setItemDirect(slot, PatternDetailsHelper.encodeProcessingPattern(
+                            stacks(pattern.inputs()), stacks(pattern.outputs())));
+                }
+            }
+            helper.onEachTick(this::tick);
+        }
+
+        private static GenericStack[] stacks(ItemStack[] items) {
+            GenericStack[] out = new GenericStack[items.length];
+            for (int i = 0; i < items.length; i++) out[i] = GenericStack.fromItemStack(items[i]);
+            return out;
+        }
+
+        private PatternProviderBlockEntity firstProvider() {
+            return (PatternProviderBlockEntity) helper.getBlockEntity(providers.get(0));
+        }
+
+        private void tick() {
+            if (finished) return;
+            try {
+                step();
+            } catch (Throwable failure) {
+                finished = true;
+                helper.fail(name + ": bench threw " + failure);
+            }
+        }
+
+        private void step() throws Exception {
+            if (plan == null) {
+                if (grid == null) grid = firstProvider().getMainNode().getGrid();
+                if (grid == null || !grid.getCraftingService().isCraftable(target)) {
+                    if (helper.getTick() > 300) {
+                        finished = true;
+                        helper.fail(name + ": network never became ready (grid=" + grid + ")");
+                    }
+                    return;
+                }
+                // EN: the drive mounts its cells a few ticks after the grid forms; insert until all stock is in.
+                // PT: o drive monta as células alguns ticks depois da rede; insere até todo o estoque entrar.
+                // ZH: 驱动器在网络形成几刻后才挂载存储元件；持续插入直到全部入库。
+                var storage = grid.getStorageService().getInventory();
+                while (stocked < stock.size()) {
+                    ItemStack s = stock.get(stocked);
+                    long missing = s.getCount() - insertedOfCurrent;
+                    long in = StorageHelper.poweredInsert(grid.getEnergyService(), storage, AEItemKey.of(s),
+                            missing, source);
+                    insertedOfCurrent += in;
+                    if (insertedOfCurrent < s.getCount()) {
+                        if (helper.getTick() > 300) {
+                            finished = true;
+                            helper.fail(name + ": stock " + s + " inserted only " + insertedOfCurrent);
+                        }
+                        return;
+                    }
+                    stocked++;
+                    insertedOfCurrent = 0;
+                }
+                IGridNode node = firstProvider().getMainNode().getNode();
+                ICraftingSimulationRequester requester = new ICraftingSimulationRequester() {
+
+                    @Override
+                    public IActionSource getActionSource() {
+                        return source;
+                    }
+
+                    @Override
+                    public IGridNode getGridNode() {
+                        return node;
+                    }
+                };
+                startTick = helper.getTick();
+                startNanos = System.nanoTime();
+                plan = grid.getCraftingService().beginCraftingCalculation(helper.getLevel(), requester, target,
+                        amount, CalculationStrategy.REPORT_MISSING_ITEMS);
+                return;
+            }
+            long ticks = helper.getTick() - startTick;
+            if (!plan.isDone()) {
+                if (ticks > PLAN_TIMEOUT_TICKS) {
+                    finished = true;
+                    plan.cancel(true);
+                    GTNACORE.LOGGER.info("[AE2 bench] case={} patterns={} result=TIMEOUT ticks>{}", name,
+                            patterns.size(), PLAN_TIMEOUT_TICKS);
+                    helper.succeed();
+                }
+                return;
+            }
+            finished = true;
+            double ms = (System.nanoTime() - startNanos) / 1_000_000.0;
+            ICraftingPlan result = plan.get();
+            GTNACORE.LOGGER.info(
+                    "[AE2 bench] case={} patterns={} amount={} ticks={} wall_ms={} bytes={} simulation={} missing={}",
+                    name, patterns.size(), amount, ticks, String.format("%.1f", ms), result.bytes(),
+                    result.simulation(), result.missingItems().size());
+            helper.succeed();
+        }
+    }
+}
