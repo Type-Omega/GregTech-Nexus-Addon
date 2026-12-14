@@ -1,14 +1,14 @@
 package com.raishxn.gtna.gametest;
 
-import com.raishxn.gtna.common.data.GTNAMachines;
-import com.raishxn.gtna.common.machine.multiblock.electric.UniversalFactoryMachine;
-import com.raishxn.gtna.config.GTNABalance;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
+
+import com.raishxn.gtna.common.data.GTNAMachines;
+import com.raishxn.gtna.common.machine.multiblock.electric.UniversalFactoryMachine;
+import com.raishxn.gtna.config.GTNABalance;
 
 /** Recipe threads: caps, thread hatch and the threaded recipe logic. */
 @PrefixGameTestTemplate(false)
@@ -30,7 +30,8 @@ public final class RecipeThreadGameTests {
         try {
             BlockPos controllerPos = new BlockPos(8, 8, 8);
             GTNAMachineGameTests.clearArea(helper, controllerPos);
-            UniversalFactoryMachine controller = GTNAMachineGameTests.buildUniversalFactory(helper, controllerPos, true);
+            UniversalFactoryMachine controller = GTNAMachineGameTests.buildUniversalFactory(helper, controllerPos,
+                    true);
             helper.assertTrue(controller != null, "universal_factory controller must exist");
             controller.onStructureFormed();
 

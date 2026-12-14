@@ -2782,7 +2782,7 @@ public final class GTNAMachineGameTests {
 
     /** Builds the Universal Factory 3x3x3 (energy + buses, optionally the maintenance hatch). */
     static UniversalFactoryMachine buildUniversalFactory(GameTestHelper helper, BlockPos controllerPos,
-                                                                 boolean withMaintenance) {
+                                                         boolean withMaintenance) {
         MultiblockMachineDefinition definition = GTNAMachines.UNIVERSAL_FACTORY;
         helper.setBlock(controllerPos, definition.getBlock());
         for (int aisle = 0; aisle < 3; aisle++) {
