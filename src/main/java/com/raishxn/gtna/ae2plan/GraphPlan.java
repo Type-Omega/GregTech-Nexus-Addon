@@ -25,7 +25,7 @@ public final class GraphPlan {
 
     private static final class State {
 
-        long stock, demand, reserve, paths, surplus;
+        long stock, demand, reserve, paths;
         int parents;
         Recipe chosen;
         boolean unavailable;
@@ -101,7 +101,6 @@ public final class GraphPlan {
             multiple |= node.recipes().size() > 1;
             var recipe = s.chosen;
             long runs = 1 + (deficit - 1) / recipe.yield();
-            s.surplus = multiplyExact(runs, recipe.yield()) - deficit;
             times.put(recipe.pattern(), runs);
             bytes += runs;
             // EN: AE2 bills eight bytes per materialized tree node, including failed alternatives.

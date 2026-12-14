@@ -4483,5 +4483,9 @@
   "gtna.tooltip.mb.sec.modules": "Módulos & Melhorias",
   "gtna.tooltip.mb.sec.power": "Energia & Combustível",
   "gtna.multiblock.thread_waiting": "  Esperando: %s",
-  "gtna.multiblock.waiting_threads": "Threads esperando: %s"
+  "gtna.multiblock.waiting_threads": "Threads esperando: %s",
+  "gtna.jade.threads": "Threads: %s / %s",
+  "gtna.jade.thread": "Thread %s:",
+  "gtna.jade.thread_using": "Usando: %s EU/t (%s)",
+  "gtna.jade.recipe_output": "Saída da receita:"
 }

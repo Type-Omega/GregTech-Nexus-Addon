@@ -365,6 +365,11 @@ public class GTNAMultipleRecipesLogic extends RecipeLogic {
         return waitReasons.size();
     }
 
+    /** Why {@code active} could not progress on its last tick, or {@code null} when it ran. */
+    public @Nullable Component getWaitReason(GTNARecipeUtils.ActiveRecipe active) {
+        return waitReasons.get(active);
+    }
+
     /** Whether {@code recipe} can start next to the active threads within the machine's EU/t input. */
     public boolean fitsEnergyBudget(GTRecipe recipe) {
         return ThreadEnergyBudget.fits(machine, activeRecipes, recipe);

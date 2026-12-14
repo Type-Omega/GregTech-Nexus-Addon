@@ -5,6 +5,7 @@ import com.gregtechceu.gtceu.api.blockentity.MetaMachineBlockEntity;
 import com.gregtechceu.gtceu.api.capability.recipe.FluidRecipeCapability;
 import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
+import com.gregtechceu.gtceu.api.machine.feature.IRecipeLogicMachine;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.RecipeHelper;
 import com.gregtechceu.gtceu.integration.jade.GTElementHelper;
@@ -23,7 +24,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;
 
-import com.raishxn.gtna.common.machine.multiblock.electric.WorkableElectricMultipleRecipesMachine;
 import com.raishxn.gtna.common.machine.trait.GTNAMultipleRecipesLogic;
 import com.raishxn.gtna.utils.GTNARecipeUtils;
 import snownee.jade.api.BlockAccessor;
@@ -52,54 +52,66 @@ public class GTNAMultipleRecipesProvider implements IBlockComponentProvider, ISe
     public void appendServerData(CompoundTag data, BlockAccessor accessor) {
         if (accessor.getBlockEntity() instanceof MetaMachineBlockEntity metaBlockEntity) {
             MetaMachine metaMachine = metaBlockEntity.getMetaMachine();
-            if (metaMachine instanceof WorkableElectricMultipleRecipesMachine machine) {
-                GTNAMultipleRecipesLogic logic = machine.getRecipeLogic();
-                List<GTNARecipeUtils.ActiveRecipe> recipes = logic.getActiveRecipes();
-                data.putInt("ActiveCount", recipes.size());
-                data.putInt("MaxThreads", logic.getMaxThreads());
-                for (int i = 0; i < recipes.size(); i++) {
-                    GTNARecipeUtils.ActiveRecipe activeRecipe = recipes.get(i);
-                    GTRecipe recipe = activeRecipe.recipe;
-                    String prefix = "T" + i;
-                    // 1. Progresso
-                    data.putInt(prefix + "P", activeRecipe.progress);
-                    data.putInt(prefix + "M", activeRecipe.maxProgress);
+            // EN: any machine on GTNA's thread logic, including GTCEu multiblocks with a Thread Hatch (mixin);
+            // EN: without threads GTCEu's own Jade line already describes the machine.
+            // PT: qualquer máquina com a lógica de threads do GTNA, inclusive multiblocos do GTCEu com Thread Hatch
+            // PT: (mixin); sem threads, a linha do Jade do próprio GTCEu já descreve a máquina.
+            // ZH: 任何使用 GTNA 线程逻辑的机器，包括装有线程仓的 GTCEu 多方块（mixin）；无线程时由 GTCEu 自带的 Jade 行描述。
+            if (metaMachine instanceof IRecipeLogicMachine rlm &&
+                    rlm.getRecipeLogic() instanceof GTNAMultipleRecipesLogic logic && logic.isThreadMode()) {
+                writeThreads(data, logic);
+            }
+        }
+    }
 
-                    if (recipe != null) {
-                        // 2. Energia (EU/t) [CORRIGIDO]
-                        long eut = RecipeHelper.getRealEUt(recipe).getTotalEU();
-                        data.putLong(prefix + "EUt", eut);
-                        // 3. Outputs de Item
-                        var itemContents = recipe.getOutputContents(ItemRecipeCapability.CAP);
-                        ListTag itemTags = new ListTag();
-                        for (var content : itemContents) {
-                            ItemStack[] stacks = ItemRecipeCapability.CAP.of(content.content).getItems();
-                            if (stacks.length > 0 && !stacks[0].isEmpty()) {
-                                ItemStack stack = stacks[0].copy();
-                                CompoundTag itemTag = new CompoundTag();
-                                stack.save(itemTag);
-                                itemTags.add(itemTag);
-                            }
-                        }
-                        if (!itemTags.isEmpty()) {
-                            data.put(prefix + "OutItems", itemTags);
-                        }
-                        // 4. Outputs de Fluido
-                        var fluidContents = recipe.getOutputContents(FluidRecipeCapability.CAP);
-                        ListTag fluidTags = new ListTag();
-                        for (var content : fluidContents) {
-                            FluidStack[] stacks = FluidRecipeCapability.CAP.of(content.content).getStacks();
-                            if (stacks.length > 0 && !stacks[0].isEmpty()) {
-                                FluidStack stack = stacks[0].copy();
-                                CompoundTag fluidTag = new CompoundTag();
-                                stack.writeToNBT(fluidTag);
-                                fluidTags.add(fluidTag);
-                            }
-                        }
-                        if (!fluidTags.isEmpty()) {
-                            data.put(prefix + "OutFluids", fluidTags);
-                        }
+    /** Writes the thread count and, per thread, progress, EU/t, wait reason and outputs. */
+    public static void writeThreads(CompoundTag data, GTNAMultipleRecipesLogic logic) {
+        List<GTNARecipeUtils.ActiveRecipe> recipes = logic.getActiveRecipes();
+        data.putInt("ActiveCount", recipes.size());
+        data.putInt("MaxThreads", logic.getMaxThreads());
+        for (int i = 0; i < recipes.size(); i++) {
+            GTNARecipeUtils.ActiveRecipe activeRecipe = recipes.get(i);
+            GTRecipe recipe = activeRecipe.recipe;
+            String prefix = "T" + i;
+            // 1. Progresso
+            data.putInt(prefix + "P", activeRecipe.progress);
+            data.putInt(prefix + "M", activeRecipe.maxProgress);
+            Component reason = logic.getWaitReason(activeRecipe);
+            if (reason != null) data.putString(prefix + "W", Component.Serializer.toJson(reason));
+
+            if (recipe != null) {
+                // 2. Energia (EU/t) [CORRIGIDO]
+                long eut = RecipeHelper.getRealEUt(recipe).getTotalEU();
+                data.putLong(prefix + "EUt", eut);
+                // 3. Outputs de Item
+                var itemContents = recipe.getOutputContents(ItemRecipeCapability.CAP);
+                ListTag itemTags = new ListTag();
+                for (var content : itemContents) {
+                    ItemStack[] stacks = ItemRecipeCapability.CAP.of(content.content).getItems();
+                    if (stacks.length > 0 && !stacks[0].isEmpty()) {
+                        ItemStack stack = stacks[0].copy();
+                        CompoundTag itemTag = new CompoundTag();
+                        stack.save(itemTag);
+                        itemTags.add(itemTag);
                     }
+                }
+                if (!itemTags.isEmpty()) {
+                    data.put(prefix + "OutItems", itemTags);
+                }
+                // 4. Outputs de Fluido
+                var fluidContents = recipe.getOutputContents(FluidRecipeCapability.CAP);
+                ListTag fluidTags = new ListTag();
+                for (var content : fluidContents) {
+                    FluidStack[] stacks = FluidRecipeCapability.CAP.of(content.content).getStacks();
+                    if (stacks.length > 0 && !stacks[0].isEmpty()) {
+                        FluidStack stack = stacks[0].copy();
+                        CompoundTag fluidTag = new CompoundTag();
+                        stack.writeToNBT(fluidTag);
+                        fluidTags.add(fluidTag);
+                    }
+                }
+                if (!fluidTags.isEmpty()) {
+                    data.put(prefix + "OutFluids", fluidTags);
                 }
             }
         }
@@ -113,14 +125,14 @@ public class GTNAMultipleRecipesProvider implements IBlockComponentProvider, ISe
         int maxThreads = data.getInt("MaxThreads");
 
         if (activeCount > 0) {
-            tooltip.add(Component.literal("Threads: " + activeCount + " / " + maxThreads)
+            tooltip.add(Component.translatable("gtna.jade.threads", activeCount, maxThreads)
                     .withStyle(ChatFormatting.GRAY));
         }
         IElementHelper helper = tooltip.getElementHelper();
         for (int i = 0; i < activeCount; i++) {
             String prefix = "T" + i;
             // --- Header ---
-            tooltip.add(Component.literal("Thread " + (i + 1) + ":")
+            tooltip.add(Component.translatable("gtna.jade.thread", i + 1)
                     .withStyle(ChatFormatting.GOLD));
             // --- Barra de Progresso ---
             int current = data.getInt(prefix + "P");
@@ -140,6 +152,13 @@ public class GTNAMultipleRecipesProvider implements IBlockComponentProvider, ISe
                     helper.progressStyle().color(generateThreadColor(i)).textColor(-1),
                     Util.make(BoxStyle.DEFAULT, style -> style.borderColor = 0xFF555555),
                     true));
+            if (data.contains(prefix + "W", Tag.TAG_STRING)) {
+                Component reason = Component.Serializer.fromJson(data.getString(prefix + "W"));
+                if (reason != null) {
+                    tooltip.add(Component.translatable("gtna.multiblock.thread_waiting", reason)
+                            .withStyle(ChatFormatting.RED));
+                }
+            }
             // --- Energia e Tier ---
             long eut = data.getLong(prefix + "EUt");
             if (eut > 0) {
@@ -147,14 +166,10 @@ public class GTNAMultipleRecipesProvider implements IBlockComponentProvider, ISe
                 int safeTierId = Math.min(Math.max(0, tierId), GTValues.VC.length - 1);
                 String tierName = GTValues.VNF[Math.min(tierId, GTValues.VNF.length - 1)];
                 int colorValue = GTValues.VC[safeTierId];
-                MutableComponent energyLine = Component.literal("Using: ").withStyle(ChatFormatting.GRAY)
-                        .append(Component.literal(FormattingUtil.formatNumbers(eut)).withStyle(ChatFormatting.RED))
-                        .append(Component.literal(" EU/t").withStyle(ChatFormatting.RED))
-                        .append(Component.literal(" (").withStyle(ChatFormatting.GRAY))
-                        .append(Component.literal(tierName).withStyle(Style.EMPTY.withColor(colorValue))) // <-- MUDOU
-                                                                                                          // AQUI
-                        .append(Component.literal(")").withStyle(ChatFormatting.GRAY));
-
+                MutableComponent energyLine = Component.translatable("gtna.jade.thread_using",
+                        Component.literal(FormattingUtil.formatNumbers(eut)).withStyle(ChatFormatting.RED),
+                        Component.literal(tierName).withStyle(Style.EMPTY.withColor(colorValue)))
+                        .withStyle(ChatFormatting.GRAY);
                 tooltip.add(energyLine);
             }
             // --- Outputs ---
@@ -173,7 +188,7 @@ public class GTNAMultipleRecipesProvider implements IBlockComponentProvider, ISe
                 }
             }
             if (!items.isEmpty() || !fluids.isEmpty()) {
-                tooltip.add(Component.literal("Recipe Output:").withStyle(ChatFormatting.WHITE));
+                tooltip.add(Component.translatable("gtna.jade.recipe_output").withStyle(ChatFormatting.WHITE));
                 for (ItemStack stack : items) {
                     tooltip.add(helper.smallItem(stack));
                     tooltip.append(Component.literal(" " + stack.getCount() + "x ")

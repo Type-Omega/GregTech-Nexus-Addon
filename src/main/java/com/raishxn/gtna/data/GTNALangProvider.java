@@ -391,6 +391,10 @@ public class GTNALangProvider extends LanguageProvider {
         add("gtna.gto.blaze.header", "§9GTO Core | Machine");
         add("gtna.jade.hardness", "Hardness: %s");
         add("gtna.jade.blast_resistance", "Blast Resistance: %s");
+        add("gtna.jade.threads", "Threads: %s / %s");
+        add("gtna.jade.thread", "Thread %s:");
+        add("gtna.jade.thread_using", "Using: %s EU/t (%s)");
+        add("gtna.jade.recipe_output", "Recipe Output:");
         add("gtna.tooltip.recipe_types", "Recipe Types: ");
         add("gtna.story.fishing_ground.0", "Like eating fish?");
         add("gtna.story.fishing_ground.1", "The AFFL-200 fishing farm is a regular in GregTech cuisine.");

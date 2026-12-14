@@ -21,6 +21,7 @@ import com.raishxn.gtna.common.machine.multiblock.electric.UniversalFactoryMachi
 import com.raishxn.gtna.common.machine.multiblock.electric.WorkableElectricMultipleRecipesMachine;
 import com.raishxn.gtna.common.machine.trait.GTNAMultipleRecipesLogic;
 import com.raishxn.gtna.config.GTNABalance;
+import com.raishxn.gtna.integration.jade.provider.GTNAMultipleRecipesProvider;
 import com.raishxn.gtna.utils.GTNARecipeUtils;
 
 /** Recipe threads: caps, thread hatch and the threaded recipe logic. */
@@ -217,6 +218,10 @@ public final class RecipeThreadGameTests {
         String reason = logic.getFancyTooltip().toString();
         helper.assertTrue(!reason.contains("insufficient_input"),
                 "the waiting reason must not be the missing key gtceu.recipe_logic.insufficient_input");
+        var jade = new net.minecraft.nbt.CompoundTag();
+        GTNAMultipleRecipesProvider.writeThreads(jade, logic);
+        helper.assertTrue(jade.getInt("ActiveCount") == 1 && jade.contains("T0W"),
+                "Jade must receive the waiting thread and its reason, got " + jade);
         logic.getActiveRecipes().clear();
         helper.succeed();
     }
