@@ -171,6 +171,28 @@ public final class Ae2CraftingBenchGameTests {
         new Bench(helper, "motors_lv_mv_hv", patterns, stock, Items.DIAMOND, 1).start();
     }
 
+    @GameTest(template = TEMPLATE, timeoutTicks = PLAN_TIMEOUT_TICKS + 400, batch = BATCH)
+    public static void ae2BenchCacheInvalidation(GameTestHelper helper) {
+        simple(helper, "cache", false);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = PLAN_TIMEOUT_TICKS + 400, batch = BATCH)
+    public static void ae2BenchCraftLessFallback(GameTestHelper helper) {
+        simple(helper, "craft_less", false);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = PLAN_TIMEOUT_TICKS + 400, batch = BATCH)
+    public static void ae2BenchByproductFallback(GameTestHelper helper) {
+        simple(helper, "byproduct", true);
+    }
+
+    private static void simple(GameTestHelper helper, String name, boolean extra) {
+        ItemStack output = new ItemStack(Items.DIAMOND);
+        var outputs = extra ? new ItemStack[] { output, new ItemStack(Items.COAL) } : new ItemStack[] { output };
+        var pattern = new Pattern(new ItemStack[] { new ItemStack(Items.STONE) }, outputs);
+        new Bench(helper, name, List.of(pattern), List.of(new ItemStack(Items.STONE, 8)), Items.DIAMOND, 2).start();
+    }
+
     private static void alternatives(GameTestHelper helper, int depth) {
         List<Item> items = items(depth + 2);
         List<Pattern> patterns = new ArrayList<>();
@@ -235,6 +257,49 @@ public final class Ae2CraftingBenchGameTests {
         private boolean finished;
         private ICraftingPlan baseline;
         private volatile boolean planned;
+        private ICraftingPlan previous;
+        private int repeat;
+
+        // EN: Only the impossible binary chains allow different ties. Audit each plan against its own material flow.
+        // PT: Só as cadeias binárias impossíveis aceitam desempates diferentes. Confere o fluxo de cada plano.
+        // ZH: 仅无解的二叉链允许不同的平局选择，逐个核对计划的物料流。
+        private void checkImpossibleChain(ICraftingPlan result, boolean deterministic) {
+            int depth = patterns.size() / 2;
+            var keys = items(depth + 2);
+            long demand = 1;
+            long bytes = 8 * ((1L << (depth + 1)) - 1) + 1;
+            if (!result.simulation() || !result.multiplePaths() || !result.usedItems().isEmpty() ||
+                    !result.emittedItems().isEmpty() || result.patternTimes().size() != depth ||
+                    !result.finalOutput().equals(new GenericStack(target, 1)))
+                throw new AssertionError("invalid chain header");
+            for (int k = depth; k > 0; k--) {
+                var key = AEItemKey.of(keys.get(k));
+                var options = grid.getCraftingService().getCraftingFor(key);
+                if (options.size() != 2) throw new AssertionError("expected two recipes at " + k);
+                var chosen = options.stream().filter(result.patternTimes()::containsKey).toList();
+                if (chosen.size() != 1) throw new AssertionError("expected one choice at " + k);
+                var pattern = chosen.get(0);
+                if (result.patternTimes().get(pattern) != demand) throw new AssertionError("wrong runs at " + k);
+                var input = pattern.getInputs()[0];
+                var stack = input.getPossibleInputs()[0];
+                long cost = stack.amount() * input.getMultiplier();
+                if (!stack.what().equals(AEItemKey.of(keys.get(k - 1))) || cost < 1 || cost > 2 ||
+                        deterministic && cost != 1)
+                    throw new AssertionError("unexpected input at " + k);
+                bytes += demand;
+                demand *= cost;
+                bytes += demand;
+            }
+            if (result.missingItems().size() != 1 || result.missingItems().get(AEItemKey.of(keys.get(0))) != demand ||
+                    result.bytes() != bytes)
+                throw new AssertionError("expected missing=" + demand + " bytes=" + bytes + " got " + result.bytes());
+        }
+
+        private void restart() {
+            planned = false;
+            plan = null;
+            finished = false;
+        }
 
         private static boolean same(KeyCounter a, KeyCounter b) {
             if (a.size() != b.size()) return false;
@@ -358,7 +423,8 @@ public final class Ae2CraftingBenchGameTests {
                 startTick = helper.getTick();
                 startNanos = System.nanoTime();
                 plan = grid.getCraftingService().beginCraftingCalculation(helper.getLevel(), requester, target,
-                        amount, CalculationStrategy.REPORT_MISSING_ITEMS);
+                        amount, name.equals("craft_less") ? CalculationStrategy.CRAFT_LESS :
+                                CalculationStrategy.REPORT_MISSING_ITEMS);
                 return;
             }
             long ticks = helper.getTick() - startTick;
@@ -382,11 +448,32 @@ public final class Ae2CraftingBenchGameTests {
                     result.simulation(), result.missingItems().size());
             if (baseline == null) {
                 baseline = result;
-                plan = null;
-                finished = false;
+                restart();
                 return;
             }
-            if (!planned || !baseline.patternTimes().equals(result.patternTimes()) ||
+            if (name.startsWith("alternatives_")) {
+                if (!planned) throw new AssertionError("unexpected fallback");
+                checkImpossibleChain(baseline, false);
+                checkImpossibleChain(result, true);
+                if (previous == null) {
+                    previous = result;
+                    restart();
+                    return;
+                }
+                if (!previous.patternTimes().equals(result.patternTimes()))
+                    throw new AssertionError("unstable pattern choice");
+                helper.succeed();
+                return;
+            }
+            if (name.equals("cache") && repeat == 1) {
+                if (!planned || result.simulation() || result.usedItems().get(AEItemKey.of(Items.STONE)) != 6 ||
+                        result.patternTimes().equals(baseline.patternTimes()))
+                    throw new AssertionError("stale pattern after replacement");
+                helper.succeed();
+                return;
+            }
+            boolean fallback = name.equals("craft_less") || name.equals("byproduct");
+            if (planned == fallback || !baseline.patternTimes().equals(result.patternTimes()) ||
                     baseline.bytes() != result.bytes() ||
                     !same(baseline.usedItems(), result.usedItems()) ||
                     !same(baseline.missingItems(), result.missingItems()) ||
@@ -399,6 +486,16 @@ public final class Ae2CraftingBenchGameTests {
                         same(baseline.usedItems(), result.usedItems()) + " missing=" +
                         same(baseline.missingItems(), result.missingItems()) + " bytes=" + baseline.bytes() + "/" +
                         result.bytes());
+                return;
+            }
+            if (name.equals("cache")) {
+                var logic = firstProvider().getLogic();
+                logic.getPatternInv().setItemDirect(0, PatternDetailsHelper.encodeProcessingPattern(
+                        stacks(new ItemStack[] { new ItemStack(Items.STONE, 3) }),
+                        stacks(new ItemStack[] { new ItemStack(Items.DIAMOND) })));
+                logic.updatePatterns();
+                repeat++;
+                restart();
                 return;
             }
             helper.succeed();

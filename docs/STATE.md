@@ -6,7 +6,7 @@ Updated: 2026-12-08 · version **0.6.7** · Minecraft 1.20.1, Forge 47, GTCEu 7.
 
 ## What exists
 
-- **Experimental AE2 graph planner** (`ae2plan/`) is off by default. The heavy AE2 bench compares both planners on the same grid, including real LV–HV motor recipes. Equal-priority alternatives can produce different missing-item simulations because AE2 does not guarantee stable tie ordering.
+- **Experimental AE2 graph planner** (`ae2plan/`) is off by default. The heavy AE2 bench compares both planners on the same grid, including real LV–HV motor recipes. Exact parity is required except for impossible chains with equally ranked alternatives. Those tests validate both material flows and byte counts independently, then repeat the graph calculation to check ID tie-breaking. Additional cases replace a cached pattern and verify AE2 fallback for CRAFT_LESS and unsupported byproducts.
 
 - **170 multiblocks.** Ports from GTO, GTL, GTNL and GTNH plus GTNA originals. Progress of the requested ports: [roadmap](roadmap/index.md) (46/86, by phase A–G). Only machines from the author's list are ported, from the exact source mod ([lista-do-autor](roadmap/lista-do-autor.md)).
 - **Endgame:** Eye of Harmony, Forge of Gods (Godforge chain), Nano Forge T1–T4, Bose-Einstein Condensate network, Plasma Forge, Space Elevator with modules, Dyson Sphere.
