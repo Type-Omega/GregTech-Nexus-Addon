@@ -172,7 +172,7 @@ public abstract class GTRecipeLogicMixin {
         if (ConfigHolder.INSTANCE == null || !ConfigHolder.INSTANCE.machines.bufferDrivenMachineMode) {
             return;
         }
-        if ((Object) this instanceof GTNAMultipleRecipesLogic) {
+        if ((Object) this instanceof GTNAMultipleRecipesLogic multi && multi.isThreadMode()) {
             return;
         }
         if (!(this.machine instanceof MetaMachine metaMachine) ||

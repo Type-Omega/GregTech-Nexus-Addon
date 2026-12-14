@@ -8,6 +8,7 @@ import net.minecraft.network.chat.Component;
 import com.raishxn.gtna.GTNACORE;
 import com.raishxn.gtna.api.machine.multiblock.GTNAModuleDisplay;
 import com.raishxn.gtna.common.machine.multiblock.electric.IsaMillMachine;
+import com.raishxn.gtna.common.machine.trait.GTNAMultipleRecipesLogic;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -32,6 +33,19 @@ public abstract class WorkableElectricMultiblockMachineMixin {
     private void gtna$addModuleCount(List<Component> textList, CallbackInfo ci) {
         WorkableElectricMultiblockMachine machine = (WorkableElectricMultiblockMachine) (Object) this;
         GTNAModuleDisplay.append(textList, machine);
+        if (machine.getRecipeLogic() instanceof GTNAMultipleRecipesLogic logic && logic.isGtceuSingleThread() &&
+                machine.isFormed() && logic.isThreadMode()) {
+            textList.add(Component.translatable("gtna.multiblock.active_threads",
+                    Component.literal(logic.getActiveRecipeCount() + " / " + logic.getMaxThreads())
+                            .withStyle(ChatFormatting.AQUA))
+                    .withStyle(ChatFormatting.GRAY));
+            if (logic.getWaitingThreadCount() > 0) {
+                textList.add(Component.translatable("gtna.multiblock.waiting_threads",
+                        Component.literal(String.valueOf(logic.getWaitingThreadCount())).withStyle(ChatFormatting.RED))
+                        .withStyle(ChatFormatting.GRAY));
+            }
+            textList.addAll(logic.getRecipeDisplayInfo());
+        }
         var id = machine.getDefinition().getId();
         if (!GTNACORE.MOD_ID.equals(id.getNamespace()) || !GTNA_GTO_ELECTRIC.contains(id.getPath()) ||
                 !machine.isFormed())

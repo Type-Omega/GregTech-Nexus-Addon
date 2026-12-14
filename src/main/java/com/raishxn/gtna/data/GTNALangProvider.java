@@ -391,6 +391,10 @@ public class GTNALangProvider extends LanguageProvider {
         add("gtna.gto.blaze.header", "§9GTO Core | Machine");
         add("gtna.jade.hardness", "Hardness: %s");
         add("gtna.jade.blast_resistance", "Blast Resistance: %s");
+        add("gtna.jade.threads", "Threads: %s / %s");
+        add("gtna.jade.thread", "Thread %s:");
+        add("gtna.jade.thread_using", "Using: %s EU/t (%s)");
+        add("gtna.jade.recipe_output", "Recipe Output:");
         add("gtna.tooltip.recipe_types", "Recipe Types: ");
         add("gtna.story.fishing_ground.0", "Like eating fish?");
         add("gtna.story.fishing_ground.1", "The AFFL-200 fishing farm is a regular in GregTech cuisine.");
@@ -557,6 +561,8 @@ public class GTNALangProvider extends LanguageProvider {
         add("gtna.multiblock.active_threads", "Active Threads: %s");
         add("gtna.multiblock.idle", "Idle - Waiting for inputs...");
         add("gtna.multiblock.thread_line", "Thread %s: %s%s");
+        add("gtna.multiblock.thread_waiting", "  Waiting: %s");
+        add("gtna.multiblock.waiting_threads", "Waiting Threads: %s");
         add("gtna.multiblock.output_line", " -> %s x%s%s");
         add("gtna.multiblock.unknown", "Unknown");
         add("gtna.multiblock.steam.high_pressure",
@@ -621,6 +627,7 @@ public class GTNALangProvider extends LanguageProvider {
         add("gtna.machine.output_boost_hatch.main_function",
                 "§6Main Function:§r §7Multiplies only recipe outputs for compatible multiblocks.");
         add("gtna.machine.output_boost_hatch.multiplier", "§7Output Multiplier: §a%sx§7 items and fluids.");
+        add("gtna.machine.output_boost.energy_cost", "Costs %sx energy per recipe (EU/t, or steam).");
         add("gtna.machine.infinite_input_bus.tooltip",
                 "§6Main Function:§r §7Compatible multiblocks can read item inputs from this bus without consuming them.");
         add("gtna.machine.infinite_input_hatch.tooltip",

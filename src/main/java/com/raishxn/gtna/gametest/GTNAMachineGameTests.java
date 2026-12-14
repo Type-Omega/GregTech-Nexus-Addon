@@ -2781,8 +2781,8 @@ public final class GTNAMachineGameTests {
     }
 
     /** Builds the Universal Factory 3x3x3 (energy + buses, optionally the maintenance hatch). */
-    private static UniversalFactoryMachine buildUniversalFactory(GameTestHelper helper, BlockPos controllerPos,
-                                                                 boolean withMaintenance) {
+    static UniversalFactoryMachine buildUniversalFactory(GameTestHelper helper, BlockPos controllerPos,
+                                                         boolean withMaintenance) {
         MultiblockMachineDefinition definition = GTNAMachines.UNIVERSAL_FACTORY;
         helper.setBlock(controllerPos, definition.getBlock());
         for (int aisle = 0; aisle < 3; aisle++) {
@@ -7617,7 +7617,7 @@ public final class GTNAMachineGameTests {
      * tests flaky (a machine casing from another test sitting on a cell this test expects to be
      * empty). Wiping first makes every structure test independent of execution order.
      */
-    private static void clearArea(GameTestHelper helper, BlockPos center) {
+    static void clearArea(GameTestHelper helper, BlockPos center) {
         for (int dx = -WIPE_RADIUS; dx <= WIPE_RADIUS; dx++) {
             for (int dy = -WIPE_RADIUS; dy <= WIPE_RADIUS; dy++) {
                 for (int dz = -WIPE_RADIUS; dz <= WIPE_RADIUS; dz++) {
@@ -7640,7 +7640,7 @@ public final class GTNAMachineGameTests {
      * the controller, and the shell spans -1..+1 in X and Y but 0..+2 in Z (the aisle axis is
      * reversed). Three shell cells are swapped for the mandatory energy hatch and the buses.
      */
-    private static void buildDurationTester(GameTestHelper helper, BlockPos controllerPos) {
+    static void buildDurationTester(GameTestHelper helper, BlockPos controllerPos) {
         BlockPos airPos = controllerPos.offset(0, 0, 1);
         BlockPos energyPos = controllerPos.offset(-1, -1, 2);
         BlockPos inputBusPos = controllerPos.offset(0, -1, 2);
@@ -7670,7 +7670,7 @@ public final class GTNAMachineGameTests {
     }
 
     /** Resolves the meta machine at {@code pos}, failing loudly when the block entity is not one. */
-    private static MetaMachine metaMachineAt(GameTestHelper helper, BlockPos pos) {
+    static MetaMachine metaMachineAt(GameTestHelper helper, BlockPos pos) {
         BlockEntity entity = helper.getBlockEntity(pos);
         if (!(entity instanceof MetaMachineBlockEntity machineBlockEntity)) {
             throw new IllegalStateException("expected a machine block entity at " + pos + ", got " + entity);

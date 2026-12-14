@@ -357,13 +357,21 @@ public final class MechanicTooltipGameTests {
     /** Lines from the machine's own or the shared mechanic texts; humour, type, origin and mod do not count. */
     static int mechanicLines(List<Component> tooltip) {
         int n = 0;
-        for (Component line : tooltip) {
-            if (!(line.getContents() instanceof TranslatableContents t)) continue;
-            String key = t.getKey();
-            if (!key.startsWith("gtna.") || key.endsWith(".humor") || key.equals("gtna.tooltip.source")) continue;
-            n++;
-        }
+        for (Component line : tooltip) if (isMechanic(line)) n++;
         return n;
+    }
+
+    // EN: An icon can wrap the translation. Count each row once, excluding layout and attribution.
+    // PT: Um ícone pode envolver a tradução. Conta cada linha uma vez, sem títulos nem créditos.
+    // ZH: 图标可能包裹翻译组件。每行只计一次，排除标题与署名。
+    private static boolean isMechanic(Component part) {
+        if (part.getContents() instanceof TranslatableContents t) {
+            String key = t.getKey();
+            return key.startsWith("gtna.") && !key.endsWith(".humor") && !key.equals("gtna.tooltip.source") &&
+                    !key.startsWith("gtna.tooltip.mb.sec.") && !key.startsWith("gtna.tooltip.mb.type.");
+        }
+        for (Component child : part.getSiblings()) if (isMechanic(child)) return true;
+        return false;
     }
 
     private static String text(String path) {

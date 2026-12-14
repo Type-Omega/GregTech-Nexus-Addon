@@ -417,14 +417,16 @@ final class GTNAMultiblockRig {
 
     int activeRecipes() {
         var logic = ((IRecipeLogicMachine) controller).getRecipeLogic();
-        if (logic instanceof GTNAMultipleRecipesLogic multi) return multi.getActiveRecipeCount();
+        if (logic instanceof GTNAMultipleRecipesLogic multi && !multi.isRunningGtceuRecipe()) {
+            return multi.getActiveRecipeCount();
+        }
         return logic.isWorking() ? 1 : 0;
     }
 
     /** Total parallels across every running recipe. */
     int runningParallels() {
         var logic = ((IRecipeLogicMachine) controller).getRecipeLogic();
-        if (logic instanceof GTNAMultipleRecipesLogic multi) {
+        if (logic instanceof GTNAMultipleRecipesLogic multi && !multi.isRunningGtceuRecipe()) {
             return multi.getActiveRecipes().stream().mapToInt(active -> active.recipe.parallels).sum();
         }
         return logic.getLastRecipe() == null ? 0 : logic.getLastRecipe().parallels;
@@ -433,7 +435,7 @@ final class GTNAMultiblockRig {
     /** Longest remaining duration among running recipes. */
     int runningDuration() {
         var logic = ((IRecipeLogicMachine) controller).getRecipeLogic();
-        if (logic instanceof GTNAMultipleRecipesLogic multi) {
+        if (logic instanceof GTNAMultipleRecipesLogic multi && !multi.isRunningGtceuRecipe()) {
             return multi.getActiveRecipes().stream().mapToInt(active -> active.maxProgress).max().orElse(0);
         }
         return logic.getDuration();

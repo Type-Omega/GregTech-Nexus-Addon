@@ -869,6 +869,12 @@ gtna.tooltip.mb.ore.routes
 gtna.tooltip.mb.ore.routes_bath
 gtna.tooltip.mb.ore.routes_wash
 gtna.tooltip.mb.parallel_hatch
+gtna.tooltip.mb.sec.coils
+gtna.tooltip.mb.sec.limits
+gtna.tooltip.mb.sec.modules
+gtna.tooltip.mb.sec.operation
+gtna.tooltip.mb.sec.power
+gtna.tooltip.mb.sec.steam
 gtna.tooltip.mb.space.parallel
 gtna.tooltip.mb.space.running
 gtna.tooltip.mb.space.time

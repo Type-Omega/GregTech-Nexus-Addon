@@ -10,6 +10,7 @@ import appeng.api.networking.crafting.ICraftingSimulationRequester;
 import appeng.api.stacks.AEKey;
 import appeng.me.service.CraftingService;
 import appeng.me.service.helpers.NetworkCraftingProviders;
+import com.raishxn.gtna.ae2plan.PatternIndex;
 import com.raishxn.gtna.common.machine.multiblock.part.ae.GTNACraftingCPUInterfacePartMachine;
 import com.raishxn.gtna.planner.neoforge.crafting.Ae2PlannerBridge;
 import com.raishxn.gtna.planner.neoforge.crafting.PlannerGridService;
@@ -26,7 +27,20 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import java.util.concurrent.Future;
 
 @Mixin(value = CraftingService.class, remap = false)
-public abstract class CoreCraftingPlannerServiceMixin implements PlannerGridService {
+public abstract class CoreCraftingPlannerServiceMixin implements PlannerGridService, PatternIndex.Owner {
+
+    @Unique
+    private final PatternIndex gtna$index = new PatternIndex();
+
+    @Override
+    public PatternIndex gtna$patterns() {
+        return gtna$index;
+    }
+
+    @Override
+    public NetworkCraftingProviders gtna$providers() {
+        return craftingProviders;
+    }
 
     /**
      * Guards the re-entrant call that hands one discarded attempt to AE2's own planner. The call goes

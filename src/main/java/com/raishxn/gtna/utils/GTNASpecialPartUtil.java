@@ -15,6 +15,7 @@ import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.RecipeHelper;
 import com.gregtechceu.gtceu.api.recipe.content.Content;
 import com.gregtechceu.gtceu.api.recipe.content.ContentModifier;
+import com.gregtechceu.gtceu.api.recipe.modifier.ModifierFunction;
 
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -26,6 +27,7 @@ import com.raishxn.gtna.api.machine.feature.GTNAOutputBoostFluidPart;
 import com.raishxn.gtna.api.machine.feature.GTNAOutputBoostItemPart;
 import com.raishxn.gtna.common.cover.InfiniteElectricSingleblockCover;
 import com.raishxn.gtna.common.cover.InfiniteSteamSingleblockCover;
+import com.raishxn.gtna.config.GTNABalance;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -221,6 +223,38 @@ public final class GTNASpecialPartUtil {
             chanceMap.remove(FluidRecipeCapability.CAP);
         }
         return adjusted;
+    }
+
+    /**
+     * EN: Output Boost energy cost (config {@code energyScalesWithMultiplier}): a multiblock recipe that consumes EU
+     * and
+     * would be boosted costs EU/t times the boost. Applied before parallel and overclock, so the energy limit also
+     * caps parallels. Generators (EU output) are untouched.
+     * PT: custo de energia do Output Boost: a receita de multibloco que consome EU e seria multiplicada gasta EU/t
+     * vezes o boost. Aplicado antes do paralelo e do overclock, então o limite de energia também limita o paralelo.
+     * Geradores (saída de EU) não mudam.
+     * ZH: 增产仓的能量代价：会被增产且消耗 EU 的多方块配方，其 EU/t 乘以增产倍率。在并行和超频之前应用，因此能量上限也会限制并行。
+     * 发电机（输出 EU）不受影响。
+     */
+    public static GTRecipe applyOutputBoostEnergyCost(IRecipeCapabilityHolder holder, GTRecipe recipe) {
+        if (recipe == null || !GTNABalance.outputBoostCostsEnergy() || !(holder instanceof IMultiController)) {
+            return recipe;
+        }
+        if (recipe.getInputEUt().isEmpty()) return recipe;
+        int multiplier = Math.max(getItemOutputMultiplier(holder, recipe), getFluidOutputMultiplier(holder, recipe));
+        if (multiplier <= 1) return recipe;
+        return ModifierFunction.builder().eutMultiplier(multiplier).build().apply(recipe);
+    }
+
+    /** Tooltip for every Output Boost part: the energy cost line, shown only when the config turns it on. */
+    public static java.util.function.BiConsumer<net.minecraft.world.item.ItemStack, List<net.minecraft.network.chat.Component>> outputBoostEnergyTooltip(
+                                                                                                                                                         int multiplier) {
+        return (stack, lines) -> {
+            if (GTNABalance.outputBoostCostsEnergy() && multiplier > 1) {
+                lines.add(net.minecraft.network.chat.Component.translatable("gtna.machine.output_boost.energy_cost",
+                        multiplier).withStyle(net.minecraft.ChatFormatting.RED));
+            }
+        };
     }
 
     public static GTRecipe applyOutputBoosts(IRecipeCapabilityHolder holder, GTRecipe recipe, boolean tick) {

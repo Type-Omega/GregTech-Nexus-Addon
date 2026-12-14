@@ -717,6 +717,7 @@ public class GTNAMachines2 {
                                 com.typeomega.lib.tooltip.TooltipArg.tier(tier)),
                         Component.empty().append(com.typeomega.lib.tooltip.TooltipIcon.LOCK.glyph())
                                 .append(Component.translatable("gtceu.part_sharing.disabled")))
+                .tooltipBuilder(com.raishxn.gtna.utils.GTNASpecialPartUtil.outputBoostEnergyTooltip(multiplier))
                 .register();
     }
 
@@ -804,6 +805,7 @@ public class GTNAMachines2 {
                                 com.typeomega.lib.tooltip.TooltipArg.tier(tier)),
                         Component.empty().append(com.typeomega.lib.tooltip.TooltipIcon.LOCK.glyph())
                                 .append(Component.translatable("gtceu.part_sharing.disabled")))
+                .tooltipBuilder(com.raishxn.gtna.utils.GTNASpecialPartUtil.outputBoostEnergyTooltip(multiplier))
                 .register();
     }
 
@@ -836,6 +838,7 @@ public class GTNAMachines2 {
                                 com.typeomega.lib.tooltip.TooltipArg.tier(tier)),
                         Component.empty().append(com.typeomega.lib.tooltip.TooltipIcon.LOCK.glyph())
                                 .append(Component.translatable("gtceu.part_sharing.disabled")))
+                .tooltipBuilder(com.raishxn.gtna.utils.GTNASpecialPartUtil.outputBoostEnergyTooltip(multiplier))
                 .register();
     }
 

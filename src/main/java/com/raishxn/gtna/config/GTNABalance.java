@@ -126,6 +126,10 @@ public final class GTNABalance {
         return getIntForTier(hatches.outputBoostHatch.multiplierByTier, tier, 25);
     }
 
+    public static boolean outputBoostCostsEnergy() {
+        return hatches.outputBoostHatch.energyScalesWithMultiplier;
+    }
+
     public static int getAccelerateBaseMinPercent(int tier) {
         return getIntForTier(hatches.accelerateHatch.baseMinDurationPercentByTier, tier,
                 Math.max(1, 50 - (2 * (tier - 1))));
@@ -146,6 +150,10 @@ public final class GTNABalance {
     public static int getOverclockDivisor(int tier) {
         return getIntForTier(hatches.overclockHatch.divisorByTier, tier,
                 Math.max(OverclockHatchMath.MIN_DIVISOR, tier - 6));
+    }
+
+    public static boolean threadsOnAnyMultiblock() {
+        return hatches.threadHatch.anyMultiblock;
     }
 
     public static int getThreadCount(int tier) {
@@ -401,6 +409,8 @@ public final class GTNABalance {
         public boolean specialHatchesEnabled = false;
         public int baseParallel = 64;
         public int baseThreads = 16;
+        /** Hard cap on recipe threads in every scaling mode; 0 = no cap. */
+        public int maxThreads = 0;
         public double maxWarmup = 8.0;
         public double warmupTau = 60.0;
         public int overloadTime = 120;
@@ -428,10 +438,15 @@ public final class GTNABalance {
                     net.minecraft.resources.ResourceLocation.tryParse(type) == null);
             if (baseParallel <= 0) baseParallel = defaults.baseParallel;
             if (baseThreads <= 0) baseThreads = defaults.baseThreads;
+            if (maxThreads < 0) maxThreads = defaults.maxThreads;
             if (maxWarmup < 1.0) maxWarmup = defaults.maxWarmup;
             if (warmupTau <= 0) warmupTau = defaults.warmupTau;
             if (overloadTime <= 0) overloadTime = defaults.overloadTime;
             if (maxBatchMultiplier <= 0) maxBatchMultiplier = defaults.maxBatchMultiplier;
+        }
+
+        public int capThreads(int threads) {
+            return maxThreads > 0 ? Math.min(threads, maxThreads) : threads;
         }
 
         public boolean sharedBudget() {
@@ -449,6 +464,8 @@ public final class GTNABalance {
     public static final class ThreadHatchBalance implements DefaultsApplier<ThreadHatchBalance> {
 
         public Map<String, Integer> extraThreadsByTier = defaultThreadMap();
+        /** Lets the Thread Hatch work on any electric multiblock that accepts a Maintenance or Parallel Hatch. */
+        public boolean anyMultiblock = true;
 
         public static ThreadHatchBalance defaults() {
             return new ThreadHatchBalance();
@@ -517,6 +534,14 @@ public final class GTNABalance {
         public boolean affectsItems = true;
         public boolean affectsFluids = true;
         public boolean stackMultipleHatches = true;
+        /**
+         * EN: when true, a boosted recipe also costs EU/t times the boost multiplier (the boost trades energy for
+         * output). Off by default so the mod's own balance is unchanged; packs opt in.
+         * PT: quando true, a receita com boost também gasta EU/t vezes o multiplicador (o boost troca energia por
+         * produto). Desligado por padrão para não mudar o balanço do mod; o pack liga.
+         * ZH: 为 true 时，被增产的配方还会消耗 EU/t × 增产倍率（以能量换产量）。默认关闭以保持模组自身平衡，由整合包开启。
+         */
+        public boolean energyScalesWithMultiplier = false;
 
         public static OutputBoostHatchBalance defaults() {
             return new OutputBoostHatchBalance();
@@ -540,6 +565,10 @@ public final class GTNABalance {
          * integrated ore processing recipes. 4 = GTLCore parity.
          */
         public int integratedOreMultiplier = 4;
+        // EN: Opt in to graph planning for exact AE2 patterns.
+        // PT: Ativa o planejamento em grafo para padrões exatos do AE2.
+        // ZH: 为 AE2 精确样板启用图规划。
+        public boolean ae2GraphPlanner = false;
 
         public static MachinesBalance defaults() {
             return new MachinesBalance();

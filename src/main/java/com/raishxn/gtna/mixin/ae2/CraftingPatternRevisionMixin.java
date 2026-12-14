@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class CraftingPatternRevisionMixin implements PlannerRevisionSource {
 
     @Unique
-    private long raishxcore$patternRevision;
+    private volatile long raishxcore$patternRevision;
 
     @Inject(method = "setLastModifiedOnTick", at = @At("HEAD"))
     private void raishxcore$advanceRevision(CallbackInfo ci) {

@@ -1,5 +1,28 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+- **Experimental AE2 graph planner** — Set `ae2GraphPlanner` in `config/gtna/balance/machines.json` to opt in. Exact patterns share intermediate demand. Unsupported requests use AE2 planning. CPUs and execution stay with AE2. For impossible requests with tied recipes, stable pattern IDs can produce a different missing-item estimate from AE2.
+- **Output Boost energy cost (opt-in):** `energyScalesWithMultiplier` in `config/gtna/balance/hatches.json` makes a boosted multiblock recipe cost EU/t (or steam) times the boost multiplier. It applies before parallel and overclock, on GTCEu machines and on recipe threads; generators are not affected. Off by default. Boost parts show the cost in their tooltip when it is on.
+- **Thread Hatch on any multiblock:** every multiblock slot that takes a Maintenance or Parallel Hatch now also takes one Thread Hatch, including GTCEu's own machines such as the Electric Blast Furnace. Electric multiblocks that use GTCEu's plain recipe logic get GTNA's thread logic, which runs GTCEu's logic unchanged while no Thread Hatch adds threads; with one, each thread runs the machine's full GTCEu modifier chain (coil overclock, parallel hatch). Machines with their own logic (assembly line, distillation tower, cleanroom ...) are not touched. `anyMultiblock` in `config/gtna/balance/hatches.json` turns this off.
+- **Jade shows every recipe thread** on any machine running GTNA's thread logic, including GTCEu multiblocks with a Thread Hatch, with each waiting thread's reason. Jade thread labels are now translated (en, pt_br, zh_cn).
+- **Universal Factory thread cap:** `maxThreads` in `config/gtna/balance/universal_factory.json` caps recipe threads in every scaling mode (0 = no cap, the default).
+
+### Fixed
+- Require TypeOmega Lib 0.9.14 for animated item names and shader text effects. The tooltip coverage test now counts icon-prefixed warnings once per row.
+- **Raw `gtceu.recipe_logic.insufficient_input` text** on waiting threaded machines (the key does not exist; GTCEu uses `insufficient_in`).
+- **PCB Factory tier cap and Advanced Fusion start heat** now apply (see recipe threads below).
+
+### Changed
+- **Recipe threads search less:** a machine with a free thread searched for recipes every tick, even with empty inputs. It now searches right after an input or output change and, while nothing changes, backs off up to 2 seconds. Idle Universal Factory: 14 searches in 400 ticks instead of 400.
+- **Recipe threads use the machine's own modifier.** Threaded machines built parallel and overclock by hand and never called the machine's `getRecipeModifier()`, so the PCB Factory tier cap and the Advanced Fusion Reactor start-heat payment were skipped. The base modifier also cast a recipe to a modifier function and would have thrown if called; it now composes parallel and overclock correctly.
+- **Threads share the machine's power:** with more than one thread, each thread overclocks only up to its share of the energy input (input ÷ threads), dropping overclock steps (EU/t ÷ 4, duration back up) but never below the recipe's own EU/t. One search now fills every free thread instead of one per tick.
+- **Thread energy budget:** a new thread no longer starts when the summed EU/t of all threads would exceed what the machine's energy input delivers per tick; before, every thread started and then all of them stalled waiting for energy. Machines without a plain energy input (wireless, module or energy-free) are not limited here.
+- **Waiting threads explain themselves:** each thread that cannot progress keeps its reason (missing input, full output, condition, energy) and shows it under its line; the controller shows how many threads are waiting, and the machine's waiting state uses the first real reason.
+- Saved recipe threads carry a format number (`ThreadsFormat`), so later layout changes can migrate old worlds; saves without it load as before.
+- `GTNAMultipleRecipesLogic` split into smaller classes (search, recipe preparation, pattern-buffer mode mirror, display); no behaviour change.
+
 ## [0.6.11] - 2026-12-12
 
 ### Changed

@@ -6,6 +6,7 @@ import com.gregtechceu.gtceu.api.machine.IMachineBlockEntity;
 import com.gregtechceu.gtceu.api.machine.feature.multiblock.IMultiPart;
 import com.gregtechceu.gtceu.api.machine.multiblock.MultiblockDisplayText;
 import com.gregtechceu.gtceu.api.machine.multiblock.WorkableElectricMultiblockMachine;
+import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.OverclockingLogic;
 import com.gregtechceu.gtceu.api.recipe.content.ContentModifier;
 import com.gregtechceu.gtceu.api.recipe.modifier.ModifierFunction;
@@ -47,26 +48,32 @@ public class WorkableElectricMultipleRecipesMachine extends WorkableElectricMult
         super(holder, args);
     }
 
-    // Mantemos o getRecipeModifier simples e funcional para compatibilidade
+    /**
+     * Parallel (up to {@link #getMaxParallel()}) followed by this machine's overclock. Recipe threads run every
+     * recipe through this modifier, so subclasses add their own checks by wrapping {@code super.getRecipeModifier()}.
+     */
     @Override
     public RecipeModifier getRecipeModifier() {
-        return (machine, recipe) -> {
-            // 1. Calcula Paralelo
-            int parallel = ParallelLogic.getParallelAmount(machine, recipe, getMaxParallel());
+        return getRecipeModifier(Integer.MAX_VALUE);
+    }
 
-            // 2. Constrói o modificador manualmente (já que não existe getModifier no ParallelLogic)
-            var modifier = parallel > 1 ?
+    /** Same as {@link #getRecipeModifier()} with the parallel also capped at {@code parallelBudget}. */
+    public RecipeModifier getRecipeModifier(int parallelBudget) {
+        return (machine, recipe) -> {
+            int cap = Math.min(getMaxParallel(), parallelBudget);
+            int parallel = cap > 1 ? ParallelLogic.getParallelAmount(machine, recipe, cap) : 1;
+            ModifierFunction parallelModifier = parallel > 1 ?
                     ModifierFunction.builder()
                             .modifyAllContents(ContentModifier.multiplier(parallel))
                             .eutMultiplier(parallel)
                             .parallels(parallel)
                             .build() :
                     ModifierFunction.IDENTITY;
-
-            // 3. Aplica o modificador e depois o Overclock Padrão
-            return (ModifierFunction) GTRecipeModifiers.ELECTRIC_OVERCLOCK
-                    .apply(getOverclockingLogic())
-                    .applyModifier(machine, modifier.apply(recipe));
+            GTRecipe paralleled = parallelModifier.apply(recipe);
+            if (paralleled == null) return ModifierFunction.NULL;
+            ModifierFunction overclock = GTRecipeModifiers.ELECTRIC_OVERCLOCK.apply(getOverclockingLogic())
+                    .getModifier(machine, paralleled);
+            return parallelModifier.andThen(overclock);
         };
     }
 
@@ -258,6 +265,12 @@ public class WorkableElectricMultipleRecipesMachine extends WorkableElectricMult
                                 Component.literal(logic.getActiveRecipeCount() + " / " + logic.getMaxThreads())
                                         .withStyle(ChatFormatting.AQUA))
                                 .withStyle(ChatFormatting.GRAY));
+                        if (logic.getWaitingThreadCount() > 0) {
+                            text.add(Component.translatable("gtna.multiblock.waiting_threads",
+                                    Component.literal(String.valueOf(logic.getWaitingThreadCount()))
+                                            .withStyle(ChatFormatting.RED))
+                                    .withStyle(ChatFormatting.GRAY));
+                        }
 
                         text.add(Component.empty());
                         List<Component> activeThreadsInfo = logic.getRecipeDisplayInfo();
