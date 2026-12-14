@@ -37,6 +37,7 @@ public class GTNAMultipleRecipesLogic extends RecipeLogic {
 
     private final List<GTNARecipeUtils.ActiveRecipe> activeRecipes = new ArrayList<>();
     private boolean pendingLoadState;
+    private final ThreadSearchThrottle throttle = new ThreadSearchThrottle();
 
     private final ThreadRecipeSearch search;
     private final ThreadRecipePreparer preparer;
@@ -98,6 +99,7 @@ public class GTNAMultipleRecipesLogic extends RecipeLogic {
                 TickResult tickResult = tickRecipe(active);
                 if (tickResult == TickResult.COMPLETE) {
                     completeRecipe(active);
+                    throttle.markDirty();
                     iterator.remove();
                     changed = true;
                     progressed = true;
@@ -117,8 +119,9 @@ public class GTNAMultipleRecipesLogic extends RecipeLogic {
             int currentParallel = getMaxParallel();
             boolean limitUniqueRecipe = currentParallel > 1;
 
-            if (activeRecipes.size() < maxThreads) {
+            if (activeRecipes.size() < maxThreads && throttle.shouldSearch()) {
                 int searchLimit = 30;
+                boolean started = false;
                 List<GTRecipe> possibleRecipes = search.collectPossibleRecipes(searchLimit);
                 for (GTRecipe validRecipe : possibleRecipes) {
                     if (activeRecipes.size() >= maxThreads) break;
@@ -126,8 +129,10 @@ public class GTNAMultipleRecipesLogic extends RecipeLogic {
                     if (tryStartRecipe(validRecipe)) {
                         changed = true;
                         progressed = true;
+                        started = true;
                     }
                 }
+                throttle.onSearched(started);
             }
         }
 
@@ -253,6 +258,18 @@ public class GTNAMultipleRecipesLogic extends RecipeLogic {
             }
         }
         return false;
+    }
+
+    /** Every input or output change of the machine lands here (GTCEu handler subscriptions). */
+    @Override
+    public void updateTickSubscription() {
+        throttle.markDirty();
+        super.updateTickSubscription();
+    }
+
+    /** Recipe searches run since load; GameTests read it to check the throttle. */
+    public long getSearchCount() {
+        return throttle.getSearchCount();
     }
 
     private void completeRecipe(GTNARecipeUtils.ActiveRecipe active) {

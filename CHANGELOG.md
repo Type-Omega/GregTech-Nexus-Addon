@@ -5,6 +5,10 @@
 ### Added
 - **Universal Factory thread cap:** `maxThreads` in `config/gtna/balance/universal_factory.json` caps recipe threads in every scaling mode (0 = no cap, the default).
 
+### Changed
+- **Recipe threads search less:** a machine with a free thread searched for recipes every tick, even with empty inputs. It now searches right after an input or output change and, while nothing changes, backs off up to 2 seconds. Idle Universal Factory: 14 searches in 400 ticks instead of 400.
+- `GTNAMultipleRecipesLogic` split into smaller classes (search, recipe preparation, pattern-buffer mode mirror, display); no behaviour change.
+
 ## [0.6.11] - 2026-12-12
 
 ### Changed
