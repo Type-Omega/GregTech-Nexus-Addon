@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [0.6.12] - 2026-12-14
 
 ### Added
 - **Experimental AE2 graph planner** — Set `ae2GraphPlanner` in `config/gtna/balance/machines.json` to opt in. Exact patterns share intermediate demand. Unsupported requests use AE2 planning. CPUs and execution stay with AE2. For impossible requests with tied recipes, stable pattern IDs can produce a different missing-item estimate from AE2.
