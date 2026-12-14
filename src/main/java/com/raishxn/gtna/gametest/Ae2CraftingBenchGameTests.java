@@ -101,16 +101,80 @@ public final class Ae2CraftingBenchGameTests {
      * Width-2 lattice: a_k and b_k both need a_(k-1) + b_(k-1). The plan is a DAG with 2*depth patterns, but
      * AE2 expands it into a tree, so the node count grows like 2^depth.
      */
+    /**
+     * EN: same lattice, but each pattern yields 2, so the items needed stay small (about 1 per item and layer) while
+     * AE2's tree still has about 2^depth nodes: this isolates the cost of expanding a DAG into a tree.
+     * PT: mesma treliça, mas cada padrão rende 2, então a quantidade fica pequena (~1 por item e camada) e a árvore do
+     * AE2 continua com ~2^depth nós: isola o custo de abrir um grafo em árvore.
+     * ZH: 同样的格子，但每个样板产出 2 个，所需物品数量保持很小（每层每种约 1 个），而 AE2 的树仍有约 2^depth 个节点：
+     * 以此单独衡量把有向无环图展开成树的代价。
+     */
+    @GameTest(template = TEMPLATE, timeoutTicks = PLAN_TIMEOUT_TICKS + 400, batch = BATCH)
+    public static void ae2BenchSharedLattice12(GameTestHelper helper) {
+        lattice(helper, 12, 2);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = PLAN_TIMEOUT_TICKS + 400, batch = BATCH)
+    public static void ae2BenchSharedLattice16(GameTestHelper helper) {
+        lattice(helper, 16, 2);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = PLAN_TIMEOUT_TICKS + 400, batch = BATCH)
+    public static void ae2BenchSharedLattice20(GameTestHelper helper) {
+        lattice(helper, 20, 2);
+    }
+
+    /**
+     * EN: alternatives: every item has two patterns (1 or 2 of the item below) and the bottom item is missing, so
+     * no full plan exists; this measures how AE2 explores the alternatives before falling back to a simulation.
+     * PT: alternativas: cada item tem dois padrões (1 ou 2 do item de baixo) e o item da base está em falta, então não
+     * existe plano completo; mede como o AE2 percorre as alternativas antes de cair na simulação.
+     * ZH: 备选样板：每个物品有两个样板（需要下层物品 1 个或 2 个），底层物品缺失，因此不存在完整计划；
+     * 用于测量 AE2 在退回模拟之前如何遍历备选方案。
+     */
+    @GameTest(template = TEMPLATE, timeoutTicks = PLAN_TIMEOUT_TICKS + 400, batch = BATCH)
+    public static void ae2BenchAlternatives8(GameTestHelper helper) {
+        alternatives(helper, 8);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = PLAN_TIMEOUT_TICKS + 400, batch = BATCH)
+    public static void ae2BenchAlternatives12(GameTestHelper helper) {
+        alternatives(helper, 12);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = PLAN_TIMEOUT_TICKS + 400, batch = BATCH)
+    public static void ae2BenchAlternatives16(GameTestHelper helper) {
+        alternatives(helper, 16);
+    }
+
+    private static void alternatives(GameTestHelper helper, int depth) {
+        List<Item> items = items(depth + 2);
+        List<Pattern> patterns = new ArrayList<>();
+        for (int k = 1; k <= depth; k++) {
+            ItemStack out = new ItemStack(items.get(k));
+            patterns.add(new Pattern(new ItemStack[] { new ItemStack(items.get(k - 1)) }, new ItemStack[] { out }));
+            patterns.add(new Pattern(new ItemStack[] { new ItemStack(items.get(k - 1), 2) },
+                    new ItemStack[] { out.copy() }));
+        }
+        // The stock is an unrelated item: the bottom item[0] is never available.
+        new Bench(helper, "alternatives_" + depth, patterns, List.of(new ItemStack(items.get(depth + 1), 1)),
+                items.get(depth), 1).start();
+    }
+
     private static void lattice(GameTestHelper helper, int depth) {
+        lattice(helper, depth, 1);
+    }
+
+    private static void lattice(GameTestHelper helper, int depth, int yield) {
         List<Item> items = items(2 * (depth + 1));
         List<Pattern> patterns = new ArrayList<>();
         for (int k = 1; k <= depth; k++) {
             ItemStack[] in = { new ItemStack(items.get(2 * (k - 1))), new ItemStack(items.get(2 * (k - 1) + 1)) };
-            patterns.add(new Pattern(in, new ItemStack[] { new ItemStack(items.get(2 * k)) }));
-            patterns.add(new Pattern(in, new ItemStack[] { new ItemStack(items.get(2 * k + 1)) }));
+            patterns.add(new Pattern(in, new ItemStack[] { new ItemStack(items.get(2 * k), yield) }));
+            patterns.add(new Pattern(in, new ItemStack[] { new ItemStack(items.get(2 * k + 1), yield) }));
         }
-        int base = 1 << (depth - 1);
-        new Bench(helper, "lattice_" + depth, patterns,
+        int base = yield == 1 ? 1 << (depth - 1) : 64;
+        new Bench(helper, (yield == 1 ? "lattice_" : "shared_lattice_") + depth, patterns,
                 List.of(new ItemStack(items.get(0), base), new ItemStack(items.get(1), base)),
                 items.get(2 * depth), 1).start();
     }
