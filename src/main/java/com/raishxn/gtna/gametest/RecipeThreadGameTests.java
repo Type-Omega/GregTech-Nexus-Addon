@@ -1,8 +1,11 @@
 package com.raishxn.gtna.gametest;
 
 import com.gregtechceu.gtceu.api.GTValues;
+import com.gregtechceu.gtceu.api.machine.multiblock.WorkableElectricMultiblockMachine;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
+import com.gregtechceu.gtceu.common.data.GTBlocks;
 import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
+import com.gregtechceu.gtceu.common.data.machines.GTMultiMachines;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
@@ -16,6 +19,7 @@ import com.raishxn.gtna.common.data.GTNAMegaMachines;
 import com.raishxn.gtna.common.machine.multiblock.electric.PCBFactoryMachine;
 import com.raishxn.gtna.common.machine.multiblock.electric.UniversalFactoryMachine;
 import com.raishxn.gtna.common.machine.multiblock.electric.WorkableElectricMultipleRecipesMachine;
+import com.raishxn.gtna.common.machine.trait.GTNAMultipleRecipesLogic;
 import com.raishxn.gtna.config.GTNABalance;
 import com.raishxn.gtna.utils.GTNARecipeUtils;
 
@@ -256,6 +260,54 @@ public final class RecipeThreadGameTests {
         logic.loadCustomPersistedData(tag);
         helper.assertTrue(logic.getActiveRecipes().size() == 1, "a save without the format key must still load");
         logic.getActiveRecipes().clear();
+        helper.succeed();
+    }
+
+    /** A GTCEu Electric Blast Furnace without a Thread Hatch keeps GTCEu's single-recipe behaviour. */
+    @GameTest(template = "empty_16", timeoutTicks = 1200)
+    public static void gtceuMultiblockWithoutThreadHatchRunsOneRecipe(GameTestHelper helper) {
+        var rig = GTNAMultiblockRig.build(helper, GTMultiMachines.ELECTRIC_BLAST_FURNACE);
+        rig.placeIo(GTBlocks.CASING_INVAR_HEATPROOF.get(), 1, 1, 0, 0, false, false);
+        rig.form();
+        var logic = ((WorkableElectricMultiblockMachine) rig.controller).getRecipeLogic();
+        helper.assertTrue(logic instanceof GTNAMultipleRecipesLogic multi && multi.isGtceuSingleThread(),
+                "a plain GTCEu electric multiblock must get the GTCEu-compatible thread logic, got " + logic);
+        helper.assertTrue(((GTNAMultipleRecipesLogic) logic).getMaxThreads() == 1,
+                "without a Thread Hatch the EBF must have one thread");
+        var recipe = rig.pickRecipe(GTRecipeTypes.BLAST_RECIPES, 4, GTNAMultiblockRig.TRITANIUM_COIL_K);
+        helper.assertTrue(recipe != null, "the rig must find an EBF recipe it can feed");
+        rig.feed(recipe, 4);
+        helper.assertTrue(rig.start(40), "the EBF must start a recipe: " + rig.status());
+        rig.tick(5);
+        helper.assertTrue(rig.peakActive == 1, "without a Thread Hatch only one recipe may run, saw " + rig.peakActive);
+        helper.succeed();
+    }
+
+    /** The same EBF with a UV Thread Hatch runs several recipes at once. */
+    @GameTest(template = "empty_16", timeoutTicks = 1200)
+    public static void gtceuMultiblockWithThreadHatchRunsThreads(GameTestHelper helper) {
+        var rig = GTNAMultiblockRig.build(helper, GTMultiMachines.ELECTRIC_BLAST_FURNACE);
+        rig.placeIo(GTBlocks.CASING_INVAR_HEATPROOF.get(), 1, 1, 0, 0, false, false);
+        // EN: the EBF needs 9 casings, so the hatch replaces the preview's fluid output hatch instead of a casing.
+        // PT: o EBF exige 9 casings, então o hatch substitui o hatch de saída de fluido da prévia, não um casing.
+        // ZH: EBF 需要 9 个机壳，因此线程仓替换预览中的流体输出仓，而不是机壳。
+        helper.assertTrue(rig.swapFluidOutForThreadHatch(), "the EBF preview must have a fluid output hatch");
+        rig.form();
+        var logic = (GTNAMultipleRecipesLogic) ((WorkableElectricMultiblockMachine) rig.controller).getRecipeLogic();
+        helper.assertTrue(logic.getMaxThreads() == 4,
+                "a UV Thread Hatch must give the EBF 4 threads, got " + logic.getMaxThreads());
+        // EN: GTCEu turns overclock below one tick into parallels, so one thread can eat several input sets; feed
+        // enough sets that more than one thread finds inputs.
+        // PT: o GTCEu transforma overclock abaixo de um tick em paralelos, então uma thread pode consumir vários
+        // conjuntos; alimentar conjuntos suficientes para mais de uma thread achar entrada.
+        // ZH: GTCEu 会把低于一 tick 的超频转为并行，一个线程可能吃掉多组输入；因此投入足够多组，使多个线程都能取到输入。
+        var recipe = rig.pickRecipe(GTRecipeTypes.BLAST_RECIPES, 32, GTNAMultiblockRig.TRITANIUM_COIL_K);
+        helper.assertTrue(recipe != null, "the rig must find an EBF recipe it can feed");
+        rig.feed(recipe, 32);
+        helper.assertTrue(rig.start(40), "the EBF must start a recipe: " + rig.status());
+        rig.tick(5);
+        helper.assertTrue(rig.peakActive > 1, "with a Thread Hatch the EBF must run more than one recipe, saw " +
+                rig.peakActive + " (" + rig.status() + ")");
         helper.succeed();
     }
 }

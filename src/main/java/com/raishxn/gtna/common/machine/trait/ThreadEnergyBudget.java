@@ -4,6 +4,7 @@ import com.gregtechceu.gtceu.api.machine.feature.IRecipeLogicMachine;
 import com.gregtechceu.gtceu.api.machine.multiblock.WorkableElectricMultiblockMachine;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.RecipeHelper;
+import com.gregtechceu.gtceu.api.recipe.modifier.ModifierFunction;
 
 import com.raishxn.gtna.api.machine.IZeroEnergyMachine;
 import com.raishxn.gtna.utils.GTNARecipeUtils;
@@ -36,6 +37,44 @@ final class ThreadEnergyBudget {
             if (wanted > budget) return false;
         }
         return wanted <= budget;
+    }
+
+    /** EU/t the machine's plain energy input delivers per tick, or 0 when it has none. */
+    static long budget(IRecipeLogicMachine machine) {
+        if (machine instanceof IZeroEnergyMachine) return 0;
+        if (!(machine instanceof WorkableElectricMultiblockMachine electric)) return 0;
+        var container = electric.getEnergyContainer();
+        if (container == null) return 0;
+        return saturatedMultiply(container.getInputVoltage(), container.getInputAmperage());
+    }
+
+    /**
+     * Undoes overclock steps of {@code prepared} until its EU/t is at most {@code limit}, never going below the
+     * un-overclocked EU/t of {@code original} (times its parallels). Each step divides EU/t by 4 and multiplies the
+     * duration by the same per-step factor the overclock used.
+     *
+     * @return {@code prepared} itself when it already fits or was not overclocked, else a slower copy
+     */
+    static GTRecipe downclock(GTRecipe original, GTRecipe prepared, long limit) {
+        long eut = eut(prepared);
+        if (limit <= 0 || eut <= limit) return prepared;
+        long base = eut(original) * Math.max(1, prepared.parallels);
+        if (base <= 0 || eut <= base) return prepared;
+        double steps = Math.log((double) eut / base) / Math.log(4);
+        if (steps < 1) return prepared;
+        double durationPerStep = Math.pow(Math.max(1.0, (double) original.duration / prepared.duration), 1 / steps);
+        int undo = 0;
+        long current = eut;
+        while (current > limit && undo < (int) Math.round(steps)) {
+            current /= 4;
+            undo++;
+        }
+        if (undo == 0) return prepared;
+        return ModifierFunction.builder()
+                .eutMultiplier(Math.pow(0.25, undo))
+                .durationMultiplier(Math.pow(durationPerStep, undo))
+                .build()
+                .apply(prepared);
     }
 
     private static long eut(GTRecipe recipe) {

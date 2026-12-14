@@ -148,6 +148,10 @@ public final class GTNABalance {
                 Math.max(OverclockHatchMath.MIN_DIVISOR, tier - 6));
     }
 
+    public static boolean threadsOnAnyMultiblock() {
+        return hatches.threadHatch.anyMultiblock;
+    }
+
     public static int getThreadCount(int tier) {
         return getIntForTier(hatches.threadHatch.extraThreadsByTier, tier,
                 Math.max(0, (1 << Math.max(0, tier - 6)) - 1));
@@ -456,6 +460,8 @@ public final class GTNABalance {
     public static final class ThreadHatchBalance implements DefaultsApplier<ThreadHatchBalance> {
 
         public Map<String, Integer> extraThreadsByTier = defaultThreadMap();
+        /** Lets the Thread Hatch work on any electric multiblock that accepts a Maintenance or Parallel Hatch. */
+        public boolean anyMultiblock = true;
 
         public static ThreadHatchBalance defaults() {
             return new ThreadHatchBalance();

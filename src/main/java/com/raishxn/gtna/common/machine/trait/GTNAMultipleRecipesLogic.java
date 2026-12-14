@@ -6,6 +6,8 @@ import com.gregtechceu.gtceu.api.capability.recipe.IRecipeCapabilityHolder;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
 import com.gregtechceu.gtceu.api.machine.feature.IRecipeLogicMachine;
+import com.gregtechceu.gtceu.api.machine.feature.multiblock.IMultiController;
+import com.gregtechceu.gtceu.api.machine.feature.multiblock.IMultiPart;
 import com.gregtechceu.gtceu.api.machine.multiblock.WorkableElectricMultiblockMachine;
 import com.gregtechceu.gtceu.api.machine.multiblock.WorkableMultiblockMachine;
 import com.gregtechceu.gtceu.api.machine.trait.RecipeLogic;
@@ -24,6 +26,7 @@ import com.raishxn.gtna.api.machine.feature.IPatternBufferModeHost;
 import com.raishxn.gtna.api.machine.multiblock.ParallelMachine;
 import com.raishxn.gtna.common.machine.multiblock.electric.UniversalFactoryBudget;
 import com.raishxn.gtna.common.machine.multiblock.electric.UniversalFactoryMachine;
+import com.raishxn.gtna.common.machine.multiblock.part.ThreadPartMachine;
 import com.raishxn.gtna.config.GTNABalance;
 import com.raishxn.gtna.utils.GTNARecipeUtils;
 import com.raishxn.gtna.utils.GTNAUtil;
@@ -51,8 +54,19 @@ public class GTNAMultipleRecipesLogic extends RecipeLogic {
     private final ThreadRecipePreparer preparer;
     private final PatternBufferModeMirror modeMirror;
 
+    /**
+     * True for GTCEu (or other addons') multiblocks that got this logic only to accept a Thread Hatch: with no extra
+     * thread they run GTCEu's own single-recipe logic unchanged.
+     */
+    private final boolean gtceuSingleThread;
+
     public GTNAMultipleRecipesLogic(MetaMachine machine) {
+        this(machine, false);
+    }
+
+    public GTNAMultipleRecipesLogic(MetaMachine machine, boolean gtceuSingleThread) {
         super((IRecipeLogicMachine) machine);
+        this.gtceuSingleThread = gtceuSingleThread;
         this.search = new ThreadRecipeSearch(this.machine);
         this.preparer = new ThreadRecipePreparer(this.machine);
         this.modeMirror = new PatternBufferModeMirror(this.machine);
@@ -70,6 +84,13 @@ public class GTNAMultipleRecipesLogic extends RecipeLogic {
         int threads = 1;
         if (machine instanceof IThreadModifierMachine modifierMachine) {
             threads += modifierMachine.getAdditionalThread();
+        } else if (machine instanceof IMultiController controller && controller.isFormed()) {
+            for (IMultiPart part : controller.getParts()) {
+                if (part instanceof ThreadPartMachine threadHatch) {
+                    threads += threadHatch.getThreadCount();
+                    break;
+                }
+            }
         }
         if (machine instanceof MetaMachine metaMachine &&
                 metaMachine.getDefinition() instanceof MultiblockMachineDefinition mbDefinition) {
@@ -92,6 +113,10 @@ public class GTNAMultipleRecipesLogic extends RecipeLogic {
 
     @Override
     public void serverTick() {
+        if (usesGtceuLogic()) {
+            super.serverTick();
+            return;
+        }
         MetaMachine metaMachine = (MetaMachine) this.machine;
         if (metaMachine.getLevel() == null || metaMachine.getLevel().isClientSide) return;
         boolean changed = false;
@@ -134,13 +159,19 @@ public class GTNAMultipleRecipesLogic extends RecipeLogic {
                 boolean started = false;
                 List<GTRecipe> possibleRecipes = search.collectPossibleRecipes(searchLimit);
                 for (GTRecipe validRecipe : possibleRecipes) {
-                    if (activeRecipes.size() >= maxThreads) break;
-                    if (limitUniqueRecipe && isRecipeAlreadyActive(validRecipe)) continue;
-                    if (tryStartRecipe(validRecipe)) {
+                    // EN: keep starting the same recipe while threads are free and inputs last, so one search fills
+                    // every free thread instead of one per tick.
+                    // PT: continua iniciando a mesma receita enquanto houver thread livre e entrada, para uma busca
+                    // preencher todas as threads livres em vez de uma por tick.
+                    // ZH: 在有空闲线程且输入足够时持续启动同一配方，使一次搜索填满所有空闲线程，而不是每 tick 一个。
+                    while (activeRecipes.size() < maxThreads &&
+                            !(limitUniqueRecipe && isRecipeAlreadyActive(validRecipe)) &&
+                            tryStartRecipe(validRecipe)) {
                         changed = true;
                         progressed = true;
                         started = true;
                     }
+                    if (activeRecipes.size() >= maxThreads) break;
                 }
                 throttle.onSearched(started);
             }
@@ -229,6 +260,15 @@ public class GTNAMultipleRecipesLogic extends RecipeLogic {
         }
         GTRecipe recipeToRun = preparer.prepare(recipe, getMaxParallel(), remainingBudget);
         if (recipeToRun == null) return false;
+        int threads = getMaxThreads();
+        if (threads > 1) {
+            // EN: threads share the machine's power: each one overclocks up to its share of the energy input.
+            // PT: as threads dividem a energia da máquina: cada uma faz overclock até a sua parte da entrada.
+            // ZH: 线程共享机器的能量：每个线程最多超频到其分得的能量输入份额。
+            long share = ThreadEnergyBudget.budget(machine) / threads;
+            recipeToRun = ThreadEnergyBudget.downclock(recipe, recipeToRun, share);
+            if (recipeToRun == null) return false;
+        }
         if (!fitsEnergyBudget(recipeToRun)) return false;
 
         if (!RecipeHelper.matchContents((IRecipeCapabilityHolder) machine, recipeToRun).isSuccess()) {
@@ -291,6 +331,33 @@ public class GTNAMultipleRecipesLogic extends RecipeLogic {
     @Nullable
     public GTRecipe prepareForThread(GTRecipe recipe) {
         return preparer.prepare(recipe, getMaxParallel(), Integer.MAX_VALUE);
+    }
+
+    /**
+     * Whether this tick runs GTCEu's single-recipe logic: a foreign multiblock without extra threads, or one whose
+     * GTCEu recipe is still running when a Thread Hatch arrives (it finishes before threads take over, so its
+     * consumed inputs are not lost).
+     */
+    private boolean usesGtceuLogic() {
+        if (!gtceuSingleThread || !activeRecipes.isEmpty()) return false;
+        return getMaxThreads() <= 1 || (lastRecipe != null && !isIdle());
+    }
+
+    /** Whether GTCEu's own single-recipe logic is running a recipe right now (no thread is active). */
+    public boolean isRunningGtceuRecipe() {
+        return gtceuSingleThread && activeRecipes.isEmpty() && lastRecipe != null && isWorking();
+    }
+
+    /**
+     * Whether this logic is running threads: always for GTNA's own machines; for a GTCEu multiblock only while a
+     * Thread Hatch gives extra threads or threads are still running. Otherwise callers treat it as GTCEu's logic.
+     */
+    public boolean isThreadMode() {
+        return !gtceuSingleThread || !activeRecipes.isEmpty() || getMaxThreads() > 1;
+    }
+
+    public boolean isGtceuSingleThread() {
+        return gtceuSingleThread;
     }
 
     /** Number of threads that could not progress on their last tick. */
@@ -378,6 +445,7 @@ public class GTNAMultipleRecipesLogic extends RecipeLogic {
             pendingLoadState = true;
             return;
         }
+        if (gtceuSingleThread && activeRecipes.isEmpty()) return;
         updateAggregateState(false, !activeRecipes.isEmpty());
     }
 
@@ -386,7 +454,9 @@ public class GTNAMultipleRecipesLogic extends RecipeLogic {
         super.onMachineLoad();
         if (pendingLoadState) {
             pendingLoadState = false;
-            updateAggregateState(false, !activeRecipes.isEmpty());
+            if (!(gtceuSingleThread && activeRecipes.isEmpty())) {
+                updateAggregateState(false, !activeRecipes.isEmpty());
+            }
         }
     }
 }

@@ -192,7 +192,7 @@ final class PatternSlotResolver {
         }
         IMultiController controller = machine.getControllers().first();
         if (!(controller instanceof IRecipeLogicMachine recipeMachine) ||
-                recipeMachine.getRecipeLogic() instanceof GTNAMultipleRecipesLogic) {
+                (recipeMachine.getRecipeLogic() instanceof GTNAMultipleRecipesLogic multi && multi.isThreadMode())) {
             return;
         }
 

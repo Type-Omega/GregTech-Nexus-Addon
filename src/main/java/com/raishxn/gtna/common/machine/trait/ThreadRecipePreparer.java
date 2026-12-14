@@ -8,7 +8,6 @@ import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.api.machine.feature.IRecipeLogicMachine;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
-import com.gregtechceu.gtceu.api.recipe.OverclockingLogic;
 import com.gregtechceu.gtceu.api.recipe.RecipeHelper;
 import com.gregtechceu.gtceu.api.recipe.content.Content;
 import com.gregtechceu.gtceu.api.recipe.content.ContentModifier;
@@ -16,7 +15,6 @@ import com.gregtechceu.gtceu.api.recipe.ingredient.FluidIngredient;
 import com.gregtechceu.gtceu.api.recipe.ingredient.SizedIngredient;
 import com.gregtechceu.gtceu.api.recipe.modifier.ModifierFunction;
 import com.gregtechceu.gtceu.api.recipe.modifier.ParallelLogic;
-import com.gregtechceu.gtceu.common.data.GTRecipeModifiers;
 
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -102,7 +100,13 @@ final class ThreadRecipePreparer {
                     var modifier = own.getModifier((MetaMachine) machine, recipe);
                     recipeToRun = modifier == null ? null : modifier.apply(recipe);
                 } else {
-                    recipeToRun = genericParallelAndOverclock(recipe, Math.min(maxParallel, remainingBudget));
+                    // EN: a GTCEu (or other addon) multiblock: each thread runs the machine's full GTCEu modifier
+                    // chain (parallel hatch, coil overclock ...), exactly like its single recipe would.
+                    // PT: multibloco do GTCEu (ou de outro addon): cada thread passa pela cadeia completa de
+                    // modificadores do GTCEu da máquina (parallel hatch, overclock da coil ...), como a receita única.
+                    // ZH: GTCEu（或其他附属）的多方块：每个线程都经过机器完整的 GTCEu 修改器链（并行仓、线圈超频等），
+                    // 与其单配方运行时完全一致。
+                    recipeToRun = machine.fullModifyRecipe(recipe.copy());
                 }
                 if (recipeToRun == null) return null;
             }
@@ -176,21 +180,5 @@ final class ThreadRecipePreparer {
         recipe.tickInputs.remove(EURecipeCapability.CAP);
         recipe.outputs.remove(EURecipeCapability.CAP);
         recipe.tickOutputs.remove(EURecipeCapability.CAP);
-    }
-
-    private GTRecipe genericParallelAndOverclock(GTRecipe recipe, int cap) {
-        int parallel = cap > 1 ? ParallelLogic.getParallelAmount((MetaMachine) machine, recipe, cap) : 1;
-        GTRecipe result = recipe.copy();
-        if (parallel > 1) {
-            result = ModifierFunction.builder()
-                    .modifyAllContents(ContentModifier.multiplier(parallel))
-                    .eutMultiplier(parallel)
-                    .parallels(parallel)
-                    .build()
-                    .apply(result);
-            if (result == null) return null;
-        }
-        return GTRecipeModifiers.ELECTRIC_OVERCLOCK.apply(OverclockingLogic.NON_PERFECT_OVERCLOCK)
-                .getModifier((MetaMachine) machine, result).apply(result);
     }
 }
