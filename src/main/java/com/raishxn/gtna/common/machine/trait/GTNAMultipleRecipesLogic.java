@@ -211,6 +211,7 @@ public class GTNAMultipleRecipesLogic extends RecipeLogic {
         }
         GTRecipe recipeToRun = preparer.prepare(recipe, getMaxParallel(), remainingBudget);
         if (recipeToRun == null) return false;
+        if (!fitsEnergyBudget(recipeToRun)) return false;
 
         if (!RecipeHelper.matchContents((IRecipeCapabilityHolder) machine, recipeToRun).isSuccess()) {
             return false;
@@ -272,6 +273,11 @@ public class GTNAMultipleRecipesLogic extends RecipeLogic {
     @Nullable
     public GTRecipe prepareForThread(GTRecipe recipe) {
         return preparer.prepare(recipe, getMaxParallel(), Integer.MAX_VALUE);
+    }
+
+    /** Whether {@code recipe} can start next to the active threads within the machine's EU/t input. */
+    public boolean fitsEnergyBudget(GTRecipe recipe) {
+        return ThreadEnergyBudget.fits(machine, activeRecipes, recipe);
     }
 
     /** Recipe searches run since load; GameTests read it to check the throttle. */
