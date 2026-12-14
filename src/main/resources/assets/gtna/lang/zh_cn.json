@@ -4465,5 +4465,7 @@
   "gtna.tooltip.mb.sec.coils": "线圈与热量",
   "gtna.tooltip.mb.sec.limits": "限制",
   "gtna.tooltip.mb.sec.modules": "模块与升级",
-  "gtna.tooltip.mb.sec.power": "能源与燃料"
+  "gtna.tooltip.mb.sec.power": "能源与燃料",
+  "gtna.multiblock.thread_waiting": "  等待中：%s",
+  "gtna.multiblock.waiting_threads": "等待中的线程：%s"
 }

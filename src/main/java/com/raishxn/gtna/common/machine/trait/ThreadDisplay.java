@@ -23,7 +23,8 @@ final class ThreadDisplay {
 
     private ThreadDisplay() {}
 
-    static List<Component> lines(List<GTNARecipeUtils.ActiveRecipe> activeRecipes) {
+    static List<Component> lines(List<GTNARecipeUtils.ActiveRecipe> activeRecipes,
+                                 java.util.Map<GTNARecipeUtils.ActiveRecipe, Component> waitReasons) {
         List<Component> infoList = new ArrayList<>();
         for (int i = 0; i < activeRecipes.size(); i++) {
             GTNARecipeUtils.ActiveRecipe active = activeRecipes.get(i);
@@ -41,6 +42,11 @@ final class ThreadDisplay {
                     Component.literal(String.format("(%d%%)", percentage)).withStyle(percentColor))
                     .withStyle(ChatFormatting.GOLD);
             infoList.add(line1);
+            Component waiting = waitReasons.get(active);
+            if (waiting != null) {
+                infoList.add(Component.translatable("gtna.multiblock.thread_waiting", waiting)
+                        .withStyle(ChatFormatting.RED));
+            }
             Component outputComponent = Component.translatable("gtna.multiblock.unknown");
             int totalCount = 1;
             if (active.recipe.outputs.containsKey(ItemRecipeCapability.CAP)) {

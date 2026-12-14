@@ -265,6 +265,12 @@ public class WorkableElectricMultipleRecipesMachine extends WorkableElectricMult
                                 Component.literal(logic.getActiveRecipeCount() + " / " + logic.getMaxThreads())
                                         .withStyle(ChatFormatting.AQUA))
                                 .withStyle(ChatFormatting.GRAY));
+                        if (logic.getWaitingThreadCount() > 0) {
+                            text.add(Component.translatable("gtna.multiblock.waiting_threads",
+                                    Component.literal(String.valueOf(logic.getWaitingThreadCount()))
+                                            .withStyle(ChatFormatting.RED))
+                                    .withStyle(ChatFormatting.GRAY));
+                        }
 
                         text.add(Component.empty());
                         List<Component> activeThreadsInfo = logic.getRecipeDisplayInfo();

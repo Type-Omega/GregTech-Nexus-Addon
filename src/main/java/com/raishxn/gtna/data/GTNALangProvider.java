@@ -557,6 +557,8 @@ public class GTNALangProvider extends LanguageProvider {
         add("gtna.multiblock.active_threads", "Active Threads: %s");
         add("gtna.multiblock.idle", "Idle - Waiting for inputs...");
         add("gtna.multiblock.thread_line", "Thread %s: %s%s");
+        add("gtna.multiblock.thread_waiting", "  Waiting: %s");
+        add("gtna.multiblock.waiting_threads", "Waiting Threads: %s");
         add("gtna.multiblock.output_line", " -> %s x%s%s");
         add("gtna.multiblock.unknown", "Unknown");
         add("gtna.multiblock.steam.high_pressure",

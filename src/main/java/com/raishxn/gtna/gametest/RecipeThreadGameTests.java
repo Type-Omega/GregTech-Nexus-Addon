@@ -180,4 +180,40 @@ public final class RecipeThreadGameTests {
         logic.getActiveRecipes().clear();
         helper.succeed();
     }
+
+    /** A thread that cannot progress reports why, and the machine counts it as waiting. */
+    @GameTest(template = TEMPLATE, timeoutTicks = 60)
+    public static void waitingThreadReportsReason(GameTestHelper helper) {
+        if (GTNAMachines2.DURATION_TESTER == null) {
+            helper.fail("duration_tester must be enabled");
+            return;
+        }
+        BlockPos controllerPos = new BlockPos(8, 2, 8);
+        GTNAMachineGameTests.clearArea(helper, controllerPos);
+        GTNAMachineGameTests.buildDurationTester(helper, controllerPos);
+        if (!(GTNAMachineGameTests.metaMachineAt(helper,
+                controllerPos) instanceof WorkableElectricMultipleRecipesMachine controller)) {
+            helper.fail("duration_tester must be a WorkableElectricMultipleRecipesMachine");
+            return;
+        }
+        helper.assertTrue(controller.getPattern().checkPatternAt(controller.getMultiblockState(), false),
+                "duration_tester must form");
+        controller.onStructureFormed();
+        var logic = controller.getRecipeLogic();
+        // EN: the energy hatch is empty, so a recipe that draws EU every tick cannot progress.
+        // PT: o hatch de energia está vazio, então uma receita que consome EU por tick não avança.
+        // ZH: 能源仓为空，因此每 tick 消耗 EU 的配方无法推进。
+        GTRecipe needsEnergy = GTRecipeTypes.ASSEMBLER_RECIPES.recipeBuilder("thread_wait_probe")
+                .EUt(GTValues.VA[GTValues.LV]).duration(100).buildRawRecipe();
+        logic.getActiveRecipes().add(new GTNARecipeUtils.ActiveRecipe(needsEnergy, 100, null));
+        logic.serverTick();
+        helper.assertTrue(logic.getWaitingThreadCount() == 1,
+                "the thread without energy must be waiting, got " + logic.getWaitingThreadCount());
+        helper.assertTrue(logic.isWaiting(), "a machine whose only thread waits must be in the waiting state");
+        String reason = logic.getFancyTooltip().toString();
+        helper.assertTrue(!reason.contains("insufficient_input"),
+                "the waiting reason must not be the missing key gtceu.recipe_logic.insufficient_input");
+        logic.getActiveRecipes().clear();
+        helper.succeed();
+    }
 }

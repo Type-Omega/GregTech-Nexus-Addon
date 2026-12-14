@@ -31,14 +31,17 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
+import java.util.IdentityHashMap;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Map;
 
 public class GTNAMultipleRecipesLogic extends RecipeLogic {
 
     private final List<GTNARecipeUtils.ActiveRecipe> activeRecipes = new ArrayList<>();
     private boolean pendingLoadState;
     private final ThreadSearchThrottle throttle = new ThreadSearchThrottle();
+    private final Map<GTNARecipeUtils.ActiveRecipe, Component> waitReasons = new IdentityHashMap<>();
 
     private final ThreadRecipeSearch search;
     private final ThreadRecipePreparer preparer;
@@ -101,10 +104,12 @@ public class GTNAMultipleRecipesLogic extends RecipeLogic {
                 if (tickResult == TickResult.COMPLETE) {
                     completeRecipe(active);
                     throttle.markDirty();
+                    waitReasons.remove(active);
                     iterator.remove();
                     changed = true;
                     progressed = true;
                 } else if (tickResult == TickResult.ABORTED) {
+                    waitReasons.remove(active);
                     iterator.remove();
                     changed = true;
                 } else if (tickResult == TickResult.PROGRESSED) {
@@ -147,23 +152,30 @@ public class GTNAMultipleRecipesLogic extends RecipeLogic {
         if (active == null || active.recipe == null) return TickResult.ABORTED;
 
         ActionResult conditions = RecipeHelper.checkConditions(active.recipe, this);
-        if (!conditions.isSuccess()) return TickResult.WAITING;
+        if (!conditions.isSuccess()) return waitFor(active, conditions, "gtceu.recipe_logic.condition_fails");
 
         if (active.recipe.hasTick()) {
             ActionResult match = RecipeHelper.matchTickRecipe((IRecipeCapabilityHolder) machine, active.recipe);
-            if (!match.isSuccess()) return TickResult.WAITING;
+            if (!match.isSuccess()) return waitFor(active, match, "gtceu.recipe_logic.insufficient_in");
 
             ActionResult input = RecipeHelper.handleTickRecipeIO((IRecipeCapabilityHolder) machine,
                     active.recipe, IO.IN, active.chanceCaches);
-            if (!input.isSuccess()) return TickResult.WAITING;
+            if (!input.isSuccess()) return waitFor(active, input, "gtceu.recipe_logic.insufficient_in");
 
             ActionResult output = RecipeHelper.handleTickRecipeIO((IRecipeCapabilityHolder) machine,
                     active.recipe, IO.OUT, active.chanceCaches);
-            if (!output.isSuccess()) return TickResult.WAITING;
+            if (!output.isSuccess()) return waitFor(active, output, "gtceu.recipe_logic.insufficient_out");
         }
 
         if (!machine.onWorking()) return TickResult.ABORTED;
+        waitReasons.remove(active);
         return active.update() ? TickResult.COMPLETE : TickResult.PROGRESSED;
+    }
+
+    private TickResult waitFor(GTNARecipeUtils.ActiveRecipe active, ActionResult result, String fallbackKey) {
+        Component reason = result.reason();
+        waitReasons.put(active, reason.getString().isEmpty() ? Component.translatable(fallbackKey) : reason);
+        return TickResult.WAITING;
     }
 
     private void updateAggregateState(boolean progressed, boolean waiting) {
@@ -184,7 +196,9 @@ public class GTNAMultipleRecipesLogic extends RecipeLogic {
         if (progressed) {
             setStatus(Status.WORKING);
         } else if (waiting) {
-            setWaiting(Component.translatable("gtceu.recipe_logic.insufficient_input"));
+            Component reason = waitReasons.isEmpty() ? Component.translatable("gtceu.recipe_logic.insufficient_in") :
+                    waitReasons.values().iterator().next();
+            setWaiting(reason);
         } else {
             setStatus(Status.SUSPEND);
         }
@@ -275,6 +289,11 @@ public class GTNAMultipleRecipesLogic extends RecipeLogic {
         return preparer.prepare(recipe, getMaxParallel(), Integer.MAX_VALUE);
     }
 
+    /** Number of threads that could not progress on their last tick. */
+    public int getWaitingThreadCount() {
+        return waitReasons.size();
+    }
+
     /** Whether {@code recipe} can start next to the active threads within the machine's EU/t input. */
     public boolean fitsEnergyBudget(GTRecipe recipe) {
         return ThreadEnergyBudget.fits(machine, activeRecipes, recipe);
@@ -308,7 +327,7 @@ public class GTNAMultipleRecipesLogic extends RecipeLogic {
     }
 
     public List<Component> getRecipeDisplayInfo() {
-        return ThreadDisplay.lines(activeRecipes);
+        return ThreadDisplay.lines(activeRecipes, waitReasons);
     }
 
     public List<GTNARecipeUtils.ActiveRecipe> getActiveRecipes() {

@@ -6,12 +6,14 @@
 - **Universal Factory thread cap:** `maxThreads` in `config/gtna/balance/universal_factory.json` caps recipe threads in every scaling mode (0 = no cap, the default).
 
 ### Fixed
+- **Raw `gtceu.recipe_logic.insufficient_input` text** on waiting threaded machines (the key does not exist; GTCEu uses `insufficient_in`).
 - **PCB Factory tier cap and Advanced Fusion start heat** now apply (see recipe threads below).
 
 ### Changed
 - **Recipe threads search less:** a machine with a free thread searched for recipes every tick, even with empty inputs. It now searches right after an input or output change and, while nothing changes, backs off up to 2 seconds. Idle Universal Factory: 14 searches in 400 ticks instead of 400.
 - **Recipe threads use the machine's own modifier.** Threaded machines built parallel and overclock by hand and never called the machine's `getRecipeModifier()`, so the PCB Factory tier cap and the Advanced Fusion Reactor start-heat payment were skipped. The base modifier also cast a recipe to a modifier function and would have thrown if called; it now composes parallel and overclock correctly.
 - **Thread energy budget:** a new thread no longer starts when the summed EU/t of all threads would exceed what the machine's energy input delivers per tick; before, every thread started and then all of them stalled waiting for energy. Machines without a plain energy input (wireless, module or energy-free) are not limited here.
+- **Waiting threads explain themselves:** each thread that cannot progress keeps its reason (missing input, full output, condition, energy) and shows it under its line; the controller shows how many threads are waiting, and the machine's waiting state uses the first real reason.
 - `GTNAMultipleRecipesLogic` split into smaller classes (search, recipe preparation, pattern-buffer mode mirror, display); no behaviour change.
 
 ## [0.6.11] - 2026-12-12

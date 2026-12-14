@@ -4480,5 +4480,7 @@
   "gtna.tooltip.mb.sec.coils": "Bobinas & Calor",
   "gtna.tooltip.mb.sec.limits": "Limites",
   "gtna.tooltip.mb.sec.modules": "Módulos & Melhorias",
-  "gtna.tooltip.mb.sec.power": "Energia & Combustível"
+  "gtna.tooltip.mb.sec.power": "Energia & Combustível",
+  "gtna.multiblock.thread_waiting": "  Esperando: %s",
+  "gtna.multiblock.waiting_threads": "Threads esperando: %s"
 }
