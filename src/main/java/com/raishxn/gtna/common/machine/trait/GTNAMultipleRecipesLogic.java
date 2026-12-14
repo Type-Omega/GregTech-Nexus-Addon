@@ -28,6 +28,7 @@ import com.raishxn.gtna.utils.GTNARecipeUtils;
 import com.raishxn.gtna.utils.GTNAUtil;
 import com.raishxn.gtna.utils.ThreadMultiplierStrategy;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -265,6 +266,12 @@ public class GTNAMultipleRecipesLogic extends RecipeLogic {
     public void updateTickSubscription() {
         throttle.markDirty();
         super.updateTickSubscription();
+    }
+
+    /** The recipe one new thread would run (parallel, overclock and hatch modifiers), or null; for GameTests. */
+    @Nullable
+    public GTRecipe prepareForThread(GTRecipe recipe) {
+        return preparer.prepare(recipe, getMaxParallel(), Integer.MAX_VALUE);
     }
 
     /** Recipe searches run since load; GameTests read it to check the throttle. */

@@ -1,5 +1,9 @@
 package com.raishxn.gtna.gametest;
 
+import com.gregtechceu.gtceu.api.GTValues;
+import com.gregtechceu.gtceu.api.recipe.GTRecipe;
+import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -7,7 +11,11 @@ import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
 import com.raishxn.gtna.common.data.GTNAMachines;
+import com.raishxn.gtna.common.data.GTNAMachines2;
+import com.raishxn.gtna.common.data.GTNAMegaMachines;
+import com.raishxn.gtna.common.machine.multiblock.electric.PCBFactoryMachine;
 import com.raishxn.gtna.common.machine.multiblock.electric.UniversalFactoryMachine;
+import com.raishxn.gtna.common.machine.multiblock.electric.WorkableElectricMultipleRecipesMachine;
 import com.raishxn.gtna.config.GTNABalance;
 
 /** Recipe threads: caps, thread hatch and the threaded recipe logic. */
@@ -83,6 +91,58 @@ public final class RecipeThreadGameTests {
         logic.serverTick();
         helper.assertTrue(logic.getSearchCount() == beforeChange + 1,
                 "an input change must trigger a search on the next tick");
+        helper.succeed();
+    }
+
+    /** Threads run recipes through the machine's own modifier, which must build a valid recipe. */
+    @GameTest(template = TEMPLATE, timeoutTicks = 60)
+    public static void threadsUseTheMachineRecipeModifier(GameTestHelper helper) {
+        if (GTNAMachines2.DURATION_TESTER == null) {
+            helper.fail("duration_tester must be enabled");
+            return;
+        }
+        BlockPos controllerPos = new BlockPos(8, 2, 8);
+        GTNAMachineGameTests.clearArea(helper, controllerPos);
+        GTNAMachineGameTests.buildDurationTester(helper, controllerPos);
+        if (!(GTNAMachineGameTests.metaMachineAt(helper,
+                controllerPos) instanceof WorkableElectricMultipleRecipesMachine controller)) {
+            helper.fail("duration_tester must be a WorkableElectricMultipleRecipesMachine");
+            return;
+        }
+        helper.assertTrue(controller.getPattern().checkPatternAt(controller.getMultiblockState(), false),
+                "duration_tester must form");
+        controller.onStructureFormed();
+        GTRecipe recipe = GTRecipeTypes.ASSEMBLER_RECIPES.recipeBuilder("thread_modifier_probe")
+                .EUt(GTValues.VA[GTValues.LV]).duration(400).buildRawRecipe();
+
+        GTRecipe viaModifier = controller.getRecipeModifier().applyModifier(controller, recipe);
+        helper.assertTrue(viaModifier != null, "the machine modifier must accept an LV recipe on an EV machine");
+        helper.assertTrue(viaModifier.duration < recipe.duration, "an EV machine must overclock an LV recipe");
+
+        GTRecipe viaThread = controller.getRecipeLogic().prepareForThread(recipe);
+        helper.assertTrue(viaThread != null, "a thread must accept the same recipe");
+        helper.assertTrue(viaThread.duration == viaModifier.duration,
+                "a thread must use the machine modifier: thread " + viaThread.duration + " ticks, modifier " +
+                        viaModifier.duration);
+        helper.succeed();
+    }
+
+    /** The PCB Factory tier cap lives in its modifier; threads must not bypass it. */
+    @GameTest(template = TEMPLATE, timeoutTicks = 40)
+    public static void pcbFactoryTierCapRejectsRecipe(GameTestHelper helper) {
+        BlockPos pos = new BlockPos(2, 2, 2);
+        helper.setBlock(pos, GTNAMegaMachines.PCB_FACTORY.getBlock());
+        if (!(GTNAMachineGameTests.metaMachineAt(helper, pos) instanceof PCBFactoryMachine pcb)) {
+            helper.fail("pcb_factory controller did not instantiate");
+            return;
+        }
+        GTRecipe tooHigh = GTRecipeTypes.ASSEMBLER_RECIPES.recipeBuilder("pcb_tier_probe")
+                .EUt(PCBFactoryMachine.maxEUt(pcb.getMachineTier()) * 4).duration(20).buildRawRecipe();
+        helper.assertTrue(pcb.getRecipeModifier().getModifier(pcb, tooHigh) == null ||
+                pcb.getRecipeModifier().getModifier(pcb, tooHigh).apply(tooHigh) == null,
+                "a recipe above the PCB tier cap must be cancelled by the machine modifier");
+        helper.assertTrue(pcb.getRecipeLogic().prepareForThread(tooHigh) == null,
+                "a thread must not run a recipe above the PCB tier cap");
         helper.succeed();
     }
 }

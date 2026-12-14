@@ -92,31 +92,18 @@ final class ThreadRecipePreparer {
                 recipeToRun = steamMachine.createThreadedRecipe(recipe);
                 if (recipeToRun == null) return null;
             } else {
-                int hatchParallel = Math.min(maxParallel, remainingBudget);
-                int feasibleParallel = 1;
-
-                if (hatchParallel > 1) {
-                    feasibleParallel = ParallelLogic.getParallelAmount((MetaMachine) machine, recipe, hatchParallel);
+                if (machine instanceof WorkableElectricMultipleRecipesMachine threaded) {
+                    // EN: the machine's own modifier, so subclass checks (PCB tier cap, fusion start heat) apply.
+                    // PT: o modificador da própria máquina, para valerem as checagens das subclasses (teto da PCB,
+                    // calor inicial da fusão).
+                    // ZH: 使用机器自己的修改器，使子类的检查（PCB 等级上限、聚变启动热量）生效。
+                    var own = remainingBudget == Integer.MAX_VALUE ? threaded.getRecipeModifier() :
+                            threaded.getRecipeModifier(remainingBudget);
+                    var modifier = own.getModifier((MetaMachine) machine, recipe);
+                    recipeToRun = modifier == null ? null : modifier.apply(recipe);
+                } else {
+                    recipeToRun = genericParallelAndOverclock(recipe, Math.min(maxParallel, remainingBudget));
                 }
-
-                // 1. Modificador de Paralelo
-                recipeToRun = recipe.copy();
-                if (feasibleParallel > 1) {
-                    var parallelModifier = ModifierFunction.builder()
-                            .modifyAllContents(ContentModifier.multiplier(feasibleParallel))
-                            .eutMultiplier(feasibleParallel)
-                            .parallels(feasibleParallel)
-                            .build();
-                    recipeToRun = parallelModifier.apply(recipeToRun);
-                }
-
-                OverclockingLogic overclockingLogic = machine instanceof WorkableElectricMultipleRecipesMachine customMachine ?
-                        customMachine.getOverclockingLogic() :
-                        OverclockingLogic.NON_PERFECT_OVERCLOCK;
-                var overclockModifier = GTRecipeModifiers.ELECTRIC_OVERCLOCK.apply(overclockingLogic)
-                        .getModifier((MetaMachine) machine, recipeToRun);
-                recipeToRun = overclockModifier.apply(recipeToRun);
-
                 if (recipeToRun == null) return null;
             }
 
@@ -189,5 +176,21 @@ final class ThreadRecipePreparer {
         recipe.tickInputs.remove(EURecipeCapability.CAP);
         recipe.outputs.remove(EURecipeCapability.CAP);
         recipe.tickOutputs.remove(EURecipeCapability.CAP);
+    }
+
+    private GTRecipe genericParallelAndOverclock(GTRecipe recipe, int cap) {
+        int parallel = cap > 1 ? ParallelLogic.getParallelAmount((MetaMachine) machine, recipe, cap) : 1;
+        GTRecipe result = recipe.copy();
+        if (parallel > 1) {
+            result = ModifierFunction.builder()
+                    .modifyAllContents(ContentModifier.multiplier(parallel))
+                    .eutMultiplier(parallel)
+                    .parallels(parallel)
+                    .build()
+                    .apply(result);
+            if (result == null) return null;
+        }
+        return GTRecipeModifiers.ELECTRIC_OVERCLOCK.apply(OverclockingLogic.NON_PERFECT_OVERCLOCK)
+                .getModifier((MetaMachine) machine, result).apply(result);
     }
 }
