@@ -1,6 +1,7 @@
 <div align="center">
   <img src="./docs/assets/logo.gif" width="225" height="225" alt="GregTech Nexus Addon logo">
   <h1>GregTech Nexus Addon</h1>
+  <p><strong>English</strong> · <a href="README.pt-BR.md">Português</a> · <a href="README.zh-CN.md">中文</a></p>
   <p><strong>The Nexus of Steam & Steel</strong></p>
   <p>
     <a href="https://github.com/raishxn/GregTech-Nexus-Addon/releases">Releases</a> ·
