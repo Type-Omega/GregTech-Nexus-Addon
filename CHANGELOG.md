@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.6.13] - 2026-12-14
+
+### Changed
+- **Originals EMI pages** (Collider, Rift Gate, Lance, Stellar Chamber) use animated two-half monochrome art with staged progress arrows.
+- Built against TypeOmega Lib 0.9.16.
+
 ## [0.6.12] - 2026-12-14
 
 ### Added
