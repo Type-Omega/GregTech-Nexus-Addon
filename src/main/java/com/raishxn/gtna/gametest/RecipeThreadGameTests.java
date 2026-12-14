@@ -216,4 +216,46 @@ public final class RecipeThreadGameTests {
         logic.getActiveRecipes().clear();
         helper.succeed();
     }
+
+    /** Running threads survive a save and load, including saves from before the format key existed. */
+    @GameTest(template = TEMPLATE, timeoutTicks = 60)
+    public static void threadsSurviveSaveAndLoad(GameTestHelper helper) {
+        if (GTNAMachines2.DURATION_TESTER == null) {
+            helper.fail("duration_tester must be enabled");
+            return;
+        }
+        BlockPos controllerPos = new BlockPos(8, 2, 8);
+        GTNAMachineGameTests.clearArea(helper, controllerPos);
+        GTNAMachineGameTests.buildDurationTester(helper, controllerPos);
+        if (!(GTNAMachineGameTests.metaMachineAt(helper,
+                controllerPos) instanceof WorkableElectricMultipleRecipesMachine controller)) {
+            helper.fail("duration_tester must be a WorkableElectricMultipleRecipesMachine");
+            return;
+        }
+        var logic = controller.getRecipeLogic();
+        GTRecipe recipe = helper.getLevel().getRecipeManager().getAllRecipesFor(GTRecipeTypes.ASSEMBLER_RECIPES)
+                .stream()
+                .findFirst().orElse(null);
+        helper.assertTrue(recipe != null, "an assembler recipe must be loaded");
+        logic.getActiveRecipes().add(new GTNARecipeUtils.ActiveRecipe(recipe, 7, recipe.duration + 10, null));
+
+        var tag = new net.minecraft.nbt.CompoundTag();
+        logic.saveCustomPersistedData(tag, false);
+        helper.assertTrue(
+                tag.getInt("ThreadsFormat") ==
+                        com.raishxn.gtna.common.machine.trait.GTNAMultipleRecipesLogic.THREADS_FORMAT,
+                "the save must carry the threads format");
+
+        logic.getActiveRecipes().clear();
+        logic.loadCustomPersistedData(tag);
+        helper.assertTrue(logic.getActiveRecipes().size() == 1 && logic.getActiveRecipes().get(0).progress == 7,
+                "the running thread and its progress must load back");
+
+        tag.remove("ThreadsFormat");
+        logic.getActiveRecipes().clear();
+        logic.loadCustomPersistedData(tag);
+        helper.assertTrue(logic.getActiveRecipes().size() == 1, "a save without the format key must still load");
+        logic.getActiveRecipes().clear();
+        helper.succeed();
+    }
 }

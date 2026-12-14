@@ -18,6 +18,7 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 
+import com.raishxn.gtna.GTNACORE;
 import com.raishxn.gtna.api.machine.IThreadModifierMachine;
 import com.raishxn.gtna.api.machine.feature.IPatternBufferModeHost;
 import com.raishxn.gtna.api.machine.multiblock.ParallelMachine;
@@ -40,6 +41,9 @@ public class GTNAMultipleRecipesLogic extends RecipeLogic {
 
     private final List<GTNARecipeUtils.ActiveRecipe> activeRecipes = new ArrayList<>();
     private boolean pendingLoadState;
+    /** NBT layout version of the saved threads. */
+    public static final int THREADS_FORMAT = 1;
+
     private final ThreadSearchThrottle throttle = new ThreadSearchThrottle();
     private final Map<GTNARecipeUtils.ActiveRecipe, Component> waitReasons = new IdentityHashMap<>();
 
@@ -324,6 +328,7 @@ public class GTNAMultipleRecipesLogic extends RecipeLogic {
             recipesTag.add(activeTag);
         }
         tag.put("ActiveRecipes", recipesTag);
+        tag.putInt("ThreadsFormat", THREADS_FORMAT);
     }
 
     public List<Component> getRecipeDisplayInfo() {
@@ -338,6 +343,18 @@ public class GTNAMultipleRecipesLogic extends RecipeLogic {
     public void loadCustomPersistedData(@NotNull CompoundTag tag) {
         super.loadCustomPersistedData(tag);
         activeRecipes.clear();
+        waitReasons.clear();
+        // EN: format 0 (no key) is the pre-versioning layout; it is read the same way. Bump THREADS_FORMAT and
+        // branch here when the layout changes, so old worlds keep their running threads.
+        // PT: formato 0 (sem a chave) é o layout anterior à versão; é lido do mesmo jeito. Ao mudar o layout, subir
+        // THREADS_FORMAT e tratar aqui, para mundos antigos manterem as threads em andamento.
+        // ZH: 格式 0（无此键）为版本化之前的布局，读取方式相同。布局变化时提升 THREADS_FORMAT 并在此分支处理，
+        // 以便旧存档保留正在运行的线程。
+        int format = tag.getInt("ThreadsFormat");
+        if (format > THREADS_FORMAT) {
+            GTNACORE.LOGGER.warn("Recipe threads saved by a newer GTNA (format {}); reading them as format {}",
+                    format, THREADS_FORMAT);
+        }
         ListTag recipesTag = tag.getList("ActiveRecipes", Tag.TAG_COMPOUND);
         for (int i = 0; i < recipesTag.size(); i++) {
             CompoundTag activeTag = recipesTag.getCompound(i);
