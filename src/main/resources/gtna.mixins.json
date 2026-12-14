@@ -29,6 +29,7 @@
     "gtceu.WorkableElectricMultiblockMachineMixin",
     "gtceu.ThreadAnyMultiblockMixin",
     "gtceu.ThreadHatchAbilityMixin",
+    "gtceu.OutputBoostEnergyMixin",
     "gtceu.GTRecipeLogicMixin",
     "gtceu.RecipeHelperMixin",
     "kubejs.DataGeneratorMixin",

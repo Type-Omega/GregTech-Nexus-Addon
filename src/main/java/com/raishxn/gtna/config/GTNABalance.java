@@ -126,6 +126,10 @@ public final class GTNABalance {
         return getIntForTier(hatches.outputBoostHatch.multiplierByTier, tier, 25);
     }
 
+    public static boolean outputBoostCostsEnergy() {
+        return hatches.outputBoostHatch.energyScalesWithMultiplier;
+    }
+
     public static int getAccelerateBaseMinPercent(int tier) {
         return getIntForTier(hatches.accelerateHatch.baseMinDurationPercentByTier, tier,
                 Math.max(1, 50 - (2 * (tier - 1))));
@@ -530,6 +534,14 @@ public final class GTNABalance {
         public boolean affectsItems = true;
         public boolean affectsFluids = true;
         public boolean stackMultipleHatches = true;
+        /**
+         * EN: when true, a boosted recipe also costs EU/t times the boost multiplier (the boost trades energy for
+         * output). Off by default so the mod's own balance is unchanged; packs opt in.
+         * PT: quando true, a receita com boost também gasta EU/t vezes o multiplicador (o boost troca energia por
+         * produto). Desligado por padrão para não mudar o balanço do mod; o pack liga.
+         * ZH: 为 true 时，被增产的配方还会消耗 EU/t × 增产倍率（以能量换产量）。默认关闭以保持模组自身平衡，由整合包开启。
+         */
+        public boolean energyScalesWithMultiplier = false;
 
         public static OutputBoostHatchBalance defaults() {
             return new OutputBoostHatchBalance();

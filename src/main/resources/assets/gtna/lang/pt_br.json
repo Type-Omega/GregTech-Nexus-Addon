@@ -2255,6 +2255,7 @@
   "gtna.machine.on": "Ligado",
   "gtna.machine.output_boost_hatch.main_function": "§6Função principal:§r §7Multiplica apenas as saídas de receita em multiblocos compatíveis.",
   "gtna.machine.output_boost_hatch.multiplier": "§7Multiplicador de saída: §a%sx§7 em itens e fluidos.",
+  "gtna.machine.output_boost.energy_cost": "Custa %sx de energia por receita (EU/t, ou vapor).",
   "gtna.machine.output_boost_steam_output_bus.boost": "§6Função principal:§r §7Multiblocos a vapor multiplicam as saídas de itens por §a%sx§7 enquanto este barramento estiver instalado.",
   "gtna.machine.overclock_hatch.desc": "§7Altera a própria escala do overclock; não é um multiplicador final de duração como o Accelerate Hatch.",
   "gtna.machine.overclock_hatch.divisor": "Divisor da duração",

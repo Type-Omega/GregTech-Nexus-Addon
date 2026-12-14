@@ -623,6 +623,7 @@ public class GTNALangProvider extends LanguageProvider {
         add("gtna.machine.output_boost_hatch.main_function",
                 "§6Main Function:§r §7Multiplies only recipe outputs for compatible multiblocks.");
         add("gtna.machine.output_boost_hatch.multiplier", "§7Output Multiplier: §a%sx§7 items and fluids.");
+        add("gtna.machine.output_boost.energy_cost", "Costs %sx energy per recipe (EU/t, or steam).");
         add("gtna.machine.infinite_input_bus.tooltip",
                 "§6Main Function:§r §7Compatible multiblocks can read item inputs from this bus without consuming them.");
         add("gtna.machine.infinite_input_hatch.tooltip",

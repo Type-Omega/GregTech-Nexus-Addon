@@ -261,6 +261,8 @@ public class GTNAMachines {
                     .tooltips(Component.translatable("gtna.machine.output_boost_steam_output_bus.boost",
                             com.typeomega.lib.tooltip.TooltipArg.efficiency(
                                     OutputBoostHatchPartMachine.getMultiplierForTier(GTValues.ULV))))
+                    .tooltipBuilder(com.raishxn.gtna.utils.GTNASpecialPartUtil.outputBoostEnergyTooltip(
+                            OutputBoostHatchPartMachine.getMultiplierForTier(GTValues.ULV)))
                     .register());
 
     public static final MachineDefinition OUTPUT_BOOST_STEAM_FLUID_HATCH = registerHatch("outputBoostSteamFluidHatch",
@@ -276,6 +278,8 @@ public class GTNAMachines {
                     .tooltips(Component.translatable("gtna.machine.output_boost_steam_fluid_hatch.boost",
                             com.typeomega.lib.tooltip.TooltipArg.efficiency(
                                     OutputBoostHatchPartMachine.getMultiplierForTier(GTValues.ULV))))
+                    .tooltipBuilder(com.raishxn.gtna.utils.GTNASpecialPartUtil.outputBoostEnergyTooltip(
+                            OutputBoostHatchPartMachine.getMultiplierForTier(GTValues.ULV)))
                     .register());
 
     public static final MachineDefinition INDUSTRIAL_PLATFORM_DEPLOYMENT_TOOLS = registerMachine(

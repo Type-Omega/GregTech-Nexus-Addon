@@ -24,6 +24,7 @@ import com.raishxn.gtna.GTNACORE;
 import com.raishxn.gtna.api.machine.IZeroEnergyMachine;
 import com.raishxn.gtna.common.machine.multiblock.electric.WorkableElectricMultipleRecipesMachine;
 import com.raishxn.gtna.common.machine.multiblock.steam.AdjustableSteamParallelMachine;
+import com.raishxn.gtna.utils.GTNASpecialPartUtil;
 
 /** Builds the recipe one thread runs (energy-free, Godforge, steam and electric paths). */
 final class ThreadRecipePreparer {
@@ -87,7 +88,8 @@ final class ThreadRecipePreparer {
                 recipeToRun = modifier.apply(recipe);
                 if (recipeToRun == null) return null;
             } else if (machine instanceof AdjustableSteamParallelMachine steamMachine) {
-                recipeToRun = steamMachine.createThreadedRecipe(recipe);
+                recipeToRun = steamMachine.createThreadedRecipe(
+                        GTNASpecialPartUtil.applyOutputBoostEnergyCost(steamMachine, recipe));
                 if (recipeToRun == null) return null;
             } else {
                 if (machine instanceof WorkableElectricMultipleRecipesMachine threaded) {
@@ -97,8 +99,12 @@ final class ThreadRecipePreparer {
                     // ZH: 使用机器自己的修改器，使子类的检查（PCB 等级上限、聚变启动热量）生效。
                     var own = remainingBudget == Integer.MAX_VALUE ? threaded.getRecipeModifier() :
                             threaded.getRecipeModifier(remainingBudget);
-                    var modifier = own.getModifier((MetaMachine) machine, recipe);
-                    recipeToRun = modifier == null ? null : modifier.apply(recipe);
+                    // EN: this path skips doModifyRecipe, so the Output Boost energy cost is added here.
+                    // PT: este caminho não passa pelo doModifyRecipe, então o custo de energia do boost entra aqui.
+                    // ZH: 此路径不经过 doModifyRecipe，因此在此加入增产仓的能量代价。
+                    GTRecipe costed = GTNASpecialPartUtil.applyOutputBoostEnergyCost(threaded, recipe);
+                    var modifier = own.getModifier((MetaMachine) machine, costed);
+                    recipeToRun = modifier == null ? null : modifier.apply(costed);
                 } else {
                     // EN: a GTCEu (or other addon) multiblock: each thread runs the machine's full GTCEu modifier
                     // chain (parallel hatch, coil overclock ...), exactly like its single recipe would.

@@ -2555,6 +2555,7 @@
   "gtna.machine.off": "Off",
   "gtna.machine.on": "On",
   "gtna.machine.original.nexus_power": "Powered by the owner's Nexus wireless network",
+  "gtna.machine.output_boost.energy_cost": "Costs %sx energy per recipe (EU/t, or steam).",
   "gtna.machine.output_boost_bus.tooltip": "§6Main Function:§r §7Compatible multiblocks multiply item outputs by §a%sx§7 while this bus is installed.",
   "gtna.machine.output_boost_hatch.main_function": "§6Main Function:§r §7Multiplies only recipe outputs for compatible multiblocks.",
   "gtna.machine.output_boost_hatch.multiplier": "§7Output Multiplier: §a%sx§7 items and fluids.",
