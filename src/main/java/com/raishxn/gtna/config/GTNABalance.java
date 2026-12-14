@@ -565,6 +565,10 @@ public final class GTNABalance {
          * integrated ore processing recipes. 4 = GTLCore parity.
          */
         public int integratedOreMultiplier = 4;
+        // EN: Opt in to graph planning for exact AE2 patterns.
+        // PT: Ativa o planejamento em grafo para padrões exatos do AE2.
+        // ZH: 为 AE2 精确样板启用图规划。
+        public boolean ae2GraphPlanner = false;
 
         public static MachinesBalance defaults() {
             return new MachinesBalance();

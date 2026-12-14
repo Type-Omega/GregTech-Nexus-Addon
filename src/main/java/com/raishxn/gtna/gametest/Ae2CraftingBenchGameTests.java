@@ -1,5 +1,7 @@
 package com.raishxn.gtna.gametest;
 
+import com.gregtechceu.gtceu.common.data.GTItems;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
@@ -7,6 +9,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
@@ -19,6 +22,7 @@ import appeng.api.networking.crafting.ICraftingSimulationRequester;
 import appeng.api.networking.security.IActionSource;
 import appeng.api.stacks.AEItemKey;
 import appeng.api.stacks.GenericStack;
+import appeng.api.stacks.KeyCounter;
 import appeng.api.storage.StorageHelper;
 import appeng.blockentity.crafting.PatternProviderBlockEntity;
 import appeng.blockentity.storage.DriveBlockEntity;
@@ -26,6 +30,7 @@ import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEItems;
 import appeng.me.helpers.BaseActionSource;
 import com.raishxn.gtna.GTNACORE;
+import com.raishxn.gtna.ae2plan.GraphPlan;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -82,9 +87,9 @@ public final class Ae2CraftingBenchGameTests {
     }
 
     /**
-     * EN: catalyst: X <- A + C, returning C. One C in stock; AE2's tree treats C as consumed per craft.
-     * PT: catalisador: X <- A + C, devolvendo C. Só um C no estoque; a árvore do AE2 trata C como gasto a cada craft.
-     * ZH: 催化剂：X <- A + C 并返还 C。库存仅 1 个 C；AE2 的树把 C 当作每次合成都消耗。
+     * EN: catalyst: X <- A + C, returning C. One C in stock; the plan must reuse it.
+     * PT: catalisador: X <- A + C, devolvendo C. Só um C no estoque; o plano deve reutilizá-lo.
+     * ZH: 催化剂：X <- A + C 并返还 C。库存仅 1 个 C；计划必须重复使用它。
      */
     @GameTest(template = TEMPLATE, timeoutTicks = PLAN_TIMEOUT_TICKS + 400, batch = BATCH)
     public static void ae2BenchCatalyst(GameTestHelper helper) {
@@ -145,6 +150,25 @@ public final class Ae2CraftingBenchGameTests {
     @GameTest(template = TEMPLATE, timeoutTicks = PLAN_TIMEOUT_TICKS + 400, batch = BATCH)
     public static void ae2BenchAlternatives16(GameTestHelper helper) {
         alternatives(helper, 16);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = PLAN_TIMEOUT_TICKS + 400, batch = BATCH)
+    public static void ae2BenchParityMotorsLvMvHv(GameTestHelper helper) {
+        var patterns = new ArrayList<Pattern>();
+        var stock = new ArrayList<ItemStack>();
+        var recipes = helper.getLevel().getRecipeManager().getAllRecipesFor(RecipeType.CRAFTING);
+        for (var motor : List.of(GTItems.ELECTRIC_MOTOR_LV, GTItems.ELECTRIC_MOTOR_MV, GTItems.ELECTRIC_MOTOR_HV)) {
+            var recipe = recipes.stream()
+                    .filter(r -> r.getResultItem(helper.getLevel().registryAccess()).is(motor.asItem()))
+                    .sorted(java.util.Comparator.comparing(r -> r.getId().toString())).findFirst().orElseThrow();
+            var inputs = recipe.getIngredients().stream().filter(i -> !i.isEmpty()).map(i -> i.getItems()[0].copy())
+                    .toArray(ItemStack[]::new);
+            stock.addAll(List.of(inputs));
+            patterns.add(new Pattern(inputs, new ItemStack[] { motor.asStack() }));
+        }
+        var outputs = patterns.stream().map(p -> p.outputs()[0]).toArray(ItemStack[]::new);
+        patterns.add(new Pattern(outputs, new ItemStack[] { new ItemStack(Items.DIAMOND) }));
+        new Bench(helper, "motors_lv_mv_hv", patterns, stock, Items.DIAMOND, 1).start();
     }
 
     private static void alternatives(GameTestHelper helper, int depth) {
@@ -209,6 +233,15 @@ public final class Ae2CraftingBenchGameTests {
         private long startNanos;
         private long startTick;
         private boolean finished;
+        private ICraftingPlan baseline;
+        private volatile boolean planned;
+
+        private static boolean same(KeyCounter a, KeyCounter b) {
+            if (a.size() != b.size()) return false;
+            for (var e : a) if (e.getLongValue() != b.get(e.getKey())) return false;
+            return true;
+        }
+
         private int stocked;
         private long insertedOfCurrent;
 
@@ -302,7 +335,15 @@ public final class Ae2CraftingBenchGameTests {
                     insertedOfCurrent = 0;
                 }
                 IGridNode node = firstProvider().getMainNode().getNode();
-                ICraftingSimulationRequester requester = new ICraftingSimulationRequester() {
+                ICraftingSimulationRequester requester = new GraphPlan.Probe() {
+
+                    public boolean enabled() {
+                        return baseline != null;
+                    }
+
+                    public void planned() {
+                        planned = true;
+                    }
 
                     @Override
                     public IActionSource getActionSource() {
@@ -327,7 +368,7 @@ public final class Ae2CraftingBenchGameTests {
                     plan.cancel(true);
                     GTNACORE.LOGGER.info("[AE2 bench] case={} patterns={} result=TIMEOUT ticks>{}", name,
                             patterns.size(), PLAN_TIMEOUT_TICKS);
-                    helper.succeed();
+                    helper.fail(name + " timeout");
                 }
                 return;
             }
@@ -336,8 +377,30 @@ public final class Ae2CraftingBenchGameTests {
             ICraftingPlan result = plan.get();
             GTNACORE.LOGGER.info(
                     "[AE2 bench] case={} patterns={} amount={} ticks={} wall_ms={} bytes={} simulation={} missing={}",
-                    name, patterns.size(), amount, ticks, String.format("%.1f", ms), result.bytes(),
+                    name + (baseline == null ? "_ae2" : "_graph"), patterns.size(), amount, ticks,
+                    String.format("%.1f", ms), result.bytes(),
                     result.simulation(), result.missingItems().size());
+            if (baseline == null) {
+                baseline = result;
+                plan = null;
+                finished = false;
+                return;
+            }
+            if (!planned || !baseline.patternTimes().equals(result.patternTimes()) ||
+                    baseline.bytes() != result.bytes() ||
+                    !same(baseline.usedItems(), result.usedItems()) ||
+                    !same(baseline.missingItems(), result.missingItems()) ||
+                    !same(baseline.emittedItems(), result.emittedItems()) ||
+                    baseline.simulation() != result.simulation() ||
+                    baseline.multiplePaths() != result.multiplePaths() ||
+                    !baseline.finalOutput().equals(result.finalOutput())) {
+                helper.fail(name + " parity planned=" + planned + " times=" +
+                        baseline.patternTimes().equals(result.patternTimes()) + " used=" +
+                        same(baseline.usedItems(), result.usedItems()) + " missing=" +
+                        same(baseline.missingItems(), result.missingItems()) + " bytes=" + baseline.bytes() + "/" +
+                        result.bytes());
+                return;
+            }
             helper.succeed();
         }
     }

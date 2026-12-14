@@ -8,6 +8,7 @@
   "mixins": [
     "ae2.CraftingCPUClusterMixin",
     "ae2.CraftingServiceMixin",
+    "ae2.CraftingCalculationMixin",
     "ae2.CoreCraftConfirmMenuMixin",
     "ae2.CoreCraftingPlannerServiceMixin",
     "ae2.CraftingPatternRevisionMixin",
