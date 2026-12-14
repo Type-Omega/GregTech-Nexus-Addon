@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+- **Universal Factory thread cap:** `maxThreads` in `config/gtna/balance/universal_factory.json` caps recipe threads in every scaling mode (0 = no cap, the default).
+
 ## [0.6.11] - 2026-12-12
 
 ### Changed

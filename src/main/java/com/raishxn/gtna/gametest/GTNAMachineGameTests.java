@@ -2781,7 +2781,7 @@ public final class GTNAMachineGameTests {
     }
 
     /** Builds the Universal Factory 3x3x3 (energy + buses, optionally the maintenance hatch). */
-    private static UniversalFactoryMachine buildUniversalFactory(GameTestHelper helper, BlockPos controllerPos,
+    static UniversalFactoryMachine buildUniversalFactory(GameTestHelper helper, BlockPos controllerPos,
                                                                  boolean withMaintenance) {
         MultiblockMachineDefinition definition = GTNAMachines.UNIVERSAL_FACTORY;
         helper.setBlock(controllerPos, definition.getBlock());
@@ -7617,7 +7617,7 @@ public final class GTNAMachineGameTests {
      * tests flaky (a machine casing from another test sitting on a cell this test expects to be
      * empty). Wiping first makes every structure test independent of execution order.
      */
-    private static void clearArea(GameTestHelper helper, BlockPos center) {
+    static void clearArea(GameTestHelper helper, BlockPos center) {
         for (int dx = -WIPE_RADIUS; dx <= WIPE_RADIUS; dx++) {
             for (int dy = -WIPE_RADIUS; dy <= WIPE_RADIUS; dy++) {
                 for (int dz = -WIPE_RADIUS; dz <= WIPE_RADIUS; dz++) {

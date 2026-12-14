@@ -122,11 +122,12 @@ public class UniversalFactoryMachine extends WorkableElectricMultipleRecipesMach
             return getSelectedThreads();
         }
         long threads = (long) GTNABalance.getUniversalFactoryBaseThreads() << computeVoltageTier();
-        return (int) Math.min(Integer.MAX_VALUE, Math.max(1, threads));
+        return GTNABalance.getUniversalFactory().capThreads((int) Math.min(Integer.MAX_VALUE, Math.max(1, threads)));
     }
 
     public int getSelectedThreads() {
-        return Math.max(1, Math.min(selectedThreads, Math.min(256, getOperationCapacity())));
+        return Math.max(1, GTNABalance.getUniversalFactory()
+                .capThreads(Math.min(selectedThreads, Math.min(256, getOperationCapacity()))));
     }
 
     public int getOperationCapacity() {
@@ -151,7 +152,9 @@ public class UniversalFactoryMachine extends WorkableElectricMultipleRecipesMach
     @Override
     public int getAdditionalThread() {
         return "LEGACY".equals(GTNABalance.getUniversalFactory().scalingMode) ?
-                Math.max(super.getAdditionalThread(), getDynamicThreads() - 1) : getSelectedThreads() - 1;
+                GTNABalance.getUniversalFactory().capThreads(
+                        Math.max(super.getAdditionalThread() + 1, getDynamicThreads())) - 1 :
+                getSelectedThreads() - 1;
     }
 
     // ------------------------------------------------------------------

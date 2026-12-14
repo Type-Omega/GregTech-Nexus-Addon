@@ -401,6 +401,8 @@ public final class GTNABalance {
         public boolean specialHatchesEnabled = false;
         public int baseParallel = 64;
         public int baseThreads = 16;
+        /** Hard cap on recipe threads in every scaling mode; 0 = no cap. */
+        public int maxThreads = 0;
         public double maxWarmup = 8.0;
         public double warmupTau = 60.0;
         public int overloadTime = 120;
@@ -428,10 +430,15 @@ public final class GTNABalance {
                     net.minecraft.resources.ResourceLocation.tryParse(type) == null);
             if (baseParallel <= 0) baseParallel = defaults.baseParallel;
             if (baseThreads <= 0) baseThreads = defaults.baseThreads;
+            if (maxThreads < 0) maxThreads = defaults.maxThreads;
             if (maxWarmup < 1.0) maxWarmup = defaults.maxWarmup;
             if (warmupTau <= 0) warmupTau = defaults.warmupTau;
             if (overloadTime <= 0) overloadTime = defaults.overloadTime;
             if (maxBatchMultiplier <= 0) maxBatchMultiplier = defaults.maxBatchMultiplier;
+        }
+
+        public int capThreads(int threads) {
+            return maxThreads > 0 ? Math.min(threads, maxThreads) : threads;
         }
 
         public boolean sharedBudget() {
