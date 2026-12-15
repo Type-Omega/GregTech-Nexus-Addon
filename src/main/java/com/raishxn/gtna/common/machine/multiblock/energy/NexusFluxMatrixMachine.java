@@ -31,6 +31,7 @@ import com.raishxn.gtna.client.renderer.GTNATextures;
 import com.raishxn.gtna.common.block.NexusCapacitorBlock;
 import com.raishxn.gtna.common.data.FluxMatrices;
 import com.raishxn.gtna.common.data.NexusEnergyNetwork;
+import com.raishxn.gtna.common.item.NexusNetworkDisplay;
 import com.raishxn.gtna.config.ConfigHolder;
 import com.raishxn.gtna.config.GTNABalance;
 import com.typeomega.lib.data.Int128;
@@ -370,10 +371,11 @@ public class NexusFluxMatrixMachine extends WorkableMultiblockMachine implements
             textList.add(Component.literal(bar + " \u00a7f" + String.format(Locale.US, "%.1f%%", fill * 100.0)));
         textList.add(com.raishxn.gtna.common.item.NexusNetworkDisplay.energy(network, getOwnerUUID()));
         textList.add(Component.literal("\u00a77Gross Input: \u00a7f+" +
-                rawInPerTick.toHumanReadableString() + " EU/t"));
-        textList.add(Component.literal("\u00a7aCredited Input: +" + inPerTick.toHumanReadableString() + " EU/t"));
-        textList.add(Component.literal("\u00a7cEffective Loss: -" + lossPerTick.toHumanReadableString() + " EU/t"));
-        textList.add(Component.literal("\u00a7cOutput: -" + outPerTick.toHumanReadableString() + " EU/t"));
+                NexusNetworkDisplay.compact(rawInPerTick) + " EU/t"));
+        textList.add(Component.literal("\u00a7aCredited Input: +" + NexusNetworkDisplay.compact(inPerTick) + " EU/t"));
+        textList.add(
+                Component.literal("\u00a7cEffective Loss: -" + NexusNetworkDisplay.compact(lossPerTick) + " EU/t"));
+        textList.add(Component.literal("\u00a7cOutput: -" + NexusNetworkDisplay.compact(outPerTick) + " EU/t"));
         com.raishxn.gtna.common.item.NexusDirectDebitDisplay.append(textList, network, getOwnerUUID());
 
         Map<GlobalPos, NexusEnergyNetwork.ConnectionInfo> connections = network.getConnections(getOwnerUUID());
@@ -388,7 +390,7 @@ public class NexusFluxMatrixMachine extends WorkableMultiblockMachine implements
             String directionColor = info.isInput ? "\u00a7a" : "\u00a7c";
             String directionLabel = info.isInput ? "[IN]" : "[OUT]";
             String connectionTier = GTValues.VN[Math.min(info.tier, GTValues.VN.length - 1)];
-            String amount = (info.isInput ? "+" : "-") + info.lastTickEuTransferred.toHumanReadableString();
+            String amount = (info.isInput ? "+" : "-") + NexusNetworkDisplay.compact(info.lastTickEuTransferred);
             String pos = info.pos.pos().toShortString();
             String dimension = info.pos.dimension().location().toString();
 

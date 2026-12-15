@@ -210,4 +210,17 @@ public final class NexusNetworkTerminalGameTests {
                 "both adapted terminal recipes must be loaded");
         helper.succeed();
     }
+
+    @GameTest(template = "empty_16", timeoutTicks = 20)
+    public static void nexusScreensUseCompactNumbers(GameTestHelper helper) {
+        String small = com.raishxn.gtna.common.item.NexusNetworkDisplay
+                .compact(Int128.fromBigInteger(BigInteger.valueOf(512)));
+        String big = com.raishxn.gtna.common.item.NexusNetworkDisplay.compact(
+                Int128.fromBigInteger(BigInteger.valueOf(2_500_000_000L)));
+        String huge = com.raishxn.gtna.common.item.NexusNetworkDisplay.formatEnergy(BigInteger.TEN.pow(30));
+        helper.assertTrue("512".equals(small), "small value: " + small);
+        helper.assertTrue("2.50 G".equals(big), "billions: " + big);
+        helper.assertTrue("1.00e30".equals(huge), "past yotta: " + huge);
+        helper.succeed();
+    }
 }

@@ -170,10 +170,10 @@ public class QuantumTerminalUI {
         textList.add(Component.literal(""));
 
         // --- IO Stats ---
-        textList.add(Component.literal("§7⬆ Gross Input: +" + rawInPerTick.toHumanReadableString() + " EU/t"));
-        textList.add(Component.literal("§a⬆ Credited Input: +" + inPerTick.toHumanReadableString() + " EU/t"));
-        textList.add(Component.literal("§c⬇ Effective Loss: -" + lossPerTick.toHumanReadableString() + " EU/t"));
-        textList.add(Component.literal("§c⬇ Avg Output: -" + outPerTick.toHumanReadableString() + " EU/t"));
+        textList.add(Component.literal("§7⬆ Gross Input: +" + NexusNetworkDisplay.compact(rawInPerTick) + " EU/t"));
+        textList.add(Component.literal("§a⬆ Credited Input: +" + NexusNetworkDisplay.compact(inPerTick) + " EU/t"));
+        textList.add(Component.literal("§c⬇ Effective Loss: -" + NexusNetworkDisplay.compact(lossPerTick) + " EU/t"));
+        textList.add(Component.literal("§c⬇ Avg Output: -" + NexusNetworkDisplay.compact(outPerTick) + " EU/t"));
         NexusDirectDebitDisplay.append(textList, network, networkOwner);
 
         // --- Time to Empty ---
@@ -196,7 +196,7 @@ public class QuantumTerminalUI {
             String dirLabel = info.isInput ? "[IN]" : "[OUT]";
             String connTierName = com.gregtechceu.gtceu.api.GTValues.VN[Math.min(info.tier,
                     com.gregtechceu.gtceu.api.GTValues.VN.length - 1)];
-            String amount = (info.isInput ? "+" : "-") + info.lastTickEuTransferred.toHumanReadableString();
+            String amount = (info.isInput ? "+" : "-") + NexusNetworkDisplay.compact(info.lastTickEuTransferred);
             String posStr = info.pos.pos().toShortString(); // "x, y, z"
             String dim = info.pos.dimension().location().toString();
 
