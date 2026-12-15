@@ -103,6 +103,7 @@ public class GTNALangProvider extends LanguageProvider {
         com.raishxn.gtna.common.data.tooltip.GTNATooltipLang.texts().forEach((key, text) -> add(key, text[0]));
         // Forge of Gods (GTNH)
         com.raishxn.gtna.data.lang.GodforgeLang.add(this);
+        com.raishxn.gtna.data.lang.NexusUiLang.add(this);
         add("gtna.godforge.gui.threads", "Threads: %s");
         add("gtna.godforge.gui.threads.locked", "Thread Hatch locked: needs %s (unlocked up to %s)");
         add("gtna.godforge.machine_type.stellar_forge", "Stellar Forge");

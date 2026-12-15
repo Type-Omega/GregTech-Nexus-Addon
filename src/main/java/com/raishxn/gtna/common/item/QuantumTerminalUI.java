@@ -123,62 +123,63 @@ public class QuantumTerminalUI {
         // ═══════════════════════════
         // HEADER
         // ═══════════════════════════
-        textList.add(Component.literal("§b§l⚡ Quantum Network Terminal"));
+        textList.add(Component.translatable("gtna.nexus.ui.title_terminal"));
         textList.add(Component.literal("§8═══════════════════════════════"));
 
         // --- Network Info ---
         String ownerName = player.getGameProfile().getName();
-        textList.add(Component.literal("§7Network: §f" + ownerName));
+        textList.add(Component.translatable("gtna.nexus.ui.network", ownerName));
 
         // Status
-        textList.add(Component.literal("§7Status: §a✅ ONLINE"));
+        textList.add(Component.translatable("gtna.nexus.ui.status_online"));
 
         // Matrix formed
-        textList.add(Component.literal("§7Matrix: " + (matrixFormed ? "§a✅ FORMED" : "§c✖ NOT FORMED")));
+        textList.add(Component
+                .translatable(matrixFormed ? "gtna.nexus.ui.matrix_formed" : "gtna.nexus.ui.matrix_not_formed"));
 
         textList.add(Component.literal("§8───────────────────────────────"));
 
         // ═══════════════════════════
         // STRUCTURE STATS (from controller)
         // ═══════════════════════════
-        textList.add(Component.literal("§6§l⚙ Matrix Stats"));
-        textList.add(Component.literal("§7Capacitors: §a" + totalCapacitors));
+        textList.add(Component.translatable("gtna.nexus.ui.stats"));
+        textList.add(Component.translatable("gtna.nexus.ui.capacitors", totalCapacitors));
         textList.add(NexusNetworkDisplay.capacity(unlimited, maxCapacity));
 
         String tierName = "N/A";
         if (averageTier > 0 && averageTier < com.gregtechceu.gtceu.api.GTValues.VN.length) {
             tierName = com.gregtechceu.gtceu.api.GTValues.VN[averageTier];
         }
-        textList.add(Component.literal("§7Average Tier: §e" + tierName + " §7(Tier " + averageTier + ")"));
-        textList.add(Component
-                .literal("§7Efficiency: §d" + String.format(java.util.Locale.US, "%.1f", efficiency * 100) + "%"));
+        textList.add(Component.translatable("gtna.nexus.ui.average_tier", tierName, averageTier));
+        textList.add(Component.translatable("gtna.nexus.ui.efficiency",
+                String.format(java.util.Locale.US, "%.1f", efficiency * 100)));
         textList.add(NexusNetworkDisplay.transfer(unlimited, transferLimit));
         if (unlimited) textList.add(Component.translatable("gtna.nexus.unlimited"));
 
         boolean crossDim = GTNABalance.isNexusCrossDimensionEnabled(averageTier);
-        textList.add(Component.literal("§7Cross-Dim: " + (crossDim ? "§a✅ Enabled" : "§c✖ Disabled")));
+        textList.add(Component.translatable(crossDim ? "gtna.nexus.ui.cross_dim_on" : "gtna.nexus.ui.cross_dim_off"));
 
         textList.add(Component.literal("§8───────────────────────────────"));
 
         // ═══════════════════════════
         // ENERGY STATUS
         // ═══════════════════════════
-        textList.add(Component.literal("§b§l🔋 Energy"));
+        textList.add(Component.translatable("gtna.nexus.ui.energy"));
         if (!unlimited)
             textList.add(Component.literal(bar.toString() + " §f" + String.format("%.1f%%", fillPercentage * 100.0)));
         textList.add(NexusNetworkDisplay.energy(network, networkOwner));
         textList.add(Component.literal(""));
 
         // --- IO Stats ---
-        textList.add(Component.literal("§7⬆ Gross Input: +" + NexusNetworkDisplay.compact(rawInPerTick) + " EU/t"));
-        textList.add(Component.literal("§a⬆ Credited Input: +" + NexusNetworkDisplay.compact(inPerTick) + " EU/t"));
-        textList.add(Component.literal("§c⬇ Effective Loss: -" + NexusNetworkDisplay.compact(lossPerTick) + " EU/t"));
-        textList.add(Component.literal("§c⬇ Avg Output: -" + NexusNetworkDisplay.compact(outPerTick) + " EU/t"));
+        textList.add(Component.translatable("gtna.nexus.ui.gross_input", NexusNetworkDisplay.compact(rawInPerTick)));
+        textList.add(Component.translatable("gtna.nexus.ui.credited_input", NexusNetworkDisplay.compact(inPerTick)));
+        textList.add(Component.translatable("gtna.nexus.ui.loss", NexusNetworkDisplay.compact(lossPerTick)));
+        textList.add(Component.translatable("gtna.nexus.ui.output", NexusNetworkDisplay.compact(outPerTick)));
         NexusDirectDebitDisplay.append(textList, network, networkOwner);
 
         // --- Time to Empty ---
-        String timeToEmpty = calculateTimeToEmpty(network.getExactEnergy(networkOwner), inPerTick, outPerTick);
-        textList.add(Component.literal("§7⏱ Time to Empty: §f" + timeToEmpty));
+        Component timeToEmpty = calculateTimeToEmpty(network.getExactEnergy(networkOwner), inPerTick, outPerTick);
+        textList.add(Component.translatable("gtna.nexus.ui.time_to_empty", timeToEmpty));
 
         textList.add(Component.literal("§8───────────────────────────────"));
 
@@ -189,7 +190,7 @@ public class QuantumTerminalUI {
         cachedConnections.clear();
         cachedConnections.addAll(connections.values());
 
-        textList.add(Component.literal("§e§l📋 Connections (" + connections.size() + "):"));
+        textList.add(Component.translatable("gtna.nexus.ui.connections", connections.size()));
 
         for (NexusEnergyNetwork.ConnectionInfo info : cachedConnections) {
             String dirColor = info.isInput ? "§a" : "§c";
@@ -207,22 +208,22 @@ public class QuantumTerminalUI {
                             .append(Component.literal(" §7" + amount + " EU/t"))
                             .withStyle(style -> style
                                     .withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,
-                                            Component.literal("§ePos: " + posStr + "\n§7Dim: " + dim +
-                                                    "\n§bClick [🔍] to locate")))
+                                            Component.translatable("gtna.nexus.ui.connection_hover", posStr, dim)))
                                     .withColor(ChatFormatting.WHITE))
                             .append(ComponentPanelWidget.withButton(Component.literal(" §b[🔍]"), posStr)));
         }
 
         if (cachedConnections.isEmpty()) {
-            textList.add(Component.literal("§8  No active connections."));
+            textList.add(Component.translatable("gtna.nexus.ui.no_connections"));
         }
     }
 
-    private String calculateTimeToEmpty(java.math.BigInteger energy, Int128 inPerTick, Int128 outPerTick) {
-        if (energy.signum() == 0) return "§c0s (EMPTY)";
+    private Component calculateTimeToEmpty(java.math.BigInteger energy, Int128 inPerTick, Int128 outPerTick) {
+        if (energy.signum() == 0) return Component.translatable("gtna.nexus.ui.time_empty");
         var drain = outPerTick.toBigInteger().subtract(inPerTick.toBigInteger());
-        if (drain.signum() <= 0) return "§a∞ (Charging)";
-        return formatTickDuration(energy.divide(drain).min(java.math.BigInteger.valueOf(Long.MAX_VALUE)).longValue());
+        if (drain.signum() <= 0) return Component.translatable("gtna.nexus.ui.time_charging");
+        return Component.literal(
+                formatTickDuration(energy.divide(drain).min(java.math.BigInteger.valueOf(Long.MAX_VALUE)).longValue()));
     }
 
     private String formatTickDuration(long ticks) {
