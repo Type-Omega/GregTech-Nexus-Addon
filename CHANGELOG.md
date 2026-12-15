@@ -4,6 +4,7 @@
 
 ### Changed
 - **Nexus energy screens** (Quantum Terminal, Flux Matrix, wireless HUD, network display) show EU with TypeOmega Lib `NumberText`: SI prefixes (k, M, G, …, Y), then scientific notation, so huge balances read the same everywhere.
+- **Quantum Network Terminal and Nexus Flux Matrix** text is translatable (English, Portuguese and Chinese) instead of hardcoded English.
 
 ## [0.6.13] - 2026-12-14
 

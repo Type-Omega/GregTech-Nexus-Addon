@@ -318,22 +318,21 @@ public class NexusFluxMatrixMachine extends WorkableMultiblockMachine implements
         IDisplayUIMachine.super.addDisplayText(textList);
         if (!isFormed()) return;
 
-        textList.add(Component.literal("\u00a7b\u00a7lNexus Flux Matrix"));
+        textList.add(Component.translatable("gtna.nexus.ui.title_matrix"));
         textList.add(Component.literal("\u00a78--------------------------------"));
-        textList.add(Component.literal("\u00a77Capacitors: \u00a7a" + totalCapacitors));
+        textList.add(Component.translatable("gtna.nexus.ui.capacitors", totalCapacitors));
         textList.add(com.raishxn.gtna.common.item.NexusNetworkDisplay.capacity(unlimited, maxCapacity));
 
         String tierName = GTValues.VN[Math.min(averageTier, GTValues.VN.length - 1)];
         textList.add(
-                Component.literal("\u00a77Average Tier: \u00a7e" + tierName + " \u00a77(Tier " + averageTier + ")"));
-        textList.add(Component.literal("\u00a77Efficiency: \u00a7d" +
-                String.format(Locale.US, "%.1f", efficiency * 100) + "%"));
+                Component.translatable("gtna.nexus.ui.average_tier", tierName, averageTier));
+        textList.add(
+                Component.translatable("gtna.nexus.ui.efficiency", String.format(Locale.US, "%.1f", efficiency * 100)));
         textList.add(com.raishxn.gtna.common.item.NexusNetworkDisplay.transfer(unlimited, transferLimit));
         if (unlimited) textList.add(Component.translatable("gtna.nexus.unlimited"));
 
         boolean crossDim = GTNABalance.isNexusCrossDimensionEnabled(averageTier);
-        textList.add(Component.literal("\u00a77Cross-Dim: " +
-                (crossDim ? "\u00a7aEnabled" : "\u00a7cDisabled")));
+        textList.add(Component.translatable(crossDim ? "gtna.nexus.ui.cross_dim_on" : "gtna.nexus.ui.cross_dim_off"));
 
         if (getOwnerUUID() == null || !(getLevel() instanceof ServerLevel serverLevel)) return;
 
@@ -347,7 +346,7 @@ public class NexusFluxMatrixMachine extends WorkableMultiblockMachine implements
         Int128 lossPerTick = network.getLastLossPerTick(getOwnerUUID());
         Int128 outPerTick = network.getLastOutputPerTick(getOwnerUUID());
 
-        textList.add(Component.literal("\u00a77Status: \u00a7aONLINE"));
+        textList.add(Component.translatable("gtna.nexus.ui.status_online"));
 
         double fill = 0.0;
         boolean networkUnlimited = network.isUnlimited(getOwnerUUID());
@@ -370,12 +369,11 @@ public class NexusFluxMatrixMachine extends WorkableMultiblockMachine implements
         if (!networkUnlimited)
             textList.add(Component.literal(bar + " \u00a7f" + String.format(Locale.US, "%.1f%%", fill * 100.0)));
         textList.add(com.raishxn.gtna.common.item.NexusNetworkDisplay.energy(network, getOwnerUUID()));
-        textList.add(Component.literal("\u00a77Gross Input: \u00a7f+" +
-                NexusNetworkDisplay.compact(rawInPerTick) + " EU/t"));
-        textList.add(Component.literal("\u00a7aCredited Input: +" + NexusNetworkDisplay.compact(inPerTick) + " EU/t"));
+        textList.add(Component.translatable("gtna.nexus.ui.gross_input", NexusNetworkDisplay.compact(rawInPerTick)));
+        textList.add(Component.translatable("gtna.nexus.ui.credited_input", NexusNetworkDisplay.compact(inPerTick)));
         textList.add(
-                Component.literal("\u00a7cEffective Loss: -" + NexusNetworkDisplay.compact(lossPerTick) + " EU/t"));
-        textList.add(Component.literal("\u00a7cOutput: -" + NexusNetworkDisplay.compact(outPerTick) + " EU/t"));
+                Component.translatable("gtna.nexus.ui.loss", NexusNetworkDisplay.compact(lossPerTick)));
+        textList.add(Component.translatable("gtna.nexus.ui.output", NexusNetworkDisplay.compact(outPerTick)));
         com.raishxn.gtna.common.item.NexusDirectDebitDisplay.append(textList, network, getOwnerUUID());
 
         Map<GlobalPos, NexusEnergyNetwork.ConnectionInfo> connections = network.getConnections(getOwnerUUID());
@@ -383,8 +381,8 @@ public class NexusFluxMatrixMachine extends WorkableMultiblockMachine implements
         cachedConnections.addAll(connections.values());
 
         textList.add(Component.literal("\u00a78--------------------------------"));
-        textList.add(Component.literal("\u00a7eConnections (" + connections.size() + "):"));
-        textList.add(Component.literal("\u00a77Click a connection to locate it"));
+        textList.add(Component.translatable("gtna.nexus.ui.connections", connections.size()));
+        textList.add(Component.translatable("gtna.nexus.ui.click_to_locate"));
 
         for (NexusEnergyNetwork.ConnectionInfo info : cachedConnections) {
             String directionColor = info.isInput ? "\u00a7a" : "\u00a7c";
@@ -400,10 +398,9 @@ public class NexusFluxMatrixMachine extends WorkableMultiblockMachine implements
                     .append(Component.literal("\u00a77 " + amount + " EU/t"))
                     .withStyle(style -> style
                             .withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,
-                                    Component.literal("\u00a7ePos: " + pos + "\n\u00a77Dim: " + dimension +
-                                            "\n\u00a7bClick [Locate]")))
+                                    Component.translatable("gtna.nexus.ui.connection_hover", pos, dimension)))
                             .withColor(ChatFormatting.WHITE))
-                    .append(ComponentPanelWidget.withButton(Component.literal(" \u00a7b[Locate]"), pos)));
+                    .append(ComponentPanelWidget.withButton(Component.translatable("gtna.nexus.ui.locate"), pos)));
         }
     }
 }
