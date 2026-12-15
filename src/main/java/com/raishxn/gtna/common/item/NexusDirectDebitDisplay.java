@@ -19,7 +19,7 @@ public final class NexusDirectDebitDisplay {
         var debit = network.getLastDirectDebit(owner);
         if (debit == null) return;
         lines.add(Component.translatable("gtna.nexus.direct_debit", Component.translatable(debit.machineType()),
-                debit.amount().toHumanReadableString()).withStyle(
+                NexusNetworkDisplay.compact(debit.amount())).withStyle(
                         style -> style
                                 .withColor(net.minecraft.ChatFormatting.RED)
                                 .withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,

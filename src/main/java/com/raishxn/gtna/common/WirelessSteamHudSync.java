@@ -11,6 +11,7 @@ import com.raishxn.gtna.GTNACORE;
 import com.raishxn.gtna.api.capability.SteamWirelessNetworkManager;
 import com.raishxn.gtna.common.data.NexusEnergyNetwork;
 import com.raishxn.gtna.common.data.SteamNetworkData;
+import com.raishxn.gtna.common.item.NexusNetworkDisplay;
 import com.raishxn.gtna.network.GTNANetworkHandler;
 import com.raishxn.gtna.network.packet.SWirelessEnergyStats;
 import com.raishxn.gtna.network.packet.SWirelessSteamStats;
@@ -57,10 +58,10 @@ public final class WirelessSteamHudSync {
             NexusEnergyNetwork energy = NexusEnergyNetwork.get(level);
             UUID owner = player.getUUID();
             GTNANetworkHandler.sendToPlayer(new SWirelessEnergyStats(
-                    energy.getEnergy(owner).toHumanReadableString(),
-                    energy.getMaxCapacity(owner).toHumanReadableString(),
-                    energy.getLastInputPerTick(owner).toHumanReadableString(),
-                    energy.getLastOutputPerTick(owner).toHumanReadableString(),
+                    NexusNetworkDisplay.compact(energy.getEnergy(owner)),
+                    NexusNetworkDisplay.compact(energy.getMaxCapacity(owner)),
+                    NexusNetworkDisplay.compact(energy.getLastInputPerTick(owner)),
+                    NexusNetworkDisplay.compact(energy.getLastOutputPerTick(owner)),
                     energy.getConnections(owner).size()), player);
         }
         // Drop the samples of players that logged off so a later login starts at delta 0 instead
