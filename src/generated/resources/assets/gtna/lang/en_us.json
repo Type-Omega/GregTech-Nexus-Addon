@@ -3558,6 +3558,7 @@
   "gtna.tooltip.mb.steam.parallel.buttons": "Set the parallel in the controller: %s doubles it, %s halves it",
   "gtna.tooltip.mb.steam.parallel.tiers": "Processes up to %s items at once in bronze, %s in steel",
   "gtna.tooltip.mb.steam.recipe_tier": "Accepts recipes up to %s in bronze and %s in steel",
+  "gtna.tooltip.mb.steam.recipe_tier.same": "Accepts recipes up to %s",
   "gtna.tooltip.mb.steam.slower_recipe": "Takes %s longer than the listed recipe time, in exchange for parallels",
   "gtna.tooltip.mb.steam.steel": "steel",
   "gtna.tooltip.mb.turbine.base": "Base output: %s, V[%s] × %s",

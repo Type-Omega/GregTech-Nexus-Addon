@@ -101,8 +101,7 @@ final class LargeSteamTooltips {
         b.line(shared("steam.eu"), efficiency(times(spec.euMultiplier(bronze))),
                 efficiency(times(spec.euMultiplier(steel))));
         if (spec.bronzeTier() < GTValues.MAX) {
-            b.line(shared("steam.recipe_tier"), tier(spec.recipeTier(bronze)),
-                    tier(spec.recipeTier(steel)));
+            recipeTier(b, spec.recipeTier(bronze), spec.recipeTier(steel));
         }
         if (spec.overclock()) {
             b.line(shared("steam.overclock"), configurable(String.valueOf(LargeSteamSpecs.MAX_STEAM_OVERCLOCK)),
@@ -110,6 +109,14 @@ final class LargeSteamTooltips {
                     steam(times(SteamMultiMachineBase.overclockEu(1))));
         }
         return b;
+    }
+
+    // EN: one line when bronze and steel share the cap ("up to HV in bronze and HV in steel" read as a typo).
+    // PT: uma linha só quando bronze e aço têm o mesmo limite ("HV no bronze e HV no aço" parecia erro).
+    // ZH: 青铜与钢上限相同时只显示一行。
+    private static void recipeTier(MultiblockTooltipBuilder b, int bronzeTier, int steelTier) {
+        if (bronzeTier == steelTier) b.line(shared("steam.recipe_tier.same"), tier(bronzeTier));
+        else b.line(shared("steam.recipe_tier"), tier(bronzeTier), tier(steelTier));
     }
 
     private static List<Component> circuitAssembler() {
@@ -121,11 +128,9 @@ final class LargeSteamTooltips {
                 .section(TooltipIcon.STEAM, shared("sec.steam"))
                 .line(own(id, "parallel"), parallels(LargeSteamCircuitAssembler.MAX_PARALLELS))
                 .line(shared("steam.eu"), efficiency(times(LargeSteamSpecs.CIRCUIT_ASSEMBLER.euMultiplier(1))),
-                        efficiency(times(LargeSteamSpecs.CIRCUIT_ASSEMBLER.euMultiplier(2))))
-                .line(shared("steam.recipe_tier"),
-                        tier(LargeSteamSpecs.CIRCUIT_ASSEMBLER.bronzeTier()),
-                        tier(LargeSteamSpecs.CIRCUIT_ASSEMBLER.steelTier()))
-                .line(shared("steam.overclock"), configurable(String.valueOf(LargeSteamSpecs.MAX_STEAM_OVERCLOCK)),
+                        efficiency(times(LargeSteamSpecs.CIRCUIT_ASSEMBLER.euMultiplier(2))));
+        recipeTier(b, LargeSteamSpecs.CIRCUIT_ASSEMBLER.bronzeTier(), LargeSteamSpecs.CIRCUIT_ASSEMBLER.steelTier());
+        b.line(shared("steam.overclock"), configurable(String.valueOf(LargeSteamSpecs.MAX_STEAM_OVERCLOCK)),
                         speed(times(1 / SteamMultiMachineBase.overclockDuration(1))),
                         steam(times(SteamMultiMachineBase.overclockEu(1))))
                 .line(own(id, "multiply"), bonus(times(LargeSteamCircuitAssembler.OUTPUT_MULTIPLIER)),

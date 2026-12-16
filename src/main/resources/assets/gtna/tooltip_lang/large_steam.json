@@ -39,6 +39,11 @@
     "Aceita receitas até %s no bronze e %s no aço",
     "青铜可运行最高%s配方，钢制最高%s"
   ],
+  "gtna.tooltip.mb.steam.recipe_tier.same": [
+    "Accepts recipes up to %s",
+    "Aceita receitas até %s",
+    "可运行最高%s配方"
+  ],
   "gtna.tooltip.mb.steam.overclock": [
     "Steam overclock in the controller, 0 to %s steps: each step gives %s speed for %s EU",
     "Overclock a vapor no controlador, de 0 a %s passos: cada passo dá %s de velocidade por %s de EU",
