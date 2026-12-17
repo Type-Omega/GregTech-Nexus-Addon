@@ -1,5 +1,8 @@
 package com.raishxn.gtna.common.machine.trait;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.LongAdder;
 
@@ -9,6 +12,7 @@ import java.util.concurrent.atomic.LongAdder;
  */
 final class ThreadSearchTelemetry {
 
+    private static final Logger LOGGER = LoggerFactory.getLogger("gtna-telemetry");
     private static volatile boolean enabled = Boolean.getBoolean("gtna.telemetry.threadSearch");
 
     private static final LongAdder CALLS = new LongAdder();
@@ -62,6 +66,21 @@ final class ThreadSearchTelemetry {
             SIZE_5_TO_16.increment();
         } else {
             SIZE_17_PLUS.increment();
+        }
+        long n = CALLS.sum();
+        if (n % 5000 == 0) {
+            Snapshot s = snapshot();
+            LOGGER.info(
+                    "ThreadSearchTelemetry calls={} bufferHits={} fallbackSearches={} fallbackFound={} maxCandidates={} buckets=[{},{},{},{}]",
+                    s.calls(),
+                    s.bufferHits(),
+                    s.fallbackSearches(),
+                    s.fallbackFound(),
+                    s.maxCandidates(),
+                    s.size0(),
+                    s.size1to4(),
+                    s.size5to16(),
+                    s.size17Plus());
         }
     }
 
