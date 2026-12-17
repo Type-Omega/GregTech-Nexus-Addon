@@ -36,6 +36,9 @@ final class ThreadRecipeSearch {
 
         // === FAST-PATH: receitas cacheadas direto do pattern buffer ===
         collectCachedBufferRecipes(possibleRecipes, recipeTypes);
+        int bufferHits = possibleRecipes.size();
+        int fallbackSearches = 0;
+        int fallbackFound = 0;
 
         // === FALLBACK: busca com distribuição justa entre tipos ===
         if (possibleRecipes.size() < searchLimit) {
@@ -45,6 +48,7 @@ final class ThreadRecipeSearch {
             for (var recipeType : recipeTypes) {
                 if (recipeType == null) continue;
                 if (!isConfiguredRecipeTypeAllowed(recipeType)) continue;
+                fallbackSearches++;
                 int found = 0;
                 var recipeIterator = recipeType.searchRecipe(
                         (IRecipeCapabilityHolder) machine, recipe -> true);
@@ -53,8 +57,12 @@ final class ThreadRecipeSearch {
                     if (recipe == null || containsRecipe(possibleRecipes, recipe)) continue;
                     possibleRecipes.add(recipe);
                     found++;
+                    fallbackFound++;
                 }
             }
+        }
+        if (ThreadSearchTelemetry.isEnabled()) {
+            ThreadSearchTelemetry.recordCall(bufferHits, fallbackSearches, fallbackFound, possibleRecipes.size());
         }
         return possibleRecipes;
     }
