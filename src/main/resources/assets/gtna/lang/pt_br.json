@@ -4512,5 +4512,9 @@
   "gtna.nexus.ui.click_to_locate": "§7Clique numa conexão para localizá-la",
   "gtna.nexus.ui.connection_hover": "§ePos: %s\n§7Dim: %s\n§bClique para localizar",
   "gtna.nexus.ui.no_connections": "§8  Nenhuma conexão ativa.",
-  "gtna.nexus.ui.locate": " §b[Localizar]"
+  "gtna.nexus.ui.locate": " §b[Localizar]",
+  "block.gtna.lava_furnace": "Fornalha de Lava",
+  "gtceu.lava_furnace": "Fornalha de Lava",
+  "gtna.machine.lava_furnace.tooltip.0": "Pedra entra, lava sai — conversão geotérmica simples",
+  "gtna.machine.lava_furnace.tooltip.1": "Cada Pedregulho ou Pedra produz 1.000 mB de Lava (16 EU/t, 10s)"
 }

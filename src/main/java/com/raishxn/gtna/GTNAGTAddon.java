@@ -104,6 +104,7 @@ public class GTNAGTAddon implements IGTAddon {
         com.raishxn.gtna.data.recipe.GTNASpaceElevatorRecipes.register(provider);
         com.raishxn.gtna.data.recipe.GTNABECRecipes.register(provider);
         com.raishxn.gtna.data.recipe.GTNAGTORecipes.register(provider);
+        com.raishxn.gtna.data.recipe.GTNALavaFurnaceRecipes.register(provider);
         com.raishxn.gtna.data.recipe.GTNAGodforgeProgression.register(provider);
         com.raishxn.gtna.data.recipe.GTNAGodforgeProgression.registerExtraCosts();
         com.raishxn.gtna.data.recipe.GTNAEyeOfHarmonyProgression.register(provider);

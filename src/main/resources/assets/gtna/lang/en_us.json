@@ -1,4 +1,4 @@
-﻿{
+{
   "item.gtna.structure_detect": "Structure Detection Tool",
   "item.gtna.structure_detect.error.0": "Required at %s:\n",
   "item.gtna.structure_detect.error.1": "Required at %s:",
@@ -14,22 +14,18 @@
   "message.gtna.structure_formed": "Structure formed",
   "gtna.machine.wireless_steam_hatch.tooltip": "Receives steam wirelessly from your global network.",
   "gtna.machine.wireless_steam_output_hatch.tooltip": "Sends steam wirelessly to your global network (Boilers Only).",
-
-  "gtna.machine.wireless_energy_hatch.tooltip": "\u00A77Receives energy wirelessly from the Nexus network.",
-  "gtna.machine.wireless_energy_hatch.tier_info": "\u00A77Tier: \u00A7e%s \u00A77| Amperage: \u00A7e%s",
-  "gtna.machine.wireless_dynamo_hatch.tooltip": "\u00A77Sends energy wirelessly to the Nexus network.",
-  "gtna.machine.wireless_dynamo_hatch.tier_info": "\u00A77Tier: \u00A7e%s \u00A77| Amperage: \u00A7e%s",
-  "gtna.machine.wireless_hatch.capacity": "\u00A77Buffer Capacity: \u00A7e%s EU",
-  "gtna.machine.wireless_hatch.auto_bind": "\u00A7aAuto-binds to player on placement.",
-  "gtna.machine.wireless_energy_hatch.tooltip.bind": "\u00A7aWireless Hatch bound to %s",
-  "gtna.machine.wireless_energy_hatch.tooltip.unbind": "\u00A7cWireless Hatch unbound.",
-
+  "gtna.machine.wireless_energy_hatch.tooltip": "§7Receives energy wirelessly from the Nexus network.",
+  "gtna.machine.wireless_energy_hatch.tier_info": "§7Tier: §e%s §7| Amperage: §e%s",
+  "gtna.machine.wireless_dynamo_hatch.tooltip": "§7Sends energy wirelessly to the Nexus network.",
+  "gtna.machine.wireless_dynamo_hatch.tier_info": "§7Tier: §e%s §7| Amperage: §e%s",
+  "gtna.machine.wireless_hatch.capacity": "§7Buffer Capacity: §e%s EU",
+  "gtna.machine.wireless_hatch.auto_bind": "§aAuto-binds to player on placement.",
+  "gtna.machine.wireless_energy_hatch.tooltip.bind": "§aWireless Hatch bound to %s",
+  "gtna.machine.wireless_energy_hatch.tooltip.unbind": "§cWireless Hatch unbound.",
   "gtna.machine.wireless_steam_input.tooltip_desc": "Receives steam wirelessly from your global network.",
   "gtna.machine.wireless_steam_output.tooltip_desc": "Sends steam wirelessly to your global network.",
   "gtna.machine.wireless_steam_output.tooltip_usage": "Use on boilers only!",
-
   "block.gtna.nexus_flux_matrix": "Nexus Flux Matrix",
-
   "block.gtna.nexus_capacitor_lv": "Nexus Capacitor (Basic)",
   "block.gtna.nexus_capacitor_mv": "Nexus Capacitor (Advanced)",
   "block.gtna.nexus_capacitor_hv": "Nexus Capacitor (Elite)",
@@ -44,7 +40,6 @@
   "block.gtna.nexus_capacitor_uxv": "Nexus Capacitor (Extreme)",
   "block.gtna.nexus_capacitor_opv": "Nexus Capacitor (Omniscient)",
   "block.gtna.nexus_capacitor_max": "Nexus Capacitor (Omni)",
-
   "block.gtna.borosilicate_glass": "Borosilicate Glass",
   "block.gtna.breel_pipe_casing": "Breel Pipe Casing",
   "block.gtna.hyper_pressure_breel_casing": "Hyper Pressure Breel Casing",
@@ -94,12 +89,10 @@
   "gtna.machine.nexus_me_hypercore.ui.transcendent": "Transcendent Mode: ",
   "gtna.machine.nexus_me_hypercore.ui.on": "Active",
   "gtna.machine.nexus_me_hypercore.ui.off": "Inactive",
-
   "item.gtna.nexus_linker": "Nexus Linker",
-  "item.gtna.nexus_linker.tooltip": "\u00A77Shift+Right Click on Nexus Flux Matrix to bind.\n\u00A77Right Click on Wireless Hatch/Dynamo to link.",
+  "item.gtna.nexus_linker.tooltip": "§7Shift+Right Click on Nexus Flux Matrix to bind.\n§7Right Click on Wireless Hatch/Dynamo to link.",
   "item.gtna.quantum_network_terminal": "Quantum Network Terminal",
-  "item.gtna.quantum_network_terminal.tooltip": "\u00A77Right Click to view network status.\n\u00A77Shows energy, IO rates, connections, and more.",
-
+  "item.gtna.quantum_network_terminal.tooltip": "§7Right Click to view network status.\n§7Shows energy, IO rates, connections, and more.",
   "item.gtna.hydraulic_motor": "Hydraulic Motor",
   "item.gtna.hydraulic_piston": "Hydraulic Piston",
   "item.gtna.hydraulic_pump": "Hydraulic Pump",
@@ -128,7 +121,6 @@
   "item.gtna.precision_steam_component": "Precision Steam Component",
   "item.gtna.infinite_steam_singleblock_cover": "Infinite Steam Singleblock Cover",
   "item.gtna.infinite_electric_singleblock_cover": "Infinite Electric Singleblock Cover",
-
   "gtna.machine.pattern_buffer.back": "Back to patterns",
   "gtna.machine.pattern_buffer.previous_page": "Previous pattern page",
   "gtna.machine.pattern_buffer.next_page": "Next pattern page",
@@ -144,7 +136,6 @@
   "gtna.machine.crafting_cpu_interface.network": "The Nexus ME Hypercore structure requires exactly one interface",
   "gtceu.annihilate_generator": "Annihilation Generator",
   "gtna.machine.artificial_star.output": "§7Supports §bLaser§7 or §bWireless Dynamo§7 output.",
-
   "block.gtna.large_steam_circuit_assembler": "Large Steam Circuit Assembler",
   "gtna.machine.large_steam_circuit_assembler.engrave_circuit": "Engrave Circuit",
   "gtna.machine.large_steam_circuit_assembler.circuit": "Engraved Circuit: %s",
@@ -173,7 +164,6 @@
   "gtna.tooltip.huge_steam_output_bus": "Huge Steam Output Bus: stores 54 slots.",
   "item.gtna.infinite_steam_singleblock_cover.tooltip": "Singleblock steam cover with infinite steam, free inputs, 5x speed, and 10x outputs.",
   "item.gtna.infinite_electric_singleblock_cover.tooltip": "Singleblock electric cover with infinite power, free inputs, 5x speed, and 10x outputs.",
-
   "config.gtna.option.gameplay": "Gameplay",
   "config.gtna.option.client": "Client",
   "config.gtna.option.machines": "Machines",
@@ -350,5 +340,9 @@
   "gtna.machine.me_storage.capacity": "Capacity: %s",
   "gtna.machine.me_storage.used": "Used: %s / Types: %s",
   "gtna.machine.me_storage.infinite_status": "Infinite Cell Components: %s/64 - %s",
-  "gtna.machine.me_storage.infinite_cell_slot": "Infinite Cell Component Slot"
+  "gtna.machine.me_storage.infinite_cell_slot": "Infinite Cell Component Slot",
+  "block.gtna.lava_furnace": "Lava Furnace",
+  "gtceu.lava_furnace": "Lava Furnace",
+  "gtna.machine.lava_furnace.tooltip.0": "Rocks in, lava out — simple geothermal conversion",
+  "gtna.machine.lava_furnace.tooltip.1": "Each Cobblestone or Stone outputs 1,000 mB of Lava (16 EU/t, 10s)"
 }

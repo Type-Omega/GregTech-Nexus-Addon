@@ -4497,5 +4497,9 @@
   "gtna.nexus.ui.click_to_locate": "§7点击连接以定位",
   "gtna.nexus.ui.connection_hover": "§e位置：%s\n§7维度：%s\n§b点击定位",
   "gtna.nexus.ui.no_connections": "§8  没有活动连接。",
-  "gtna.nexus.ui.locate": " §b[定位]"
+  "gtna.nexus.ui.locate": " §b[定位]",
+  "block.gtna.lava_furnace": "熔岩炉",
+  "gtceu.lava_furnace": "熔岩炉",
+  "gtna.machine.lava_furnace.tooltip.0": "石头进去，岩浆出来——简单粗暴的地热转换",
+  "gtna.machine.lava_furnace.tooltip.1": "每个圆石或石头可输出 1,000 mB 熔岩（16 EU/t，10秒）"
 }

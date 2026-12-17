@@ -665,7 +665,9 @@ public final class GTNAMachines3 {
                     GTNACORE.id("block/machines/godforge_module"))
             .register();
 
-    public static void init() {}
+    public static void init() {
+        GTNALavaFurnace.init();
+    }
 
     /**
      * GTOCore Rocket Large Turbine: the 3×3×3 large-turbine base with the
