@@ -98,6 +98,12 @@ public class GTNAMEStorageAccessPartMachine extends MEBusPartMachine implements 
         return storedStacks.size();
     }
 
+    private long lastVisualWrite = -1000;
+
+    public long lastVisualWrite() {
+        return lastVisualWrite;
+    }
+
     public boolean isInfinite() {
         return infinite;
     }
@@ -130,6 +136,7 @@ public class GTNAMEStorageAccessPartMachine extends MEBusPartMachine implements 
         }
         if (mode == Actionable.MODULATE) {
             storedStacks.addTo(what, accepted);
+            if (getLevel() != null) lastVisualWrite = getLevel().getGameTime();
             onStoredContentsChanged();
         }
         return accepted;

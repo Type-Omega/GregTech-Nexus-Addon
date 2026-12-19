@@ -680,14 +680,14 @@
     "热气腾腾，按规程加压储存。"
   ],
   "gtna.machine.me_storage.tooltip.purpose": [
-    "An expandable ME storage multiblock: repeat the core slice to add sections",
-    "Um multibloco de armazenamento ME expansível: repita a fatia central para adicionar seções",
-    "可扩展的ME存储多方块：重复核心切片以增加存储段"
+    "Orbital ME Archive: a fixed dock and three storage rings",
+    "Arquivo Orbital ME: uma doca fixa e três anéis de armazenamento",
+    "轨道 ME 档案库：一个固定船坞与三层存储环"
   ],
   "gtna.machine.me_storage.tooltip.sections": [
-    "Capacity grows with the storage sections built",
-    "A capacidade cresce com as seções construídas",
-    "容量随已建存储段增长"
+    "96 bays take up to eight storage cores each; only installed cores add capacity. Legacy conduits still form.",
+    "96 baias aceitam até oito núcleos cada; só os instalados somam capacidade. Conduítes antigos continuam formando.",
+    "96 个舱位各可装 8 个存储核心；仅安装的核心提供容量。旧式导管仍可成型。"
   ],
   "gtna.machine.me_storage.tooltip.access": [
     "It is reached through an ME Storage Access, Big Storage Access or IO Port Hatch",

@@ -118,6 +118,8 @@ public final class NexusStructurePlanner {
             kind = existing.isAir() ? NexusBuildPlan.Kind.SATISFIED :
                     existing.getDestroySpeed(level, pos) < 0 ? NexusBuildPlan.Kind.BLOCKED :
                             NexusBuildPlan.Kind.CLEAR;
+        } else if (existing.isAir() && cell.hasAir() && cell.limited.isEmpty()) {
+            kind = NexusBuildPlan.Kind.SATISFIED;
         } else if (existing.isAir()) {
             candidates = candidates(cell);
             kind = NexusBuildPlan.Kind.PLACE;

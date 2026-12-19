@@ -17,6 +17,7 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.serialization.Codec;
 import com.raishxn.gtna.GTNACORE;
+import com.raishxn.gtna.client.renderer.machine.fx.OrbitalArchiveFx;
 import com.raishxn.gtna.client.renderer.machine.fx.StructureFx;
 import com.raishxn.gtna.common.machine.multiblock.energy.MEStorageMachine;
 import com.raishxn.gtna.common.machine.multiblock.energy.NexusFluxMatrixMachine;
@@ -62,7 +63,10 @@ public final class NexusStructureRenderers {
                 pose.translate(p.getX() + 0.5 - cam.x, p.getY() + 0.5 - cam.y, p.getZ() + 0.5 - cam.z);
                 Matrix4f at = new Matrix4f(pose.last().pose());
                 if (m instanceof NexusFluxMatrixMachine flux) StructureFx.flux(flux, at, projection, time);
-                else if (m instanceof MEStorageMachine storage) StructureFx.storage(storage, at, projection, time);
+                else if (m instanceof MEStorageMachine storage) {
+                    if (storage.isOrbital()) OrbitalArchiveFx.draw(storage, at, projection, time);
+                    else StructureFx.storage(storage, at, projection, time);
+                }
                 else if (m instanceof NexusMolecularForgeMachine forge)
                     StructureFx.forge(forge, pose, at, projection, time);
                 pose.popPose();
@@ -126,6 +130,14 @@ public final class NexusStructureRenderers {
         public static final Codec<StorageRender> CODEC = Codec.unit(StorageRender::new);
         public static final DynamicRenderType<MEStorageMachine, StorageRender> TYPE = DynamicRenderManager
                 .register(GTNACORE.id("me_storage/render"), new DynamicRenderType<>(CODEC));
+
+        @Override
+        public AABB getRenderBoundingBox(MEStorageMachine m) {
+            if (!m.isOrbital()) return super.getRenderBoundingBox(m);
+            var opposite = m.getFrontFacing().getOpposite();
+            var mid = m.getPos().relative(opposite, 45).above(26);
+            return new AABB(mid).inflate(46, 31, 46);
+        }
 
         @Override
         public DynamicRenderType<MEStorageMachine, StorageRender> getType() {

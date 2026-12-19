@@ -259,7 +259,9 @@ public final class AutoBuildFormationGameTests {
 
     @GameTest(template = "empty_16", timeoutTicks = 200, batch = "gtna_autobuild_me_storage")
     public static void meStorageAutoBuildForms(GameTestHelper helper) {
-        assertForms(helper, GTNAMachines.ME_STORAGE, 3, 1);
+        var machine = (com.raishxn.gtna.common.machine.multiblock.energy.MEStorageMachine)
+                autoBuild(helper, GTNAMachines.ME_STORAGE, 3, 1);
+        OrbitalArchiveContract.verify(helper, machine);
     }
 
     /**
@@ -307,20 +309,20 @@ public final class AutoBuildFormationGameTests {
     @GameTest(template = "empty_16", timeoutTicks = 200, batch = "gtna_autobuild_me_storage_negative")
     public static void meStorageMissingBlockDoesNotForm(GameTestHelper helper) {
         var controller = autoBuild(helper, GTNAMachines.ME_STORAGE, 2, 6);
-        helper.assertTrue(controller.isFormed(), "the two-slice conduit forms before the hole is made");
+        helper.assertTrue(controller.isFormed(), "the orbital shell forms before the hole is made");
         var gap = controller.getMultiblockState().getCache().stream()
                 .filter(pos -> !pos.equals(controller.getPos()) && helper.getLevel().getBlockEntity(pos) == null &&
                         !helper.getLevel().getBlockState(pos).isAir())
                 .findFirst().orElseThrow();
         helper.getLevel().removeBlock(gap, false);
-        helper.assertFalse(controller.checkPatternWithLock(), "a hole in the auto-built conduit must not form");
+        helper.assertFalse(controller.checkPatternWithLock(), "a hole in the auto-built shell must not form");
         helper.succeed();
     }
 
     /** The EMI / multiblock preview of each text-aisle structure holds every block of its smallest build. */
     @GameTest(template = "empty_12", timeoutTicks = 200)
     public static void textAislePreviewsShowTheWholeStructure(GameTestHelper helper) {
-        check(helper, GTNAMachines.ME_STORAGE, com.raishxn.gtna.common.data.multiblock.MEStorageStructure.RESOURCE);
+        check(helper, GTNAMachines.ME_STORAGE, com.raishxn.gtna.common.data.multiblock.MEStorageStructure.ORBITAL);
         check(helper, GTNAEnergyHatches.NEXUS_FLUX_MATRIX,
                 com.raishxn.gtna.common.data.multiblock.NexusFluxMatrixStructure.RESOURCE);
         check(helper, GTNAMachines.NEXUS_MOLECULAR_FORGE,
@@ -332,7 +334,7 @@ public final class AutoBuildFormationGameTests {
         int expected = 0;
         for (var aisle : com.raishxn.gtna.common.data.multiblock.TextAisles.load(resource))
             for (String row : aisle.rows())
-                expected += (int) row.chars().filter(ch -> ch != ' ').count() * aisle.min();
+                expected += (int) row.chars().filter(ch -> ch != ' ' && !(definition == GTNAMachines.ME_STORAGE && ch == 'c')).count() * aisle.min();
         var shapes = definition.getMatchingShapes();
         helper.assertTrue(!shapes.isEmpty(), definition.getId() + " has a preview");
         int shown = 0;

@@ -10,6 +10,8 @@ import com.gregtechceu.gtceu.api.machine.feature.multiblock.IDisplayUIMachine;
 import com.gregtechceu.gtceu.api.machine.feature.multiblock.IMultiPart;
 import com.gregtechceu.gtceu.api.machine.multiblock.WorkableMultiblockMachine;
 import com.gregtechceu.gtceu.api.machine.trait.NotifiableItemStackHandler;
+import com.gregtechceu.gtceu.api.pattern.BlockPattern;
+import com.gregtechceu.gtceu.common.data.GTBlocks;
 import com.gregtechceu.gtceu.utils.FormattingUtil;
 
 import com.lowdragmc.lowdraglib.gui.modular.ModularUI;
@@ -31,6 +33,8 @@ import net.minecraft.world.level.block.Block;
 
 import com.raishxn.gtna.common.block.MEStorageCoreBlock;
 import com.raishxn.gtna.common.data.GTNAItems;
+import com.raishxn.gtna.common.data.multiblock.MEStorageStructure;
+import com.raishxn.gtna.common.data.multiblock.OrbitalBays;
 import com.raishxn.gtna.common.machine.multiblock.part.ae.GTNAMEStorageAccessPartMachine;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -63,6 +67,21 @@ public class MEStorageMachine extends WorkableMultiblockMachine implements IDisp
     @DescSynced
     private int renderCores;
 
+    @DescSynced
+    private boolean orbital;
+    @DescSynced
+    private byte[] orbitalBays = new byte[OrbitalBays.COUNT];
+    @DescSynced
+    private long orbitalWriteTick = -1000;
+    @DescSynced
+    private int orbitalWriteBay = -1;
+    @DescSynced
+    private long orbitalLatchTick = -1000;
+    @DescSynced
+    private int orbitalLatchBay = -1;
+    private long orbitalCapacity;
+    @Nullable
+    private BlockPattern legacyPattern;
     @Nullable
     private GTNAMEStorageAccessPartMachine accessPart;
 
@@ -86,10 +105,85 @@ public class MEStorageMachine extends WorkableMultiblockMachine implements IDisp
         }
     }
 
+    private boolean hasLegacyDock() {
+        // EN: the old vertical window and non-computer footing distinguish the two valid docks, without rewriting NBT.
+        // PT: a janela antiga e a base que não é carcaça de computador distinguem as docas sem regravar NBT.
+        // ZH: 旧式竖窗与非计算机底座可区分两种有效的船坞，无需重写 NBT。
+        return getLevel() != null &&
+                getLevel().getBlockState(getPos().above(3)).is(GTBlocks.CASING_LAMINATED_GLASS.get()) &&
+                !getLevel().getBlockState(getPos().below(2)).is(GTBlocks.COMPUTER_CASING.get());
+    }
+
+    @Override
+    public BlockPattern getPattern() {
+        if (!hasLegacyDock()) return super.getPattern();
+        if (legacyPattern == null) legacyPattern = MEStorageStructure.legacy(getDefinition());
+        return legacyPattern;
+    }
+
+    public boolean isOrbital() {
+        return orbital;
+    }
+
+    public int bayCores(int bay) {
+        return orbitalBays[bay];
+    }
+
+    public long writeTick() {
+        return orbitalWriteTick;
+    }
+
+    public int writeBay() {
+        return orbitalWriteBay;
+    }
+
+    public long latchTick() {
+        return orbitalLatchTick;
+    }
+
+    public int latchBay() {
+        return orbitalLatchBay;
+    }
+
+    private void readOrbitalBays() {
+        byte[] current = new byte[OrbitalBays.COUNT];
+        int entered = -1;
+        long capacity = 0;
+        int cores = 0;
+        for (int i = 0; i < current.length; i++) {
+            var p = OrbitalBays.anchor(i);
+            for (int x = 0; x < 2; x++)
+                for (int y = 0; y < 2; y++)
+                    for (int z = 0; z < 2; z++) {
+                        var pos = OrbitalBays.world(this, p.getX() + x, p.getY() + y, p.getZ() + z);
+                        if (getLevel().getBlockState(pos).getBlock() instanceof MEStorageCoreBlock core &&
+                                !core.isCraftingCore()) {
+                            current[i]++;
+                            cores++;
+                            capacity = saturatedAdd(capacity, core.getCapacity());
+                        }
+                    }
+            if (current[i] > orbitalBays[i]) entered = i;
+        }
+        if (orbital && entered >= 0) {
+            orbitalLatchBay = entered;
+            orbitalLatchTick = getLevel().getGameTime();
+            orbitalWriteBay = entered;
+            orbitalWriteTick = orbitalLatchTick;
+        }
+        orbitalBays = current;
+        renderCores = cores;
+        orbitalCapacity = capacity;
+    }
+
     @Override
     public void onStructureFormed() {
         super.onStructureFormed();
+        boolean nextOrbital = !hasLegacyDock();
+        if (!isRemote() && nextOrbital) readOrbitalBays();
+        orbital = nextOrbital;
         configureAccessHatch();
+        if (nextOrbital) return;
         renderCores = 0;
         if (getLevel() != null && getMultiblockState().cache != null)
             for (BlockPos pos : getMultiblockState().getCache())
@@ -223,7 +317,22 @@ public class MEStorageMachine extends WorkableMultiblockMachine implements IDisp
             accessOnline = false;
             return;
         }
-        usedBytes = accessPart.getUsedBytes();
+        long nextUsed = accessPart.getUsedBytes();
+        if (orbital && accessOnline && getLevel() != null &&
+                getLevel().getGameTime() - accessPart.lastVisualWrite() <= 1 &&
+                getLevel().getGameTime() - orbitalWriteTick > 16) {
+            // EN: the access hatch stores globally; this is a visual route, not per-bay item ownership.
+            // PT: o acesso guarda tudo em conjunto; a rota é visual, não define onde um item fica.
+            // ZH: 访问仓统一存储物品；此路线仅供显示，不代表单个舱位的库存。
+            for (int step = 1; step <= OrbitalBays.COUNT; step++) {
+                int bay = (orbitalWriteBay + step) % OrbitalBays.COUNT;
+                if (orbitalBays[bay] == 0) continue;
+                orbitalWriteBay = bay;
+                orbitalWriteTick = getLevel().getGameTime();
+                break;
+            }
+        }
+        usedBytes = nextUsed;
         storedTypes = accessPart.getStoredTypes();
         accessOnline = accessPart.getMainNode().isOnline();
         accessMode = accessPart.getMode().label().getString();
@@ -240,6 +349,7 @@ public class MEStorageMachine extends WorkableMultiblockMachine implements IDisp
     }
 
     private long calculateCapacity() {
+        if (orbital) return orbitalCapacity;
         if (getLevel() == null || getMultiblockState().cache == null) {
             return 0L;
         }

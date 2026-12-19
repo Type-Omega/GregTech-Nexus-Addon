@@ -18,7 +18,7 @@ import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
 import com.raishxn.gtna.GTNACORE;
-import com.raishxn.gtna.common.data.GTNAMachines;
+import com.raishxn.gtna.common.data.GTNAEnergyHatches;
 import com.raishxn.gtna.common.data.GTNAOriginals;
 import com.raishxn.gtna.config.ClientConfig;
 import com.raishxn.gtna.preview.HologramBuild;
@@ -269,10 +269,10 @@ public final class PreviewPerformanceGameTests {
 
     @GameTest(template = TEMPLATE, timeoutTicks = 200)
     public static void matchingShapesAreLazyForMultiPageStructures(GameTestHelper h) {
-        var shapes = GTNAMachines.ME_STORAGE.getMatchingShapes();
-        h.assertTrue(shapes instanceof LazyShapeList<?>, "ME_STORAGE shapes should be LazyShapeList, got " +
+        var shapes = GTNAEnergyHatches.NEXUS_FLUX_MATRIX.getMatchingShapes();
+        h.assertTrue(shapes instanceof LazyShapeList<?>, "NEXUS_FLUX_MATRIX shapes should be LazyShapeList, got " +
                 shapes.getClass().getName());
-        h.assertTrue(shapes.size() > 1, "ME_STORAGE should have > 1 page, got " + shapes.size());
+        h.assertTrue(shapes.size() > 1, "NEXUS_FLUX_MATRIX should have > 1 page, got " + shapes.size());
         LazyShapeList<?> lazy = (LazyShapeList<?>) shapes;
         var first = shapes.get(0);
         h.assertTrue(first != null, "page 0 materialized");
