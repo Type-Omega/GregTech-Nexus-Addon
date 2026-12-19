@@ -76,6 +76,8 @@ public class NexusMEHyperCoreMachine extends WorkableMultiblockMachine implement
     private int highestModuleTier;
     @DescSynced
     private boolean transcendentMode;
+    @DescSynced
+    private long phaseStartTick = -1;
     private TickableSubscription interfaceSyncSubscription;
     private int interfaceSyncTicks;
 
@@ -145,9 +147,11 @@ public class NexusMEHyperCoreMachine extends WorkableMultiblockMachine implement
         totalThreads = 0L;
         highestModuleTier = 0;
         transcendentMode = false;
+        phaseStartTick = -1;
     }
 
     private void recalculateInternalModules() {
+        long previousStart = phaseStartTick;
         resetStats();
         if (getLevel() == null || !hasStructureCache()) {
             return;
@@ -176,6 +180,11 @@ public class NexusMEHyperCoreMachine extends WorkableMultiblockMachine implement
         }
 
         transcendentMode = matrixIV == TOTAL_MODULE_SLOTS;
+        if (transcendentMode) phaseStartTick = previousStart >= 0 ? previousStart : getLevel().getGameTime();
+    }
+
+    public long phaseStartTick() {
+        return phaseStartTick;
     }
 
     public boolean isTranscendentMode() {

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **Nexus ME Hypercore:** a formed matrix now shows faceted amethyst and metallic meridians in the actual glass chamber. Parallel jobs light individual paths. Filling all 320 positions with tier IV/V modules synchronizes the pulses and unfolds a luminous figure eight above the roof. The gameplay pattern, CPU budgets and hatch stay unchanged.
+
 ## [0.6.14] - 2026-12-15
 
 ### Changed

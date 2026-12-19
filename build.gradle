@@ -234,6 +234,7 @@ tasks.register('runUnitTests') {
             'com.raishxn.gtna.OutputBoostContractTest',
             'com.raishxn.gtna.AccelerateHatchMathTest',
             'com.raishxn.gtna.StellarCoreTest',
+            'com.raishxn.gtna.client.renderer.machine.HypercorePhaseGeometryTest',
             'com.raishxn.gtna.ColliderCoreTest',
             'com.raishxn.gtna.RiftCoreTest',
             'com.raishxn.gtna.LanceCoreTest',
