@@ -259,8 +259,8 @@ public final class AutoBuildFormationGameTests {
 
     @GameTest(template = "empty_16", timeoutTicks = 200, batch = "gtna_autobuild_me_storage")
     public static void meStorageAutoBuildForms(GameTestHelper helper) {
-        var machine = (com.raishxn.gtna.common.machine.multiblock.energy.MEStorageMachine)
-                autoBuild(helper, GTNAMachines.ME_STORAGE, 3, 1);
+        var machine = (com.raishxn.gtna.common.machine.multiblock.energy.MEStorageMachine) autoBuild(helper,
+                GTNAMachines.ME_STORAGE, 3, 1);
         OrbitalArchiveContract.verify(helper, machine);
     }
 
@@ -334,7 +334,9 @@ public final class AutoBuildFormationGameTests {
         int expected = 0;
         for (var aisle : com.raishxn.gtna.common.data.multiblock.TextAisles.load(resource))
             for (String row : aisle.rows())
-                expected += (int) row.chars().filter(ch -> ch != ' ' && !(definition == GTNAMachines.ME_STORAGE && ch == 'c')).count() * aisle.min();
+                expected += (int) row.chars()
+                        .filter(ch -> ch != ' ' && !(definition == GTNAMachines.ME_STORAGE && ch == 'c')).count() *
+                        aisle.min();
         var shapes = definition.getMatchingShapes();
         helper.assertTrue(!shapes.isEmpty(), definition.getId() + " has a preview");
         int shown = 0;

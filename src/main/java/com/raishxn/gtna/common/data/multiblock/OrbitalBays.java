@@ -16,6 +16,7 @@ public final class OrbitalBays {
 
     public static final int COUNT = 96;
     public static final int DOCK_Y = 2, DOCK_Z = 47;
+
     public record Socket(BlockPos anchor, int nx, int nz, float side, float lift, float depth, float width) {
 
         public float x() {

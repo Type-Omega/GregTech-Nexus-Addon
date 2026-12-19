@@ -19,7 +19,8 @@ final class OrbitalArchiveContract {
         helper.assertTrue(m.isFormed() && m.isOrbital(), "default auto-build must form the empty orbital frame");
         var access = OrbitalBays.world(m, 2, 2, 47);
         var part = (GTNAMEStorageAccessPartMachine) MetaMachine.getMachine(level, access);
-        helper.assertTrue(part != null && part.getCapacityBytes() == 0, "dock access exists; empty bays give zero bytes");
+        helper.assertTrue(part != null && part.getCapacityBytes() == 0,
+                "dock access exists; empty bays give zero bytes");
         var anchor = OrbitalBays.anchor(63);
         var a = OrbitalBays.world(m, anchor.getX(), anchor.getY(), anchor.getZ());
         var b = OrbitalBays.world(m, anchor.getX() + 1, anchor.getY() + 1, anchor.getZ() + 1);

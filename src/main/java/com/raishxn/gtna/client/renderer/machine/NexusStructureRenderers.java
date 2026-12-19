@@ -66,8 +66,7 @@ public final class NexusStructureRenderers {
                 else if (m instanceof MEStorageMachine storage) {
                     if (storage.isOrbital()) OrbitalArchiveFx.draw(storage, at, projection, time);
                     else StructureFx.storage(storage, at, projection, time);
-                }
-                else if (m instanceof NexusMolecularForgeMachine forge)
+                } else if (m instanceof NexusMolecularForgeMachine forge)
                     StructureFx.forge(forge, pose, at, projection, time);
                 pose.popPose();
             }

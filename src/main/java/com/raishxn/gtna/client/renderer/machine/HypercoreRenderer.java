@@ -132,7 +132,8 @@ public final class HypercoreRenderer extends DynamicRender<NexusMEHyperCoreMachi
                 BlockPos c2 = at(m, centreHi);
                 pose.pushPose();
                 try {
-                    pose.translate((c.getX() + c2.getX()) / 2.0 + 0.5 - cam.x, (c.getY() + c2.getY()) / 2.0 + 0.5 - cam.y,
+                    pose.translate((c.getX() + c2.getX()) / 2.0 + 0.5 - cam.x,
+                            (c.getY() + c2.getY()) / 2.0 + 0.5 - cam.y,
                             (c.getZ() + c2.getZ()) / 2.0 + 0.5 - cam.z);
                     draw(m, new Matrix4f(pose.last().pose()), time);
                 } finally {
