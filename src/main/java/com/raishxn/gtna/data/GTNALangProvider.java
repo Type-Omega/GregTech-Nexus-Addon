@@ -1508,6 +1508,8 @@ public class GTNALangProvider extends LanguageProvider {
         add("gtna.machine.large_steam_solar_boiler.size", "Structure Size: %s x %s");
         add("gtna.machine.large_steam_solar_boiler.sunlit", "Sunlit Cells: %s");
         add("gtna.machine.large_steam_solar_boiler.production", "Steam Production: %s mB/s");
+        add("gtna.machine.large_steam_solar_boiler.water", "Water Needed: %s mB/s");
+        add("gtna.machine.large_steam_solar_boiler.no_water", "Missing water: supply water through any Fluid Input Hatch (ULV/LV+).");
         add("gtna.machine.large_steam_solar_boiler.idle",
                 "Not producing: night, rain, or no sunlit solar boiling cells.");
         add("block.gtna.dimensionally_transcendent_dirt_forge", "Dimensionally Transcendent Dirt Forge");

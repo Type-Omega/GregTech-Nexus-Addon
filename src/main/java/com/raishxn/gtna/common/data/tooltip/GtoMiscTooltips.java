@@ -245,7 +245,12 @@ final class GtoMiscTooltips {
 
     private static List<Component> solarBoiler() {
         String id = "large_steam_solar_boiler";
+        int waterPerCell = (int) Math.ceil(
+                (double) com.raishxn.gtna.config.ConfigHolder.INSTANCE.machines.solarBoilerSteamPerCell /
+                        com.gregtechceu.gtceu.config.ConfigHolder.INSTANCE.machines.largeBoilers.steamPerWater);
         var b = begin(id).line(own(id, "cells"))
+                .line(own(id, "water"), fluid(waterPerCell + " mB/s"))
+                .line(own(id, "hatches"))
                 .line(own(id, "size"), value(LargeSteamSolarBoilerMachine.MAX_SIDE),
                         value(LargeSteamSolarBoilerMachine.MAX_BACK))
                 .warning(own(id, "night"))

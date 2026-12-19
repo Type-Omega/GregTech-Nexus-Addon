@@ -639,6 +639,16 @@
     "A saída de vapor cresce com as células iluminadas pelo sol",
     "蒸汽输出随受日照单元数量增长"
   ],
+  "gtna.machine.large_steam_solar_boiler.tooltip.water": [
+    "Needs %s of Water per sunlit cell (no fuel required)",
+    "Precisa de %s de Água por célula ao sol (sem combustível)",
+    "每个受日照单元需要%s水（无需燃料）"
+  ],
+  "gtna.machine.large_steam_solar_boiler.tooltip.hatches": [
+    "Accepts any Fluid Hatch tier (ULV, LV+) or Wireless Steam Output Hatch",
+    "Aceita escotilha de fluido de qualquer tier (ULV, LV+) ou Wireless Steam Output",
+    "接受任意等级流体仓（ULV、LV+）或无线蒸汽输出仓"
+  ],
   "gtna.machine.large_steam_solar_boiler.tooltip.size": [
     "Grows up to %s blocks sideways and %s back",
     "Cresce até %s blocos para os lados e %s para trás",

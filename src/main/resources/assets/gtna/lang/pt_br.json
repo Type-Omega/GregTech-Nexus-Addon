@@ -228,6 +228,8 @@
   "gtna.machine.large_steam_solar_boiler.size": "Tamanho da estrutura: %s x %s",
   "gtna.machine.large_steam_solar_boiler.sunlit": "Células ao sol: %s",
   "gtna.machine.large_steam_solar_boiler.production": "Produção de vapor: %s mB/s",
+  "gtna.machine.large_steam_solar_boiler.water": "Água necessária: %s mB/s",
+  "gtna.machine.large_steam_solar_boiler.no_water": "Falta água: forneça água por qualquer escotilha de fluido (ULV/LV+).",
   "gtna.machine.large_steam_solar_boiler.idle": "Sem produção: noite, chuva ou nenhuma célula solar ao sol.",
   "block.gtna.dimensionally_transcendent_dirt_forge": "Forja de Terra Dimensionalmente Transcendente",
   "block.gtna.dimensionally_transcendent_steam_boiler": "Caldeira a Vapor Dimensionalmente Transcendente",

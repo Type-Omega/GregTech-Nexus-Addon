@@ -1906,7 +1906,7 @@ public class GTNAMachines {
                             .aisle("ABBBA")
                             .aisle("ABBBA")
                             .aisle("ABBBA")
-                            .aisle("AB~BA")
+                            .aisle("AA~AA")
                             .where('A', blocks(GTBlocks.STEEL_HULL.get())
                                     .or(abilities(IMPORT_FLUIDS).setPreviewCount(1))
                                     .or(abilities(EXPORT_FLUIDS).setPreviewCount(1))
@@ -1924,8 +1924,8 @@ public class GTNAMachines {
                                 .where('~', definition, Direction.NORTH)
                                 .where('A', GTBlocks.STEEL_HULL.get())
                                 .where('B', GTNABlocks.SOLAR_BOILING_CELL.get())
-                                .where('C', GTMachines.FLUID_IMPORT_HATCH[GTValues.LV], Direction.NORTH)
-                                .where('D', GTMachines.FLUID_EXPORT_HATCH[GTValues.LV], Direction.NORTH)
+                                .where('C', GTMachines.FLUID_IMPORT_HATCH[GTValues.ULV], Direction.NORTH)
+                                .where('D', GTMachines.FLUID_EXPORT_HATCH[GTValues.ULV], Direction.NORTH)
                                 .build();
 
                         final int maxL = 63;

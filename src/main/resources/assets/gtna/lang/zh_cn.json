@@ -1687,6 +1687,8 @@
   "gtna.machine.large_steam_circuit_assembler.remaining": "所需电路：%s",
   "gtna.machine.large_steam_solar_boiler.idle": "未在生产：夜晚、下雨或没有受到日照的太阳能沸腾单元。",
   "gtna.machine.large_steam_solar_boiler.production": "蒸汽产量：%s mB/s",
+  "gtna.machine.large_steam_solar_boiler.water": "需要水量：%s mB/s",
+  "gtna.machine.large_steam_solar_boiler.no_water": "缺水：请通过任意流体输入仓（ULV/LV+）供水。",
   "gtna.machine.large_steam_solar_boiler.size": "结构尺寸：%s x %s",
   "gtna.machine.large_steam_solar_boiler.sunlit": "受日照单元：%s",
   "gtna.machine.me_big_storage_access_hatch.mode": "大型存储访问",

@@ -53,7 +53,9 @@ public class LargeSteamSolarBoilerMachine extends WorkableMultiblockMachine impl
      * actual recipe output.
      */
     private long steamPerSecond;
+    private long waterPerSecond;
     private boolean formed;
+    private boolean missingWater;
 
     public LargeSteamSolarBoilerMachine(IMachineBlockEntity holder) {
         super(holder);
@@ -132,27 +134,51 @@ public class LargeSteamSolarBoilerMachine extends WorkableMultiblockMachine impl
         return new RecipeLogic(this);
     }
 
+    @Override
+    public void onStructureFormed() {
+        super.onStructureFormed();
+        updateStructureDimensions();
+    }
+
+    @Override
+    public void onStructureInvalid() {
+        super.onStructureInvalid();
+        this.formed = false;
+        this.sunlit = 0;
+        this.steamPerSecond = 0;
+        this.waterPerSecond = 0;
+        this.missingWater = false;
+    }
+
     private void updateSolarLogic() {
-        if (!formed || !isWorkingEnabled() || this.recipeLogic.isWorking()) {
+        if (!isFormed() || !isWorkingEnabled() || this.recipeLogic.isWorking()) {
             return;
         }
         if (getOffsetTimer() % TICK_INTERVAL != 0) {
             return;
         }
+        if (bDist < 3 || lDist < 1 || rDist < 1) {
+            updateStructureDimensions();
+        }
         if (!isDaytime()) {
             sunlit = 0;
             steamPerSecond = 0;
+            waterPerSecond = 0;
+            missingWater = false;
             return;
         }
 
         sunlit = calculateSunlitArea();
         if (sunlit <= 0) {
             steamPerSecond = 0;
+            waterPerSecond = 0;
+            missingWater = false;
             return;
         }
 
         GTRecipe recipe = createSolarRecipe();
         this.recipeLogic.setupRecipe(recipe);
+        this.missingWater = !this.recipeLogic.isWorking();
     }
 
     private boolean isDaytime() {
@@ -193,6 +219,7 @@ public class LargeSteamSolarBoilerMachine extends WorkableMultiblockMachine impl
         int waterIn = (int) Math.ceil((double) steamOut / ConfigHolder.INSTANCE.machines.largeBoilers.steamPerWater);
         // steamOut is produced over TICK_INTERVAL ticks; scale to a per-second rate (20 ticks/s).
         steamPerSecond = (long) steamOut * 20L / TICK_INTERVAL;
+        waterPerSecond = (long) waterIn * 20L / TICK_INTERVAL;
         return GTRecipeBuilder.of(GTCEu.id("large_steam_solar_boiler"), getRecipeType())
                 .inputFluids(new FluidStack(Fluids.WATER, waterIn))
                 .outputFluids(GTMaterials.Steam.getFluid(steamOut))
@@ -240,6 +267,12 @@ public class LargeSteamSolarBoilerMachine extends WorkableMultiblockMachine impl
                     (bDist + 2)));
             textList.add(Component.translatable("gtna.machine.large_steam_solar_boiler.sunlit", sunlit));
             textList.add(Component.translatable("gtna.machine.large_steam_solar_boiler.production", steamPerSecond));
+            textList.add(Component.translatable("gtna.machine.large_steam_solar_boiler.water", waterPerSecond));
+            if (sunlit <= 0) {
+                textList.add(Component.translatable("gtna.machine.large_steam_solar_boiler.idle"));
+            } else if (missingWater) {
+                textList.add(Component.translatable("gtna.machine.large_steam_solar_boiler.no_water"));
+            }
         }
     }
 }
