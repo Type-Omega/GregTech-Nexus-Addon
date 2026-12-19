@@ -342,7 +342,5 @@
   "gtna.machine.me_storage.infinite_status": "Infinite Cell Components: %s/64 - %s",
   "gtna.machine.me_storage.infinite_cell_slot": "Infinite Cell Component Slot",
   "block.gtna.lava_furnace": "Lava Furnace",
-  "gtceu.lava_furnace": "Lava Furnace",
-  "gtna.machine.lava_furnace.tooltip.0": "Rocks in, lava out — simple geothermal conversion",
-  "gtna.machine.lava_furnace.tooltip.1": "Each Cobblestone or Stone outputs 1,000 mB of Lava (16 EU/t, 10s)"
+  "gtceu.lava_furnace": "Lava Furnace"
 }

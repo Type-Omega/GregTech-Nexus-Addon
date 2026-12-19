@@ -68,6 +68,7 @@ final class GtoMiscTooltips {
         GTNATooltips.register("dyson_sphere_receiving_station", TooltipTheme.MEGA, GtoMiscTooltips::receivingStation);
         GTNATooltips.register("thermal_power_pump", TooltipTheme.STEAM, GtoMiscTooltips::thermalPump);
         GTNATooltips.register("liquefaction_furnace", TooltipTheme.THERMAL, GtoMiscTooltips::liquefaction);
+        GTNATooltips.register("lava_furnace", TooltipTheme.THERMAL, () -> plain("lava_furnace", "conversion"));
         GTNATooltips.register("brick_kiln", TooltipTheme.THERMAL, GtoMiscTooltips::brickKiln);
         GTNATooltips.register("primitive_distillation_tower", TooltipTheme.STEAM, GtoMiscTooltips::distillation);
         GTNATooltips.register("void_miner_steam_gate_aged", TooltipTheme.STEAM, GtoMiscTooltips::steamVoidMiner);

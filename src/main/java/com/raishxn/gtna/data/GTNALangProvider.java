@@ -1519,6 +1519,7 @@ public class GTNALangProvider extends LanguageProvider {
         add("gtna.hydraulic_manufacturing", "Hydraulic Manufacturing");
         add("gtna.steam_void_ore", "Steam Void Ore");
         add("gtna.lava_maker", "Lava Maker");
+        add("gtna.lava_furnace", "Lava Furnace");
         add("gtna.cactus_wonder", "Cactus Wonder");
         add("item.gtceu.tool.vajra", "Arc Lance Omnitool");
         add("block.gtna.steam_woodcutter", "Steam Woodcutter");

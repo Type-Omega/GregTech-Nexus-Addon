@@ -13,7 +13,6 @@ import com.gregtechceu.gtceu.common.data.GTBlocks;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.common.data.GTRecipeModifiers;
 
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.ItemLike;
 
 import static com.raishxn.gtna.api.registry.GTNARegistry.REGISTRATE;
@@ -46,9 +45,6 @@ public final class GTNALavaFurnace {
                     GTCEu.id("block/multiblock/steam_oven"))
             .recoveryItems(
                     () -> new ItemLike[] { ChemicalHelper.get(TagPrefix.dustTiny, GTMaterials.Obsidian).getItem() })
-            .tooltips(
-                    Component.translatable("gtna.machine.lava_furnace.tooltip.0"),
-                    Component.translatable("gtna.machine.lava_furnace.tooltip.1"))
             .register();
 
     private GTNALavaFurnace() {}

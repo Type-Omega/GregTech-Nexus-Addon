@@ -4500,6 +4500,10 @@
   "gtna.nexus.ui.locate": " §b[定位]",
   "block.gtna.lava_furnace": "熔岩炉",
   "gtceu.lava_furnace": "熔岩炉",
-  "gtna.machine.lava_furnace.tooltip.0": "石头进去，岩浆出来——简单粗暴的地热转换",
-  "gtna.machine.lava_furnace.tooltip.1": "每个圆石或石头可输出 1,000 mB 熔岩（16 EU/t，10秒）"
+  "gtna.lava_furnace": "熔岩炉",
+  "gtna.tooltip.mb.steam.recipe_tier.same": "可运行最高%s配方",
+  "gtna.tooltip.mb.type.lava_furnace": "地热炉",
+  "gtna.machine.lava_furnace.tooltip.purpose": "将圆石或石头熔成熔岩",
+  "gtna.machine.lava_furnace.tooltip.conversion": "每个圆石或石头产出 1,000 mB 熔岩（16 EU/t，10 秒）",
+  "gtna.machine.lava_furnace.tooltip.humor": "石头进，熔岩出。简单的地热转化。"
 }

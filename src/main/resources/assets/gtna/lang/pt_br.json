@@ -4515,6 +4515,10 @@
   "gtna.nexus.ui.locate": " §b[Localizar]",
   "block.gtna.lava_furnace": "Fornalha de Lava",
   "gtceu.lava_furnace": "Fornalha de Lava",
-  "gtna.machine.lava_furnace.tooltip.0": "Pedra entra, lava sai — conversão geotérmica simples",
-  "gtna.machine.lava_furnace.tooltip.1": "Cada Pedregulho ou Pedra produz 1.000 mB de Lava (16 EU/t, 10s)"
+  "gtna.lava_furnace": "Fornalha de Lava",
+  "gtna.tooltip.mb.steam.recipe_tier.same": "Aceita receitas até %s",
+  "gtna.tooltip.mb.type.lava_furnace": "Fornalha geotérmica",
+  "gtna.machine.lava_furnace.tooltip.purpose": "Derrete pedregulho ou pedra para produzir lava",
+  "gtna.machine.lava_furnace.tooltip.conversion": "Cada pedregulho ou pedra produz 1.000 mB de lava (16 EU/t, 10 s)",
+  "gtna.machine.lava_furnace.tooltip.humor": "Pedra entra, lava sai. Conversão geotérmica simples."
 }

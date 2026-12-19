@@ -483,6 +483,9 @@ gtna.machine.large_steam_thermal_centrifuge.tooltip.humor
 gtna.machine.large_steam_thermal_centrifuge.tooltip.purpose
 gtna.machine.large_steam_wiremill.tooltip.humor
 gtna.machine.large_steam_wiremill.tooltip.purpose
+gtna.machine.lava_furnace.tooltip.conversion
+gtna.machine.lava_furnace.tooltip.humor
+gtna.machine.lava_furnace.tooltip.purpose
 gtna.machine.leap_forward_one_blast_furnace.tooltip.humor
 gtna.machine.leap_forward_one_blast_furnace.tooltip.layers
 gtna.machine.leap_forward_one_blast_furnace.tooltip.no_energy
@@ -890,6 +893,7 @@ gtna.tooltip.mb.steam.parallel
 gtna.tooltip.mb.steam.parallel.buttons
 gtna.tooltip.mb.steam.parallel.tiers
 gtna.tooltip.mb.steam.recipe_tier
+gtna.tooltip.mb.steam.recipe_tier.same
 gtna.tooltip.mb.steam.slower_recipe
 gtna.tooltip.mb.steam.steel
 gtna.tooltip.mb.turbine.base
@@ -989,6 +993,7 @@ gtna.tooltip.mb.type.large_pyrolyse_oven
 gtna.tooltip.mb.type.large_steam_solar_boiler
 gtna.tooltip.mb.type.large_steam_storage_tank
 gtna.tooltip.mb.type.lathe
+gtna.tooltip.mb.type.lava_furnace
 gtna.tooltip.mb.type.lava_maker
 gtna.tooltip.mb.type.leap_forward_one_blast_furnace
 gtna.tooltip.mb.type.lightning_rod

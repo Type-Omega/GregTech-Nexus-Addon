@@ -131,8 +131,8 @@ final class LargeSteamTooltips {
                         efficiency(times(LargeSteamSpecs.CIRCUIT_ASSEMBLER.euMultiplier(2))));
         recipeTier(b, LargeSteamSpecs.CIRCUIT_ASSEMBLER.bronzeTier(), LargeSteamSpecs.CIRCUIT_ASSEMBLER.steelTier());
         b.line(shared("steam.overclock"), configurable(String.valueOf(LargeSteamSpecs.MAX_STEAM_OVERCLOCK)),
-                        speed(times(1 / SteamMultiMachineBase.overclockDuration(1))),
-                        steam(times(SteamMultiMachineBase.overclockEu(1))))
+                speed(times(1 / SteamMultiMachineBase.overclockDuration(1))),
+                steam(times(SteamMultiMachineBase.overclockEu(1))))
                 .line(own(id, "multiply"), bonus(times(LargeSteamCircuitAssembler.OUTPUT_MULTIPLIER)),
                         malus(times(LargeSteamCircuitAssembler.DURATION_MULTIPLIER)))
                 .section(TooltipIcon.WARNING, shared("sec.limits"), net.minecraft.ChatFormatting.RED);

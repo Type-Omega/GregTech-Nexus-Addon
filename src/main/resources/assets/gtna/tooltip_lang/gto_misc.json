@@ -1043,5 +1043,25 @@
     "Feed it scans, get insight. Sometimes the insight you actually wanted.",
     "Alimente com leituras, receba dados. Às vezes até os que você queria.",
     "喂进扫描，吐出洞见——偶尔正好是你想要的那种。"
+  ],
+  "gtna.tooltip.mb.type.lava_furnace": [
+    "Geothermal Furnace",
+    "Fornalha geotérmica",
+    "地热炉"
+  ],
+  "gtna.machine.lava_furnace.tooltip.purpose": [
+    "Melts cobblestone or stone into lava",
+    "Derrete pedregulho ou pedra para produzir lava",
+    "将圆石或石头熔成熔岩"
+  ],
+  "gtna.machine.lava_furnace.tooltip.conversion": [
+    "Each Cobblestone or Stone outputs 1,000 mB of Lava (16 EU/t, 10s)",
+    "Cada pedregulho ou pedra produz 1.000 mB de lava (16 EU/t, 10 s)",
+    "每个圆石或石头产出 1,000 mB 熔岩（16 EU/t，10 秒）"
+  ],
+  "gtna.machine.lava_furnace.tooltip.humor": [
+    "Rocks in, lava out — simple geothermal conversion",
+    "Pedra entra, lava sai. Conversão geotérmica simples.",
+    "石头进，熔岩出。简单的地热转化。"
   ]
 }
