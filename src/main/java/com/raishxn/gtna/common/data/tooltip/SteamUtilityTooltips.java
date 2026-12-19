@@ -108,8 +108,7 @@ final class SteamUtilityTooltips {
         var b = start("item_storage")
                 .line(own(id, "purpose"), item(SteamItemVaultMachine.SLOTS), item(SteamItemVaultMachine.SLOT_LIMIT))
                 .line(own(id, "total"), item((long) SteamItemVaultMachine.SLOTS * SteamItemVaultMachine.SLOT_LIMIT))
-                .separator()
-                .line(shared("steam.hatch"), value(1));
+                .line(own(id, "panel"));
         return finish(b, id);
     }
 

@@ -3718,6 +3718,29 @@ public final class GTNAMachineGameTests {
         helper.assertTrue(remainder.isEmpty(), "a 64-item stack must fit in one vault slot");
         helper.assertTrue(handler.getStackInSlot(0).getCount() == 64,
                 "the vault slot must hold the inserted stack");
+
+        // Unformed vault must not expose its item capability.
+        helper.assertTrue(vault.getItemHandlerCap(null, false) == null,
+                "unformed steam_item_vault must keep its item capability locked");
+
+        // Merged insert must stack into the existing slot beyond 64.
+        ItemStack mergedRem = vault.getVaultHandler().insertMerged(new ItemStack(Items.DIAMOND, 64), false);
+        helper.assertTrue(mergedRem.isEmpty(), "second diamond stack must merge into slot 0");
+        helper.assertTrue(vault.getVaultHandler().getStackInSlot(0).getCount() == 128,
+                "expected 128 merged diamonds, got " + vault.getVaultHandler().getStackInSlot(0).getCount());
+
+        // Drop-save round-trip must preserve large stacks.
+        net.minecraft.nbt.CompoundTag saved = new net.minecraft.nbt.CompoundTag();
+        vault.saveToItem(saved);
+        vault.getVaultHandler().setStackInSlot(0, ItemStack.EMPTY);
+        vault.loadFromItem(saved);
+        helper.assertTrue(vault.getVaultHandler().getStackInSlot(0).getCount() == 128,
+                "loadFromItem must restore the 128-diamond stack");
+
+        // Verify the redesigned 5x6x5 structure is distinct and forms cleanly.
+        int[] dims = definition.getPatternFactory().get().getDimensions();
+        helper.assertTrue(dims[0] == 5 && dims[1] == 6 && dims[2] == 5,
+                "redesigned steam_item_vault must be 5x6x5, got " + java.util.Arrays.toString(dims));
         helper.succeed();
     }
 

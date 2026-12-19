@@ -1127,33 +1127,23 @@ public class GTNAMachines {
                 .build();
     }
 
-    /** Structure decoded from GTNL's steam_item_vault (7x11x7). */
+    /** Steam-era item vault structure (5x6x5): bronze bricks, bronze frames, pneumatic pipe core, glass windows. */
     private static BlockPattern createSteamItemVaultPattern(MultiblockMachineDefinition definition) {
         return FactoryBlockPattern.start()
-                .aisle("       ", "CCCCCCC", "CCCCCCC", "DDDDDDD", "DDDDDDD", "DDDDDDD", "DDDDDDD", "DDDDDDD",
-                        "CCCCCCC", "CCCCCCC", "BBBBBBB")
-                .aisle(" CCCCC ", "CCCCCCC", "CCCCCCC", "DAAAAAD", "DAAAAAD", "DAAAAAD", "DAAAAAD", "DAAAAAD",
-                        "CCCCCCC", "CCCCCCC", "B     B")
-                .aisle(" CCCCC ", "CCCCCCC", "CCCCCCC", "DAAAAAD", "DAAAAAD", "DAAAAAD", "DAAAAAD", "DAAAAAD",
-                        "CCCCCCC", "CCCCCCC", "B     B")
-                .aisle(" CCCCC ", "CCCCCCC", "CCCCCCC", "DAAAAAD", "DAAAAAD", "DAAAAAD", "DAAAAAD", "DAAAAAD",
-                        "CCCCCCC", "CCCCCCC", "B     B")
-                .aisle(" CCCCC ", "CCCCCCC", "CCCCCCC", "DAAAAAD", "DAAAAAD", "DAAAAAD", "DAAAAAD", "DAAAAAD",
-                        "CCCCCCC", "CCCCCCC", "B     B")
-                .aisle(" CCCCC ", "CCCCCCC", "CCCCCCC", "DAAAAAD", "DAAAAAD", "DAAAAAD", "DAAAAAD", "DAAAAAD",
-                        "CCCCCCC", "CCCCCCC", "B     B")
-                .aisle("       ", "CCCCCCC", "CCC~CCC", "DDDDDDD", "DDDDDDD", "DDDDDDD", "DDDDDDD", "DDDDDDD",
-                        "CCCCCCC", "CCCCCCC", "BBBBBBB")
+                .aisle("BCCCB", "BGGGB", "BGGGB", "BGGGB", "BCCCB", " BBB ")
+                .aisle("CCCCC", "C P C", "G P G", "G P G", "CCCCC", "B   B")
+                .aisle("CCCCC", "C P C", "G P G", "G P G", "CCCCC", "B   B")
+                .aisle("CCCCC", "C P C", "G P G", "G P G", "CCCCC", "B   B")
+                .aisle("BCCCB", "BC~CB", "BGGGB", "BGGGB", "BCCCB", " BBB ")
                 .where('~', controller(blocks(definition.get())))
-                .where('A', blocks(GTNABlocks.HYPER_PRESSURE_BREEL_CASING.get()))
-                .where('B', blocks(ChemicalHelper.getBlock(TagPrefix.frameGt, GTMaterials.Steel)))
-                .where('C', blocks(GTNABlocks.VIBRATION_SAFE_CASING.get())
-                        .or(abilities(PartAbility.STEAM).setExactLimit(1))
-                        .or(abilities(PartAbility.STEAM_IMPORT_ITEMS).setMaxGlobalLimited(1))
-                        .or(abilities(PartAbility.STEAM_EXPORT_ITEMS).setMaxGlobalLimited(1))
-                        .or(abilities(IMPORT_ITEMS).setMaxGlobalLimited(1))
+                .where('B', blocks(ChemicalHelper.getBlock(TagPrefix.frameGt, GTMaterials.Bronze)))
+                .where('P', blocks(GTBlocks.CASING_BRONZE_PIPE.get()))
+                .where('G', blocks(Blocks.GLASS))
+                .where('C', blocks(GTBlocks.CASING_BRONZE_BRICKS.get())
+                        .or(abilities(PartAbility.STEAM_IMPORT_ITEMS).setMaxGlobalLimited(2))
+                        .or(abilities(PartAbility.STEAM_EXPORT_ITEMS).setMaxGlobalLimited(2))
+                        .or(abilities(IMPORT_ITEMS).setMaxGlobalLimited(2))
                         .or(abilities(EXPORT_ITEMS).setMaxGlobalLimited(2)))
-                .where('D', blocks(Blocks.GLASS))
                 .where(' ', any())
                 .build();
     }

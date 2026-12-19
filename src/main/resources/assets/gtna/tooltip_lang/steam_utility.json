@@ -135,9 +135,14 @@
     "存储%s种物品，每种最多%s个"
   ],
   "gtna.machine.steam_item_vault.tooltip.total": [
-    "Holds up to %s items; reach them through its item buses",
-    "Cabe até %s itens; acesse pelos barramentos de itens",
-    "最多容纳%s个物品，通过物品总线存取"
+    "Holds up to %s items; no steam hatch required",
+    "Cabe até %s itens; não exige escotilha de vapor",
+    "最多容纳%s个物品；无需蒸汽仓"
+  ],
+  "gtna.machine.steam_item_vault.tooltip.panel": [
+    "Built-in search panel with click extraction, quick deposit and item-bus import",
+    "Painel de busca integrado com retirada por clique, depósito rápido e importação por barramentos",
+    "内置搜索面板，支持点击取出、快速存入与物品总线导入"
   ],
   "gtna.machine.steam_item_vault.tooltip.humor": [
     "The only archive in the company that is actually organised.",

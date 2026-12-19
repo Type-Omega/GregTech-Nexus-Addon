@@ -937,21 +937,20 @@ public class GTNAMachineRecipes {
                     .save(provider);
         }
         if (enabled(GTNAMachines.STEAM_ITEM_VAULT)) {
-            // GTNL assembler parity (closest GTNA items): vibration safe casing shell, hyper pressure
-            // breel core, hydraulic steam jet spewer, chest storage.
+            // Steam-era recipe matching the bronze brick / pneumatic pipe vault structure.
             ShapedRecipeBuilder.shaped(RecipeCategory.MISC, GTNAMachines.STEAM_ITEM_VAULT.asStack().getItem())
                     .pattern("ABA")
                     .pattern("CDC")
                     .pattern("EFE")
-                    .define('A', GTNABlocks.VIBRATION_SAFE_CASING.get())
-                    .define('B', GTNABlocks.HYPER_PRESSURE_BREEL_CASING.get())
-                    .define('C', GTNAItems.HYDRAULIC_STEAM_JET_SPEWER.get())
+                    .define('A', GTBlocks.CASING_BRONZE_BRICKS.get())
+                    .define('B', GTBlocks.CASING_BRONZE_PIPE.get())
+                    .define('C', Blocks.GLASS)
                     .define('D', Blocks.CHEST)
                     .define('E', GTNAItems.HYDRAULIC_MOTOR.get())
-                    .define('F', ChemicalHelper.get(TagPrefix.plate, GTNAMaterials.CompressedSteam).getItem())
-                    .unlockedBy("has_vibration_safe_casing",
+                    .define('F', ChemicalHelper.get(TagPrefix.plate, GTMaterials.Bronze).getItem())
+                    .unlockedBy("has_bronze_brick_casing",
                             InventoryChangeTrigger.TriggerInstance
-                                    .hasItems(GTNABlocks.VIBRATION_SAFE_CASING.get()))
+                                    .hasItems(GTBlocks.CASING_BRONZE_BRICKS.get()))
                     .save(provider);
         }
         if (enabled(GTNAMachines.LARGE_STEAM_FORMING_PRESS)) {

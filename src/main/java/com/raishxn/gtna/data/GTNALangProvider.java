@@ -1494,6 +1494,11 @@ public class GTNALangProvider extends LanguageProvider {
         add("block.gtna.steam_item_vault", "Steam Item Vault");
         add("gtna.multiblock.vault.types", "Stored types: %s / %s");
         add("gtna.multiblock.vault.items", "Stored items: %s");
+        add("gtna.multiblock.vault.panel.count", "Stored: %s");
+        add("gtna.multiblock.vault.panel.hint", "Left: stack | Right: half | Shift: to inv");
+        add("gtna.multiblock.vault.panel.search", "Search by name or mod:id");
+        add("gtna.multiblock.vault.panel.sort", "Toggle sort: count / name");
+        add("gtna.multiblock.vault.panel.deposit", "Deposit matching items (Shift: all non-hotbar)");
         add("block.gtna.large_steam_forming_press", "Large Steam Forming Press");
         add("block.gtna.steam_cactus_wonder", "Cactus Wonder");
         add("block.gtna.steam_cracking", "Steam Cracker");
