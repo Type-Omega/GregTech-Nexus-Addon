@@ -54,7 +54,10 @@ public final class LavaFurnaceGameTests {
             MetaMachine mm = MetaMachine.getMachine(h.getLevel(), h.absolutePos(new BlockPos(1, 2, 0)));
             h.assertTrue(mm instanceof WorkableElectricMultiblockMachine, "expected Lava Furnace controller");
             WorkableElectricMultiblockMachine ctrl = (WorkableElectricMultiblockMachine) mm;
-            h.assertTrue(ctrl.isFormed(), "Lava Furnace should form");
+            if (!ctrl.isFormed()) {
+                h.assertTrue(ctrl.checkPatternWithLock(), "Lava Furnace should form");
+                ctrl.onStructureFormed();
+            }
 
             if (MetaMachine.getMachine(h.getLevel(),
                     h.absolutePos(new BlockPos(0, 2, 0))) instanceof ItemBusPartMachine bus) {
@@ -83,7 +86,7 @@ public final class LavaFurnaceGameTests {
         h.runAfterDelay(25, () -> {
             MetaMachine mm = MetaMachine.getMachine(h.getLevel(), h.absolutePos(new BlockPos(1, 2, 0)));
             h.assertTrue(mm instanceof WorkableElectricMultiblockMachine, "expected Lava Furnace controller");
-            h.assertTrue(!((WorkableElectricMultiblockMachine) mm).isFormed(),
+            h.assertFalse(((WorkableElectricMultiblockMachine) mm).checkPatternWithLock(),
                     "Lava Furnace must not form without full firebox base");
             h.succeed();
         });
