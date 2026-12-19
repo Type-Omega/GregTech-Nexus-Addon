@@ -54,8 +54,10 @@ public class LargeSteamSolarBoilerMachine extends WorkableMultiblockMachine impl
      */
     private long steamPerSecond;
     private long waterPerSecond;
+    private int cachedSunlit;
     private boolean formed;
     private boolean missingWater;
+    private long waterRemainder;
 
     public LargeSteamSolarBoilerMachine(IMachineBlockEntity holder) {
         super(holder);
@@ -145,38 +147,49 @@ public class LargeSteamSolarBoilerMachine extends WorkableMultiblockMachine impl
         super.onStructureInvalid();
         this.formed = false;
         this.sunlit = 0;
+        this.cachedSunlit = 0;
         this.steamPerSecond = 0;
         this.waterPerSecond = 0;
         this.missingWater = false;
+        this.waterRemainder = 0;
     }
 
     private void updateSolarLogic() {
-        if (!isFormed() || !isWorkingEnabled() || this.recipeLogic.isWorking()) {
-            return;
-        }
-        if (getOffsetTimer() % TICK_INTERVAL != 0) {
+        if (!isFormed() || !isWorkingEnabled()) {
             return;
         }
         if (bDist < 3 || lDist < 1 || rDist < 1) {
             updateStructureDimensions();
         }
-        if (!isDaytime()) {
-            sunlit = 0;
-            steamPerSecond = 0;
-            waterPerSecond = 0;
-            missingWater = false;
+        // EN: recount sunlit cells only once per TICK_INTERVAL to keep TPS cheap.
+        // PT: reconta as células ao sol só uma vez por TICK_INTERVAL para manter o TPS leve.
+        // ZH: 每隔 TICK_INTERVAL 重新统计一次受日照单元以节省 TPS。
+        if (getOffsetTimer() % TICK_INTERVAL == 0) {
+            if (!isDaytime()) {
+                cachedSunlit = 0;
+                sunlit = 0;
+                steamPerSecond = 0;
+                waterPerSecond = 0;
+                missingWater = false;
+                return;
+            }
+            cachedSunlit = calculateSunlitArea();
+            sunlit = cachedSunlit;
+            if (cachedSunlit <= 0) {
+                steamPerSecond = 0;
+                waterPerSecond = 0;
+                missingWater = false;
+                return;
+            }
+        }
+        if (cachedSunlit <= 0 || this.recipeLogic.isWorking()) {
             return;
         }
 
-        sunlit = calculateSunlitArea();
-        if (sunlit <= 0) {
-            steamPerSecond = 0;
-            waterPerSecond = 0;
-            missingWater = false;
-            return;
-        }
-
-        GTRecipe recipe = createSolarRecipe();
+        // EN: emit steam every tick so small ULV/LV export hatches (8B/16B) never overflow a 20-tick batch.
+        // PT: emite vapor a cada tick para hatches ULV/LV (8B/16B) não estourarem com um lote de 20 ticks.
+        // ZH: 每 tick 产出蒸汽，避免小型 ULV/LV 输出仓（8B/16B）装不下 20 tick 的单次批次。
+        GTRecipe recipe = createSolarRecipePerTick();
         this.recipeLogic.setupRecipe(recipe);
         this.missingWater = !this.recipeLogic.isWorking();
     }
@@ -214,16 +227,24 @@ public class LargeSteamSolarBoilerMachine extends WorkableMultiblockMachine impl
         return count;
     }
 
-    private GTRecipe createSolarRecipe() {
-        int steamOut = sunlit * steamPerCell();
-        int waterIn = (int) Math.ceil((double) steamOut / ConfigHolder.INSTANCE.machines.largeBoilers.steamPerWater);
-        // steamOut is produced over TICK_INTERVAL ticks; scale to a per-second rate (20 ticks/s).
-        steamPerSecond = (long) steamOut * 20L / TICK_INTERVAL;
-        waterPerSecond = (long) waterIn * 20L / TICK_INTERVAL;
+    private GTRecipe createSolarRecipePerTick() {
+        long steamPerCycle = (long) cachedSunlit * steamPerCell();
+        steamPerSecond = steamPerCycle * 20L / TICK_INTERVAL;
+        int steamOut = (int) Math.max(1L, Math.min(Integer.MAX_VALUE, steamPerSecond / 20L));
+
+        int steamPerWater = Math.max(1, ConfigHolder.INSTANCE.machines.largeBoilers.steamPerWater);
+        long totalNumerator = steamOut + waterRemainder;
+        int waterIn = (int) (totalNumerator / steamPerWater);
+        waterRemainder = totalNumerator % steamPerWater;
+        if (waterIn <= 0 && steamOut > 0) {
+            waterIn = 1;
+        }
+        waterPerSecond = (long) Math.ceil((double) steamPerSecond / steamPerWater);
+
         return GTRecipeBuilder.of(GTCEu.id("large_steam_solar_boiler"), getRecipeType())
                 .inputFluids(new FluidStack(Fluids.WATER, waterIn))
                 .outputFluids(GTMaterials.Steam.getFluid(steamOut))
-                .duration(TICK_INTERVAL)
+                .duration(1)
                 .buildRawRecipe();
     }
 

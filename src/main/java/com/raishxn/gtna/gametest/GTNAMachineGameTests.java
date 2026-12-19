@@ -738,6 +738,47 @@ public final class GTNAMachineGameTests {
         helper.succeed();
     }
 
+    /** Small ULV export hatches (8B) must actually receive steam when a 5x5 solar boiler runs. */
+    @GameTest(template = "empty_16", timeoutTicks = 40)
+    public static void solarBoilerProducesSteamIntoUlvHatch(GameTestHelper helper) {
+        BlockPos controllerPos = new BlockPos(7, 2, 4);
+        for (int aisle = 0; aisle < 5; aisle++) {
+            String row = aisle == 0 || aisle == 4 ? "AAAAA" : "ABBBA";
+            for (int column = 0; column < 5; column++) {
+                BlockPos pos = controllerPos.offset(column - 2, 0, 4 - aisle);
+                helper.setBlock(pos, row.charAt(column) == 'B' ?
+                        GTNABlocks.SOLAR_BOILING_CELL.get() : GTBlocks.STEEL_HULL.get());
+            }
+        }
+        helper.setBlock(controllerPos, GTNAMachines.LARGE_STEAM_SOLAR_BOILER.getBlock());
+        BlockPos waterInput = controllerPos.offset(-2, 0, 0);
+        BlockPos steamOutput = controllerPos.offset(2, 0, 0);
+        helper.setBlock(waterInput, GTMachines.FLUID_IMPORT_HATCH[GTValues.ULV].getBlock());
+        helper.setBlock(steamOutput, GTMachines.FLUID_EXPORT_HATCH[GTValues.ULV].getBlock());
+        var machine = (com.raishxn.gtna.common.machine.multiblock.steam.LargeSteamSolarBoilerMachine) metaMachineAt(
+                helper, controllerPos);
+        MultiblockState state = machine.getMultiblockState();
+        helper.assertTrue(machine.getPattern().checkPatternAt(state, false),
+                "solar boiler must form with ULV hatches: " + patternError(helper, state, controllerPos));
+        machine.onStructureFormed();
+        var inputHatch = (FluidHatchPartMachine) metaMachineAt(helper, waterInput);
+        var outputHatch = (FluidHatchPartMachine) metaMachineAt(helper, steamOutput);
+        inputHatch.tank.setFluidInTank(0, GTMaterials.Water.getFluid(4000));
+        // One tick of a 5x5 (9 cells * 4000 mB / 20 ticks = 1800 mB) must fit in an 8000 mB ULV hatch.
+        var perTick = com.gregtechceu.gtceu.data.recipe.builder.GTRecipeBuilder
+                .of(GTNACORE.id("solar_boiler_ulv_test"), machine.getRecipeType())
+                .inputFluids(GTMaterials.Water.getFluid(12))
+                .outputFluids(GTMaterials.Steam.getFluid(1800))
+                .duration(1)
+                .buildRawRecipe();
+        machine.getRecipeLogic().setupRecipe(perTick);
+        for (int tick = 0; tick < 2; tick++) machine.getRecipeLogic().serverTick();
+        int produced = outputHatch.tank.getFluidInTank(0).getAmount();
+        helper.assertTrue(produced >= 1800,
+                "ULV export hatch must receive per-tick steam output, got " + produced);
+        helper.succeed();
+    }
+
     /** GTOCore's eight-layer column must form and turn water into salt water. */
     @GameTest(template = "empty_16", timeoutTicks = 40)
     public static void evaporationPlantForms(GameTestHelper helper) {
