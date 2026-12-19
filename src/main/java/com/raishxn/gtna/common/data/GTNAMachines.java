@@ -2250,6 +2250,11 @@ public class GTNAMachines {
                             .where('C', blocks(GTNABlocks.BREEL_PLATED_CASING.get())
                                     .or(abilities(PartAbility.IMPORT_ITEMS).setPreviewCount(1))
                                     .or(abilities(EXPORT_ITEMS).setPreviewCount(1))
+                                    // EN: Accept steam item buses so players do not need ULV/LV buses in Steam era.
+                                    // PT: Aceita buses de vapor para não exigir buses ULV/LV durante a era Steam.
+                                    // ZH: 支持蒸汽物品总线，避免蒸汽时代被迫使用 ULV/LV 总线。
+                                    .or(abilities(PartAbility.STEAM_IMPORT_ITEMS).setPreviewCount(1))
+                                    .or(abilities(PartAbility.STEAM_EXPORT_ITEMS).setPreviewCount(1))
                                     .or(abilities(PartAbility.STEAM).setExactLimit(1)))
                             .where('D', blocks(GTBlocks.CASING_STEEL_GEARBOX.get()))
                             .where('E', blocks(ChemicalHelper.getBlock(TagPrefix.frameGt, GTMaterials.Steel)))
@@ -3599,6 +3604,11 @@ public class GTNAMachines {
                     .where('A', blocks(GTBlocks.CASING_PRIMITIVE_BRICKS.get())
                             .or(abilities(PartAbility.IMPORT_ITEMS).setPreviewCount(1))
                             .or(abilities(PartAbility.EXPORT_ITEMS).setPreviewCount(1))
+                            // EN: Accept steam item buses so the kiln works smoothly with early Steam logistics.
+                            // PT: Aceita buses de vapor para o forno funcionar bem com logística Steam inicial.
+                            // ZH: 支持蒸汽物品总线，使砖窑在蒸汽前期也能顺畅配合物流。
+                            .or(abilities(PartAbility.STEAM_IMPORT_ITEMS).setPreviewCount(1))
+                            .or(abilities(PartAbility.STEAM_EXPORT_ITEMS).setPreviewCount(1))
                             .or(abilities(PartAbility.IMPORT_FLUIDS).setPreviewCount(1)))
                     .where('B', blocks(Blocks.BRICKS))
                     .where('C', blocks(GTBlocks.CASING_PRIMITIVE_BRICKS.get()))
