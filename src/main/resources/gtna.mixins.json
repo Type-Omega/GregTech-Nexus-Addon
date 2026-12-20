@@ -24,6 +24,7 @@
     "gtceu.BlockPatternSparseWalkMixin",
     "gtceu.FancyMachineUIWidgetStructureMixin",
     "gtceu.MetaMachineBlockMixin",
+    "gtceu.SteamItemBusCircuitMixin",
     "gtceu.MultiblockStateBuildMixin",
     "gtceu.MultiblockControllerMachineMixin",
     "gtceu.MultiblockMachineDefinitionMixin",

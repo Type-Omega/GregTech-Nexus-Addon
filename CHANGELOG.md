@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- The Arc Lance leaves the Assembler with its unbreakable tool data. Existing lances are restored when carried, and the tool supports hoe and sword actions alongside its other tool classes.
+- Steam Input Buses expose the programmed circuit slot when ghost circuits are enabled.
+- The Steam Item Vault displays the occupied slots and stored item total from its live inventory.
+
 - **Nexus ME Hypercore:** a formed matrix now shows faceted amethyst and metallic meridians in the actual glass chamber. Parallel jobs light individual paths. Filling all 320 positions with tier IV/V modules synchronizes the pulses and unfolds a luminous figure eight above the roof. The gameplay pattern, CPU budgets and hatch stay unchanged.
 
 - **ME Storage:** new builds use a fixed Orbital Archive around a clear central void. Its three orbital rings carry 96 bays of eight optional T1–T5 storage cores; only installed cores contribute capacity. The access hatch, inventory, infinite-cell mechanics and registry IDs are unchanged. An existing Data Conduit keeps using its original shape and visuals.

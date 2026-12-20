@@ -120,6 +120,8 @@ public class SteamVaultPanelWidget extends Widget {
             entryTag.put("i", proto.save(new CompoundTag()));
             list.add(entryTag);
         }
+        distinctCount = distinct;
+        totalCount = total;
         root.putInt("d", distinct);
         root.putLong("t", total);
         root.put("e", list);

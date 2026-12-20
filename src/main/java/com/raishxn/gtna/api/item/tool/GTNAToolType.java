@@ -6,10 +6,13 @@ import com.gregtechceu.gtceu.common.item.tool.behavior.*;
 
 import net.minecraft.tags.ItemTags;
 
+import com.raishxn.gtna.common.item.ArcLanceItem;
+
 public class GTNAToolType {
 
     public static final GTToolType VAJRA = GTToolType.builder("vajra")
             .idFormat("%s_vajra")
+            .constructor(ArcLanceItem::new)
             .toolTag(TagUtil.createItemTag("tools/wrenches", false))
             .toolTag(TagUtil.createItemTag("tools/wrench", false))
             .toolTag(TagUtil.createItemTag("tools/wire_cutters", false))
@@ -22,6 +25,7 @@ public class GTNAToolType {
             .harvestTag(TagUtil.createBlockTag("mineable/sword"))
             .harvestTag(TagUtil.createBlockTag("mineable/pickaxe", true))
             .harvestTag(TagUtil.createBlockTag("mineable/shovel", true))
+            .harvestTag(TagUtil.createBlockTag("mineable/axe", true))
             .toolStats(b -> b.blockBreaking().crafting().sneakBypassUse()
                     .attackDamage(10.0F).attackSpeed(2.0F)
                     .behaviors(GrassPathBehavior.INSTANCE, DisableShieldBehavior.INSTANCE,
@@ -30,6 +34,6 @@ public class GTNAToolType {
                             BlockRotatingBehavior.INSTANCE, ToolModeSwitchBehavior.INSTANCE)
                     .brokenStack(com.gregtechceu.gtceu.api.item.tool.ToolHelper.SUPPLY_POWER_UNIT_IV))
             .toolClasses(GTToolType.PICKAXE, GTToolType.SHOVEL, GTToolType.AXE,
-                    GTToolType.WRENCH, GTToolType.WIRE_CUTTER)
+                    GTToolType.HOE, GTToolType.SWORD, GTToolType.WRENCH, GTToolType.WIRE_CUTTER)
             .build();
 }
