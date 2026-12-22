@@ -152,9 +152,9 @@ public class SteamVaultPanelWidget extends Widget {
                 filtered.add(entry);
             }
         }
-        Comparator<Entry> comparator = sortByName
-                ? Comparator.comparing(e -> e.proto().getHoverName().getString().toLowerCase(Locale.ROOT))
-                : Comparator.comparingInt(Entry::count).reversed()
+        Comparator<Entry> comparator = sortByName ?
+                Comparator.comparing(e -> e.proto().getHoverName().getString().toLowerCase(Locale.ROOT)) :
+                Comparator.comparingInt(Entry::count).reversed()
                         .thenComparing(e -> e.proto().getHoverName().getString().toLowerCase(Locale.ROOT));
         filtered.sort(comparator);
         int maxScroll = Math.max(0, (int) Math.ceil(filtered.size() / (double) COLS) - VISIBLE_ROWS);
@@ -242,8 +242,8 @@ public class SteamVaultPanelWidget extends Widget {
             return;
         }
         int maxStack = existing.getMaxStackSize();
-        int request = button == 1 ? Math.max(1, Math.min(existing.getCount(), maxStack) / 2)
-                : Math.min(existing.getCount(), maxStack);
+        int request = button == 1 ? Math.max(1, Math.min(existing.getCount(), maxStack) / 2) :
+                Math.min(existing.getCount(), maxStack);
 
         ItemStack extracted = storage.extractItem(slot, request, true);
         if (extracted.isEmpty()) {

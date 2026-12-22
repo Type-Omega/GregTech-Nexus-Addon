@@ -349,22 +349,28 @@ public final class SteamWiringContractTest {
     }
 
     /**
-     * The solar boiler's reported production must be the real per-second rate. The old
-     * {@code lastSteamOutput = steamOut * 20} was a 20x over-report (steamOut is already the amount
-     * for the whole 20-tick cycle, i.e. one second), so the machine display read 6,240,000 L/s for a
-     * field that actually makes 312,000 mB/s and disagreed with Jade's per-craft recipe output.
+     * The solar boiler reports a per-second rate but emits a one-tick recipe. Converting the
+     * full cycle to mB/s must account for the cycle length, then the recipe emits only one tick
+     * of that rate so a small output hatch does not receive the whole cycle at once.
      */
     private static void checkSolarBoilerProductionIsPerSecond() throws IOException {
         Path boiler = Path.of(
                 "src/main/java/com/raishxn/gtna/common/machine/multiblock/steam/LargeSteamSolarBoilerMachine.java");
         String source = Files.readString(boiler, StandardCharsets.UTF_8);
-        if (source.contains("(long) steamOut * 20L;") || source.contains("lastSteamOutput = (long) steamOut")) {
-            throw new AssertionError("LargeSteamSolarBoilerMachine still multiplies the per-cycle batch by 20 to get " +
-                    "a 'per second' value; steamOut is already per cycle (= per second at the 20-tick cycle)");
+        if (source.contains("(long) steamOut * 20L;") || source.contains("lastSteamOutput = (long) steamOut") ||
+                source.contains("steamPerSecond = steamPerCycle * 20L;")) {
+            throw new AssertionError("LargeSteamSolarBoilerMachine must not over-report by multiplying the " +
+                    "cycle batch by 20 without accounting for the cycle length");
         }
-        if (!source.contains("steamPerSecond = (long) steamOut * 20L / TICK_INTERVAL")) {
-            throw new AssertionError("LargeSteamSolarBoilerMachine must scale its per-cycle batch to a per-second " +
-                    "rate (steamOut * 20 / TICK_INTERVAL) so the display and Jade agree with the actual output");
+        if (!source.contains("steamPerSecond = steamPerCycle * 20L / TICK_INTERVAL;")) {
+            throw new AssertionError("LargeSteamSolarBoilerMachine must scale its per-cycle batch to mB/s " +
+                    "(steamPerCycle * 20 / TICK_INTERVAL)");
+        }
+        if (!source.contains("steamOut = (int) Math.max(1L, Math.min(Integer.MAX_VALUE, steamPerSecond / 20L));") ||
+                !source.contains(".outputFluids(GTMaterials.Steam.getFluid(steamOut))") ||
+                !source.contains(".duration(1)")) {
+            throw new AssertionError("LargeSteamSolarBoilerMachine must emit one tick of its per-second steam rate " +
+                    "in its one-tick recipe");
         }
         if (!source.contains("solarBoilerSteamPerCell")) {
             throw new AssertionError("LargeSteamSolarBoilerMachine must read its per-cell production from the " +

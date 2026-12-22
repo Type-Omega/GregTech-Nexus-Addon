@@ -33,6 +33,21 @@ public final class GTNAOriginalsGameTests {
     /** Places the first preview of {@code definition} at height {@code dy}; returns the controller. */
     static MultiblockControllerMachine build(GameTestHelper helper, MultiblockMachineDefinition definition, int dy) {
         var shape = definition.getMatchingShapes().get(0).getBlocks();
+        // EN: GTCEu checks loaded chunks even at empty pattern cells, so cover the whole preview.
+        // PT: O GTCEu exige chunks carregados mesmo nas células vazias, então cubra toda a prévia.
+        // ZH: GTCEu 也要求空结构单元所在的区块已加载，因此覆盖整个预览范围。
+        BlockPos first = helper.absolutePos(new BlockPos(0, dy, 0));
+        BlockPos last = helper.absolutePos(new BlockPos(shape.length - 1, dy, shape[0][0].length - 1));
+        int minChunkX = Math.min(first.getX(), last.getX()) >> 4;
+        int minChunkZ = Math.min(first.getZ(), last.getZ()) >> 4;
+        int maxChunkX = Math.max(first.getX(), last.getX()) >> 4;
+        int maxChunkZ = Math.max(first.getZ(), last.getZ()) >> 4;
+        for (int cx = minChunkX; cx <= maxChunkX; cx++)
+            for (int cz = minChunkZ; cz <= maxChunkZ; cz++)
+                helper.getLevel().getChunk(cx, cz);
+        GTNACORE.LOGGER.info("[GTNA perf] {} GameTest fixture loaded {} chunks", definition.getId(),
+                (maxChunkX - minChunkX + 1) * (maxChunkZ - minChunkZ + 1));
+
         MultiblockControllerMachine controller = null;
         for (int x = 0; x < shape.length; x++) {
             for (int y = 0; y < shape[x].length; y++) {
@@ -47,12 +62,6 @@ public final class GTNAOriginalsGameTests {
                                 .getMetaMachine();
                 }
             }
-        }
-        if (controller != null) {
-            var c = controller.getPos();
-            for (int cx = (c.getX() - 300) >> 4; cx <= (c.getX() + 300) >> 4; cx++)
-                for (int cz = (c.getZ() - 300) >> 4; cz <= (c.getZ() + 300) >> 4; cz++)
-                    helper.getLevel().getChunk(cx, cz);
         }
         return controller;
     }
