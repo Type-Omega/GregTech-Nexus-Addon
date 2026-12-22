@@ -86,6 +86,7 @@ public class QuantumTerminalUI {
         if (player.level().isClientSide()) return;
 
         NexusEnergyNetwork network = NexusEnergyNetwork.get((ServerLevel) player.level());
+        network.refreshTelemetry(networkOwner, player.level().getGameTime());
         Int128 energy = network.getEnergy(networkOwner);
         boolean unlimited = network.isUnlimited(networkOwner);
         Int128 maxCapacity = network.getMaxCapacity(networkOwner);

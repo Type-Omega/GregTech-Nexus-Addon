@@ -244,6 +244,7 @@ tasks.register('runUnitTests') {
             'com.raishxn.gtna.UniversalFactoryBudgetTest',
             'com.raishxn.gtna.NexusWirelessLossTest',
             'com.raishxn.gtna.common.data.TeamWirelessNetworkTest',
+            'com.raishxn.gtna.common.machine.multiblock.part.steam.SteamShareArithmeticTest',
             'com.raishxn.gtna.common.data.FluxMatricesTest',
             'com.raishxn.gtna.GodforgeMathTest',
             'com.raishxn.gtna.ClientMixinContractTest',

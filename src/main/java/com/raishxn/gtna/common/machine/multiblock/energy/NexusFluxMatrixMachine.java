@@ -109,6 +109,7 @@ public class NexusFluxMatrixMachine extends WorkableMultiblockMachine implements
         }
         var network = NexusEnergyNetwork.get(level);
         var owner = getOwnerUUID();
+        network.refreshTelemetry(owner, level.getGameTime());
         if (network.isUnlimited(owner)) renderFill = 1;
         else {
             var max = network.getMaxCapacity(owner);
@@ -339,6 +340,7 @@ public class NexusFluxMatrixMachine extends WorkableMultiblockMachine implements
         textList.add(Component.literal("\u00a78--------------------------------"));
 
         NexusEnergyNetwork network = NexusEnergyNetwork.get(serverLevel);
+        network.refreshTelemetry(getOwnerUUID(), serverLevel.getGameTime());
         Int128 energy = network.getEnergy(getOwnerUUID());
         Int128 maxCap = network.getMaxCapacity(getOwnerUUID());
         Int128 inPerTick = network.getLastInputPerTick(getOwnerUUID());

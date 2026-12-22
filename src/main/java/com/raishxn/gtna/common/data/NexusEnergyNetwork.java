@@ -209,6 +209,13 @@ public class NexusEnergyNetwork extends SavedData {
         return saturate(getState(owner).energy);
     }
 
+    // EN: Complete only earlier ticks before reading telemetry, even when every hatch is idle.
+    // PT: Feche apenas ticks anteriores antes de ler as taxas, mesmo sem peças ativas.
+    // ZH: 读取速率前只结算之前的刻，即使所有仓口都处于空闲状态。
+    public void refreshTelemetry(UUID owner, long currentTick) {
+        handleTick(getState(owner), currentTick);
+    }
+
     public Int128 getLastInputPerTick(UUID owner) {
         return getState(owner).lastInputPerTick.copy();
     }

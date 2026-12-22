@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Replacing or upgrading a wireless steam hatch in the same position now refreshes its role and tank metadata. Inputs still share the remaining pool in tick order, including at the maximum pool balance.
+- Nexus energy screens stop showing transfer rates and connections from idle or unloaded machines after their reporting windows.
+
 - The Arc Lance leaves the Assembler with its unbreakable tool data. Existing lances are restored when carried, and the tool supports hoe and sword actions alongside its other tool classes.
 - Steam Input Buses expose the programmed circuit slot when ghost circuits are enabled.
 - The Steam Item Vault displays the occupied slots and stored item total from its live inventory.

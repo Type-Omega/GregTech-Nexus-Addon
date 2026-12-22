@@ -177,9 +177,8 @@ public class WirelessSteamInputHatch extends SteamHatchPartMachine {
             if (networkAvailable <= 0) return;
             // Fair share: never drain the whole pool while other inputs still have space, or the
             // first hatch in tick order monopolises the network and every other machine starves.
-            int pullingInputs = Math.max(1,
-                    SteamWirelessNetworkManager.getActiveInputCount(serverLevel, ownerId));
-            long fairShare = (networkAvailable + pullingInputs - 1) / pullingInputs;
+            int pullingInputs = SteamWirelessNetworkManager.getActiveInputCount(serverLevel, ownerId);
+            long fairShare = SteamPullMath.fairShare(networkAvailable, pullingInputs);
             // The whole buffer/free space is the default pull; the config rate is only an optional
             // throttle (GTNL WirelessSteamEnergyHatch has no per-tick cap).
             long request = Math.min(Math.min(spaceNeeded, getTransferRate()),

@@ -57,6 +57,7 @@ public final class WirelessSteamHudSync {
             GTNANetworkHandler.sendToPlayer(snapshot(level, player.getUUID()), player);
             NexusEnergyNetwork energy = NexusEnergyNetwork.get(level);
             UUID owner = player.getUUID();
+            energy.refreshTelemetry(owner, level.getGameTime());
             GTNANetworkHandler.sendToPlayer(new SWirelessEnergyStats(
                     NexusNetworkDisplay.compact(energy.getEnergy(owner)),
                     NexusNetworkDisplay.compact(energy.getMaxCapacity(owner)),

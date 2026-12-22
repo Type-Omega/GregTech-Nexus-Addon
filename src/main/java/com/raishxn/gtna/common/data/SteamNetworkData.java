@@ -7,6 +7,7 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.saveddata.SavedData;
 
+import com.raishxn.gtna.api.capability.SteamWirelessNetworkManager;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -217,7 +218,12 @@ public class SteamNetworkData extends SavedData {
     public ConnectionInfo reportConnection(UUID owner, GlobalPos pos, boolean isInput, boolean isSteel, long tick) {
         Map<GlobalPos, ConnectionInfo> map = connections.computeIfAbsent(teams.networkOf(owner),
                 ignored -> new HashMap<>());
-        ConnectionInfo info = map.computeIfAbsent(pos, p -> new ConnectionInfo(p, isInput, isSteel, tick));
+        ConnectionInfo info = map.get(pos);
+        if (info == null || info.isInput != isInput || info.isSteel != isSteel ||
+                tick - info.lastSeenTick > SteamWirelessNetworkManager.CONNECTION_TTL_TICKS) {
+            info = new ConnectionInfo(pos, isInput, isSteel, tick);
+            map.put(pos, info);
+        }
         info.lastSeenTick = tick;
         return info;
     }
