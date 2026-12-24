@@ -118,6 +118,54 @@ public final class Stage2Structure {
     }
 
     /**
+     * Convenience overload that auto-detects controller symbol, heating coils, component assembly tier casings,
+     * and standard hatches/abilities from the approved JSON legend.
+     */
+    public static BlockPattern pattern(String name, MultiblockMachineDefinition def) {
+        Grid g = load(name);
+        char ctrlSym = 'C';
+        String ctrlId = "gtna:" + name;
+        for (var e : g.legend().entrySet()) {
+            if (ctrlId.equals(e.getValue())) {
+                ctrlSym = e.getKey();
+                break;
+            }
+        }
+        var b = FactoryBlockPattern.start(RelativeDirection.LEFT, RelativeDirection.UP, RelativeDirection.BACK);
+        for (String[] aisle : g.aisles()) b.aisle(aisle);
+        b.where(ctrlSym, controller(blocks(def.getBlock())));
+        for (var e : g.legend().entrySet()) {
+            char s = e.getKey();
+            if (s == ctrlSym) continue;
+            String id = e.getValue();
+            if (id.contains("_coil_block")) {
+                b.where(s, Predicates.heatingCoils());
+            } else if ("gtna:component_assembly_casing_mv".equals(id)) {
+                b.where(s, com.raishxn.gtna.common.data.GTNAMachines3.componentAssemblyTierCasings());
+            } else if (id.contains("_muffler_hatch")) {
+                b.where(s, Predicates.abilities(com.gregtechceu.gtceu.api.machine.multiblock.PartAbility.MUFFLER));
+            } else if (id.contains("_rotor_holder")) {
+                b.where(s, Predicates.abilities(com.gregtechceu.gtceu.api.machine.multiblock.PartAbility.ROTOR_HOLDER));
+            } else if ("gtceu:maintenance_hatch".equals(id)) {
+                b.where(s, Predicates.abilities(com.gregtechceu.gtceu.api.machine.multiblock.PartAbility.MAINTENANCE));
+            } else if (id.contains("computation_receiver_hatch")) {
+                b.where(s, Predicates.abilities(
+                        com.gregtechceu.gtceu.api.machine.multiblock.PartAbility.COMPUTATION_DATA_RECEPTION));
+            } else if (isHatchId(id)) {
+                b.where(s, Predicates.autoAbilities(def.getRecipeTypes())
+                        .or(Predicates.autoAbilities(true, false, false))
+                        .or(blocks(resolveBlock(id))));
+            } else if ("minecraft:air".equals(id)) {
+                b.where(s, Predicates.air());
+            } else {
+                Block blk = resolveBlock(id);
+                b.where(s, blk == Blocks.AIR ? any() : blocks(blk));
+            }
+        }
+        return b.where('.', any()).where(' ', any()).build();
+    }
+
+    /**
      * Generic builder for any Stage 2 approved grid with optional casing predicate override.
      */
     public static BlockPattern pattern(String name, MultiblockMachineDefinition def,

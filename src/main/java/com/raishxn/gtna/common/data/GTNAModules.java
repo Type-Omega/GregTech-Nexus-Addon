@@ -72,48 +72,52 @@ public final class GTNAModules {
     }
 
     private static BlockPattern buildComponentAssemblerExtension(MultiblockMachineDefinition definition) {
-        return FactoryBlockPattern.start()
-                .aisle(" CCCCCCCCCCCCCCCCCCCCCCCCCCC ", " C         C     C         C ",
+        return java.util.Arrays.stream(com.raishxn.gtna.common.data.structure.Stage2ModuleOffset.shift(
+                new String[][] {
+                        new String[] { " CCCCCCCCCCCCCCCCCCCCCCCCCCC ", " C         C     C         C ",
                         " C         C     C         C ",
                         " C         C     C         C ", " C         C     C         C ",
-                        " CCCCCCCCCCCCCCCCCCCCCCCCCCC ")
-                .aisle("ADDDDDDDDDDDDDDDDDDDDDDDDDDDA", "AHMMMMMMMMHDHNNNHDHMMMMMMMMHA",
+                        " CCCCCCCCCCCCCCCCCCCCCCCCCCC " },
+                        new String[] { "ADDDDDDDDDDDDDDDDDDDDDDDDDDDA", "AHMMMMMMMMHDHNNNHDHMMMMMMMMHA",
                         "AHMMMMMMMMHDHNNNHDHMMMMMMMMHA", "AHMMMMMMMMHDHNNNHDHMMMMMMMMHA",
-                        "ADDDDDDDDDDDDDDDDDDDDDDDDDDDA", " CFFC  CFFC CFFFC CFFC  CFFC ")
-                .aisle("AEEEEEEEEEEDEEEEEDEEEEEEEEEEA", "B                           B",
+                        "ADDDDDDDDDDDDDDDDDDDDDDDDDDDA", " CFFC  CFFC CFFFC CFFC  CFFC " },
+                        new String[] { "AEEEEEEEEEEDEEEEEDEEEEEEEEEEA", "B                           B",
                         "A          J     J          A", "B                           B",
-                        "ADHHDDDDHHDDDHDHDDDHHDDDDHHDA", " CHHC  CHHC CHFHC CHHC  CHHC ")
-                .aisle("AFFFFFFFFFFDFFFFFDFFFFFFFFFFA", "BIIIIIIIIII  P P  IIIIIIIIIIB",
+                        "ADHHDDDDHHDDDHDHDDDHHDDDDHHDA", " CHHC  CHHC CHFHC CHHC  CHHC " },
+                        new String[] { "AFFFFFFFFFFDFFFFFDFFFFFFFFFFA", "BIIIIIIIIII  P P  IIIIIIIIIIB",
                         "A          J P P J          A", "BJJJJJJJJJJ       JJJJJJJJJJB",
-                        "ADHHDDDDHHDDDHDHDDDHHDDDDHHDA", " CHHC  CHHC CHFHC CHHC  CHHC ")
-                .aisle("AGGGGGGGGGGDGGGGGDGGGGGGGGGGA", "B                           B",
+                        "ADHHDDDDHHDDDHDHDDDHHDDDDHHDA", " CHHC  CHHC CHFHC CHHC  CHHC " },
+                        new String[] { "AGGGGGGGGGGDGGGGGDGGGGGGGGGGA", "B                           B",
                         "AGGGGGGGGGGJGGGGGJGGGGGGGGGGA", "B                           B",
-                        "ADHHDDDDHHDDDHDHDDDHHDDDDHHDA", " CHHC  CHHC CHFHC CHHC  CHHC ")
-                .aisle("AFFFFFFFFFFDFFFFFDFFFFFFFFFFA", "BIIIIIIIIII  P P  IIIIIIIIIIB",
+                        "ADHHDDDDHHDDDHDHDDDHHDDDDHHDA", " CHHC  CHHC CHFHC CHHC  CHHC " },
+                        new String[] { "AFFFFFFFFFFDFFFFFDFFFFFFFFFFA", "BIIIIIIIIII  P P  IIIIIIIIIIB",
                         "A          J P P J          A", "BJJJJJJJJJJ       JJJJJJJJJJB",
-                        "ADHHDDDDHHDDDHDHDDDHHDDDDHHDA", " CHHC  CHHC CHFHC CHHC  CHHC ")
-                .aisle("AEEEEEEEEEEDEEEEEDEEEEEEEEEEA", "B                           B",
+                        "ADHHDDDDHHDDDHDHDDDHHDDDDHHDA", " CHHC  CHHC CHFHC CHHC  CHHC " },
+                        new String[] { "AEEEEEEEEEEDEEEEEDEEEEEEEEEEA", "B                           B",
                         "A          J     J          A", "B                           B",
-                        "ADHHDDDDHHDDDHDHDDDHHDDDDHHDA", " CHHC  CHHC CHFHC CHHC  CHHC ")
-                .aisle("ADDDDDDDDDD       DDDDDDDDDDA", "AHDO OO ODH       HDO OO ODHA",
+                        "ADHHDDDDHHDDDHDHDDDHHDDDDHHDA", " CHHC  CHHC CHFHC CHHC  CHHC " },
+                        new String[] { "ADDDDDDDDDD       DDDDDDDDDDA", "AHDO OO ODH       HDO OO ODHA",
                         "AHDO OO ODH       HDO OO ODHA", "AHD      DH       HD      DHA",
-                        "ADDDDDDDDDD       DDDDDDDDDDA", " CFFC  CFFC CFFFC CFFC  CFFC ")
-                .aisle(" CKKKKKKKKC       CKKKKKKKKC ", " CKO OO OKC       CKO OO OKC ",
+                        "ADDDDDDDDDD       DDDDDDDDDDA", " CFFC  CFFC CFFFC CFFC  CFFC " },
+                        new String[] { " CKKKKKKKKC       CKKKKKKKKC ", " CKO OO OKC       CKO OO OKC ",
                         " CKO OO OKC       CKO OO OKC ", " CKKKKKKKKC       CKKKKKKKKC ",
-                        " CC      CC       CC      CC ", " CCCCCCCCCCCCCCCCCCCCCCCCCCC ")
-                .aisle(" CKFFFFFFKC       CKFFFFFFKC ", "  LO OO OL         LO OO OL  ",
+                        " CC      CC       CC      CC ", " CCCCCCCCCCCCCCCCCCCCCCCCCCC " },
+                        new String[] { " CKFFFFFFKC       CKFFFFFFKC ", "  LO OO OL         LO OO OL  ",
                         "  LO OO OL         LO OO OL  ", "  KNNNNNNK         KNNNNNNK  ",
-                        "  C      C         C      C  ", "                             ")
-                .aisle(" CKFFFFFFKC       CKFFFFFFKC ", "  LO OO OL         LO OO OL  ",
+                        "  C      C         C      C  ", "                             " },
+                        new String[] { " CKFFFFFFKC       CKFFFFFFKC ", "  LO OO OL         LO OO OL  ",
                         "  LO OO OL         LO OO OL  ", "  KNNNNNNK         KNNNNNNK  ",
-                        "  C      C         C      C  ", "                             ")
-                .aisle(" CKFFFFFFKC   Q   CKFFFFFFKC ", "  L      L         L      L  ",
+                        "  C      C         C      C  ", "                             " },
+                        new String[] { " CKFFFFFFKC   Q   CKFFFFFFKC ", "  L      L         L      L  ",
                         "  L      L         L      L  ", "  KNNNNNNK         KNNNNNNK  ",
-                        "  C      C         C      C  ", "                             ")
-                .aisle(" CKKKKKKKKC       CKKKKKKKKC ", "  KNNNNNNK         KNNNNNNK  ",
+                        "  C      C         C      C  ", "                             " },
+                        new String[] { " CKKKKKKKKC       CKKKKKKKKC ", "  KNNNNNNK         KNNNNNNK  ",
                         "  KNNNNNNK         KNNNNNNK  ", "  KKKKKKKK         KKKKKKKK  ",
-                        "                             ", "                             ")
-                .where('A', blocks(GTBlocks.CASING_STEEL_SOLID.get())
+                        "                             ", "                             " }
+                }, 'Q', 0, 0, 7))
+                .collect(com.gregtechceu.gtceu.api.pattern.FactoryBlockPattern::start,
+                        com.gregtechceu.gtceu.api.pattern.FactoryBlockPattern::aisle,
+                        (a, b) -> { throw new UnsupportedOperationException(); }).where('A', blocks(GTBlocks.CASING_STEEL_SOLID.get())
                         .or(autoAbilities(definition.getRecipeTypes(), false, false, true, true, true, true))
                         .or(abilities(GTNAPartAbility.ACCELERATE_HATCH).setMaxGlobalLimited(1)))
                 .where('B', GTNAMachines3.componentAssemblyTierCasings())
@@ -137,68 +141,72 @@ public final class GTNAModules {
     }
 
     private static BlockPattern buildComponentAssemblerExtensionWide(MultiblockMachineDefinition definition) {
-        return FactoryBlockPattern.start()
-                .aisle("AAADDDAAA AAAGGGAAA AAADDDAAA", "BBCBBBCBBAA AGFGA AABBCBBBCBB",
+        return java.util.Arrays.stream(com.raishxn.gtna.common.data.structure.Stage2ModuleOffset.shift(
+                new String[][] {
+                        new String[] { "AAADDDAAA AAAGGGAAA AAADDDAAA", "BBCBBBCBBAA AGFGA AABBCBBBCBB",
                         "BBCBIBCBB AAAGGGAAA BBCBEBCBB", "BBCBIBCBB    GGG    BBCBEBCBB",
-                        "BBCBIBCBB    GFG    BBCBEBCBB", "  CBBBC      GGG      CBBBC  ")
-                .aisle("AAAAAAAAAAA A   A AAAAAAAAAAA", "BB BIB BBFFFFFFFFFFFBB BEB BB",
+                        "BBCBIBCBB    GFG    BBCBEBCBB", "  CBBBC      GGG      CBBBC  " },
+                        new String[] { "AAAAAAAAAAA A   A AAAAAAAAAAA", "BB BIB BBFFFFFFFFFFFBB BEB BB",
                         "BB BIB BBAA AGFGA AABB BEB BB", "BB BIB BB    GFG    BB BEB BB",
-                        "BB BIB BB    FFF    BB BEB BB", "  CBBBC      GFG      CBBBC  ")
-                .aisle("AAAAAAAAA AAAGGGAAA AAAAAAAAA", "BB BBB BBAAFAGFGAFAABB BBB BB",
+                        "BB BIB BB    FFF    BB BEB BB", "  CBBBC      GFG      CBBBC  " },
+                        new String[] { "AAAAAAAAA AAAGGGAAA AAAAAAAAA", "BB BBB BBAAFAGFGAFAABB BBB BB",
                         "BB BIB BB AAAGGGAAA BB BEB BB", "BB BIB BB    GGG    BB BEB BB",
-                        "BB BIB BB    G G    BB BEB BB", "  CBBBC      GGG      CBBBC  ")
-                .aisle("AAAAAAAAA    G G    AAAAAAAAA", "C  III  C  F  F  F  C  EEE  C",
+                        "BB BIB BB    G G    BB BEB BB", "  CBBBC      GGG      CBBBC  " },
+                        new String[] { "AAAAAAAAA    G G    AAAAAAAAA", "C  III  C  F  F  F  C  EEE  C",
                         "C  III  C    GFG    C  EEE  C", "C  III  C    GFG    C  EEE  C",
-                        "C  III  C    FFF    C  EEE  C", "CCCCCCCCC    GFG    CCCCCCCCC")
-                .aisle("AAAAAAAAA AAAGGGAAA AAAAAAAAA", "BB BBB BB AFAGFGAFA BB BBB BB",
+                        "C  III  C    FFF    C  EEE  C", "CCCCCCCCC    GFG    CCCCCCCCC" },
+                        new String[] { "AAAAAAAAA AAAGGGAAA AAAAAAAAA", "BB BBB BB AFAGFGAFA BB BBB BB",
                         "BB BIB BB AAAGGGAAA BB BEB BB", "BB BIB BB    GGG    BB BEB BB",
-                        "BB BIB BB    G G    BB BEB BB", "  CBBBC      GGG      CBBBC  ")
-                .aisle("AAAAAAAAA    G G    AAAAAAAAA", "BB BIB BB  F  F  F  BB BEB BB",
+                        "BB BIB BB    G G    BB BEB BB", "  CBBBC      GGG      CBBBC  " },
+                        new String[] { "AAAAAAAAA    G G    AAAAAAAAA", "BB BIB BB  F  F  F  BB BEB BB",
                         "BB BIB BB    GFG    BB BEB BB", "BB BIB BB    GFG    BB BEB BB",
-                        "BB BIB BB    FFF    BB BEB BB", "  CBBBC      GFG      CBBBC  ")
-                .aisle("AAAAAAAAA AAAGGGAAA AAAAAAAAA", "BBCBBBCBB AFAG GAFA BBCBBBCBB",
+                        "BB BIB BB    FFF    BB BEB BB", "  CBBBC      GFG      CBBBC  " },
+                        new String[] { "AAAAAAAAA AAAGGGAAA AAAAAAAAA", "BBCBBBCBB AFAG GAFA BBCBBBCBB",
                         "BBCBIBCBB AAAGGGAAA BBCBEBCBB", "BBCBIBCBB    GGG    BBCBEBCBB",
-                        "BBCBIBCBB    G G    BBCBEBCBB", "  CBBBC      GGG      CBBBC  ")
-                .aisle("           A     A           ", "          AFA   AFA          ",
+                        "BBCBIBCBB    G G    BBCBEBCBB", "  CBBBC      GGG      CBBBC  " },
+                        new String[] { "           A     A           ", "          AFA   AFA          ",
                         "           A     A           ", "                             ",
-                        "                             ", "                             ")
-                .aisle("                             ", "          A A   A A          ",
+                        "                             ", "                             " },
+                        new String[] { "                             ", "          A A   A A          ",
                         "                             ", "                             ",
-                        "                             ", "                             ")
-                .aisle("                             ", "                             ",
+                        "                             ", "                             " },
+                        new String[] { "                             ", "                             ",
                         "                             ", "                             ",
-                        "                             ", "                             ")
-                .aisle("                             ", "                             ",
+                        "                             ", "                             " },
+                        new String[] { "                             ", "                             ",
                         "                             ", "                             ",
-                        "                             ", "                             ")
-                .aisle("                             ", "                             ",
+                        "                             ", "                             " },
+                        new String[] { "                             ", "                             ",
                         "                             ", "                             ",
-                        "                             ", "                             ")
-                .aisle("                             ", "                             ",
+                        "                             ", "                             " },
+                        new String[] { "                             ", "                             ",
                         "                             ", "                             ",
-                        "                             ", "                             ")
-                .aisle("                             ", "                             ",
+                        "                             ", "                             " },
+                        new String[] { "                             ", "                             ",
                         "                             ", "                             ",
-                        "                             ", "                             ")
-                .aisle("                             ", "                             ",
+                        "                             ", "                             " },
+                        new String[] { "                             ", "                             ",
                         "                             ", "                             ",
-                        "                             ", "                             ")
-                .aisle("                             ", "                             ",
+                        "                             ", "                             " },
+                        new String[] { "                             ", "                             ",
                         "                             ", "                             ",
-                        "                             ", "                             ")
-                .aisle("                             ", "                             ",
+                        "                             ", "                             " },
+                        new String[] { "                             ", "                             ",
                         "                             ", "                             ",
-                        "                             ", "                             ")
-                .aisle("                             ", "                             ",
+                        "                             ", "                             " },
+                        new String[] { "                             ", "                             ",
                         "                             ", "                             ",
-                        "                             ", "                             ")
-                .aisle("                             ", "                             ",
+                        "                             ", "                             " },
+                        new String[] { "                             ", "                             ",
                         "                             ", "                             ",
-                        "                             ", "                             ")
-                .aisle("              H              ", "                             ",
+                        "                             ", "                             " },
+                        new String[] { "              H              ", "                             ",
                         "                             ", "                             ",
-                        "                             ", "                             ")
-                .where('A', blocks(GCYMBlocks.CASING_NONCONDUCTING.get()))
+                        "                             ", "                             " }
+                }, 'Q', 0, 0, 7))
+                .collect(com.gregtechceu.gtceu.api.pattern.FactoryBlockPattern::start,
+                        com.gregtechceu.gtceu.api.pattern.FactoryBlockPattern::aisle,
+                        (a, b) -> { throw new UnsupportedOperationException(); }).where('A', blocks(GCYMBlocks.CASING_NONCONDUCTING.get()))
                 .where('B', blocks(GTNABlocks.THREE_PROOF_COMPUTER_CASING.get()))
                 .where('C', frames(GTNAMaterials.CarbonFiberPolyphenyleneSulfideComposite))
                 .where('D', blocks(GTBlocks.CASING_STEEL_SOLID.get())
@@ -229,13 +237,17 @@ public final class GTNAModules {
     }
 
     private static BlockPattern buildRocketLargeTurbineExtension(MultiblockMachineDefinition definition) {
-        return FactoryBlockPattern.start()
-                .aisle("AAAAAAA", "A   ABA", "A   ABA", "AAAAAAA")
-                .aisle("    CCD", "    CCD", "    CCD", "A   ABA")
-                .aisle("    CCD", "    FFF", "    CCD", "A   ABA")
-                .aisle("    CCD", " E  CCD", "    CCD", "A   ABA")
-                .aisle("AAAAAAA", "A   ABA", "A   ABA", "AAAAAAA")
-                .where('A', blocks(GTBlocks.CASING_TITANIUM_STABLE.get()))
+        return java.util.Arrays.stream(com.raishxn.gtna.common.data.structure.Stage2ModuleOffset.shift(
+                new String[][] {
+                        new String[] { "AAAAAAA", "A   ABA", "A   ABA", "AAAAAAA" },
+                        new String[] { "    CCD", "    CCD", "    CCD", "A   ABA" },
+                        new String[] { "    CCD", "    FFF", "    CCD", "A   ABA" },
+                        new String[] { "    CCD", " E  CCD", "    CCD", "A   ABA" },
+                        new String[] { "AAAAAAA", "A   ABA", "A   ABA", "AAAAAAA" }
+                }, 'E', 1, 0, -4))
+                .collect(com.gregtechceu.gtceu.api.pattern.FactoryBlockPattern::start,
+                        com.gregtechceu.gtceu.api.pattern.FactoryBlockPattern::aisle,
+                        (a, b) -> { throw new UnsupportedOperationException(); }).where('A', blocks(GTBlocks.CASING_TITANIUM_STABLE.get()))
                 .where('B', blocks(GTBlocks.CASING_ENGINE_INTAKE.get()))
                 .where('C', blocks(GTBlocks.CASING_TITANIUM_TURBINE.get()))
                 .where('D', blocks(GTBlocks.CASING_TITANIUM_TURBINE.get())
@@ -263,13 +275,17 @@ public final class GTNAModules {
     }
 
     private static BlockPattern buildSupercriticalSteamTurbineExtension(MultiblockMachineDefinition definition) {
-        return FactoryBlockPattern.start()
-                .aisle("AAAAAAA", "A   ABA", "A   ABA", "AAAAAAA")
-                .aisle("    CCD", "    CCD", "    CCD", "A   ABA")
-                .aisle("    CCD", "    FFF", "    CCD", "A   ABA")
-                .aisle("    CCD", " E  CCD", "    CCD", "A   ABA")
-                .aisle("AAAAAAA", "A   ABA", "A   ABA", "AAAAAAA")
-                .where('A', blocks(GCYMBlocks.CASING_HIGH_TEMPERATURE_SMELTING.get()))
+        return java.util.Arrays.stream(com.raishxn.gtna.common.data.structure.Stage2ModuleOffset.shift(
+                new String[][] {
+                        new String[] { "AAAAAAA", "A   ABA", "A   ABA", "AAAAAAA" },
+                        new String[] { "    CCD", "    CCD", "    CCD", "A   ABA" },
+                        new String[] { "    CCD", "    FFF", "    CCD", "A   ABA" },
+                        new String[] { "    CCD", " E  CCD", "    CCD", "A   ABA" },
+                        new String[] { "AAAAAAA", "A   ABA", "A   ABA", "AAAAAAA" }
+                }, 'E', -2, 0, -4))
+                .collect(com.gregtechceu.gtceu.api.pattern.FactoryBlockPattern::start,
+                        com.gregtechceu.gtceu.api.pattern.FactoryBlockPattern::aisle,
+                        (a, b) -> { throw new UnsupportedOperationException(); }).where('A', blocks(GCYMBlocks.CASING_HIGH_TEMPERATURE_SMELTING.get()))
                 .where('B', blocks(GCYMBlocks.ELECTROLYTIC_CELL.get()))
                 .where('C', blocks(GTNABlocks.SUPERCRITICAL_TURBINE_CASING.get()))
                 .where('D', blocks(GTNABlocks.SUPERCRITICAL_TURBINE_CASING.get())
@@ -420,15 +436,19 @@ public final class GTNAModules {
     }
 
     private static BlockPattern buildLiquefactionExtension(MultiblockMachineDefinition definition) {
-        return FactoryBlockPattern.start()
-                .aisle("AAA    ", "AAA    ", "AAA    ")
-                .aisle("BBB    ", "BDB    ", "BBB    ")
-                .aisle("BEBF   ", "E EF   ", "BEBF   ")
-                .aisle("BEBG   ", "E E    ", "BEBG   ")
-                .aisle("BEBF   ", "E EF   ", "BEBF   ")
-                .aisle("BBB   C", "BDB    ", "BBB    ")
-                .aisle("AAA    ", "AAA    ", "AAA    ")
-                .where('A', blocks(GTBlocks.CASING_INVAR_HEATPROOF.get())
+        return java.util.Arrays.stream(com.raishxn.gtna.common.data.structure.Stage2ModuleOffset.shift(
+                new String[][] {
+                        new String[] { "AAA    ", "AAA    ", "AAA    " },
+                        new String[] { "BBB    ", "BDB    ", "BBB    " },
+                        new String[] { "BEBF   ", "E EF   ", "BEBF   " },
+                        new String[] { "BEBG   ", "E E    ", "BEBG   " },
+                        new String[] { "BEBF   ", "E EF   ", "BEBF   " },
+                        new String[] { "BBB   C", "BDB    ", "BBB    " },
+                        new String[] { "AAA    ", "AAA    ", "AAA    " }
+                }, 'C', -2, 0, 0))
+                .collect(com.gregtechceu.gtceu.api.pattern.FactoryBlockPattern::start,
+                        com.gregtechceu.gtceu.api.pattern.FactoryBlockPattern::aisle,
+                        (a, b) -> { throw new UnsupportedOperationException(); }).where('A', blocks(GTBlocks.CASING_INVAR_HEATPROOF.get())
                         .or(abilities(PartAbility.PARALLEL_HATCH).setMaxGlobalLimited(1))
                         .or(abilities(GTNAPartAbility.ACCELERATE_HATCH).setMaxGlobalLimited(1)))
                 .where('B', blocks(GTBlocks.CASING_STAINLESS_TURBINE.get()))
@@ -454,13 +474,17 @@ public final class GTNAModules {
         // surfaces so either hatch may be installed without creating a second copy of the bonus.
         var performanceHatches = abilities(PartAbility.PARALLEL_HATCH).setMaxGlobalLimited(1)
                 .or(abilities(GTNAPartAbility.ACCELERATE_HATCH).setMaxGlobalLimited(1));
-        return FactoryBlockPattern.start()
-                .aisle("HFH AAA", "FFF ACA", "FFF ACA", "FFF ACA", " G  AAA")
-                .aisle("FGGAAAA", "FDGDA A", "FDGDA A", "FDGAA A", " G  AEA")
-                .aisle("    AAA", "    A A", "    A A", "    A A", "    AAA")
-                .aisle("   AAAA", "   DA A", "   DA A", "   DA A", "   AAEA")
-                .aisle("    AAA", " B  ACA", "    ACA", "    ACA", "    AAA")
-                .where('A', blocks(GTBlocks.CASING_TITANIUM_STABLE.get()).or(performanceHatches))
+        return java.util.Arrays.stream(com.raishxn.gtna.common.data.structure.Stage2ModuleOffset.shift(
+                new String[][] {
+                        new String[] { "HFH AAA", "FFF ACA", "FFF ACA", "FFF ACA", " G  AAA" },
+                        new String[] { "FGGAAAA", "FDGDA A", "FDGDA A", "FDGAA A", " G  AEA" },
+                        new String[] { "    AAA", "    A A", "    A A", "    A A", "    AAA" },
+                        new String[] { "   AAAA", "   DA A", "   DA A", "   DA A", "   AAEA" },
+                        new String[] { "    AAA", " B  ACA", "    ACA", "    ACA", "    AAA" }
+                }, 'B', -2, 0, 0))
+                .collect(com.gregtechceu.gtceu.api.pattern.FactoryBlockPattern::start,
+                        com.gregtechceu.gtceu.api.pattern.FactoryBlockPattern::aisle,
+                        (a, b) -> { throw new UnsupportedOperationException(); }).where('A', blocks(GTBlocks.CASING_TITANIUM_STABLE.get()).or(performanceHatches))
                 .where('B', controller(blocks(definition.getBlock())))
                 .where('C', blocks(GTBlocks.FIREBOX_TITANIUM.get()))
                 .where('D', blocks(GTBlocks.CASING_TITANIUM_PIPE.get()))

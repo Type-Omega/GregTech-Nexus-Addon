@@ -80,22 +80,15 @@ public final class GTNAMegaMachines {
             .recipeType(GTRecipeTypes.PYROLYSE_RECIPES)
             .recipeModifiers(GTRecipeModifiers::hatchParallel, GTRecipeModifiers::pyrolyseOvenOverclock)
             .appearanceBlock(GTBlocks.CASING_STAINLESS_CLEAN)
-            .pattern(definition -> GTOCompressedPatternReader.start("large_pyrolyse_oven")
-                    .where('A', frames(GTMaterials.Ruridit))
-                    .where('B', blocks(GTBlocks.CASING_STAINLESS_CLEAN.get()))
-                    .where('C', blocks(GTBlocks.CASING_STAINLESS_CLEAN.get())
-                            .or(autoAbilities(definition.getRecipeTypes()))
-                            .or(abilities(PartAbility.MAINTENANCE).setExactLimit(1))
-                            .or(abilities(PartAbility.PARALLEL_HATCH).setMaxGlobalLimited(1)))
-                    .where('D', heatingCoils())
-                    .where('E', abilities(PartAbility.MUFFLER))
-                    .where('F', blocks(GTBlocks.CASING_INVAR_HEATPROOF.get()))
-                    .where('G', frames(GTMaterials.StainlessSteel))
-                    .where('H', controller(blocks(definition.get())))
-                    .where(' ', any())
-                    .build())
-            .workableCasingModel(GTCEu.id("block/casings/solid/machine_casing_clean_stainless_steel"),
+            .pattern(def -> com.raishxn.gtna.common.data.structure.Stage2Structure.pattern("large_pyrolyse_oven", def))
+                    .shapeInfo(def -> com.raishxn.gtna.common.data.structure.Stage2Structure.preview("large_pyrolyse_oven", def))
+            .modelProperty(com.gregtechceu.gtceu.api.machine.property.GTMachineModelProperties.RECIPE_LOGIC_STATUS,
+                            com.gregtechceu.gtceu.api.machine.trait.RecipeLogic.Status.IDLE)
+                    .model(com.gregtechceu.gtceu.common.data.models.GTMachineModels.createWorkableCasingMachineModel(
+                            GTCEu.id("block/casings/solid/machine_casing_clean_stainless_steel"),
                     GTCEu.id("block/multiblock/pyrolyse_oven"))
+                            .andThen(b -> b.addDynamicRenderer(
+                                    () -> new com.raishxn.gtna.client.renderer.machine.stage2.Stage2DynamicRenderer("large_pyrolyse_oven"))))
             .register();
 
     /** GTO {@code cracker_hub}: Cracking + Pyrolyse with coil parallel; replaces GTNH/TST mega crackers. */
@@ -268,22 +261,15 @@ public final class GTNAMegaMachines {
             .recipeModifiers(com.raishxn.gtna.common.machine.multiblock.electric.LargeIncubatorMachine::filterCheck,
                     GTRecipeModifiers.PARALLEL_HATCH, GTRecipeModifiers.OC_NON_PERFECT_SUBTICK)
             .appearanceBlock(GTBlocks.PLASTCRETE)
-            .pattern(definition -> GTOCompressedPatternReader.start("large_incubator")
-                    .where('A', blocks(GTNABlocks.OXIDATION_RESISTANT_HASTELLOY_N_MECHANICAL_CASING.get()))
-                    .where('B', blocks(GTBlocks.PLASTCRETE.get())
-                            .or(autoAbilities(definition.getRecipeTypes()))
-                            .or(abilities(PartAbility.PARALLEL_HATCH).setMaxGlobalLimited(1))
-                            .or(abilities(PartAbility.MAINTENANCE).setExactLimit(1)))
-                    .where('C', controller(blocks(definition.get())))
-                    .where('D', com.raishxn.gtna.common.data.multiblock.GTNAGlassTiers.glass())
-                    .where('E', com.gregtechceu.gtceu.api.pattern.Predicates.cleanroomFilters())
-                    .where('F', blocks(net.minecraft.world.level.block.Blocks.SPONGE))
-                    .where('G', blocks(GTBlocks.PLASTCRETE.get()))
-                    .where('H', blocks(GTBlocks.CASING_POLYTETRAFLUOROETHYLENE_PIPE.get()))
-                    .where(' ', any())
-                    .build())
-            .workableCasingModel(GTCEu.id("block/casings/cleanroom/plascrete"),
+            .pattern(def -> com.raishxn.gtna.common.data.structure.Stage2Structure.pattern("large_incubator", def))
+                    .shapeInfo(def -> com.raishxn.gtna.common.data.structure.Stage2Structure.preview("large_incubator", def))
+            .modelProperty(com.gregtechceu.gtceu.api.machine.property.GTMachineModelProperties.RECIPE_LOGIC_STATUS,
+                            com.gregtechceu.gtceu.api.machine.trait.RecipeLogic.Status.IDLE)
+                    .model(com.gregtechceu.gtceu.common.data.models.GTMachineModels.createWorkableCasingMachineModel(
+                            GTCEu.id("block/casings/cleanroom/plascrete"),
                     GTCEu.id("block/multiblock/gcym/large_maceration_tower"))
+                            .andThen(b -> b.addDynamicRenderer(
+                                    () -> new com.raishxn.gtna.client.renderer.machine.stage2.Stage2DynamicRenderer("large_incubator"))))
             .register();
 
     /**
@@ -962,33 +948,15 @@ public final class GTNAMegaMachines {
             .rotationState(RotationState.NON_Y_AXIS)
             .recipeType(GTNARecipeType.DESULFURIZER_RECIPES)
             .appearanceBlock(GTBlocks.CASING_STAINLESS_CLEAN)
-            .pattern(definition -> com.gregtechceu.gtceu.api.pattern.FactoryBlockPattern.start()
-                    .aisle("CCCCCIIIIIII", "CCCCCILILILI", "CCCCCILILILI", "            ", "            ",
-                            "            ")
-                    .aisle("CCCCCIIIIIII", "CGCCCXXXXXXI", "CCCCCILILILI", "  CCCILILILI", "  CCCIIIIIII",
-                            "            ")
-                    .aisle("CCCCCIIIIIII", "CGGGGILILILI", "CCCCCILILILI", "  CXXXXXXXXI", "  CCCIIIIIII",
-                            "            ")
-                    .aisle("CCCCCIIIIIII", "CGCPCXXXXXXI", "CCCCCILILILI", "  DDDILILILI", "  DDDIIIIIII",
-                            "  DDD       ")
-                    .aisle("CCCCCIIIIIII", "CCCPCILILILI", "CCCPCILILILI", "  DPD       ", "  DPD       ",
-                            "  DDD       ")
-                    .aisle("  DDD       ", "  D~D       ", "  DDD       ", "  DDD       ", "  DDD       ",
-                            "  DDD       ")
-                    .where('~', controller(blocks(definition.get())))
-                    .where('I', blocks(GTBlocks.CASING_INVAR_HEATPROOF.get()))
-                    .where('X', blocks(GTBlocks.CASING_STEEL_PIPE.get()))
-                    .where('P', blocks(GTBlocks.CASING_BRONZE_PIPE.get()))
-                    .where('G', blocks(GTBlocks.HERMETIC_CASING_MV.get()))
-                    .where('D', blocks(GTBlocks.CASING_STAINLESS_CLEAN.get()).setMinGlobalLimited(24)
-                            .or(autoAbilities(definition.getRecipeTypes()))
-                            .or(abilities(PartAbility.MAINTENANCE).setExactLimit(1)))
-                    .where('L', heatingCoils())
-                    .where('C', blocks(GTBlocks.CASING_STEEL_SOLID.get()))
-                    .where(' ', any())
-                    .build())
-            .workableCasingModel(GTCEu.id("block/casings/solid/machine_casing_clean_stainless_steel"),
+            .pattern(def -> com.raishxn.gtna.common.data.structure.Stage2Structure.pattern("desulfurizer", def))
+                    .shapeInfo(def -> com.raishxn.gtna.common.data.structure.Stage2Structure.preview("desulfurizer", def))
+            .modelProperty(com.gregtechceu.gtceu.api.machine.property.GTMachineModelProperties.RECIPE_LOGIC_STATUS,
+                            com.gregtechceu.gtceu.api.machine.trait.RecipeLogic.Status.IDLE)
+                    .model(com.gregtechceu.gtceu.common.data.models.GTMachineModels.createWorkableCasingMachineModel(
+                            GTCEu.id("block/casings/solid/machine_casing_clean_stainless_steel"),
                     GTCEu.id("block/multiblock/large_chemical_reactor"))
+                            .andThen(b -> b.addDynamicRenderer(
+                                    () -> new com.raishxn.gtna.client.renderer.machine.stage2.Stage2DynamicRenderer("desulfurizer"))))
             .register();
 
     /** GTO {@code dimensional_focus_engraving_array}: own recipe type, coil parallel (GTO renderer not ported). */
@@ -1255,27 +1223,15 @@ public final class GTNAMegaMachines {
             .recipeType(GTNARecipeType.REACTION_FURNACE_RECIPES)
             .recipeModifiers(GTRecipeModifiers::hatchParallel, GTRecipeModifiers::ebfOverclock)
             .appearanceBlock(GTBlocks.CASING_STEEL_SOLID)
-            .pattern(definition -> com.gregtechceu.gtceu.api.pattern.FactoryBlockPattern.start(
-                    com.gregtechceu.gtceu.api.pattern.util.RelativeDirection.BACK,
-                    com.gregtechceu.gtceu.api.pattern.util.RelativeDirection.UP,
-                    com.gregtechceu.gtceu.api.pattern.util.RelativeDirection.LEFT)
-                    .aisle("A   A", "ABBBA", "BBCBB", "BBBBB", " BBB ")
-                    .aisle("     ", "BBBBB", "BDCDB", "BDCDB", "BAAAB")
-                    .aisle("     ", "~BBBB", "CCCCC", "BCCCB", "BAFAB")
-                    .aisle("     ", "BBBBB", "BDCDB", "BDCDB", "BAAAB")
-                    .aisle("A   A", "ABBBA", "BBCBB", "BBBBB", " BBB ")
-                    .where('~', controller(blocks(definition.get())))
-                    .where('A', frames(GTMaterials.Steel))
-                    .where('C', heatingCoils())
-                    .where('D', blocks(GTBlocks.CASING_STEEL_PIPE.get()))
-                    .where('B', blocks(GTBlocks.CASING_STEEL_SOLID.get()).setMinGlobalLimited(20)
-                            .or(autoAbilities(definition.getRecipeTypes()))
-                            .or(abilities(PartAbility.MAINTENANCE).setExactLimit(1)))
-                    .where('F', abilities(PartAbility.MUFFLER))
-                    .where(' ', any())
-                    .build())
-            .workableCasingModel(GTCEu.id("block/casings/solid/machine_casing_solid_steel"),
+            .pattern(def -> com.raishxn.gtna.common.data.structure.Stage2Structure.pattern("reaction_furnace", def))
+                    .shapeInfo(def -> com.raishxn.gtna.common.data.structure.Stage2Structure.preview("reaction_furnace", def))
+            .modelProperty(com.gregtechceu.gtceu.api.machine.property.GTMachineModelProperties.RECIPE_LOGIC_STATUS,
+                            com.gregtechceu.gtceu.api.machine.trait.RecipeLogic.Status.IDLE)
+                    .model(com.gregtechceu.gtceu.common.data.models.GTMachineModels.createWorkableCasingMachineModel(
+                            GTCEu.id("block/casings/solid/machine_casing_solid_steel"),
                     GTCEu.id("block/multiblock/electric_blast_furnace"))
+                            .andThen(b -> b.addDynamicRenderer(
+                                    () -> new com.raishxn.gtna.client.renderer.machine.stage2.Stage2DynamicRenderer("reaction_furnace"))))
             .register();
 
     /**
@@ -1893,37 +1849,15 @@ public final class GTNAMegaMachines {
             .recipeModifiers(
                     com.raishxn.gtna.common.machine.multiblock.electric.FuelCellGeneratorMachine::recipeModifier)
             .appearanceBlock(GTNABlocks.IRIDIUM_CASING)
-            .pattern(definition -> GTOCompressedPatternReader.start("fuel_cell_generator")
-                    .where('A', blocks(GTNABlocks.IRIDIUM_CASING.get())
-                            .or(abilities(PartAbility.OUTPUT_ENERGY).setPreviewCount(1))
-                            .or(abilities(PartAbility.INPUT_ENERGY).setPreviewCount(1))
-                            .or(abilities(PartAbility.OUTPUT_LASER).setPreviewCount(0))
-                            .or(abilities(PartAbility.IMPORT_ITEMS).setPreviewCount(1))
-                            .or(abilities(PartAbility.IMPORT_FLUIDS).setPreviewCount(4))
-                            .or(abilities(PartAbility.EXPORT_ITEMS).setPreviewCount(1))
-                            .or(abilities(PartAbility.EXPORT_FLUIDS).setPreviewCount(2)))
-                    .where('B', blocks(GCYMBlocks.ELECTROLYTIC_CELL.get()))
-                    .where('C', controller(blocks(definition.get())))
-                    .where('D', blocks(GTNABlocks.FLOCCULATION_CASING.get()))
-                    .where('E', blocks(GTNABlocks.IRIDIUM_CASING.get()))
-                    .where('F', blocks(GCYMBlocks.MOLYBDENUM_DISILICIDE_COIL_BLOCK.get()))
-                    .where('G', blocks(GTNABlocks.PRESSURE_CONTAINMENT_CASING.get()))
-                    .where('H', frames(GTMaterials.HSSG))
-                    .where('I', blocks(GTNABlocks.IRIDIUM_PIPE_CASING.get()))
-                    .where('J', blocks(GTNABlocks.CALCIUM_OXIDE_CERAMIC_ANTI_METAL_CORROSION_MECHANICAL_BLOCK.get()))
-                    .where('K', blocks(GTBlocks.FILTER_CASING.get()))
-                    .where('L', blocks(GTBlocks.CASING_PALLADIUM_SUBSTATION.get()))
-                    .where('M', blocks(GTNABlocks.CHEMICAL_CORROSION_RESISTANT_PIPE_CASING.get()))
-                    .where('N',
-                            blocks(GTNABlocks.COBALT_OXIDE_CERAMIC_STRONG_THERMALLY_CONDUCTIVE_MECHANICAL_BLOCK.get()))
-                    .where('O', blocks(GTNABlocks.OXIDATION_RESISTANT_HASTELLOY_N_MECHANICAL_CASING.get()))
-                    .where('P', blocks(GTBlocks.CASING_PTFE_INERT.get()))
-                    .where('Q', blocks(GTBlocks.BATTERY_EMPTY_TIER_II.get()))
-                    .where('R', blocks(GTBlocks.FUSION_GLASS.get()))
-                    .where(' ', any())
-                    .build())
-            .workableCasingModel(GTNACORE.id("block/casings/iridium_casing"),
+            .pattern(def -> com.raishxn.gtna.common.data.structure.Stage2Structure.pattern("fuel_cell_generator", def))
+                    .shapeInfo(def -> com.raishxn.gtna.common.data.structure.Stage2Structure.preview("fuel_cell_generator", def))
+            .modelProperty(com.gregtechceu.gtceu.api.machine.property.GTMachineModelProperties.RECIPE_LOGIC_STATUS,
+                            com.gregtechceu.gtceu.api.machine.trait.RecipeLogic.Status.IDLE)
+                    .model(com.gregtechceu.gtceu.common.data.models.GTMachineModels.createWorkableCasingMachineModel(
+                            GTNACORE.id("block/casings/iridium_casing"),
                     GTCEu.id("block/multiblock/processing_array"))
+                            .andThen(b -> b.addDynamicRenderer(
+                                    () -> new com.raishxn.gtna.client.renderer.machine.stage2.Stage2DynamicRenderer("fuel_cell_generator"))))
             .register();
 
     // ---- G-0249: Supercomputing Center ----
@@ -2074,38 +2008,32 @@ public final class GTNAMegaMachines {
             .recipeModifiers(
                     com.raishxn.gtna.common.machine.multiblock.electric.AnalysisAndResearchCenterMachine::recipeModifier)
             .appearanceBlock(GTBlocks.HIGH_POWER_CASING)
-            .pattern(definition -> GTNAGTOPatterns.aisles(com.gregtechceu.gtceu.api.pattern.FactoryBlockPattern.start(),
-                    GTNAGTOPatterns.ANALYSIS_AND_RESEARCH_CENTER)
-                    .where('A', blocks(GTBlocks.COMPUTER_CASING.get()))
-                    .where('B', blocks(GTBlocks.COMPUTER_HEAT_VENT.get()))
-                    .where('C', blocks(GTBlocks.ADVANCED_COMPUTER_CASING.get()))
-                    .where('D', blocks(GTBlocks.HIGH_POWER_CASING.get()))
-                    .where('E', blocks(GTBlocks.HIGH_POWER_CASING.get())
-                            .or(abilities(PartAbility.INPUT_ENERGY).setMaxGlobalLimited(2).setPreviewCount(1))
-                            .or(abilities(PartAbility.EXPORT_ITEMS).setExactLimit(1))
-                            .or(abilities(PartAbility.COMPUTATION_DATA_RECEPTION).setExactLimit(1))
-                            .or(abilities(PartAbility.MAINTENANCE).setExactLimit(1)))
-                    .where('F', blocks(GCYMBlocks.ELECTROLYTIC_CELL.get()))
-                    .where('G', controller(blocks(definition.get())))
-                    // GTO Analyze / Research Holder -> one input bus.
-                    .where('H', abilities(PartAbility.IMPORT_ITEMS).setExactLimit(1))
-                    .where(' ', any())
-                    .build())
-            .workableCasingModel(GTCEu.id("block/casings/hpca/high_power_casing"),
+            .pattern(def -> com.raishxn.gtna.common.data.structure.Stage2Structure.pattern("analysis_and_research_center", def))
+                    .shapeInfo(def -> com.raishxn.gtna.common.data.structure.Stage2Structure.preview("analysis_and_research_center", def))
+            .modelProperty(com.gregtechceu.gtceu.api.machine.property.GTMachineModelProperties.RECIPE_LOGIC_STATUS,
+                            com.gregtechceu.gtceu.api.machine.trait.RecipeLogic.Status.IDLE)
+                    .model(com.gregtechceu.gtceu.common.data.models.GTMachineModels.createWorkableCasingMachineModel(
+                            GTCEu.id("block/casings/hpca/high_power_casing"),
                     GTCEu.id("block/multiblock/research_station"))
+                            .andThen(b -> b.addDynamicRenderer(
+                                    () -> new com.raishxn.gtna.client.renderer.machine.stage2.Stage2DynamicRenderer("analysis_and_research_center"))))
             .register();
 
     /** GTO's Desulfurizer extension (GTO {@code addSubPattern}); called from {@link #init()}. */
     /** GTO {@code reaction_furnace} sub-pattern: the module that unlocks the Parallel and Accelerate hatches. */
     private static void registerReactionFurnaceModule() {
         com.raishxn.gtna.api.machine.multiblock.GTNASubPatterns.register(REACTION_FURNACE.getId(),
-                definition -> com.gregtechceu.gtceu.api.pattern.FactoryBlockPattern.start()
-                        .aisle("EEEEE AAA ", "       A  ", "          ", "          ", "          ")
-                        .aisle("EFFFEDBBBA", "      BBB ", "      BBB ", "      BBB ", "       B  ")
-                        .aisle("EFFFEDBBBA", "     DBCBA", "      BCB ", "      BCB ", "     CCCB ")
-                        .aisle("EFFFEDBBBA", "      BBB ", "      BBB ", "      BBB ", "       B  ")
-                        .aisle("EEEEE AAA ", "  G    A  ", "          ", "          ", "          ")
-                        .where('A', blocks(GTBlocks.CASING_STEEL_SOLID.get())
+                definition -> java.util.Arrays.stream(com.raishxn.gtna.common.data.structure.Stage2ModuleOffset.shift(
+                new String[][] {
+                        new String[] { "EEEEE AAA ", "       A  ", "          ", "          ", "          " },
+                        new String[] { "EFFFEDBBBA", "      BBB ", "      BBB ", "      BBB ", "       B  " },
+                        new String[] { "EFFFEDBBBA", "     DBCBA", "      BCB ", "      BCB ", "     CCCB " },
+                        new String[] { "EFFFEDBBBA", "      BBB ", "      BBB ", "      BBB ", "       B  " },
+                        new String[] { "EEEEE AAA ", "  G    A  ", "          ", "          ", "          " }
+                }, 'G', 0, 0, -5))
+                .collect(com.gregtechceu.gtceu.api.pattern.FactoryBlockPattern::start,
+                        com.gregtechceu.gtceu.api.pattern.FactoryBlockPattern::aisle,
+                        (a, b) -> { throw new UnsupportedOperationException(); }).where('A', blocks(GTBlocks.CASING_STEEL_SOLID.get())
                                 .or(autoAbilities(definition.getRecipeTypes()))
                                 .or(abilities(PartAbility.PARALLEL_HATCH).setMaxGlobalLimited(1))
                                 .or(abilities(GTNAPartAbility.ACCELERATE_HATCH).setMaxGlobalLimited(1)))
@@ -2122,34 +2050,38 @@ public final class GTNAMegaMachines {
 
     private static void registerDesulfurizerModule() {
         com.raishxn.gtna.api.machine.multiblock.GTNASubPatterns.register(DESULFURIZER.getId(),
-                definition -> com.gregtechceu.gtceu.api.pattern.FactoryBlockPattern.start()
-                        .aisle("  LLLLLEGGG       ", "  L   EEGGG       ", "  L   EEGGG       ", "        GGG       ",
-                                "        GGG       ", "        GGG       ")
-                        .aisle("NNNNN EEFFFAAAAAAA", "ORORO EHFFFACACACA", "ORLRO EEFDFACACACA", "ORORO   GDF       ",
-                                "OOOOO   GDF       ", "        GGG       ")
-                        .aisle("NNNNN EEFFFAAAAAAA", "OOOOO EHFFFDDDDDDA", "PRSRP EEFFFACACACA", "OOSOO   GFFACACACA",
-                                "OSSSO   GFFAAAAAAA", "        GGG       ")
-                        .aisle("NNNNN EEEEEAAAAAAA", "OOOOO EHHHHACACACA", "PRSRP EEEEEACACACA", "OSSSO  BEDDDDDDDDA",
-                                "OSSSO  BEEEAAAAAAA", "        BBB       ")
-                        .aisle("NNNNN EEEEEAAAAAAA", "OOOOO EHHHHDDDDDDA", "PRSRP EEEEEACACACA", "OOSOO  BEEEACACACA",
-                                "OSSSO   EEEAAAAAAA", "                  ")
-                        .aisle("NNNNN EEEEEAAAAAAA", "ORORO EEEEEACACACA", "ORORO EEEEEACACACA", "ORORO  BFFFBBBBBBB",
-                                "OOOOO   FFFB B B B", "        IFI       ")
-                        .aisle("      BEEEEA A A A", "      BEEEEA A A A", "      BEEEEA A A A", "       BFFFA A A A",
-                                "        FFFBBBBBBB", "        FFF       ")
-                        .aisle("MMMMM             ", "OQOQO             ", "OQOQO             ", "OQOQO  BFFFBBBBBBB",
-                                "OOOOO   FFFB B B B", "        IFI       ")
-                        .aisle("MMMMM             ", "OOOOO             ", "PQSQP             ", "OOSOO  B          ",
-                                "OSSSO             ", "                  ")
-                        .aisle("MMMMM             ", "OOOOO             ", "PQSQP             ", "OSSSO  B          ",
-                                "OSSSO  B          ", "        BBB       ")
-                        .aisle("MMMMM             ", "OOOOO             ", "PQSQP             ", "OOSOO             ",
-                                "OSSSO             ", "                  ")
-                        .aisle("MMMMM             ", "OQOQO             ", "OQKQO             ", "OQOQO             ",
-                                "OOOOO             ", "                  ")
-                        .aisle("  KKKKKE          ", "  K   EE J        ", "  K   EE          ", "                  ",
-                                "                  ", "                  ")
-                        .where('A', blocks(GTBlocks.CASING_INVAR_HEATPROOF.get()))
+                definition -> java.util.Arrays.stream(com.raishxn.gtna.common.data.structure.Stage2ModuleOffset.shift(
+                new String[][] {
+                        new String[] { "  LLLLLEGGG       ", "  L   EEGGG       ", "  L   EEGGG       ", "        GGG       ",
+                                "        GGG       ", "        GGG       " },
+                        new String[] { "NNNNN EEFFFAAAAAAA", "ORORO EHFFFACACACA", "ORLRO EEFDFACACACA", "ORORO   GDF       ",
+                                "OOOOO   GDF       ", "        GGG       " },
+                        new String[] { "NNNNN EEFFFAAAAAAA", "OOOOO EHFFFDDDDDDA", "PRSRP EEFFFACACACA", "OOSOO   GFFACACACA",
+                                "OSSSO   GFFAAAAAAA", "        GGG       " },
+                        new String[] { "NNNNN EEEEEAAAAAAA", "OOOOO EHHHHACACACA", "PRSRP EEEEEACACACA", "OSSSO  BEDDDDDDDDA",
+                                "OSSSO  BEEEAAAAAAA", "        BBB       " },
+                        new String[] { "NNNNN EEEEEAAAAAAA", "OOOOO EHHHHDDDDDDA", "PRSRP EEEEEACACACA", "OOSOO  BEEEACACACA",
+                                "OSSSO   EEEAAAAAAA", "                  " },
+                        new String[] { "NNNNN EEEEEAAAAAAA", "ORORO EEEEEACACACA", "ORORO EEEEEACACACA", "ORORO  BFFFBBBBBBB",
+                                "OOOOO   FFFB B B B", "        IFI       " },
+                        new String[] { "      BEEEEA A A A", "      BEEEEA A A A", "      BEEEEA A A A", "       BFFFA A A A",
+                                "        FFFBBBBBBB", "        FFF       " },
+                        new String[] { "MMMMM             ", "OQOQO             ", "OQOQO             ", "OQOQO  BFFFBBBBBBB",
+                                "OOOOO   FFFB B B B", "        IFI       " },
+                        new String[] { "MMMMM             ", "OOOOO             ", "PQSQP             ", "OOSOO  B          ",
+                                "OSSSO             ", "                  " },
+                        new String[] { "MMMMM             ", "OOOOO             ", "PQSQP             ", "OSSSO  B          ",
+                                "OSSSO  B          ", "        BBB       " },
+                        new String[] { "MMMMM             ", "OOOOO             ", "PQSQP             ", "OOSOO             ",
+                                "OSSSO             ", "                  " },
+                        new String[] { "MMMMM             ", "OQOQO             ", "OQKQO             ", "OQOQO             ",
+                                "OOOOO             ", "                  " },
+                        new String[] { "  KKKKKE          ", "  K   EE J        ", "  K   EE          ", "                  ",
+                                "                  ", "                  " }
+                }, 'R', -1, 0, 8))
+                .collect(com.gregtechceu.gtceu.api.pattern.FactoryBlockPattern::start,
+                        com.gregtechceu.gtceu.api.pattern.FactoryBlockPattern::aisle,
+                        (a, b) -> { throw new UnsupportedOperationException(); }).where('A', blocks(GTBlocks.CASING_INVAR_HEATPROOF.get()))
                         .where('B', frames(GTNAMaterials.Inconel792))
                         .where('C', heatingCoils())
                         .where('D', blocks(GTNABlocks.IRIDIUM_PIPE_CASING.get()))

@@ -193,22 +193,15 @@ public final class GTNAMachines3 {
             .generator(true)
             .recipeModifier(GeneratorArrayMachine::recipeModifier)
             .appearanceBlock(GTBlocks.CASING_STEEL_SOLID)
-            .pattern(definition -> FactoryBlockPattern.start()
-                    .aisle("XXX", "CCC", "XXX")
-                    .aisle("XXX", "C#C", "XXX")
-                    .aisle("XSX", "CCC", "XXX")
-                    .where('S', controller(blocks(definition.get())))
-                    .where('X', blocks(GTBlocks.CASING_STEEL_SOLID.get())
-                            .or(abilities(PartAbility.IMPORT_ITEMS).setExactLimit(1))
-                            .or(abilities(PartAbility.IMPORT_FLUIDS).setMaxGlobalLimited(4))
-                            .or(abilities(PartAbility.EXPORT_FLUIDS).setMaxGlobalLimited(1))
-                            .or(abilities(PartAbility.OUTPUT_ENERGY).setExactLimit(1))
-                            .or(abilities(PartAbility.MAINTENANCE).setExactLimit(1)))
-                    .where('C', blocks(GTBlocks.CASING_TEMPERED_GLASS.get()))
-                    .where('#', air())
-                    .build())
-            .workableCasingModel(GTCEu.id("block/casings/solid/machine_casing_solid_steel"),
+            .pattern(def -> com.raishxn.gtna.common.data.structure.Stage2Structure.pattern("generator_array", def))
+                    .shapeInfo(def -> com.raishxn.gtna.common.data.structure.Stage2Structure.preview("generator_array", def))
+            .modelProperty(com.gregtechceu.gtceu.api.machine.property.GTMachineModelProperties.RECIPE_LOGIC_STATUS,
+                            com.gregtechceu.gtceu.api.machine.trait.RecipeLogic.Status.IDLE)
+                    .model(com.gregtechceu.gtceu.common.data.models.GTMachineModels.createWorkableCasingMachineModel(
+                            GTCEu.id("block/casings/solid/machine_casing_solid_steel"),
                     GTCEu.id("block/multiblock/processing_array"))
+                            .andThen(b -> b.addDynamicRenderer(
+                                    () -> new com.raishxn.gtna.client.renderer.machine.stage2.Stage2DynamicRenderer("generator_array"))))
             .register();
 
     public static final MultiblockMachineDefinition FISHING_GROUND = REGISTRATE
@@ -217,20 +210,15 @@ public final class GTNAMachines3 {
             .recipeType(GTNARecipeType.FISHING_GROUND_RECIPES)
             .recipeModifiers(FishingGroundMachine::parallelModifier, GTRecipeModifiers.OC_NON_PERFECT)
             .appearanceBlock(GTNABlocks.ALUMINIUM_BRONZE_CASING)
-            .pattern(definition -> GTOCompressedPatternReader.start("fishing_ground")
-                    .where('A', blocks(GTNABlocks.ALUMINIUM_BRONZE_CASING.get())
-                            .or(autoAbilities(definition.getRecipeTypes()))
-                            .or(abilities(PartAbility.PARALLEL_HATCH).setMaxGlobalLimited(1))
-                            .or(abilities(PartAbility.MAINTENANCE).setExactLimit(1)))
-                    .where('B', blocks(GTNABlocks.ALUMINIUM_BRONZE_CASING.get()))
-                    .where('C', fluids(net.minecraft.world.level.material.Fluids.WATER))
-                    .where('D', blocks(GTBlocks.CASING_STEEL_PIPE.get()))
-                    .where('E', frames(GTMaterials.StainlessSteel))
-                    .where('F', controller(blocks(definition.get())))
-                    .where(' ', com.gregtechceu.gtceu.api.pattern.Predicates.any())
-                    .build())
-            .workableCasingModel(com.raishxn.gtna.GTNACORE.id("block/casings/aluminium_bronze_casing"),
+            .pattern(def -> com.raishxn.gtna.common.data.structure.Stage2Structure.pattern("fishing_ground", def))
+                    .shapeInfo(def -> com.raishxn.gtna.common.data.structure.Stage2Structure.preview("fishing_ground", def))
+            .modelProperty(com.gregtechceu.gtceu.api.machine.property.GTMachineModelProperties.RECIPE_LOGIC_STATUS,
+                            com.gregtechceu.gtceu.api.machine.trait.RecipeLogic.Status.IDLE)
+                    .model(com.gregtechceu.gtceu.common.data.models.GTMachineModels.createWorkableCasingMachineModel(
+                            com.raishxn.gtna.GTNACORE.id("block/casings/aluminium_bronze_casing"),
                     GTCEu.id("block/multiblock/gcym/large_assembler"))
+                            .andThen(b -> b.addDynamicRenderer(
+                                    () -> new com.raishxn.gtna.client.renderer.machine.stage2.Stage2DynamicRenderer("fishing_ground"))))
             .register();
 
     public static final MultiblockMachineDefinition EVAPORATION_PLANT = REGISTRATE
@@ -239,24 +227,15 @@ public final class GTNAMachines3 {
             .recipeType(GTNARecipeType.EVAPORATION_RECIPES)
             .recipeModifiers(GTRecipeModifiers::hatchParallel, GTRecipeModifiers.OC_NON_PERFECT)
             .appearanceBlock(GTNABlocks.STAINLESS_EVAPORATION_CASING)
-            .pattern(definition -> FactoryBlockPattern.start(RIGHT, BACK, UP)
-                    .aisle("FYF", "YYY", "FYF")
-                    .aisle("YSY", "Y#Y", "YYY")
-                    .aisle("XXX", "X#X", "XXX").setRepeatable(5)
-                    .aisle(" Z ", "ZZZ", " Z ")
-                    .where('S', controller(blocks(definition.get())))
-                    .where('Y', blocks(GTNABlocks.STAINLESS_EVAPORATION_CASING.get())
-                            .or(abilities(PartAbility.INPUT_ENERGY).setMinGlobalLimited(1).setMaxGlobalLimited(2))
-                            .or(nonSteamFluidInputHatches().setExactLimit(1)))
-                    .where('X', blocks(GTNABlocks.STAINLESS_EVAPORATION_CASING.get())
-                            .or(abilities(PartAbility.EXPORT_FLUIDS).setMaxLayerLimited(1)))
-                    .where('Z', blocks(GTNABlocks.STAINLESS_EVAPORATION_CASING.get()))
-                    .where('F', frames(GTMaterials.Aluminium))
-                    .where('#', air())
-                    .where(' ', com.gregtechceu.gtceu.api.pattern.Predicates.any())
-                    .build())
-            .workableCasingModel(com.raishxn.gtna.GTNACORE.id("block/casings/stainless_evaporation_casing"),
+            .pattern(def -> com.raishxn.gtna.common.data.structure.Stage2Structure.pattern("evaporation_plant", def))
+                    .shapeInfo(def -> com.raishxn.gtna.common.data.structure.Stage2Structure.preview("evaporation_plant", def))
+            .modelProperty(com.gregtechceu.gtceu.api.machine.property.GTMachineModelProperties.RECIPE_LOGIC_STATUS,
+                            com.gregtechceu.gtceu.api.machine.trait.RecipeLogic.Status.IDLE)
+                    .model(com.gregtechceu.gtceu.common.data.models.GTMachineModels.createWorkableCasingMachineModel(
+                            com.raishxn.gtna.GTNACORE.id("block/casings/stainless_evaporation_casing"),
                     GTCEu.id("block/multiblock/evaporation_plant"))
+                            .andThen(b -> b.addDynamicRenderer(
+                                    () -> new com.raishxn.gtna.client.renderer.machine.stage2.Stage2DynamicRenderer("evaporation_plant"))))
             .register();
 
     public static final MultiblockMachineDefinition GREENHOUSE = REGISTRATE
@@ -265,22 +244,15 @@ public final class GTNAMachines3 {
             .recipeType(GTNARecipeType.GREENHOUSE_RECIPES)
             .recipeModifier(GTRecipeModifiers.OC_NON_PERFECT)
             .appearanceBlock(GTBlocks.MACHINE_CASING_ULV)
-            .pattern(definition -> GTOCompressedPatternReader.start("greenhouse")
-                    .where('E', controller(blocks(definition.get())))
-                    .where('G', blocks(GTBlocks.CASING_TEMPERED_GLASS.get()))
-                    .where('B', blocks(GTBlocks.MACHINE_CASING_ULV.get())
-                            .setMinGlobalLimited(40)
-                            .or(autoAbilities(definition.getRecipeTypes()))
-                            .or(abilities(PartAbility.MAINTENANCE).setExactLimit(1)))
-                    .where('d', blocks(Blocks.MUD)
-                            .or(blocks(BuiltInRegistries.BLOCK
-                                    .getOptional(new ResourceLocation("farmersdelight", "rich_soil"))
-                                    .orElse(Blocks.MUD))))
-                    .where('#', air())
-                    .where('0', com.gregtechceu.gtceu.api.pattern.Predicates.any())
-                    .build())
-            .workableCasingModel(GTCEu.id("block/casings/voltage/ulv/side"),
+            .pattern(def -> com.raishxn.gtna.common.data.structure.Stage2Structure.pattern("greenhouse", def))
+                    .shapeInfo(def -> com.raishxn.gtna.common.data.structure.Stage2Structure.preview("greenhouse", def))
+            .modelProperty(com.gregtechceu.gtceu.api.machine.property.GTMachineModelProperties.RECIPE_LOGIC_STATUS,
+                            com.gregtechceu.gtceu.api.machine.trait.RecipeLogic.Status.IDLE)
+                    .model(com.gregtechceu.gtceu.common.data.models.GTMachineModels.createWorkableCasingMachineModel(
+                            GTCEu.id("block/casings/voltage/ulv/side"),
                     GTCEu.id("block/multiblock/fusion_reactor"))
+                            .andThen(b -> b.addDynamicRenderer(
+                                    () -> new com.raishxn.gtna.client.renderer.machine.stage2.Stage2DynamicRenderer("greenhouse"))))
             .register();
 
     /**
@@ -295,32 +267,18 @@ public final class GTNAMachines3 {
             .recipeType(GTNARecipeType.COMPONENT_ASSEMBLY_RECIPES)
             .recipeModifiers(GTRecipeModifiers::hatchParallel, GTRecipeModifiers.OC_NON_PERFECT)
             .appearanceBlock(GTBlocks.CASING_STEEL_SOLID)
-            .pattern(definition -> FactoryBlockPattern.start()
-                    .aisle("AaaaaaA", "ACDDDCA", "ACDDDCA", "ACDDDCA", "AAAAAAA")
-                    .aisle("aAEEEAa", "FG   GF", "FG   GF", "FG   GF", "AACACAA")
-                    .aisle("aAEEEAa", "FHI IHF", "FJI IJF", "FG   GF", "AACACAA")
-                    .aisle("aAEEEAa", "FG   GF", "FG   GF", "FG   GF", "AACACAA")
-                    .aisle("AaaBaaA", "ACDDDCA", "ACDDDCA", "ACDDDCA", "AAAAAAA")
-                    .where('A', blocks(GTBlocks.CASING_STEEL_SOLID.get()))
-                    .where('a', blocks(GTBlocks.CASING_STEEL_SOLID.get())
-                            .or(autoAbilities(definition.getRecipeTypes()))
-                            .or(abilities(PartAbility.MAINTENANCE).setExactLimit(1)))
-                    .where('B', controller(blocks(definition.get())))
-                    .where('C', blocks(GTBlocks.CASING_GRATE.get()))
-                    .where('D', blocks(GTBlocks.CASING_TEMPERED_GLASS.get()))
-                    .where('E', blocks(GTBlocks.STEEL_HULL.get()))
-                    .where('F', componentAssemblyTierCasings())
-                    .where('G', blocks(GTNABlocks.MULTI_FUNCTIONAL_CASING.get()))
-                    .where('H', frames(GTMaterials.Steel))
-                    .where('I', blocks(Blocks.IRON_BARS))
-                    .where('J', blocks(GTBlocks.CASING_STEEL_GEARBOX.get()))
-                    .where(' ', any())
-                    .build())
-            .workableCasingModel(GTCEu.id("block/casings/solid/machine_casing_solid_steel"),
+            .pattern(def -> com.raishxn.gtna.common.data.structure.Stage2Structure.pattern("component_assembler", def))
+                    .shapeInfo(def -> com.raishxn.gtna.common.data.structure.Stage2Structure.preview("component_assembler", def))
+            .modelProperty(com.gregtechceu.gtceu.api.machine.property.GTMachineModelProperties.RECIPE_LOGIC_STATUS,
+                            com.gregtechceu.gtceu.api.machine.trait.RecipeLogic.Status.IDLE)
+                    .model(com.gregtechceu.gtceu.common.data.models.GTMachineModels.createWorkableCasingMachineModel(
+                            GTCEu.id("block/casings/solid/machine_casing_solid_steel"),
                     GTCEu.id("block/multiblock/gcym/large_assembler"))
+                            .andThen(b -> b.addDynamicRenderer(
+                                    () -> new com.raishxn.gtna.client.renderer.machine.stage2.Stage2DynamicRenderer("component_assembler"))))
             .register();
 
-    static TraceabilityPredicate componentAssemblyTierCasings() {
+    public static TraceabilityPredicate componentAssemblyTierCasings() {
         Block[] tierBlocks = {
                 GTNABlocks.COMPONENT_ASSEMBLY_CASING_LV.get(), GTNABlocks.COMPONENT_ASSEMBLY_CASING_MV.get(),
                 GTNABlocks.COMPONENT_ASSEMBLY_CASING_HV.get(), GTNABlocks.COMPONENT_ASSEMBLY_CASING_EV.get(),
@@ -350,25 +308,15 @@ public final class GTNAMachines3 {
             .recipeType(GTNARecipeType.TREE_GROWTH_RECIPES)
             .recipeModifiers(GTRecipeModifiers::hatchParallel, GTRecipeModifiers.OC_NON_PERFECT)
             .appearanceBlock(GTBlocks.CASING_STAINLESS_CLEAN)
-            .pattern(definition -> GTOCompressedPatternReader.start("large_greenhouse")
-                    .where('~', controller(blocks(definition.get())))
-                    .where('b', blocks(GTBlocks.CASING_TEMPERED_GLASS.get()))
-                    .where('c', frames(GTMaterials.StainlessSteel))
-                    .where('d', blocks(Blocks.MUD)
-                            .or(blocks(BuiltInRegistries.BLOCK
-                                    .getOptional(new ResourceLocation("farmersdelight", "rich_soil"))
-                                    .orElse(Blocks.MUD))))
-                    .where('e', blocks(GTBlocks.CASING_POLYTETRAFLUOROETHYLENE_PIPE.get()))
-                    .where('f', blocks(GTBlocks.CASING_GRATE.get()))
-                    .where('a', blocks(GTBlocks.CASING_STAINLESS_CLEAN.get())
-                            .setMinGlobalLimited(180)
-                            .or(autoAbilities(definition.getRecipeTypes()))
-                            .or(abilities(PartAbility.PARALLEL_HATCH).setMaxGlobalLimited(1))
-                            .or(abilities(PartAbility.MAINTENANCE).setExactLimit(1)))
-                    .where(' ', air())
-                    .build())
-            .workableCasingModel(GTCEu.id("block/casings/solid/machine_casing_clean_stainless_steel"),
+            .pattern(def -> com.raishxn.gtna.common.data.structure.Stage2Structure.pattern("large_greenhouse", def))
+                    .shapeInfo(def -> com.raishxn.gtna.common.data.structure.Stage2Structure.preview("large_greenhouse", def))
+            .modelProperty(com.gregtechceu.gtceu.api.machine.property.GTMachineModelProperties.RECIPE_LOGIC_STATUS,
+                            com.gregtechceu.gtceu.api.machine.trait.RecipeLogic.Status.IDLE)
+                    .model(com.gregtechceu.gtceu.common.data.models.GTMachineModels.createWorkableCasingMachineModel(
+                            GTCEu.id("block/casings/solid/machine_casing_clean_stainless_steel"),
                     GTCEu.id("block/multiblock/fusion_reactor"))
+                            .andThen(b -> b.addDynamicRenderer(
+                                    () -> new com.raishxn.gtna.client.renderer.machine.stage2.Stage2DynamicRenderer("large_greenhouse"))))
             .register();
 
     /** GTOCore blaze blast furnace: coiled EBF shell and continuously consumed molten Blaze. */
@@ -512,33 +460,15 @@ public final class GTNAMachines3 {
             .recipeType(GCYMRecipeTypes.ALLOY_BLAST_RECIPES)
             .recipeModifier(MegaAlloyBlastSmelterMachine::recipeModifier)
             .appearanceBlock(GCYMBlocks.CASING_HIGH_TEMPERATURE_SMELTING)
-            .pattern(definition -> {
-                FactoryBlockPattern pattern = FactoryBlockPattern.start();
-                for (String[] aisle : MEGA_ALLOY_BLAST_SMELTER_PATTERN) {
-                    pattern.aisle(aisle);
-                }
-                return pattern
-                        .where('~', controller(blocks(definition.get())))
-                        .where('b', blocks(GCYMBlocks.CASING_HIGH_TEMPERATURE_SMELTING.get()).setMinGlobalLimited(280)
-                                .or(autoAbilities(definition.getRecipeTypes()))
-                                .or(abilities(PartAbility.MAINTENANCE).setExactLimit(1))
-                                .or(abilities(PartAbility.PARALLEL_HATCH)
-                                        .setMaxGlobalLimited(MegaAlloyBlastSmelterMachine.MAX_PARALLEL_HATCHES)))
-                        .where('a', heatingCoils())
-                        .where('g', abilities(PartAbility.MUFFLER))
-                        .where('e', blocks(GCYMBlocks.HEAT_VENT.get()))
-                        .where('c', blocks(GTBlocks.CASING_TEMPERED_GLASS.get()))
-                        .where('f', blocks(GTBlocks.CASING_EXTREME_ENGINE_INTAKE.get()))
-                        .where('h', blocks(GTBlocks.FIREBOX_STEEL.get()))
-                        .where('i', blocks(GTBlocks.FIREBOX_TITANIUM.get()))
-                        .where('j', blocks(GTBlocks.FIREBOX_TUNGSTENSTEEL.get()))
-                        .where('k', blocks(GTBlocks.CASING_TUNGSTENSTEEL_PIPE.get()))
-                        .where(' ', any())
-                        .where('A', frames(GTMaterials.TungstenSteel))
-                        .build();
-            })
-            .workableCasingModel(GTCEu.id("block/casings/gcym/high_temperature_smelting_casing"),
+            .pattern(def -> com.raishxn.gtna.common.data.structure.Stage2Structure.pattern("mega_alloy_blast_smelter", def))
+                    .shapeInfo(def -> com.raishxn.gtna.common.data.structure.Stage2Structure.preview("mega_alloy_blast_smelter", def))
+            .modelProperty(com.gregtechceu.gtceu.api.machine.property.GTMachineModelProperties.RECIPE_LOGIC_STATUS,
+                            com.gregtechceu.gtceu.api.machine.trait.RecipeLogic.Status.IDLE)
+                    .model(com.gregtechceu.gtceu.common.data.models.GTMachineModels.createWorkableCasingMachineModel(
+                            GTCEu.id("block/casings/gcym/high_temperature_smelting_casing"),
                     GTCEu.id("block/multiblock/gcym/blast_alloy_smelter"))
+                            .andThen(b -> b.addDynamicRenderer(
+                                    () -> new com.raishxn.gtna.client.renderer.machine.stage2.Stage2DynamicRenderer("mega_alloy_blast_smelter"))))
             .register();
 
     /**
@@ -557,21 +487,15 @@ public final class GTNAMachines3 {
             .recipeType(GTNARecipeType.ISA_MILL_RECIPES)
             .recipeModifiers(IsaMillParallel::apply, GTRecipeModifiers.OC_PERFECT)
             .appearanceBlock(GTNABlocks.INCONEL_625_CASING)
-            .pattern(definition -> GTOCompressedPatternReader.start("isa_mill")
-                    .where('~', controller(blocks(definition.get())))
-                    .where('B', blocks(GTNABlocks.INCONEL_625_CASING.get())
-                            .or(abilities(PartAbility.INPUT_ENERGY).setMaxGlobalLimited(2).setPreviewCount(1))
-                            .or(abilities(PartAbility.IMPORT_ITEMS).setMaxGlobalLimited(4).setPreviewCount(1))
-                            .or(abilities(PartAbility.IMPORT_FLUIDS).setMaxGlobalLimited(1).setPreviewCount(1))
-                            .or(abilities(PartAbility.EXPORT_ITEMS).setMaxGlobalLimited(1).setPreviewCount(1))
-                            .or(abilities(PartAbility.MAINTENANCE).setExactLimit(1))
-                            .or(abilities(PartAbility.MUFFLER).setExactLimit(1)))
-                    .where('C', blocks(GTNABlocks.INCONEL_625_GEARBOX.get()))
-                    .where('A', blocks(GTNABlocks.INCONEL_625_PIPE.get()))
-                    .where('D', abilities(GTNAPartAbility.GRIND_BALL_HATCH).setExactLimit(1))
-                    .build())
-            .workableCasingModel(GTNACORE.id("block/casings/inconel_625_casing"),
+            .pattern(def -> com.raishxn.gtna.common.data.structure.Stage2Structure.pattern("isa_mill", def))
+                    .shapeInfo(def -> com.raishxn.gtna.common.data.structure.Stage2Structure.preview("isa_mill", def))
+            .modelProperty(com.gregtechceu.gtceu.api.machine.property.GTMachineModelProperties.RECIPE_LOGIC_STATUS,
+                            com.gregtechceu.gtceu.api.machine.trait.RecipeLogic.Status.IDLE)
+                    .model(com.gregtechceu.gtceu.common.data.models.GTMachineModels.createWorkableCasingMachineModel(
+                            GTNACORE.id("block/casings/inconel_625_casing"),
                     GTCEu.id("block/multiblock/gcym/large_maceration_tower"))
+                            .andThen(b -> b.addDynamicRenderer(
+                                    () -> new com.raishxn.gtna.client.renderer.machine.stage2.Stage2DynamicRenderer("isa_mill"))))
             .register();
 
     private GTNAMachines3() {}
@@ -689,21 +613,15 @@ public final class GTNAMachines3 {
             .recipeType(GTNARecipeType.ROCKET_ENGINE_FUELS)
             .generator(true)
             .appearanceBlock(GTBlocks.CASING_TITANIUM_TURBINE)
-            .pattern(definition -> FactoryBlockPattern.start()
-                    .aisle("CCCC", "CHHC", "CCCC")
-                    .aisle("CHHC", "RGGR", "CHHC")
-                    .aisle("CCCC", "CSHC", "CCCC")
-                    .where('S', controller(blocks(definition.get())))
-                    .where('G', blocks(GTBlocks.CASING_TITANIUM_GEARBOX.get()))
-                    .where('C', blocks(GTBlocks.CASING_TITANIUM_TURBINE.get()))
-                    .where('R', rotorBlockFacingOutwards(GTValues.EV).setExactLimit(1)
-                            .or(abilities(PartAbility.OUTPUT_ENERGY)).setExactLimit(1))
-                    .where('H', blocks(GTBlocks.CASING_TITANIUM_TURBINE.get())
-                            .or(autoAbilities(definition.getRecipeTypes(), false, false, true, true, true, true))
-                            .or(autoAbilities(true, true, false)))
-                    .build())
-            .workableCasingModel(GTCEu.id("block/casings/mechanic/machine_casing_turbine_titanium"),
+            .pattern(def -> com.raishxn.gtna.common.data.structure.Stage2Structure.pattern("rocket_large_turbine", def))
+                    .shapeInfo(def -> com.raishxn.gtna.common.data.structure.Stage2Structure.preview("rocket_large_turbine", def))
+            .modelProperty(com.gregtechceu.gtceu.api.machine.property.GTMachineModelProperties.RECIPE_LOGIC_STATUS,
+                            com.gregtechceu.gtceu.api.machine.trait.RecipeLogic.Status.IDLE)
+                    .model(com.gregtechceu.gtceu.common.data.models.GTMachineModels.createWorkableCasingMachineModel(
+                            GTCEu.id("block/casings/mechanic/machine_casing_turbine_titanium"),
                     GTCEu.id("block/multiblock/generator/large_gas_turbine"))
+                            .andThen(b -> b.addDynamicRenderer(
+                                    () -> new com.raishxn.gtna.client.renderer.machine.stage2.Stage2DynamicRenderer("rocket_large_turbine"))))
             .register();
 
     /**
@@ -727,21 +645,15 @@ public final class GTNAMachines3 {
             .recipeType(GTNARecipeType.SUPERCRITICAL_STEAM_TURBINE_FUELS)
             .generator(true)
             .appearanceBlock(GTNABlocks.SUPERCRITICAL_TURBINE_CASING)
-            .pattern(definition -> FactoryBlockPattern.start()
-                    .aisle("CCCC", "CHHC", "CCCC")
-                    .aisle("CHHC", "RGGR", "CHHC")
-                    .aisle("CCCC", "CSHC", "CCCC")
-                    .where('S', controller(blocks(definition.get())))
-                    .where('G', blocks(GTBlocks.CASING_TUNGSTENSTEEL_GEARBOX.get()))
-                    .where('C', blocks(GTNABlocks.SUPERCRITICAL_TURBINE_CASING.get()))
-                    .where('R', rotorBlockFacingOutwards(GTValues.IV).setExactLimit(1)
-                            .or(abilities(PartAbility.OUTPUT_ENERGY)).setExactLimit(1))
-                    .where('H', blocks(GTNABlocks.SUPERCRITICAL_TURBINE_CASING.get())
-                            .or(autoAbilities(definition.getRecipeTypes(), false, false, true, true, true, true))
-                            .or(autoAbilities(true, true, false)))
-                    .build())
-            .workableCasingModel(GTNACORE.id("block/casings/supercritical_turbine_casing"),
+            .pattern(def -> com.raishxn.gtna.common.data.structure.Stage2Structure.pattern("supercritical_steam_turbine", def))
+                    .shapeInfo(def -> com.raishxn.gtna.common.data.structure.Stage2Structure.preview("supercritical_steam_turbine", def))
+            .modelProperty(com.gregtechceu.gtceu.api.machine.property.GTMachineModelProperties.RECIPE_LOGIC_STATUS,
+                            com.gregtechceu.gtceu.api.machine.trait.RecipeLogic.Status.IDLE)
+                    .model(com.gregtechceu.gtceu.common.data.models.GTMachineModels.createWorkableCasingMachineModel(
+                            GTNACORE.id("block/casings/supercritical_turbine_casing"),
                     GTCEu.id("block/multiblock/generator/large_plasma_turbine"))
+                            .andThen(b -> b.addDynamicRenderer(
+                                    () -> new com.raishxn.gtna.client.renderer.machine.stage2.Stage2DynamicRenderer("supercritical_steam_turbine"))))
             .register();
 
     /**
@@ -756,25 +668,16 @@ public final class GTNAMachines3 {
             .rotationState(RotationState.NON_Y_AXIS)
             .recipeType(GTNARecipeType.FLOTATING_BENEFICIATION_RECIPES)
             .appearanceBlock(GTNABlocks.HASTELLOY_N_75_CASING)
-            .pattern(definition -> GTOCompressedPatternReader.start("industrial_flotation_cell")
-                    .where('~', controller(blocks(definition.get())))
-                    .where('A', blocks(GTNABlocks.HASTELLOY_N_75_CASING.get())
-                            .or(abilities(PartAbility.INPUT_ENERGY).setMaxGlobalLimited(2).setPreviewCount(1))
-                            .or(abilities(PartAbility.IMPORT_FLUIDS).setMaxGlobalLimited(1).setPreviewCount(1))
-                            .or(abilities(PartAbility.IMPORT_ITEMS).setMaxGlobalLimited(2).setPreviewCount(1))
-                            .or(abilities(PartAbility.EXPORT_FLUIDS).setMaxGlobalLimited(1).setPreviewCount(1))
-                            .or(abilities(PartAbility.PARALLEL_HATCH).setMaxGlobalLimited(1))
-                            .or(abilities(PartAbility.MAINTENANCE).setExactLimit(1)))
-                    .where('B', blocks(GTNABlocks.FLOTATION_CELL.get()))
-                    .where('C', blocks(GTNABlocks.HASTELLOY_N_75_PIPE.get()))
-                    .where('D', blocks(GTNABlocks.HASTELLOY_N_75_GEARBOX.get()))
-                    .where('E', blocks(GTNABlocks.HASTELLOY_N_75_CASING.get()))
-                    .where('#', air())
-                    .where(' ', any())
-                    .build())
-            .workableCasingModel(
+            .pattern(def -> com.raishxn.gtna.common.data.structure.Stage2Structure.pattern("industrial_flotation_cell", def))
+                    .shapeInfo(def -> com.raishxn.gtna.common.data.structure.Stage2Structure.preview("industrial_flotation_cell", def))
+            .modelProperty(com.gregtechceu.gtceu.api.machine.property.GTMachineModelProperties.RECIPE_LOGIC_STATUS,
+                            com.gregtechceu.gtceu.api.machine.trait.RecipeLogic.Status.IDLE)
+                    .model(com.gregtechceu.gtceu.common.data.models.GTMachineModels.createWorkableCasingMachineModel(
+                            
                     com.raishxn.gtna.GTNACORE.id("block/casings/hastelloy_n_75_casing"),
                     GTCEu.id("block/multiblock/gcym/large_chemical_bath"))
+                            .andThen(b -> b.addDynamicRenderer(
+                                    () -> new com.raishxn.gtna.client.renderer.machine.stage2.Stage2DynamicRenderer("industrial_flotation_cell"))))
             .register();
 
     /**
@@ -794,22 +697,16 @@ public final class GTNAMachines3 {
             .recipeType(GTNARecipeType.VACUUM_DRYING_RECIPES)
             .recipeType(GTNARecipeType.DEHYDRATOR_RECIPES)
             .appearanceBlock(GTNABlocks.RED_STEEL_CASING)
-            .pattern(definition -> GTOCompressedPatternReader.start("vacuum_drying_furnace")
-                    .where('~', controller(blocks(definition.get())))
-                    .where('C', abilities(PartAbility.MUFFLER).setExactLimit(1))
-                    .where('A', blocks(GTNABlocks.RED_STEEL_CASING.get())
-                            .or(abilities(PartAbility.INPUT_ENERGY).setMaxGlobalLimited(2).setPreviewCount(1))
-                            .or(abilities(PartAbility.MAINTENANCE).setExactLimit(1))
-                            .or(abilities(PartAbility.IMPORT_FLUIDS).setMaxGlobalLimited(2).setPreviewCount(1))
-                            .or(abilities(PartAbility.IMPORT_ITEMS).setMaxGlobalLimited(2).setPreviewCount(1))
-                            .or(abilities(PartAbility.EXPORT_FLUIDS).setMaxGlobalLimited(2).setPreviewCount(1))
-                            .or(abilities(PartAbility.EXPORT_ITEMS).setMaxGlobalLimited(1).setPreviewCount(1)))
-                    .where('B', heatingCoils())
-                    .where(' ', air())
-                    .build())
-            .workableCasingModel(
+            .pattern(def -> com.raishxn.gtna.common.data.structure.Stage2Structure.pattern("vacuum_drying_furnace", def))
+                    .shapeInfo(def -> com.raishxn.gtna.common.data.structure.Stage2Structure.preview("vacuum_drying_furnace", def))
+            .modelProperty(com.gregtechceu.gtceu.api.machine.property.GTMachineModelProperties.RECIPE_LOGIC_STATUS,
+                            com.gregtechceu.gtceu.api.machine.trait.RecipeLogic.Status.IDLE)
+                    .model(com.gregtechceu.gtceu.common.data.models.GTMachineModels.createWorkableCasingMachineModel(
+                            
                     com.raishxn.gtna.GTNACORE.id("block/casings/red_steel_casing"),
                     GTCEu.id("block/multiblock/fusion_reactor"))
+                            .andThen(b -> b.addDynamicRenderer(
+                                    () -> new com.raishxn.gtna.client.renderer.machine.stage2.Stage2DynamicRenderer("vacuum_drying_furnace"))))
             .register();
 
     /**
