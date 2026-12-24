@@ -121,6 +121,8 @@ public class ClientProxy extends CommonProxy {
                 .addListener(com.raishxn.gtna.client.research.ResearchKeys::register);
         var ignoredStage1 = com.raishxn.gtna.client.renderer.machine.stage1.Stage1DynamicRenderer.TYPE;
         com.raishxn.gtna.client.renderer.machine.stage1.Stage1DynamicRenderer.registerPreviewHooks();
+        var ignoredStage2 = com.raishxn.gtna.client.renderer.machine.stage2.Stage2DynamicRenderer.TYPE;
+        com.raishxn.gtna.client.renderer.machine.stage2.Stage2DynamicRenderer.registerPreviewHooks();
         MinecraftForge.EVENT_BUS.addListener(
                 com.raishxn.gtna.client.renderer.machine.stage2.Stage2MachineSound::onClientTick);
         init();

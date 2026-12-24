@@ -1,0 +1,1035 @@
+{
+  "id": "fuel_cell_generator",
+  "supports": {
+    "m_cama": [
+      "m_fundacao",
+      2e-05,
+      "contato mecânico"
+    ],
+    "m_quadro_0": [
+      "m_cama",
+      2e-05,
+      "contato mecânico"
+    ],
+    "m_membrana_0": [
+      "m_quadro_0",
+      0.004,
+      "folha seletiva sobre a placa bipolar"
+    ],
+    "m_quadro_1": [
+      "m_cama",
+      2e-05,
+      "contato mecânico"
+    ],
+    "m_membrana_1": [
+      "m_quadro_1",
+      0.004,
+      "folha seletiva sobre a placa bipolar"
+    ],
+    "m_quadro_2": [
+      "m_cama",
+      2e-05,
+      "contato mecânico"
+    ],
+    "m_membrana_2": [
+      "m_quadro_2",
+      0.004,
+      "folha seletiva sobre a placa bipolar"
+    ],
+    "m_quadro_3": [
+      "m_cama",
+      2e-05,
+      "contato mecânico"
+    ],
+    "m_membrana_3": [
+      "m_quadro_3",
+      0.004,
+      "folha seletiva sobre a placa bipolar"
+    ],
+    "m_quadro_4": [
+      "m_cama",
+      2e-05,
+      "contato mecânico"
+    ],
+    "m_membrana_4": [
+      "m_quadro_4",
+      0.004,
+      "folha seletiva sobre a placa bipolar"
+    ],
+    "m_quadro_5": [
+      "m_cama",
+      2e-05,
+      "contato mecânico"
+    ],
+    "m_membrana_5": [
+      "m_quadro_5",
+      0.004,
+      "folha seletiva sobre a placa bipolar"
+    ],
+    "m_quadro_6": [
+      "m_cama",
+      2e-05,
+      "contato mecânico"
+    ],
+    "m_membrana_6": [
+      "m_quadro_6",
+      0.004,
+      "folha seletiva sobre a placa bipolar"
+    ],
+    "m_quadro_7": [
+      "m_cama",
+      2e-05,
+      "contato mecânico"
+    ],
+    "m_membrana_7": [
+      "m_quadro_7",
+      0.004,
+      "folha seletiva sobre a placa bipolar"
+    ],
+    "m_quadro_8": [
+      "m_cama",
+      2e-05,
+      "contato mecânico"
+    ],
+    "m_membrana_8": [
+      "m_quadro_8",
+      0.004,
+      "folha seletiva sobre a placa bipolar"
+    ],
+    "m_quadro_9": [
+      "m_cama",
+      2e-05,
+      "contato mecânico"
+    ],
+    "m_membrana_9": [
+      "m_quadro_9",
+      0.004,
+      "folha seletiva sobre a placa bipolar"
+    ],
+    "m_quadro_10": [
+      "m_cama",
+      2e-05,
+      "contato mecânico"
+    ],
+    "m_membrana_10": [
+      "m_quadro_10",
+      0.004,
+      "folha seletiva sobre a placa bipolar"
+    ],
+    "m_quadro_11": [
+      "m_cama",
+      2e-05,
+      "contato mecânico"
+    ],
+    "m_membrana_11": [
+      "m_quadro_11",
+      0.004,
+      "folha seletiva sobre a placa bipolar"
+    ],
+    "m_quadro_12": [
+      "m_cama",
+      2e-05,
+      "contato mecânico"
+    ],
+    "m_membrana_12": [
+      "m_quadro_12",
+      0.004,
+      "folha seletiva sobre a placa bipolar"
+    ],
+    "m_quadro_13": [
+      "m_cama",
+      2e-05,
+      "contato mecânico"
+    ],
+    "m_membrana_13": [
+      "m_quadro_13",
+      0.004,
+      "folha seletiva sobre a placa bipolar"
+    ],
+    "m_quadro_14": [
+      "m_cama",
+      2e-05,
+      "contato mecânico"
+    ],
+    "m_membrana_14": [
+      "m_quadro_14",
+      0.004,
+      "folha seletiva sobre a placa bipolar"
+    ],
+    "m_orelha_do_cassete_0": [
+      "m_membrana_7",
+      0.003,
+      "alça no bordo superior do cassete"
+    ],
+    "m_orelha_do_cassete_1": [
+      "m_membrana_7",
+      0.003,
+      "alça no bordo superior do cassete"
+    ],
+    "m_alca_de_retirada": [
+      "m_orelha_do_cassete_0",
+      2e-05,
+      "contato mecânico"
+    ],
+    "m_coletor_0": [
+      "m_cama",
+      2e-05,
+      "contato mecânico"
+    ],
+    "m_coletor_1": [
+      "m_cama",
+      2e-05,
+      "contato mecânico"
+    ],
+    "m_terminal_0": [
+      "m_coletor_0",
+      2e-05,
+      "contato mecânico"
+    ],
+    "m_borne_0": [
+      "m_terminal_0",
+      2e-05,
+      "contato mecânico"
+    ],
+    "m_terminal_1": [
+      "m_coletor_0",
+      2e-05,
+      "contato mecânico"
+    ],
+    "m_borne_1": [
+      "m_terminal_1",
+      2e-05,
+      "contato mecânico"
+    ],
+    "m_console": [
+      "m_coletor_0",
+      2e-05,
+      "contato mecânico"
+    ],
+    "m_indice": [
+      "m_console",
+      0.004,
+      "marca percorre a régua da fase de transferência"
+    ],
+    "a_casco": [
+      "a_pedestal_0",
+      0.005,
+      "casco assenta no berço"
+    ],
+    "a_janela_lateral": [
+      "a_aro_frontal",
+      0.006,
+      "painel lateral de inspeção no anel frontal"
+    ],
+    "a_aro_frontal": [
+      "a_casco",
+      0.005,
+      "tampa do casco independente"
+    ],
+    "a_aro_final": [
+      "a_casco",
+      0.005,
+      "tampa do casco independente"
+    ],
+    "a_recipiente_interno": [
+      "a_aro_frontal",
+      0.004,
+      "apoio interno na face da tampa"
+    ],
+    "a_nivel_independente": [
+      "a_recipiente_interno",
+      0.005,
+      "sua própria carga, jamais ligada ao tanque oposto"
+    ],
+    "a_testemunho_no_menisco": [
+      "a_nivel_independente",
+      0.004,
+      "boia presa por gravidade ao menisco real de cada vaso"
+    ],
+    "a_aro_da_boia": [
+      "a_testemunho_no_menisco",
+      2e-05,
+      "contato mecânico"
+    ],
+    "b_casco": [
+      "b_pedestal_0",
+      0.005,
+      "casco assenta no berço"
+    ],
+    "b_janela_lateral": [
+      "b_aro_frontal",
+      0.006,
+      "painel lateral de inspeção no anel frontal"
+    ],
+    "b_aro_frontal": [
+      "b_casco",
+      0.005,
+      "tampa do casco independente"
+    ],
+    "b_aro_final": [
+      "b_casco",
+      0.005,
+      "tampa do casco independente"
+    ],
+    "b_recipiente_interno": [
+      "b_aro_frontal",
+      0.004,
+      "apoio interno na face da tampa"
+    ],
+    "b_nivel_independente": [
+      "b_recipiente_interno",
+      0.005,
+      "sua própria carga, jamais ligada ao tanque oposto"
+    ],
+    "b_testemunho_no_menisco": [
+      "b_nivel_independente",
+      0.004,
+      "boia presa por gravidade ao menisco real de cada vaso"
+    ],
+    "b_aro_da_boia": [
+      "b_testemunho_no_menisco",
+      2e-05,
+      "contato mecânico"
+    ]
+  },
+  "self_intersection_tests": [],
+  "grade_sha256": "55cd51d5f3d370707e589703edd7526f0ffefd54ed1dc16619803b1f8281d3e2",
+  "basis": "MC x,y,z → Blender x,1-z,y",
+  "parts": {
+    "m_fundacao": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "tungsten",
+      "triangles": 28
+    },
+    "m_cama": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "titanium",
+      "triangles": 28
+    },
+    "m_quadro_0": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "dark_iron",
+      "triangles": 28
+    },
+    "m_membrana_0": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "advanced_ceramic",
+      "triangles": 28
+    },
+    "m_quadro_1": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "dark_iron",
+      "triangles": 28
+    },
+    "m_membrana_1": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "advanced_ceramic",
+      "triangles": 28
+    },
+    "m_quadro_2": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "dark_iron",
+      "triangles": 28
+    },
+    "m_membrana_2": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "advanced_ceramic",
+      "triangles": 28
+    },
+    "m_quadro_3": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "dark_iron",
+      "triangles": 28
+    },
+    "m_membrana_3": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "advanced_ceramic",
+      "triangles": 28
+    },
+    "m_quadro_4": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "dark_iron",
+      "triangles": 28
+    },
+    "m_membrana_4": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "advanced_ceramic",
+      "triangles": 28
+    },
+    "m_quadro_5": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "dark_iron",
+      "triangles": 28
+    },
+    "m_membrana_5": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "advanced_ceramic",
+      "triangles": 28
+    },
+    "m_quadro_6": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "dark_iron",
+      "triangles": 28
+    },
+    "m_membrana_6": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "advanced_ceramic",
+      "triangles": 28
+    },
+    "m_quadro_7": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "dark_iron",
+      "triangles": 28
+    },
+    "m_membrana_7": {
+      "group": "curso_real_do_cassete",
+      "layer": "solid",
+      "hero": true,
+      "material": "advanced_ceramic",
+      "triangles": 28
+    },
+    "m_quadro_8": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "dark_iron",
+      "triangles": 28
+    },
+    "m_membrana_8": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "advanced_ceramic",
+      "triangles": 28
+    },
+    "m_quadro_9": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "dark_iron",
+      "triangles": 28
+    },
+    "m_membrana_9": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "advanced_ceramic",
+      "triangles": 28
+    },
+    "m_quadro_10": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "dark_iron",
+      "triangles": 28
+    },
+    "m_membrana_10": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "advanced_ceramic",
+      "triangles": 28
+    },
+    "m_quadro_11": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "dark_iron",
+      "triangles": 28
+    },
+    "m_membrana_11": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "advanced_ceramic",
+      "triangles": 28
+    },
+    "m_quadro_12": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "dark_iron",
+      "triangles": 28
+    },
+    "m_membrana_12": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "advanced_ceramic",
+      "triangles": 28
+    },
+    "m_quadro_13": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "dark_iron",
+      "triangles": 28
+    },
+    "m_membrana_13": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "advanced_ceramic",
+      "triangles": 28
+    },
+    "m_quadro_14": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "dark_iron",
+      "triangles": 28
+    },
+    "m_membrana_14": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "advanced_ceramic",
+      "triangles": 28
+    },
+    "m_orelha_do_cassete_0": {
+      "group": "curso_real_do_cassete",
+      "layer": "solid",
+      "hero": true,
+      "material": "brass",
+      "triangles": 28
+    },
+    "m_orelha_do_cassete_1": {
+      "group": "curso_real_do_cassete",
+      "layer": "solid",
+      "hero": true,
+      "material": "brass",
+      "triangles": 28
+    },
+    "m_alca_de_retirada": {
+      "group": "curso_real_do_cassete",
+      "layer": "solid",
+      "hero": true,
+      "material": "brass",
+      "triangles": 28
+    },
+    "m_coletor_0": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "copper",
+      "triangles": 28
+    },
+    "m_coletor_1": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "copper",
+      "triangles": 28
+    },
+    "m_terminal_0": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "tungsten",
+      "triangles": 192
+    },
+    "m_borne_0": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "copper",
+      "triangles": 192
+    },
+    "m_terminal_1": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "tungsten",
+      "triangles": 192
+    },
+    "m_borne_1": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "copper",
+      "triangles": 192
+    },
+    "m_console": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "titanium",
+      "triangles": 28
+    },
+    "m_indice": {
+      "group": "transferencia",
+      "layer": "opaque_emissive",
+      "hero": false,
+      "material": "teal_emitter",
+      "triangles": 28
+    },
+    "a_pedestal_0": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "tungsten",
+      "triangles": 28
+    },
+    "a_pedestal_1": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "tungsten",
+      "triangles": 28
+    },
+    "a_casco": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "titanium",
+      "triangles": 372
+    },
+    "a_janela_lateral": {
+      "group": "fixed",
+      "layer": "transparent",
+      "hero": true,
+      "material": "glass",
+      "triangles": 172
+    },
+    "a_aro_frontal": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "clean_steel",
+      "triangles": 288
+    },
+    "a_aro_final": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "clean_steel",
+      "triangles": 288
+    },
+    "a_recipiente_interno": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "dark_iron",
+      "triangles": 28
+    },
+    "a_nivel_independente": {
+      "group": "absorcao",
+      "layer": "transparent",
+      "hero": true,
+      "material": "agua_fria",
+      "triangles": 28
+    },
+    "a_testemunho_no_menisco": {
+      "group": "a_boia_de_nivel",
+      "layer": "solid",
+      "hero": true,
+      "material": "insulator",
+      "triangles": 192
+    },
+    "a_aro_da_boia": {
+      "group": "a_boia_de_nivel",
+      "layer": "solid",
+      "hero": true,
+      "material": "brass",
+      "triangles": 288
+    },
+    "b_pedestal_0": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "tungsten",
+      "triangles": 28
+    },
+    "b_pedestal_1": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "tungsten",
+      "triangles": 28
+    },
+    "b_casco": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "titanium",
+      "triangles": 372
+    },
+    "b_janela_lateral": {
+      "group": "fixed",
+      "layer": "transparent",
+      "hero": true,
+      "material": "glass",
+      "triangles": 172
+    },
+    "b_aro_frontal": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "clean_steel",
+      "triangles": 288
+    },
+    "b_aro_final": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "clean_steel",
+      "triangles": 288
+    },
+    "b_recipiente_interno": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "dark_iron",
+      "triangles": 28
+    },
+    "b_nivel_independente": {
+      "group": "descarga",
+      "layer": "transparent",
+      "hero": true,
+      "material": "blue",
+      "triangles": 28
+    },
+    "b_testemunho_no_menisco": {
+      "group": "b_boia_de_nivel",
+      "layer": "solid",
+      "hero": true,
+      "material": "insulator",
+      "triangles": 192
+    },
+    "b_aro_da_boia": {
+      "group": "b_boia_de_nivel",
+      "layer": "solid",
+      "hero": true,
+      "material": "brass",
+      "triangles": 288
+    }
+  },
+  "groups": {
+    "curso_real_do_cassete": {
+      "type": "translation",
+      "axis": 1,
+      "stroke_vector": [
+        0,
+        1.14,
+        0
+      ]
+    },
+    "transferencia": {
+      "type": "translation",
+      "axis": 0,
+      "stroke_vector": [
+        1.14,
+        0,
+        0
+      ]
+    },
+    "absorcao": {
+      "type": "winch",
+      "axis": 1,
+      "pivot": [
+        5.5,
+        2.892,
+        6.95
+      ],
+      "shorten": -0.456896551724138
+    },
+    "a_boia_de_nivel": {
+      "type": "translation",
+      "axis": 1,
+      "stroke_vector": [
+        0,
+        0.265,
+        0
+      ]
+    },
+    "descarga": {
+      "type": "winch",
+      "axis": 1,
+      "pivot": [
+        19.5,
+        2.892,
+        6.95
+      ],
+      "shorten": 0.3897058823529412
+    },
+    "b_boia_de_nivel": {
+      "type": "translation",
+      "axis": 1,
+      "stroke_vector": [
+        0,
+        -0.265,
+        0
+      ]
+    }
+  },
+  "anchors": [
+    {
+      "part": "m_fundacao",
+      "cell": [
+        12,
+        1,
+        6
+      ],
+      "face": "U",
+      "point": [
+        12.5,
+        2,
+        6.5
+      ]
+    },
+    {
+      "part": "a_pedestal_0",
+      "cell": [
+        5,
+        1,
+        5
+      ],
+      "face": "U",
+      "point": [
+        5.5,
+        2,
+        5.53
+      ]
+    },
+    {
+      "part": "a_pedestal_1",
+      "cell": [
+        5,
+        1,
+        8
+      ],
+      "face": "U",
+      "point": [
+        5.5,
+        2,
+        8.48
+      ]
+    },
+    {
+      "part": "b_pedestal_0",
+      "cell": [
+        19,
+        1,
+        5
+      ],
+      "face": "U",
+      "point": [
+        19.5,
+        2,
+        5.53
+      ]
+    },
+    {
+      "part": "b_pedestal_1",
+      "cell": [
+        19,
+        1,
+        8
+      ],
+      "face": "U",
+      "point": [
+        19.5,
+        2,
+        8.48
+      ]
+    }
+  ],
+  "domains": [
+    {
+      "name": "banco_de_membranas",
+      "plane": [
+        0,
+        2
+      ],
+      "part_prefix": "m_"
+    },
+    {
+      "name": "vaso_5",
+      "plane": [
+        0,
+        2
+      ],
+      "part_prefix": "a_"
+    },
+    {
+      "name": "vaso_19",
+      "plane": [
+        0,
+        2
+      ],
+      "part_prefix": "b_"
+    }
+  ],
+  "optically_nested": [],
+  "materials": {
+    "tungsten": {
+      "linear_rgb": [
+        0.105,
+        0.12,
+        0.16
+      ],
+      "metallic": 0.91,
+      "roughness": 0.32,
+      "pass": "solid"
+    },
+    "titanium": {
+      "linear_rgb": [
+        0.3,
+        0.32,
+        0.47
+      ],
+      "metallic": 0.82,
+      "roughness": 0.3,
+      "pass": "solid"
+    },
+    "dark_iron": {
+      "linear_rgb": [
+        0.08,
+        0.1,
+        0.112
+      ],
+      "metallic": 0.83,
+      "roughness": 0.44,
+      "pass": "solid"
+    },
+    "advanced_ceramic": {
+      "linear_rgb": [
+        0.83,
+        0.83,
+        0.79
+      ],
+      "metallic": 0.1,
+      "roughness": 0.35,
+      "pass": "solid"
+    },
+    "brass": {
+      "linear_rgb": [
+        0.53,
+        0.34,
+        0.115
+      ],
+      "metallic": 0.76,
+      "roughness": 0.33,
+      "pass": "solid"
+    },
+    "copper": {
+      "linear_rgb": [
+        0.47,
+        0.192,
+        0.086
+      ],
+      "metallic": 0.84,
+      "roughness": 0.34,
+      "pass": "solid"
+    },
+    "clean_steel": {
+      "linear_rgb": [
+        0.59,
+        0.68,
+        0.74
+      ],
+      "metallic": 0.88,
+      "roughness": 0.21,
+      "pass": "solid"
+    },
+    "insulator": {
+      "linear_rgb": [
+        0.68,
+        0.68,
+        0.59
+      ],
+      "metallic": 0.08,
+      "roughness": 0.52,
+      "pass": "solid"
+    },
+    "teal_emitter": {
+      "linear_rgb": [
+        0.005,
+        0.64,
+        0.53
+      ],
+      "metallic": 0.12,
+      "roughness": 0.24,
+      "pass": "opaque_emissive"
+    },
+    "glass": {
+      "linear_rgb": [
+        0.51,
+        0.73,
+        0.77
+      ],
+      "metallic": 0.02,
+      "roughness": 0.22,
+      "pass": "transparent"
+    },
+    "agua_fria": {
+      "linear_rgb": [
+        0.004,
+        0.195,
+        0.36
+      ],
+      "metallic": 0.035,
+      "roughness": 0.14,
+      "pass": "transparent"
+    },
+    "blue": {
+      "linear_rgb": [
+        0.11,
+        0.45,
+        0.65
+      ],
+      "metallic": 0.04,
+      "roughness": 0.18,
+      "pass": "transparent"
+    }
+  },
+  "states": {
+    "unformed": "todos os objetos 3D/FX ocultos; grade permanece",
+    "idle": "sólido + peças listadas em idle_extra, fase zero",
+    "running": "quatro passes, fase independente das receitas, período 4 s",
+    "short_pulse": "acusa apenas evento da operação; conserva fase do grupo e a leitura do mecanismo, sem piscar ou reiniciar em cada receita",
+    "stopped": "volta para repouso; desliga todos os eventos de FX no próximo frame",
+    "unload": "descarta apenas o visual; não altera dados/receitas/grade (especificação)"
+  },
+  "idle_extra": [
+    "a_janela_lateral",
+    "a_nivel_independente",
+    "b_janela_lateral",
+    "b_nivel_independente"
+  ],
+  "narrativa": "R02: um único cassete com alça se eleva 1,14 bloco pelas guias do pacote, separado do índice luminoso; deslocamento de apresentação/manutenção, sem nova função jogável. LuV: pilha de quinze membranas e placas bipolares sob compressão, terminais de cobre, dois vasos fisicamente independentes; não há duto comum entre anólito e católito. Níveis opostos e régua iluminada representam absorção/transferência/descarga conforme o conceito do controlador, sem representar novas reações, capacidade ou potência."
+}

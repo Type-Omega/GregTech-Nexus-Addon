@@ -1,0 +1,393 @@
+{
+  "id": "reaction_furnace",
+  "supports": {
+    "ombro_forjado_0": [
+      "placa_suspensa_0",
+      2e-05,
+      "união de faces"
+    ],
+    "ombro_forjado_1": [
+      "placa_suspensa_1",
+      2e-05,
+      "união de faces"
+    ],
+    "retorta_octogonal": [
+      "ombro_forjado_0",
+      0.003,
+      "ombro assenta sobre face plana"
+    ],
+    "junta_ceramica_0": [
+      "retorta_octogonal",
+      0.006,
+      "isolação no casco"
+    ],
+    "cinta_indutora_0": [
+      "junta_ceramica_0",
+      0.006,
+      "condutor sobre cerâmica"
+    ],
+    "junta_ceramica_1": [
+      "retorta_octogonal",
+      0.006,
+      "isolação no casco"
+    ],
+    "cinta_indutora_1": [
+      "junta_ceramica_1",
+      0.006,
+      "condutor sobre cerâmica"
+    ],
+    "junta_ceramica_2": [
+      "retorta_octogonal",
+      0.006,
+      "isolação no casco"
+    ],
+    "cinta_indutora_2": [
+      "junta_ceramica_2",
+      0.006,
+      "condutor sobre cerâmica"
+    ],
+    "castelo_superior": [
+      "retorta_octogonal",
+      2e-05,
+      "união de faces"
+    ],
+    "guia_sonda": [
+      "castelo_superior",
+      2e-05,
+      "união de faces"
+    ],
+    "sonda_de_ensaio": [
+      "guia_sonda",
+      0.01,
+      "sonda corre no guia"
+    ],
+    "cabeca_da_sonda": [
+      "sonda_de_ensaio",
+      2e-05,
+      "união de faces"
+    ],
+    "moldura_de_amostragem": [
+      "retorta_octogonal",
+      2e-05,
+      "união de faces"
+    ],
+    "janela_de_ensaio": [
+      "moldura_de_amostragem",
+      0.003,
+      "assentamento do visor"
+    ],
+    "traco_piloto": [
+      "janela_de_ensaio",
+      0.002,
+      "marca piloto no vidro, não status de receita"
+    ],
+    "tirante_traseiro": [
+      "chapa_traseira",
+      2e-05,
+      "união de faces"
+    ]
+  },
+  "self_intersection_tests": [],
+  "grade_sha256": "cdf43c10235d6113de629e6c8b2fbabd51a61347456bedaa921bd0899f997703",
+  "basis": "MC x,y,z → Blender x,1-z,y",
+  "parts": {
+    "placa_suspensa_0": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "dark_iron",
+      "triangles": 28
+    },
+    "ombro_forjado_0": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "steel",
+      "triangles": 28
+    },
+    "placa_suspensa_1": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "dark_iron",
+      "triangles": 28
+    },
+    "ombro_forjado_1": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "steel",
+      "triangles": 28
+    },
+    "retorta_octogonal": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "steel",
+      "triangles": 144
+    },
+    "junta_ceramica_0": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "insulator",
+      "triangles": 96
+    },
+    "cinta_indutora_0": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "copper",
+      "triangles": 96
+    },
+    "junta_ceramica_1": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "insulator",
+      "triangles": 96
+    },
+    "cinta_indutora_1": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "copper",
+      "triangles": 96
+    },
+    "junta_ceramica_2": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "insulator",
+      "triangles": 96
+    },
+    "cinta_indutora_2": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "copper",
+      "triangles": 96
+    },
+    "castelo_superior": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "dark_iron",
+      "triangles": 224
+    },
+    "guia_sonda": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "brass",
+      "triangles": 336
+    },
+    "sonda_de_ensaio": {
+      "group": "sonda",
+      "layer": "solid",
+      "hero": true,
+      "material": "clean_steel",
+      "triangles": 224
+    },
+    "cabeca_da_sonda": {
+      "group": "sonda",
+      "layer": "solid",
+      "hero": true,
+      "material": "dark_iron",
+      "triangles": 224
+    },
+    "moldura_de_amostragem": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "dark_iron",
+      "triangles": 28
+    },
+    "janela_de_ensaio": {
+      "group": "fixed",
+      "layer": "transparent",
+      "hero": false,
+      "material": "glass",
+      "triangles": 28
+    },
+    "traco_piloto": {
+      "group": "fixed",
+      "layer": "opaque_emissive",
+      "hero": false,
+      "material": "teal_emitter",
+      "triangles": 28
+    },
+    "chapa_traseira": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "dark_iron",
+      "triangles": 28
+    },
+    "tirante_traseiro": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "steel",
+      "triangles": 28
+    }
+  },
+  "groups": {
+    "sonda": {
+      "type": "translation",
+      "axis": 1,
+      "stroke_vector": [
+        0,
+        0.225,
+        0
+      ]
+    }
+  },
+  "anchors": [
+    {
+      "part": "placa_suspensa_0",
+      "cell": [
+        2,
+        5,
+        3
+      ],
+      "face": "E",
+      "point": [
+        3.0,
+        5.43,
+        3.48
+      ]
+    },
+    {
+      "part": "placa_suspensa_1",
+      "cell": [
+        6,
+        5,
+        3
+      ],
+      "face": "W",
+      "point": [
+        6.0,
+        5.43,
+        3.48
+      ]
+    },
+    {
+      "part": "chapa_traseira",
+      "cell": [
+        4,
+        6,
+        5
+      ],
+      "face": "N",
+      "point": [
+        4.49,
+        6.54,
+        5.0
+      ]
+    }
+  ],
+  "domains": [
+    {
+      "name": "retorta_suspensa",
+      "plane": [
+        0,
+        1
+      ]
+    }
+  ],
+  "optically_nested": [],
+  "materials": {
+    "dark_iron": {
+      "linear_rgb": [
+        0.08,
+        0.1,
+        0.112
+      ],
+      "metallic": 0.83,
+      "roughness": 0.44,
+      "pass": "solid"
+    },
+    "steel": {
+      "linear_rgb": [
+        0.43,
+        0.47,
+        0.5
+      ],
+      "metallic": 0.85,
+      "roughness": 0.28,
+      "pass": "solid"
+    },
+    "insulator": {
+      "linear_rgb": [
+        0.68,
+        0.68,
+        0.59
+      ],
+      "metallic": 0.08,
+      "roughness": 0.52,
+      "pass": "solid"
+    },
+    "copper": {
+      "linear_rgb": [
+        0.47,
+        0.192,
+        0.086
+      ],
+      "metallic": 0.84,
+      "roughness": 0.34,
+      "pass": "solid"
+    },
+    "brass": {
+      "linear_rgb": [
+        0.53,
+        0.34,
+        0.115
+      ],
+      "metallic": 0.76,
+      "roughness": 0.33,
+      "pass": "solid"
+    },
+    "clean_steel": {
+      "linear_rgb": [
+        0.59,
+        0.68,
+        0.74
+      ],
+      "metallic": 0.88,
+      "roughness": 0.21,
+      "pass": "solid"
+    },
+    "teal_emitter": {
+      "linear_rgb": [
+        0.005,
+        0.64,
+        0.53
+      ],
+      "metallic": 0.12,
+      "roughness": 0.24,
+      "pass": "opaque_emissive"
+    },
+    "glass": {
+      "linear_rgb": [
+        0.51,
+        0.73,
+        0.77
+      ],
+      "metallic": 0.02,
+      "roughness": 0.22,
+      "pass": "transparent"
+    }
+  },
+  "states": {
+    "unformed": "todos os objetos 3D/FX ocultos; grade permanece",
+    "idle": "sólido + peças listadas em idle_extra, fase zero",
+    "running": "quatro passes, fase independente das receitas, período 4 s",
+    "stopped": "volta para repouso; desliga todos os eventos de FX no próximo frame",
+    "unload": "descarta apenas o visual; não altera dados/receitas/grade (especificação)"
+  },
+  "idle_extra": [
+    "janela_de_ensaio"
+  ],
+  "narrativa": "Retorta MV selada, suspensa nos dois ombros. Três faixas de indução isoladas e sonda móvel de bancada; animação e piloto são estudo inerte e não representam receita executável. A trava traseira é externa ao curso. Aditivo propositalmente vazio: sem chama ou descarga de produto."
+}

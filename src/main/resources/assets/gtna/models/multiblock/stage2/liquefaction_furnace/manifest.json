@@ -1,0 +1,424 @@
+{
+  "id": "liquefaction_furnace",
+  "supports": {
+    "munhao_0": [
+      "mancal_de_bascular_0",
+      0.015,
+      "munhão inclina sobre o eixo X"
+    ],
+    "munhao_1": [
+      "mancal_de_bascular_1",
+      0.015,
+      "munhão inclina sobre o eixo X"
+    ],
+    "cadinho_refratario": [
+      "munhao_0",
+      0.004,
+      "face plana sobre o munhão"
+    ],
+    "espira_de_inducao_0": [
+      "cadinho_refratario",
+      0.006,
+      "espira integrada à carcaça basculante, isolação delgada"
+    ],
+    "espira_de_inducao_1": [
+      "cadinho_refratario",
+      0.006,
+      "espira integrada à carcaça basculante, isolação delgada"
+    ],
+    "espira_de_inducao_2": [
+      "cadinho_refratario",
+      0.006,
+      "espira integrada à carcaça basculante, isolação delgada"
+    ],
+    "espira_de_inducao_3": [
+      "cadinho_refratario",
+      0.006,
+      "espira integrada à carcaça basculante, isolação delgada"
+    ],
+    "anel_de_seguro": [
+      "cadinho_refratario",
+      0.035,
+      "cinta exterior sobre lábio do refratário"
+    ],
+    "fundo_da_carga": [
+      "cadinho_refratario",
+      0.014,
+      "carga no fundo do cadinho"
+    ],
+    "banho_nivelado": [
+      "fundo_da_carga",
+      0.083,
+      "superfície do banho apoia na carga interna; filme entre superfícies durante o basculamento"
+    ],
+    "longarina_calha": [
+      "sapata_calha_0",
+      2e-05,
+      "junção de faces"
+    ],
+    "assoalho_calha": [
+      "longarina_calha",
+      2e-05,
+      "junção de faces"
+    ],
+    "bordo_da_calha_0": [
+      "assoalho_calha",
+      2e-05,
+      "junção de faces"
+    ],
+    "bordo_da_calha_1": [
+      "assoalho_calha",
+      2e-05,
+      "junção de faces"
+    ],
+    "filete_residual": [
+      "assoalho_calha",
+      0.004,
+      "lâmina residual quente no canal"
+    ],
+    "reflexo_termico_0": [
+      "filete_residual",
+      2e-05,
+      "junção de faces"
+    ],
+    "reflexo_termico_1": [
+      "filete_residual",
+      2e-05,
+      "junção de faces"
+    ]
+  },
+  "grade_sha256": "a73c8bd0ab65b6e7ed1ceaa39c250a88dce2b88181fb8e2b3ddb4c5b5a680069",
+  "basis": "MC x,y,z → Blender x,1-z,y",
+  "parts": {
+    "mancal_de_bascular_0": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "dark_iron",
+      "triangles": 480
+    },
+    "munhao_0": {
+      "group": "basculante",
+      "layer": "solid",
+      "hero": true,
+      "material": "steel",
+      "triangles": 256
+    },
+    "mancal_de_bascular_1": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "dark_iron",
+      "triangles": 480
+    },
+    "munhao_1": {
+      "group": "basculante",
+      "layer": "solid",
+      "hero": true,
+      "material": "steel",
+      "triangles": 256
+    },
+    "cadinho_refratario": {
+      "group": "basculante",
+      "layer": "solid",
+      "hero": true,
+      "material": "refractory",
+      "triangles": 320
+    },
+    "espira_de_inducao_0": {
+      "group": "basculante",
+      "layer": "solid",
+      "hero": false,
+      "material": "copper",
+      "triangles": 192
+    },
+    "espira_de_inducao_1": {
+      "group": "basculante",
+      "layer": "solid",
+      "hero": false,
+      "material": "copper",
+      "triangles": 192
+    },
+    "espira_de_inducao_2": {
+      "group": "basculante",
+      "layer": "solid",
+      "hero": false,
+      "material": "copper",
+      "triangles": 192
+    },
+    "espira_de_inducao_3": {
+      "group": "basculante",
+      "layer": "solid",
+      "hero": false,
+      "material": "copper",
+      "triangles": 192
+    },
+    "anel_de_seguro": {
+      "group": "basculante",
+      "layer": "solid",
+      "hero": true,
+      "material": "dark_iron",
+      "triangles": 192
+    },
+    "fundo_da_carga": {
+      "group": "basculante",
+      "layer": "solid",
+      "hero": true,
+      "material": "dark_iron",
+      "triangles": 128
+    },
+    "banho_nivelado": {
+      "group": "nivel_gravitacional",
+      "layer": "opaque_emissive",
+      "hero": true,
+      "material": "amber",
+      "triangles": 360
+    },
+    "sapata_calha_0": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "dark_iron",
+      "triangles": 28
+    },
+    "sapata_calha_1": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "dark_iron",
+      "triangles": 28
+    },
+    "longarina_calha": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "steel",
+      "triangles": 28
+    },
+    "assoalho_calha": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "dark_iron",
+      "triangles": 28
+    },
+    "bordo_da_calha_0": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "insulator",
+      "triangles": 28
+    },
+    "bordo_da_calha_1": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "insulator",
+      "triangles": 28
+    },
+    "filete_residual": {
+      "group": "fixed",
+      "layer": "opaque_emissive",
+      "hero": false,
+      "material": "amber",
+      "triangles": 28
+    },
+    "reflexo_termico_0": {
+      "group": "fixed",
+      "layer": "transparent",
+      "hero": false,
+      "material": "neblina_termica",
+      "triangles": 66
+    },
+    "reflexo_termico_1": {
+      "group": "fixed",
+      "layer": "additive",
+      "hero": false,
+      "material": "faisca_morna",
+      "triangles": 66
+    }
+  },
+  "groups": {
+    "basculante": {
+      "type": "rock",
+      "axis": 0,
+      "pivot": [
+        5.0,
+        3.42,
+        4.34
+      ],
+      "radians": -0.3
+    },
+    "nivel_gravitacional": {
+      "type": "level_fill",
+      "axis": 0,
+      "pivot": [
+        5.0,
+        3.42,
+        4.34
+      ],
+      "radians": -0.3,
+      "follow_at": 2.932,
+      "level_at": 3.086
+    }
+  },
+  "anchors": [
+    {
+      "part": "mancal_de_bascular_0",
+      "cell": [
+        2,
+        3,
+        4
+      ],
+      "face": "E",
+      "point": [
+        3.0,
+        3.7,
+        4.34
+      ]
+    },
+    {
+      "part": "mancal_de_bascular_1",
+      "cell": [
+        7,
+        3,
+        4
+      ],
+      "face": "W",
+      "point": [
+        7.0,
+        3.7,
+        4.34
+      ]
+    },
+    {
+      "part": "sapata_calha_0",
+      "cell": [
+        3,
+        1,
+        3
+      ],
+      "face": "U",
+      "point": [
+        3.3,
+        2.0,
+        3.2
+      ]
+    },
+    {
+      "part": "sapata_calha_1",
+      "cell": [
+        6,
+        1,
+        3
+      ],
+      "face": "U",
+      "point": [
+        6.67,
+        2.0,
+        3.2
+      ]
+    }
+  ],
+  "domains": [
+    {
+      "name": "cadinho_basculante_em_inducao",
+      "plane": [
+        0,
+        2
+      ]
+    }
+  ],
+  "optically_nested": [],
+  "materials": {
+    "dark_iron": {
+      "linear_rgb": [
+        0.08,
+        0.1,
+        0.112
+      ],
+      "metallic": 0.83,
+      "roughness": 0.44,
+      "pass": "solid"
+    },
+    "steel": {
+      "linear_rgb": [
+        0.43,
+        0.47,
+        0.5
+      ],
+      "metallic": 0.85,
+      "roughness": 0.28,
+      "pass": "solid"
+    },
+    "refractory": {
+      "linear_rgb": [
+        0.36,
+        0.16,
+        0.078
+      ],
+      "metallic": 0.04,
+      "roughness": 0.79,
+      "pass": "solid"
+    },
+    "copper": {
+      "linear_rgb": [
+        0.47,
+        0.192,
+        0.086
+      ],
+      "metallic": 0.84,
+      "roughness": 0.34,
+      "pass": "solid"
+    },
+    "insulator": {
+      "linear_rgb": [
+        0.68,
+        0.68,
+        0.59
+      ],
+      "metallic": 0.08,
+      "roughness": 0.52,
+      "pass": "solid"
+    },
+    "amber": {
+      "linear_rgb": [
+        1,
+        0.22,
+        0.012
+      ],
+      "metallic": 0.15,
+      "roughness": 0.36,
+      "pass": "opaque_emissive"
+    },
+    "neblina_termica": {
+      "linear_rgb": [
+        0.36,
+        0.38,
+        0.39
+      ],
+      "metallic": 0.0,
+      "roughness": 0.95,
+      "pass": "transparent"
+    },
+    "faisca_morna": {
+      "linear_rgb": [
+        0.86,
+        0.26,
+        0.052
+      ],
+      "metallic": 0.02,
+      "roughness": 0.97,
+      "pass": "additive"
+    }
+  },
+  "states": {
+    "unformed": "todos os objetos 3D/FX ocultos; grade permanece",
+    "idle": "sólido + peças listadas em idle_extra, fase zero",
+    "running": "quatro passes, fase independente das receitas, período 4 s",
+    "stopped": "volta para repouso; desliga todos os eventos de FX no próximo frame",
+    "unload": "descarta apenas o visual; não altera dados/receitas/grade (especificação)"
+  },
+  "idle_extra": [],
+  "narrativa": "Refratário basculante preso aos dois munhões; quatro espiras de cobre acompanham a carcaça. A superfície opaca autoiluminada do banho fica nivelada no mundo em vez de girar como uma tampa solidária. Calha frontal fixa com lâmina residual. Sem alterar receitas, custo térmico ou saídas; sem torre opcional."
+}

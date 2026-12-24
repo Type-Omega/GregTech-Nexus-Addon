@@ -1,0 +1,893 @@
+{
+  "id": "generator_array",
+  "supports": {
+    "mod_0_acoplador": [
+      "mod_0_tomada",
+      2e-05,
+      "assento da peça na interface"
+    ],
+    "mod_0_berco": [
+      "mod_0_sapata",
+      2e-05,
+      "assento da peça na interface"
+    ],
+    "mod_0_estator_canelado": [
+      "mod_0_acoplador",
+      2e-05,
+      "assento da peça na interface"
+    ],
+    "mod_0_flange_frontal": [
+      "mod_0_estator_canelado",
+      2e-05,
+      "assento da peça na interface"
+    ],
+    "mod_0_pino": [
+      "mod_0_estator_canelado",
+      2e-05,
+      "assento da peça na interface"
+    ],
+    "mod_0_disco": [
+      "mod_0_pino",
+      0.009,
+      "rolamento do induzido com folga radial"
+    ],
+    "mod_0_sapata_polar_0": [
+      "mod_0_disco",
+      2e-05,
+      "assento da peça na interface"
+    ],
+    "mod_0_sapata_polar_1": [
+      "mod_0_disco",
+      2e-05,
+      "assento da peça na interface"
+    ],
+    "mod_0_visor_base": [
+      "mod_0_flange_frontal",
+      2e-05,
+      "assento da peça na interface"
+    ],
+    "mod_0_emissor": [
+      "mod_0_visor_base",
+      2e-05,
+      "assento da peça na interface"
+    ],
+    "mod_0_lente": [
+      "mod_0_visor_base",
+      2e-05,
+      "assento da peça na interface"
+    ],
+    "mod_0_halo": [
+      "mod_0_emissor",
+      0.003,
+      "pequeno rastro imediatamente à face do emissor"
+    ],
+    "mod_1_acoplador": [
+      "mod_1_tomada",
+      2e-05,
+      "assento da peça na interface"
+    ],
+    "mod_1_berco": [
+      "mod_1_sapata",
+      2e-05,
+      "assento da peça na interface"
+    ],
+    "mod_1_estator_canelado": [
+      "mod_1_acoplador",
+      2e-05,
+      "assento da peça na interface"
+    ],
+    "mod_1_flange_frontal": [
+      "mod_1_estator_canelado",
+      2e-05,
+      "assento da peça na interface"
+    ],
+    "mod_1_pino": [
+      "mod_1_estator_canelado",
+      2e-05,
+      "assento da peça na interface"
+    ],
+    "mod_1_disco": [
+      "mod_1_pino",
+      0.009,
+      "rolamento do induzido com folga radial"
+    ],
+    "mod_1_sapata_polar_0": [
+      "mod_1_disco",
+      2e-05,
+      "assento da peça na interface"
+    ],
+    "mod_1_sapata_polar_1": [
+      "mod_1_disco",
+      2e-05,
+      "assento da peça na interface"
+    ],
+    "mod_1_visor_base": [
+      "mod_1_flange_frontal",
+      2e-05,
+      "assento da peça na interface"
+    ],
+    "mod_1_emissor": [
+      "mod_1_visor_base",
+      2e-05,
+      "assento da peça na interface"
+    ],
+    "mod_1_lente": [
+      "mod_1_visor_base",
+      2e-05,
+      "assento da peça na interface"
+    ],
+    "mod_1_halo": [
+      "mod_1_emissor",
+      0.003,
+      "pequeno rastro imediatamente à face do emissor"
+    ],
+    "mod_2_acoplador": [
+      "mod_2_tomada",
+      2e-05,
+      "assento da peça na interface"
+    ],
+    "mod_2_berco": [
+      "mod_2_sapata",
+      2e-05,
+      "assento da peça na interface"
+    ],
+    "mod_2_estator_canelado": [
+      "mod_2_acoplador",
+      2e-05,
+      "assento da peça na interface"
+    ],
+    "mod_2_flange_frontal": [
+      "mod_2_estator_canelado",
+      2e-05,
+      "assento da peça na interface"
+    ],
+    "mod_2_pino": [
+      "mod_2_estator_canelado",
+      2e-05,
+      "assento da peça na interface"
+    ],
+    "mod_2_disco": [
+      "mod_2_pino",
+      0.009,
+      "rolamento do induzido com folga radial"
+    ],
+    "mod_2_sapata_polar_0": [
+      "mod_2_disco",
+      2e-05,
+      "assento da peça na interface"
+    ],
+    "mod_2_sapata_polar_1": [
+      "mod_2_disco",
+      2e-05,
+      "assento da peça na interface"
+    ],
+    "mod_2_visor_base": [
+      "mod_2_flange_frontal",
+      2e-05,
+      "assento da peça na interface"
+    ],
+    "mod_2_emissor": [
+      "mod_2_visor_base",
+      2e-05,
+      "assento da peça na interface"
+    ],
+    "mod_2_lente": [
+      "mod_2_visor_base",
+      2e-05,
+      "assento da peça na interface"
+    ],
+    "mod_2_halo": [
+      "mod_2_emissor",
+      0.003,
+      "pequeno rastro imediatamente à face do emissor"
+    ],
+    "mod_3_acoplador": [
+      "mod_3_tomada",
+      2e-05,
+      "assento da peça na interface"
+    ],
+    "mod_3_berco": [
+      "mod_3_sapata",
+      2e-05,
+      "assento da peça na interface"
+    ],
+    "mod_3_estator_canelado": [
+      "mod_3_acoplador",
+      2e-05,
+      "assento da peça na interface"
+    ],
+    "mod_3_flange_frontal": [
+      "mod_3_estator_canelado",
+      2e-05,
+      "assento da peça na interface"
+    ],
+    "mod_3_pino": [
+      "mod_3_estator_canelado",
+      2e-05,
+      "assento da peça na interface"
+    ],
+    "mod_3_disco": [
+      "mod_3_pino",
+      0.009,
+      "rolamento do induzido com folga radial"
+    ],
+    "mod_3_sapata_polar_0": [
+      "mod_3_disco",
+      2e-05,
+      "assento da peça na interface"
+    ],
+    "mod_3_sapata_polar_1": [
+      "mod_3_disco",
+      2e-05,
+      "assento da peça na interface"
+    ],
+    "mod_3_visor_base": [
+      "mod_3_flange_frontal",
+      2e-05,
+      "assento da peça na interface"
+    ],
+    "mod_3_emissor": [
+      "mod_3_visor_base",
+      2e-05,
+      "assento da peça na interface"
+    ],
+    "mod_3_lente": [
+      "mod_3_visor_base",
+      2e-05,
+      "assento da peça na interface"
+    ],
+    "mod_3_halo": [
+      "mod_3_emissor",
+      0.003,
+      "pequeno rastro imediatamente à face do emissor"
+    ]
+  },
+  "grade_sha256": "cbe352c2bb375dc347d29943361ac517dcf9137686cd7dd78de6a934384aa50e",
+  "basis": "MC x,y,z → Blender x,1-z,y",
+  "parts": {
+    "mod_0_tomada": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "dark_iron",
+      "triangles": 256
+    },
+    "mod_0_acoplador": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "copper",
+      "triangles": 224
+    },
+    "mod_0_sapata": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "dark_iron",
+      "triangles": 28
+    },
+    "mod_0_berco": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "steel",
+      "triangles": 28
+    },
+    "mod_0_estator_canelado": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "dark_iron",
+      "triangles": 1600
+    },
+    "mod_0_flange_frontal": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "steel",
+      "triangles": 432
+    },
+    "mod_0_pino": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "steel",
+      "triangles": 192
+    },
+    "mod_0_disco": {
+      "group": "rotor_0",
+      "layer": "solid",
+      "hero": true,
+      "material": "bronze",
+      "triangles": 480
+    },
+    "mod_0_sapata_polar_0": {
+      "group": "rotor_0",
+      "layer": "solid",
+      "hero": true,
+      "material": "copper",
+      "triangles": 148
+    },
+    "mod_0_sapata_polar_1": {
+      "group": "rotor_0",
+      "layer": "solid",
+      "hero": true,
+      "material": "copper",
+      "triangles": 148
+    },
+    "mod_0_visor_base": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "dark_iron",
+      "triangles": 160
+    },
+    "mod_0_emissor": {
+      "group": "fixed",
+      "layer": "opaque_emissive",
+      "hero": false,
+      "material": "amber",
+      "triangles": 160
+    },
+    "mod_0_lente": {
+      "group": "fixed",
+      "layer": "transparent",
+      "hero": false,
+      "material": "glass",
+      "triangles": 240
+    },
+    "mod_0_halo": {
+      "group": "fixed",
+      "layer": "additive",
+      "hero": false,
+      "material": "heat",
+      "triangles": 56
+    },
+    "mod_1_tomada": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "dark_iron",
+      "triangles": 256
+    },
+    "mod_1_acoplador": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "copper",
+      "triangles": 224
+    },
+    "mod_1_sapata": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "dark_iron",
+      "triangles": 28
+    },
+    "mod_1_berco": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "steel",
+      "triangles": 28
+    },
+    "mod_1_estator_canelado": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "dark_iron",
+      "triangles": 1600
+    },
+    "mod_1_flange_frontal": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "steel",
+      "triangles": 432
+    },
+    "mod_1_pino": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "steel",
+      "triangles": 192
+    },
+    "mod_1_disco": {
+      "group": "rotor_1",
+      "layer": "solid",
+      "hero": true,
+      "material": "bronze",
+      "triangles": 480
+    },
+    "mod_1_sapata_polar_0": {
+      "group": "rotor_1",
+      "layer": "solid",
+      "hero": true,
+      "material": "copper",
+      "triangles": 148
+    },
+    "mod_1_sapata_polar_1": {
+      "group": "rotor_1",
+      "layer": "solid",
+      "hero": true,
+      "material": "copper",
+      "triangles": 148
+    },
+    "mod_1_visor_base": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "dark_iron",
+      "triangles": 160
+    },
+    "mod_1_emissor": {
+      "group": "fixed",
+      "layer": "opaque_emissive",
+      "hero": false,
+      "material": "amber",
+      "triangles": 160
+    },
+    "mod_1_lente": {
+      "group": "fixed",
+      "layer": "transparent",
+      "hero": false,
+      "material": "glass",
+      "triangles": 240
+    },
+    "mod_1_halo": {
+      "group": "fixed",
+      "layer": "additive",
+      "hero": false,
+      "material": "heat",
+      "triangles": 56
+    },
+    "mod_2_tomada": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "dark_iron",
+      "triangles": 256
+    },
+    "mod_2_acoplador": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "copper",
+      "triangles": 224
+    },
+    "mod_2_sapata": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "dark_iron",
+      "triangles": 28
+    },
+    "mod_2_berco": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "steel",
+      "triangles": 28
+    },
+    "mod_2_estator_canelado": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "dark_iron",
+      "triangles": 1600
+    },
+    "mod_2_flange_frontal": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "steel",
+      "triangles": 432
+    },
+    "mod_2_pino": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "steel",
+      "triangles": 192
+    },
+    "mod_2_disco": {
+      "group": "rotor_2",
+      "layer": "solid",
+      "hero": true,
+      "material": "bronze",
+      "triangles": 480
+    },
+    "mod_2_sapata_polar_0": {
+      "group": "rotor_2",
+      "layer": "solid",
+      "hero": true,
+      "material": "copper",
+      "triangles": 148
+    },
+    "mod_2_sapata_polar_1": {
+      "group": "rotor_2",
+      "layer": "solid",
+      "hero": true,
+      "material": "copper",
+      "triangles": 148
+    },
+    "mod_2_visor_base": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "dark_iron",
+      "triangles": 160
+    },
+    "mod_2_emissor": {
+      "group": "fixed",
+      "layer": "opaque_emissive",
+      "hero": false,
+      "material": "amber",
+      "triangles": 160
+    },
+    "mod_2_lente": {
+      "group": "fixed",
+      "layer": "transparent",
+      "hero": false,
+      "material": "glass",
+      "triangles": 240
+    },
+    "mod_2_halo": {
+      "group": "fixed",
+      "layer": "additive",
+      "hero": false,
+      "material": "heat",
+      "triangles": 56
+    },
+    "mod_3_tomada": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "dark_iron",
+      "triangles": 256
+    },
+    "mod_3_acoplador": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "copper",
+      "triangles": 224
+    },
+    "mod_3_sapata": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "dark_iron",
+      "triangles": 28
+    },
+    "mod_3_berco": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "steel",
+      "triangles": 28
+    },
+    "mod_3_estator_canelado": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "dark_iron",
+      "triangles": 1600
+    },
+    "mod_3_flange_frontal": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "steel",
+      "triangles": 432
+    },
+    "mod_3_pino": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "steel",
+      "triangles": 192
+    },
+    "mod_3_disco": {
+      "group": "rotor_3",
+      "layer": "solid",
+      "hero": true,
+      "material": "bronze",
+      "triangles": 480
+    },
+    "mod_3_sapata_polar_0": {
+      "group": "rotor_3",
+      "layer": "solid",
+      "hero": true,
+      "material": "copper",
+      "triangles": 148
+    },
+    "mod_3_sapata_polar_1": {
+      "group": "rotor_3",
+      "layer": "solid",
+      "hero": true,
+      "material": "copper",
+      "triangles": 148
+    },
+    "mod_3_visor_base": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "dark_iron",
+      "triangles": 160
+    },
+    "mod_3_emissor": {
+      "group": "fixed",
+      "layer": "opaque_emissive",
+      "hero": false,
+      "material": "amber",
+      "triangles": 160
+    },
+    "mod_3_lente": {
+      "group": "fixed",
+      "layer": "transparent",
+      "hero": false,
+      "material": "glass",
+      "triangles": 240
+    },
+    "mod_3_halo": {
+      "group": "fixed",
+      "layer": "additive",
+      "hero": false,
+      "material": "heat",
+      "triangles": 56
+    }
+  },
+  "groups": {
+    "rotor_0": {
+      "type": "rotation",
+      "axis": 2,
+      "pivot": [
+        1.7,
+        2.92,
+        0.0
+      ],
+      "turns": 1
+    },
+    "rotor_1": {
+      "type": "rotation",
+      "axis": 2,
+      "pivot": [
+        4.7,
+        2.92,
+        0.0
+      ],
+      "turns": 1
+    },
+    "rotor_2": {
+      "type": "rotation",
+      "axis": 2,
+      "pivot": [
+        7.7,
+        2.92,
+        0.0
+      ],
+      "turns": 1
+    },
+    "rotor_3": {
+      "type": "rotation",
+      "axis": 2,
+      "pivot": [
+        10.7,
+        2.92,
+        0.0
+      ],
+      "turns": 1
+    }
+  },
+  "anchors": [
+    {
+      "part": "mod_0_tomada",
+      "cell": [
+        1,
+        2,
+        5
+      ],
+      "face": "N",
+      "point": [
+        1.7,
+        2.85,
+        5.0
+      ]
+    },
+    {
+      "part": "mod_0_sapata",
+      "cell": [
+        1,
+        1,
+        2
+      ],
+      "face": "U",
+      "point": [
+        1.64,
+        2.0,
+        2.54
+      ]
+    },
+    {
+      "part": "mod_1_tomada",
+      "cell": [
+        4,
+        2,
+        5
+      ],
+      "face": "N",
+      "point": [
+        4.7,
+        2.85,
+        5.0
+      ]
+    },
+    {
+      "part": "mod_1_sapata",
+      "cell": [
+        4,
+        1,
+        2
+      ],
+      "face": "U",
+      "point": [
+        4.640000000000001,
+        2.0,
+        2.54
+      ]
+    },
+    {
+      "part": "mod_2_tomada",
+      "cell": [
+        7,
+        2,
+        5
+      ],
+      "face": "N",
+      "point": [
+        7.7,
+        2.85,
+        5.0
+      ]
+    },
+    {
+      "part": "mod_2_sapata",
+      "cell": [
+        7,
+        1,
+        2
+      ],
+      "face": "U",
+      "point": [
+        7.640000000000001,
+        2.0,
+        2.54
+      ]
+    },
+    {
+      "part": "mod_3_tomada",
+      "cell": [
+        10,
+        2,
+        5
+      ],
+      "face": "N",
+      "point": [
+        10.7,
+        2.85,
+        5.0
+      ]
+    },
+    {
+      "part": "mod_3_sapata",
+      "cell": [
+        10,
+        1,
+        2
+      ],
+      "face": "U",
+      "point": [
+        10.639999999999999,
+        2.0,
+        2.54
+      ]
+    }
+  ],
+  "domains": [
+    {
+      "name": "bercos_de_geradores",
+      "plane": [
+        0,
+        2
+      ]
+    }
+  ],
+  "optically_nested": [],
+  "materials": {
+    "dark_iron": {
+      "linear_rgb": [
+        0.08,
+        0.1,
+        0.112
+      ],
+      "metallic": 0.83,
+      "roughness": 0.44,
+      "pass": "solid"
+    },
+    "copper": {
+      "linear_rgb": [
+        0.47,
+        0.192,
+        0.086
+      ],
+      "metallic": 0.84,
+      "roughness": 0.34,
+      "pass": "solid"
+    },
+    "steel": {
+      "linear_rgb": [
+        0.43,
+        0.47,
+        0.5
+      ],
+      "metallic": 0.85,
+      "roughness": 0.28,
+      "pass": "solid"
+    },
+    "bronze": {
+      "linear_rgb": [
+        0.392,
+        0.2,
+        0.06
+      ],
+      "metallic": 0.78,
+      "roughness": 0.36,
+      "pass": "solid"
+    },
+    "amber": {
+      "linear_rgb": [
+        1,
+        0.22,
+        0.012
+      ],
+      "metallic": 0.15,
+      "roughness": 0.36,
+      "pass": "opaque_emissive"
+    },
+    "glass": {
+      "linear_rgb": [
+        0.51,
+        0.73,
+        0.77
+      ],
+      "metallic": 0.02,
+      "roughness": 0.22,
+      "pass": "transparent"
+    },
+    "heat": {
+      "linear_rgb": [
+        0.89,
+        0.405,
+        0.112
+      ],
+      "metallic": 0.0,
+      "roughness": 0.7,
+      "pass": "additive"
+    }
+  },
+  "states": {
+    "unformed": "todos os objetos 3D/FX ocultos; grade permanece",
+    "idle": "sólido + peças listadas em idle_extra, fase zero",
+    "running": "quatro passes, fase independente das receitas, período 4 s",
+    "stopped": "volta para repouso; desliga todos os eventos de FX no próximo frame",
+    "unload": "descarta apenas o visual; não altera dados/receitas/grade (especificação)"
+  },
+  "idle_extra": [
+    "mod_0_lente",
+    "mod_1_lente",
+    "mod_2_lente",
+    "mod_3_lente"
+  ],
+  "narrativa": "Quatro geradores congruentes ilustram UMA montagem possível, não a quantidade mínima. Cada induzido tem duas sapatas frontais visíveis em giro. Luz pontual indica operação; as tomadas permanecem mecânicas. O desenho não adiciona tipos de gerador, paralelos ou multiplicadores."
+}

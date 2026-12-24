@@ -1,0 +1,663 @@
+{
+  "id": "component_assembler",
+  "supports": {
+    "redutor_de_indexacao": [
+      "sapata_do_redutor",
+      2e-05,
+      "assento mecânico"
+    ],
+    "espiga": [
+      "redutor_de_indexacao",
+      2e-05,
+      "assento mecânico"
+    ],
+    "coroa_do_carrossel": [
+      "espiga",
+      0.01,
+      "rotor sobre bucha no eixo da indexadora"
+    ],
+    "braco_do_ninho_0": [
+      "coroa_do_carrossel",
+      0.009,
+      "talão radial encaixado no cubo"
+    ],
+    "ninho_0": [
+      "braco_do_ninho_0",
+      2e-05,
+      "assento mecânico"
+    ],
+    "bobina_0": [
+      "ninho_0",
+      2e-05,
+      "assento mecânico"
+    ],
+    "braco_do_ninho_1": [
+      "coroa_do_carrossel",
+      0.009,
+      "talão radial encaixado no cubo"
+    ],
+    "ninho_1": [
+      "braco_do_ninho_1",
+      2e-05,
+      "assento mecânico"
+    ],
+    "suporte_sensor_1": [
+      "ninho_1",
+      2e-05,
+      "assento mecânico"
+    ],
+    "sensor_1": [
+      "suporte_sensor_1",
+      2e-05,
+      "assento mecânico"
+    ],
+    "braco_do_ninho_2": [
+      "coroa_do_carrossel",
+      0.009,
+      "talão radial encaixado no cubo"
+    ],
+    "ninho_2": [
+      "braco_do_ninho_2",
+      2e-05,
+      "assento mecânico"
+    ],
+    "bucha_2": [
+      "ninho_2",
+      2e-05,
+      "assento mecânico"
+    ],
+    "braco_do_ninho_3": [
+      "coroa_do_carrossel",
+      0.009,
+      "talão radial encaixado no cubo"
+    ],
+    "ninho_3": [
+      "braco_do_ninho_3",
+      2e-05,
+      "assento mecânico"
+    ],
+    "bobina_3": [
+      "ninho_3",
+      2e-05,
+      "assento mecânico"
+    ],
+    "braco_do_ninho_4": [
+      "coroa_do_carrossel",
+      0.009,
+      "talão radial encaixado no cubo"
+    ],
+    "ninho_4": [
+      "braco_do_ninho_4",
+      2e-05,
+      "assento mecânico"
+    ],
+    "suporte_sensor_4": [
+      "ninho_4",
+      2e-05,
+      "assento mecânico"
+    ],
+    "sensor_4": [
+      "suporte_sensor_4",
+      2e-05,
+      "assento mecânico"
+    ],
+    "braco_do_ninho_5": [
+      "coroa_do_carrossel",
+      0.009,
+      "talão radial encaixado no cubo"
+    ],
+    "ninho_5": [
+      "braco_do_ninho_5",
+      2e-05,
+      "assento mecânico"
+    ],
+    "bucha_5": [
+      "ninho_5",
+      2e-05,
+      "assento mecânico"
+    ],
+    "braco_de_posicionamento_0": [
+      "acoplamento_traseiro_0",
+      2e-05,
+      "assento mecânico"
+    ],
+    "cabecote_0": [
+      "braco_de_posicionamento_0",
+      2e-05,
+      "assento mecânico"
+    ],
+    "guia_da_ferramenta_0": [
+      "cabecote_0",
+      2e-05,
+      "assento mecânico"
+    ],
+    "ponteira_0": [
+      "guia_da_ferramenta_0",
+      0.01,
+      "curso curto da haste dentro da guia"
+    ],
+    "testemunho_0": [
+      "cabecote_0",
+      2e-05,
+      "assento mecânico"
+    ],
+    "difusor_0": [
+      "cabecote_0",
+      2e-05,
+      "assento mecânico"
+    ],
+    "luz_do_sensor_0": [
+      "testemunho_0",
+      0.003,
+      "indicador colado ao difusor da cabeça"
+    ],
+    "braco_de_posicionamento_1": [
+      "acoplamento_traseiro_1",
+      2e-05,
+      "assento mecânico"
+    ],
+    "cabecote_1": [
+      "braco_de_posicionamento_1",
+      2e-05,
+      "assento mecânico"
+    ],
+    "guia_da_ferramenta_1": [
+      "cabecote_1",
+      2e-05,
+      "assento mecânico"
+    ],
+    "ponteira_1": [
+      "guia_da_ferramenta_1",
+      0.01,
+      "curso curto da haste dentro da guia"
+    ],
+    "testemunho_1": [
+      "cabecote_1",
+      2e-05,
+      "assento mecânico"
+    ],
+    "difusor_1": [
+      "cabecote_1",
+      2e-05,
+      "assento mecânico"
+    ],
+    "luz_do_sensor_1": [
+      "testemunho_1",
+      0.003,
+      "indicador colado ao difusor da cabeça"
+    ]
+  },
+  "self_intersection_tests": [],
+  "grade_sha256": "148182e58f080556d2d855b531fa4923528992895de88664af109e83dfbcac0b",
+  "basis": "MC x,y,z → Blender x,1-z,y",
+  "parts": {
+    "sapata_do_redutor": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "dark_iron",
+      "triangles": 320
+    },
+    "redutor_de_indexacao": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "clean_steel",
+      "triangles": 480
+    },
+    "espiga": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "steel",
+      "triangles": 256
+    },
+    "coroa_do_carrossel": {
+      "group": "estrela_de_montagem",
+      "layer": "solid",
+      "hero": true,
+      "material": "dark_iron",
+      "triangles": 576
+    },
+    "braco_do_ninho_0": {
+      "group": "estrela_de_montagem",
+      "layer": "solid",
+      "hero": true,
+      "material": "clean_steel",
+      "triangles": 100
+    },
+    "ninho_0": {
+      "group": "estrela_de_montagem",
+      "layer": "solid",
+      "hero": true,
+      "material": "dark_iron",
+      "triangles": 96
+    },
+    "bobina_0": {
+      "group": "estrela_de_montagem",
+      "layer": "solid",
+      "hero": true,
+      "material": "copper",
+      "triangles": 240
+    },
+    "braco_do_ninho_1": {
+      "group": "estrela_de_montagem",
+      "layer": "solid",
+      "hero": true,
+      "material": "clean_steel",
+      "triangles": 100
+    },
+    "ninho_1": {
+      "group": "estrela_de_montagem",
+      "layer": "solid",
+      "hero": true,
+      "material": "dark_iron",
+      "triangles": 96
+    },
+    "suporte_sensor_1": {
+      "group": "estrela_de_montagem",
+      "layer": "solid",
+      "hero": true,
+      "material": "insulator",
+      "triangles": 28
+    },
+    "sensor_1": {
+      "group": "estrela_de_montagem",
+      "layer": "solid",
+      "hero": true,
+      "material": "dark_iron",
+      "triangles": 28
+    },
+    "braco_do_ninho_2": {
+      "group": "estrela_de_montagem",
+      "layer": "solid",
+      "hero": true,
+      "material": "clean_steel",
+      "triangles": 100
+    },
+    "ninho_2": {
+      "group": "estrela_de_montagem",
+      "layer": "solid",
+      "hero": true,
+      "material": "dark_iron",
+      "triangles": 96
+    },
+    "bucha_2": {
+      "group": "estrela_de_montagem",
+      "layer": "solid",
+      "hero": true,
+      "material": "brass",
+      "triangles": 264
+    },
+    "braco_do_ninho_3": {
+      "group": "estrela_de_montagem",
+      "layer": "solid",
+      "hero": true,
+      "material": "clean_steel",
+      "triangles": 100
+    },
+    "ninho_3": {
+      "group": "estrela_de_montagem",
+      "layer": "solid",
+      "hero": true,
+      "material": "dark_iron",
+      "triangles": 96
+    },
+    "bobina_3": {
+      "group": "estrela_de_montagem",
+      "layer": "solid",
+      "hero": true,
+      "material": "copper",
+      "triangles": 240
+    },
+    "braco_do_ninho_4": {
+      "group": "estrela_de_montagem",
+      "layer": "solid",
+      "hero": true,
+      "material": "clean_steel",
+      "triangles": 100
+    },
+    "ninho_4": {
+      "group": "estrela_de_montagem",
+      "layer": "solid",
+      "hero": true,
+      "material": "dark_iron",
+      "triangles": 96
+    },
+    "suporte_sensor_4": {
+      "group": "estrela_de_montagem",
+      "layer": "solid",
+      "hero": true,
+      "material": "insulator",
+      "triangles": 28
+    },
+    "sensor_4": {
+      "group": "estrela_de_montagem",
+      "layer": "solid",
+      "hero": true,
+      "material": "dark_iron",
+      "triangles": 28
+    },
+    "braco_do_ninho_5": {
+      "group": "estrela_de_montagem",
+      "layer": "solid",
+      "hero": true,
+      "material": "clean_steel",
+      "triangles": 100
+    },
+    "ninho_5": {
+      "group": "estrela_de_montagem",
+      "layer": "solid",
+      "hero": true,
+      "material": "dark_iron",
+      "triangles": 96
+    },
+    "bucha_5": {
+      "group": "estrela_de_montagem",
+      "layer": "solid",
+      "hero": true,
+      "material": "brass",
+      "triangles": 264
+    },
+    "acoplamento_traseiro_0": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "dark_iron",
+      "triangles": 28
+    },
+    "braco_de_posicionamento_0": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "clean_steel",
+      "triangles": 28
+    },
+    "cabecote_0": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "dark_iron",
+      "triangles": 28
+    },
+    "guia_da_ferramenta_0": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "brass",
+      "triangles": 240
+    },
+    "ponteira_0": {
+      "group": "punta_0",
+      "layer": "solid",
+      "hero": false,
+      "material": "steel",
+      "triangles": 160
+    },
+    "testemunho_0": {
+      "group": "fixed",
+      "layer": "opaque_emissive",
+      "hero": false,
+      "material": "teal_emitter",
+      "triangles": 160
+    },
+    "difusor_0": {
+      "group": "fixed",
+      "layer": "transparent",
+      "hero": false,
+      "material": "glass",
+      "triangles": 240
+    },
+    "luz_do_sensor_0": {
+      "group": "fixed",
+      "layer": "additive",
+      "hero": false,
+      "material": "teal_field",
+      "triangles": 48
+    },
+    "acoplamento_traseiro_1": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "dark_iron",
+      "triangles": 28
+    },
+    "braco_de_posicionamento_1": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "clean_steel",
+      "triangles": 28
+    },
+    "cabecote_1": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "dark_iron",
+      "triangles": 28
+    },
+    "guia_da_ferramenta_1": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "brass",
+      "triangles": 240
+    },
+    "ponteira_1": {
+      "group": "punta_1",
+      "layer": "solid",
+      "hero": false,
+      "material": "steel",
+      "triangles": 160
+    },
+    "testemunho_1": {
+      "group": "fixed",
+      "layer": "opaque_emissive",
+      "hero": false,
+      "material": "teal_emitter",
+      "triangles": 160
+    },
+    "difusor_1": {
+      "group": "fixed",
+      "layer": "transparent",
+      "hero": false,
+      "material": "glass",
+      "triangles": 240
+    },
+    "luz_do_sensor_1": {
+      "group": "fixed",
+      "layer": "additive",
+      "hero": false,
+      "material": "teal_field",
+      "triangles": 48
+    }
+  },
+  "groups": {
+    "estrela_de_montagem": {
+      "type": "rotation",
+      "axis": 1,
+      "pivot": [
+        4.5,
+        0,
+        4.58
+      ],
+      "turns": 1
+    },
+    "punta_0": {
+      "type": "translation",
+      "axis": 1,
+      "stroke_vector": [
+        0,
+        -0.08,
+        0
+      ]
+    },
+    "punta_1": {
+      "type": "translation",
+      "axis": 1,
+      "stroke_vector": [
+        0,
+        -0.08,
+        0
+      ]
+    }
+  },
+  "anchors": [
+    {
+      "part": "sapata_do_redutor",
+      "cell": [
+        4,
+        1,
+        4
+      ],
+      "face": "U",
+      "point": [
+        4.5,
+        2.0,
+        4.57
+      ]
+    },
+    {
+      "part": "acoplamento_traseiro_0",
+      "cell": [
+        2,
+        3,
+        7
+      ],
+      "face": "N",
+      "point": [
+        2.63,
+        3.5,
+        7.0
+      ]
+    },
+    {
+      "part": "acoplamento_traseiro_1",
+      "cell": [
+        6,
+        3,
+        7
+      ],
+      "face": "N",
+      "point": [
+        6.37,
+        3.5,
+        7.0
+      ]
+    }
+  ],
+  "domains": [
+    {
+      "name": "carrossel_indexador",
+      "plane": [
+        0,
+        2
+      ]
+    }
+  ],
+  "optically_nested": [],
+  "materials": {
+    "dark_iron": {
+      "linear_rgb": [
+        0.08,
+        0.1,
+        0.112
+      ],
+      "metallic": 0.83,
+      "roughness": 0.44,
+      "pass": "solid"
+    },
+    "clean_steel": {
+      "linear_rgb": [
+        0.59,
+        0.68,
+        0.74
+      ],
+      "metallic": 0.88,
+      "roughness": 0.21,
+      "pass": "solid"
+    },
+    "steel": {
+      "linear_rgb": [
+        0.43,
+        0.47,
+        0.5
+      ],
+      "metallic": 0.85,
+      "roughness": 0.28,
+      "pass": "solid"
+    },
+    "copper": {
+      "linear_rgb": [
+        0.47,
+        0.192,
+        0.086
+      ],
+      "metallic": 0.84,
+      "roughness": 0.34,
+      "pass": "solid"
+    },
+    "insulator": {
+      "linear_rgb": [
+        0.68,
+        0.68,
+        0.59
+      ],
+      "metallic": 0.08,
+      "roughness": 0.52,
+      "pass": "solid"
+    },
+    "brass": {
+      "linear_rgb": [
+        0.53,
+        0.34,
+        0.115
+      ],
+      "metallic": 0.76,
+      "roughness": 0.33,
+      "pass": "solid"
+    },
+    "teal_emitter": {
+      "linear_rgb": [
+        0.005,
+        0.64,
+        0.53
+      ],
+      "metallic": 0.12,
+      "roughness": 0.24,
+      "pass": "opaque_emissive"
+    },
+    "glass": {
+      "linear_rgb": [
+        0.51,
+        0.73,
+        0.77
+      ],
+      "metallic": 0.02,
+      "roughness": 0.22,
+      "pass": "transparent"
+    },
+    "teal_field": {
+      "linear_rgb": [
+        0.025,
+        0.61,
+        0.48
+      ],
+      "metallic": 0.06,
+      "roughness": 0.34,
+      "pass": "additive"
+    }
+  },
+  "states": {
+    "unformed": "todos os objetos 3D/FX ocultos; grade permanece",
+    "idle": "sólido + peças listadas em idle_extra, fase zero",
+    "running": "quatro passes, fase independente das receitas, período 4 s",
+    "stopped": "volta para repouso; desliga todos os eventos de FX no próximo frame",
+    "unload": "descarta apenas o visual; não altera dados/receitas/grade (especificação)"
+  },
+  "idle_extra": [
+    "difusor_0",
+    "difusor_1"
+  ],
+  "narrativa": "Estrela metálica com seis ninhos realmente vazados; bobinas, sensores e buchas são exemplos ilustrativos de peças em montagem, não receitas novas. Os dois braços traseiros alimentam pontos específicos sem cobrir a estação. Mantém catálogo de receitas e escotilhas atuais."
+}

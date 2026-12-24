@@ -1,0 +1,615 @@
+{
+  "id": "industrial_flotation_cell",
+  "supports": {
+    "a_longarina": [
+      "a_pe_0",
+      2e-05,
+      "apoio por superfície"
+    ],
+    "a_cuba_de_polpa": [
+      "a_longarina",
+      2e-05,
+      "apoio por superfície"
+    ],
+    "a_superficie_da_polpa": [
+      "a_cuba_de_polpa",
+      0.028,
+      "lâmina óptica, borda molhada na parede; não ocupa o eixo"
+    ],
+    "a_ponte": [
+      "a_cuba_de_polpa",
+      2e-05,
+      "apoio por superfície"
+    ],
+    "a_mancal": [
+      "a_ponte",
+      2e-05,
+      "apoio por superfície"
+    ],
+    "a_eixo_submerso": [
+      "a_ponte",
+      0.004,
+      "árvore entra pelo mancal inferior"
+    ],
+    "a_haste_superior": [
+      "a_mancal",
+      0.014,
+      "haste assentada no mancal"
+    ],
+    "a_pa_0": [
+      "a_eixo_submerso",
+      0.006,
+      "raiz da pá em eixo"
+    ],
+    "a_pa_1": [
+      "a_eixo_submerso",
+      0.006,
+      "raiz da pá em eixo"
+    ],
+    "a_pa_2": [
+      "a_eixo_submerso",
+      0.006,
+      "raiz da pá em eixo"
+    ],
+    "a_pa_3": [
+      "a_eixo_submerso",
+      0.006,
+      "raiz da pá em eixo"
+    ],
+    "b_berco": [
+      "b_pe_1",
+      2e-05,
+      "apoio por superfície"
+    ],
+    "b_canal_de_espuma": [
+      "b_berco",
+      2e-05,
+      "apoio por superfície"
+    ],
+    "b_lamina_de_agua": [
+      "b_canal_de_espuma",
+      0.004,
+      "menisco apoiado em seu próprio canal"
+    ],
+    "b_guia_0": [
+      "b_canal_de_espuma",
+      2e-05,
+      "apoio por superfície"
+    ],
+    "b_guia_1": [
+      "b_canal_de_espuma",
+      2e-05,
+      "apoio por superfície"
+    ],
+    "b_patins_0": [
+      "b_guia_0",
+      0.004,
+      "patim sobre guia"
+    ],
+    "b_patins_1": [
+      "b_guia_1",
+      0.004,
+      "patim sobre guia"
+    ],
+    "b_ponte_raspadora": [
+      "b_patins_0",
+      2e-05,
+      "apoio por superfície"
+    ],
+    "b_lamina_raspadora": [
+      "b_ponte_raspadora",
+      2e-05,
+      "apoio por superfície"
+    ],
+    "b_bolha_0": [
+      "b_lamina_de_agua",
+      0.004,
+      "espuma agrupada na borda de transbordo"
+    ],
+    "b_bolha_1": [
+      "b_lamina_de_agua",
+      0.004,
+      "espuma agrupada na borda de transbordo"
+    ],
+    "b_bolha_2": [
+      "b_lamina_de_agua",
+      0.004,
+      "espuma agrupada na borda de transbordo"
+    ],
+    "b_bolha_3": [
+      "b_lamina_de_agua",
+      0.004,
+      "espuma agrupada na borda de transbordo"
+    ],
+    "b_bolha_4": [
+      "b_lamina_de_agua",
+      0.004,
+      "espuma agrupada na borda de transbordo"
+    ],
+    "b_bolha_5": [
+      "b_lamina_de_agua",
+      0.004,
+      "espuma agrupada na borda de transbordo"
+    ],
+    "b_bolha_6": [
+      "b_lamina_de_agua",
+      0.004,
+      "espuma agrupada na borda de transbordo"
+    ],
+    "b_bolha_7": [
+      "b_lamina_de_agua",
+      0.004,
+      "espuma agrupada na borda de transbordo"
+    ],
+    "b_bolha_8": [
+      "b_lamina_de_agua",
+      0.004,
+      "espuma agrupada na borda de transbordo"
+    ],
+    "b_bolha_9": [
+      "b_lamina_de_agua",
+      0.004,
+      "espuma agrupada na borda de transbordo"
+    ],
+    "b_bolha_10": [
+      "b_lamina_de_agua",
+      0.004,
+      "espuma agrupada na borda de transbordo"
+    ],
+    "b_bolha_11": [
+      "b_lamina_de_agua",
+      0.004,
+      "espuma agrupada na borda de transbordo"
+    ]
+  },
+  "self_intersection_tests": [],
+  "grade_sha256": "020ae12692427e10ac9fda992923432f7a5d966340819d67d2565f1918a853ed",
+  "basis": "MC x,y,z → Blender x,1-z,y",
+  "parts": {
+    "a_pe_0": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "tungsten",
+      "triangles": 28
+    },
+    "a_pe_1": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "tungsten",
+      "triangles": 28
+    },
+    "a_longarina": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "titanium",
+      "triangles": 28
+    },
+    "a_cuba_de_polpa": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "steel",
+      "triangles": 720
+    },
+    "a_superficie_da_polpa": {
+      "group": "fixed",
+      "layer": "transparent",
+      "hero": true,
+      "material": "agua_fria",
+      "triangles": 480
+    },
+    "a_ponte": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "titanium",
+      "triangles": 28
+    },
+    "a_mancal": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "tungsten",
+      "triangles": 336
+    },
+    "a_eixo_submerso": {
+      "group": "mistura",
+      "layer": "solid",
+      "hero": false,
+      "material": "clean_steel",
+      "triangles": 192
+    },
+    "a_haste_superior": {
+      "group": "mistura",
+      "layer": "solid",
+      "hero": false,
+      "material": "clean_steel",
+      "triangles": 192
+    },
+    "a_pa_0": {
+      "group": "mistura",
+      "layer": "solid",
+      "hero": true,
+      "material": "titanium",
+      "triangles": 124
+    },
+    "a_pa_1": {
+      "group": "mistura",
+      "layer": "solid",
+      "hero": true,
+      "material": "titanium",
+      "triangles": 124
+    },
+    "a_pa_2": {
+      "group": "mistura",
+      "layer": "solid",
+      "hero": true,
+      "material": "titanium",
+      "triangles": 124
+    },
+    "a_pa_3": {
+      "group": "mistura",
+      "layer": "solid",
+      "hero": true,
+      "material": "titanium",
+      "triangles": 124
+    },
+    "b_pe_0": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "tungsten",
+      "triangles": 28
+    },
+    "b_pe_1": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "tungsten",
+      "triangles": 28
+    },
+    "b_berco": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "steel",
+      "triangles": 28
+    },
+    "b_canal_de_espuma": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "titanium",
+      "triangles": 36
+    },
+    "b_lamina_de_agua": {
+      "group": "fixed",
+      "layer": "transparent",
+      "hero": true,
+      "material": "blue",
+      "triangles": 28
+    },
+    "b_guia_0": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "clean_steel",
+      "triangles": 28
+    },
+    "b_guia_1": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "clean_steel",
+      "triangles": 28
+    },
+    "b_patins_0": {
+      "group": "raspar",
+      "layer": "solid",
+      "hero": false,
+      "material": "tungsten",
+      "triangles": 28
+    },
+    "b_patins_1": {
+      "group": "raspar",
+      "layer": "solid",
+      "hero": false,
+      "material": "tungsten",
+      "triangles": 28
+    },
+    "b_ponte_raspadora": {
+      "group": "raspar",
+      "layer": "solid",
+      "hero": true,
+      "material": "steel",
+      "triangles": 28
+    },
+    "b_lamina_raspadora": {
+      "group": "raspar",
+      "layer": "solid",
+      "hero": true,
+      "material": "advanced_ceramic",
+      "triangles": 28
+    },
+    "b_bolha_0": {
+      "group": "fixed",
+      "layer": "additive",
+      "hero": false,
+      "material": "mist",
+      "triangles": 36
+    },
+    "b_bolha_1": {
+      "group": "fixed",
+      "layer": "additive",
+      "hero": false,
+      "material": "mist",
+      "triangles": 36
+    },
+    "b_bolha_2": {
+      "group": "fixed",
+      "layer": "additive",
+      "hero": false,
+      "material": "mist",
+      "triangles": 36
+    },
+    "b_bolha_3": {
+      "group": "fixed",
+      "layer": "additive",
+      "hero": false,
+      "material": "mist",
+      "triangles": 36
+    },
+    "b_bolha_4": {
+      "group": "fixed",
+      "layer": "additive",
+      "hero": false,
+      "material": "mist",
+      "triangles": 36
+    },
+    "b_bolha_5": {
+      "group": "fixed",
+      "layer": "additive",
+      "hero": false,
+      "material": "mist",
+      "triangles": 36
+    },
+    "b_bolha_6": {
+      "group": "fixed",
+      "layer": "additive",
+      "hero": false,
+      "material": "mist",
+      "triangles": 36
+    },
+    "b_bolha_7": {
+      "group": "fixed",
+      "layer": "additive",
+      "hero": false,
+      "material": "mist",
+      "triangles": 36
+    },
+    "b_bolha_8": {
+      "group": "fixed",
+      "layer": "additive",
+      "hero": false,
+      "material": "mist",
+      "triangles": 36
+    },
+    "b_bolha_9": {
+      "group": "fixed",
+      "layer": "additive",
+      "hero": false,
+      "material": "mist",
+      "triangles": 36
+    },
+    "b_bolha_10": {
+      "group": "fixed",
+      "layer": "additive",
+      "hero": false,
+      "material": "mist",
+      "triangles": 36
+    },
+    "b_bolha_11": {
+      "group": "fixed",
+      "layer": "additive",
+      "hero": false,
+      "material": "mist",
+      "triangles": 36
+    }
+  },
+  "groups": {
+    "mistura": {
+      "type": "rotation",
+      "axis": 1,
+      "pivot": [
+        3.93,
+        0,
+        3.88
+      ],
+      "turns": 1
+    },
+    "raspar": {
+      "type": "translation",
+      "axis": 0,
+      "stroke_vector": [
+        2.72,
+        0,
+        0
+      ]
+    }
+  },
+  "anchors": [
+    {
+      "part": "a_pe_0",
+      "cell": [
+        2,
+        1,
+        3
+      ],
+      "face": "U",
+      "point": [
+        2.68,
+        2,
+        3.55
+      ]
+    },
+    {
+      "part": "a_pe_1",
+      "cell": [
+        5,
+        1,
+        4
+      ],
+      "face": "U",
+      "point": [
+        5.27,
+        2,
+        4.43
+      ]
+    },
+    {
+      "part": "b_pe_0",
+      "cell": [
+        7,
+        1,
+        5
+      ],
+      "face": "U",
+      "point": [
+        7.6,
+        2,
+        5.49
+      ]
+    },
+    {
+      "part": "b_pe_1",
+      "cell": [
+        11,
+        1,
+        6
+      ],
+      "face": "U",
+      "point": [
+        11.38,
+        2,
+        6.48
+      ]
+    }
+  ],
+  "domains": [
+    {
+      "name": "bacia_da_pre_mistura",
+      "plane": [
+        0,
+        2
+      ],
+      "part_prefix": "a_"
+    },
+    {
+      "name": "calha_e_separacao",
+      "plane": [
+        0,
+        2
+      ],
+      "part_prefix": "b_"
+    }
+  ],
+  "optically_nested": [],
+  "materials": {
+    "tungsten": {
+      "linear_rgb": [
+        0.105,
+        0.12,
+        0.16
+      ],
+      "metallic": 0.91,
+      "roughness": 0.32,
+      "pass": "solid"
+    },
+    "titanium": {
+      "linear_rgb": [
+        0.3,
+        0.32,
+        0.47
+      ],
+      "metallic": 0.82,
+      "roughness": 0.3,
+      "pass": "solid"
+    },
+    "steel": {
+      "linear_rgb": [
+        0.43,
+        0.47,
+        0.5
+      ],
+      "metallic": 0.85,
+      "roughness": 0.28,
+      "pass": "solid"
+    },
+    "clean_steel": {
+      "linear_rgb": [
+        0.59,
+        0.68,
+        0.74
+      ],
+      "metallic": 0.88,
+      "roughness": 0.21,
+      "pass": "solid"
+    },
+    "advanced_ceramic": {
+      "linear_rgb": [
+        0.83,
+        0.83,
+        0.79
+      ],
+      "metallic": 0.1,
+      "roughness": 0.35,
+      "pass": "solid"
+    },
+    "agua_fria": {
+      "linear_rgb": [
+        0.004,
+        0.195,
+        0.36
+      ],
+      "metallic": 0.035,
+      "roughness": 0.14,
+      "pass": "transparent"
+    },
+    "blue": {
+      "linear_rgb": [
+        0.11,
+        0.45,
+        0.65
+      ],
+      "metallic": 0.04,
+      "roughness": 0.18,
+      "pass": "transparent"
+    },
+    "mist": {
+      "linear_rgb": [
+        0.53,
+        0.72,
+        0.79
+      ],
+      "metallic": 0.0,
+      "roughness": 0.78,
+      "pass": "additive"
+    }
+  },
+  "states": {
+    "unformed": "todos os objetos 3D/FX ocultos; grade permanece",
+    "idle": "sólido + peças listadas em idle_extra, fase zero",
+    "running": "quatro passes, fase independente das receitas, período 4 s",
+    "short_pulse": "acusa apenas evento da operação; conserva fase do grupo e a leitura do mecanismo, sem piscar ou reiniciar em cada receita",
+    "stopped": "volta para repouso; desliga todos os eventos de FX no próximo frame",
+    "unload": "descarta apenas o visual; não altera dados/receitas/grade (especificação)"
+  },
+  "idle_extra": [
+    "a_superficie_da_polpa",
+    "b_lamina_de_agua"
+  ],
+  "narrativa": "Pré-mistura com impulsor submerso, superfície com furo real para o eixo e entrada de polpa; segunda calha em S tem raspador independente, doze fragmentos de espuma na borda. A animação não aumenta recuperação nem paralelismo. Opacidade da estrutura e profundidade da água são testadas no Blender, não em Minecraft."
+}

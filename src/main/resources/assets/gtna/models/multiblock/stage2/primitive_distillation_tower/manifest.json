@@ -1,0 +1,336 @@
+{
+  "id": "primitive_distillation_tower",
+  "supports": {
+    "berco_do_tambor": [
+      "selo_do_tambor_0",
+      2e-05,
+      "junção entre faces"
+    ],
+    "tambor_de_condensado": [
+      "berco_do_tambor",
+      2e-05,
+      "junção entre faces"
+    ],
+    "cinta_tambor_0": [
+      "tambor_de_condensado",
+      0.008,
+      "cinta abraça o costado"
+    ],
+    "cinta_tambor_1": [
+      "tambor_de_condensado",
+      0.008,
+      "cinta abraça o costado"
+    ],
+    "bocal_de_retorno": [
+      "tambor_de_condensado",
+      2e-05,
+      "junção entre faces"
+    ],
+    "serpentina_de_refluxo": [
+      "bocal_de_retorno",
+      0.006,
+      "tubo assentado na tampa do receptor"
+    ],
+    "suporte_termometro": [
+      "berco_do_tambor",
+      0.013,
+      "suporte sobre a consola do tambor"
+    ],
+    "caixa_de_leitura": [
+      "suporte_termometro",
+      2e-05,
+      "junção entre faces"
+    ],
+    "vidro_de_refluxo": [
+      "caixa_de_leitura",
+      2e-05,
+      "junção entre faces"
+    ],
+    "cabecote_indicador": [
+      "vidro_de_refluxo",
+      2e-05,
+      "junção entre faces"
+    ],
+    "refluxo_visivel": [
+      "caixa_de_leitura",
+      0.003,
+      "nível variável no visor"
+    ],
+    "boia_reflexiva": [
+      "refluxo_visivel",
+      0.01,
+      "boia apoiada no menisco"
+    ]
+  },
+  "self_intersection_tests": [
+    "serpentina_de_refluxo"
+  ],
+  "grade_sha256": "94c431715ba1de0a5adbf5c4f8b5cb1eacc88a5308ac6440c150a603fe0e65f3",
+  "basis": "MC x,y,z → Blender x,1-z,y",
+  "parts": {
+    "selo_do_tambor_0": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "dark_iron",
+      "triangles": 28
+    },
+    "selo_do_tambor_1": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "dark_iron",
+      "triangles": 28
+    },
+    "berco_do_tambor": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "dark_iron",
+      "triangles": 28
+    },
+    "tambor_de_condensado": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "bronze",
+      "triangles": 384
+    },
+    "cinta_tambor_0": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "dark_iron",
+      "triangles": 384
+    },
+    "cinta_tambor_1": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "dark_iron",
+      "triangles": 384
+    },
+    "bocal_de_retorno": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "brass",
+      "triangles": 192
+    },
+    "serpentina_de_refluxo": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "copper",
+      "triangles": 4608
+    },
+    "flange_vapor_superior": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "dark_iron",
+      "triangles": 224
+    },
+    "suporte_termometro": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "dark_iron",
+      "triangles": 28
+    },
+    "caixa_de_leitura": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "bronze",
+      "triangles": 192
+    },
+    "vidro_de_refluxo": {
+      "group": "fixed",
+      "layer": "transparent",
+      "hero": false,
+      "material": "glass",
+      "triangles": 288
+    },
+    "cabecote_indicador": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "brass",
+      "triangles": 192
+    },
+    "refluxo_visivel": {
+      "group": "nivel",
+      "layer": "transparent",
+      "hero": false,
+      "material": "agua_fria",
+      "triangles": 192
+    },
+    "boia_reflexiva": {
+      "group": "boia",
+      "layer": "solid",
+      "hero": false,
+      "material": "steel",
+      "triangles": 192
+    }
+  },
+  "groups": {
+    "nivel": {
+      "type": "winch",
+      "axis": 1,
+      "pivot": [
+        4.12,
+        3.411,
+        2.07
+      ],
+      "shorten": -0.8181818181818181
+    },
+    "boia": {
+      "type": "translation",
+      "axis": 1,
+      "stroke_vector": [
+        0,
+        0.18,
+        0
+      ]
+    }
+  },
+  "anchors": [
+    {
+      "part": "selo_do_tambor_0",
+      "cell": [
+        3,
+        2,
+        3
+      ],
+      "face": "U",
+      "point": [
+        3.58,
+        3.0,
+        3.32
+      ]
+    },
+    {
+      "part": "selo_do_tambor_1",
+      "cell": [
+        4,
+        2,
+        3
+      ],
+      "face": "U",
+      "point": [
+        4.8,
+        3.0,
+        3.32
+      ]
+    },
+    {
+      "part": "flange_vapor_superior",
+      "cell": [
+        5,
+        6,
+        4
+      ],
+      "face": "N",
+      "point": [
+        5.46,
+        6.54,
+        4.0
+      ]
+    }
+  ],
+  "domains": [
+    {
+      "name": "serpentina_de_refluxo_e_tambor",
+      "plane": [
+        0,
+        1
+      ]
+    }
+  ],
+  "optically_nested": [],
+  "materials": {
+    "dark_iron": {
+      "linear_rgb": [
+        0.08,
+        0.1,
+        0.112
+      ],
+      "metallic": 0.83,
+      "roughness": 0.44,
+      "pass": "solid"
+    },
+    "bronze": {
+      "linear_rgb": [
+        0.392,
+        0.2,
+        0.06
+      ],
+      "metallic": 0.78,
+      "roughness": 0.36,
+      "pass": "solid"
+    },
+    "brass": {
+      "linear_rgb": [
+        0.53,
+        0.34,
+        0.115
+      ],
+      "metallic": 0.76,
+      "roughness": 0.33,
+      "pass": "solid"
+    },
+    "copper": {
+      "linear_rgb": [
+        0.47,
+        0.192,
+        0.086
+      ],
+      "metallic": 0.84,
+      "roughness": 0.34,
+      "pass": "solid"
+    },
+    "steel": {
+      "linear_rgb": [
+        0.43,
+        0.47,
+        0.5
+      ],
+      "metallic": 0.85,
+      "roughness": 0.28,
+      "pass": "solid"
+    },
+    "glass": {
+      "linear_rgb": [
+        0.51,
+        0.73,
+        0.77
+      ],
+      "metallic": 0.02,
+      "roughness": 0.22,
+      "pass": "transparent"
+    },
+    "agua_fria": {
+      "linear_rgb": [
+        0.004,
+        0.195,
+        0.36
+      ],
+      "metallic": 0.035,
+      "roughness": 0.14,
+      "pass": "transparent"
+    }
+  },
+  "states": {
+    "unformed": "todos os objetos 3D/FX ocultos; grade permanece",
+    "idle": "sólido + peças listadas em idle_extra, fase zero",
+    "running": "quatro passes, fase independente das receitas, período 4 s",
+    "stopped": "volta para repouso; desliga todos os eventos de FX no próximo frame",
+    "unload": "descarta apenas o visual; não altera dados/receitas/grade (especificação)"
+  },
+  "idle_extra": [
+    "vidro_de_refluxo",
+    "refluxo_visivel"
+  ],
+  "narrativa": "Mistura de entrada e vapor de utilidade chegam por portas distintas; o tambor e a serpentina de cobre contínua representam condensação e refluxo, com amostra em visor por gravidade. Não há sinal elétrico, halo de ficção ou previsão de uma nova fração. As seis tomadas em alturas crescentes continuam expostas."
+}

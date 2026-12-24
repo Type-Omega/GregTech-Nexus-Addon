@@ -1,0 +1,2104 @@
+{
+  "id": "me_storage",
+  "supports": {
+    "b0_placa_de_fundo_dos_guias": [
+      "b0_selo_externo_0",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b0_perfil_0": [
+      "b0_placa_de_fundo_dos_guias",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b0_mostrador_0_0": [
+      "b0_perfil_0",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b0_vidro_0_0": [
+      "b0_mostrador_0_0",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b0_slot_lido_0_0": [
+      "b0_mostrador_0_0",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b0_pulso_0_0": [
+      "b0_slot_lido_0_0",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b0_mostrador_0_1": [
+      "b0_perfil_0",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b0_vidro_0_1": [
+      "b0_mostrador_0_1",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b0_slot_lido_0_1": [
+      "b0_mostrador_0_1",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b0_mostrador_0_2": [
+      "b0_perfil_0",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b0_vidro_0_2": [
+      "b0_mostrador_0_2",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b0_slot_lido_0_2": [
+      "b0_mostrador_0_2",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b0_pulso_0_2": [
+      "b0_slot_lido_0_2",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b0_mostrador_0_3": [
+      "b0_perfil_0",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b0_vidro_0_3": [
+      "b0_mostrador_0_3",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b0_slot_lido_0_3": [
+      "b0_mostrador_0_3",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b0_perfil_1": [
+      "b0_placa_de_fundo_dos_guias",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b0_mostrador_1_0": [
+      "b0_perfil_1",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b0_vidro_1_0": [
+      "b0_mostrador_1_0",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b0_slot_lido_1_0": [
+      "b0_mostrador_1_0",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b0_mostrador_1_1": [
+      "b0_perfil_1",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b0_vidro_1_1": [
+      "b0_mostrador_1_1",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b0_slot_lido_1_1": [
+      "b0_mostrador_1_1",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b0_pulso_1_1": [
+      "b0_slot_lido_1_1",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b0_mostrador_1_2": [
+      "b0_perfil_1",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b0_vidro_1_2": [
+      "b0_mostrador_1_2",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b0_slot_lido_1_2": [
+      "b0_mostrador_1_2",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b0_mostrador_1_3": [
+      "b0_perfil_1",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b0_vidro_1_3": [
+      "b0_mostrador_1_3",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b0_slot_lido_1_3": [
+      "b0_mostrador_1_3",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b0_pulso_1_3": [
+      "b0_slot_lido_1_3",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b0_trilho_de_busca": [
+      "b0_placa_de_fundo_dos_guias",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b0_ponteiro_do_indice": [
+      "b0_trilho_de_busca",
+      0.003,
+      "patim no perfil independente"
+    ],
+    "b0_guiador_de_trava": [
+      "b0_placa_de_fundo_dos_guias",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b0_tala_de_trava": [
+      "b0_guiador_de_trava",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b1_placa_de_fundo_dos_guias": [
+      "b1_selo_externo_0",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b1_perfil_0": [
+      "b1_placa_de_fundo_dos_guias",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b1_mostrador_0_0": [
+      "b1_perfil_0",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b1_vidro_0_0": [
+      "b1_mostrador_0_0",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b1_slot_lido_0_0": [
+      "b1_mostrador_0_0",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b1_pulso_0_0": [
+      "b1_slot_lido_0_0",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b1_mostrador_0_1": [
+      "b1_perfil_0",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b1_vidro_0_1": [
+      "b1_mostrador_0_1",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b1_slot_lido_0_1": [
+      "b1_mostrador_0_1",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b1_mostrador_0_2": [
+      "b1_perfil_0",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b1_vidro_0_2": [
+      "b1_mostrador_0_2",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b1_slot_lido_0_2": [
+      "b1_mostrador_0_2",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b1_pulso_0_2": [
+      "b1_slot_lido_0_2",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b1_mostrador_0_3": [
+      "b1_perfil_0",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b1_vidro_0_3": [
+      "b1_mostrador_0_3",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b1_slot_lido_0_3": [
+      "b1_mostrador_0_3",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b1_perfil_1": [
+      "b1_placa_de_fundo_dos_guias",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b1_mostrador_1_0": [
+      "b1_perfil_1",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b1_vidro_1_0": [
+      "b1_mostrador_1_0",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b1_slot_lido_1_0": [
+      "b1_mostrador_1_0",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b1_mostrador_1_1": [
+      "b1_perfil_1",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b1_vidro_1_1": [
+      "b1_mostrador_1_1",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b1_slot_lido_1_1": [
+      "b1_mostrador_1_1",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b1_pulso_1_1": [
+      "b1_slot_lido_1_1",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b1_mostrador_1_2": [
+      "b1_perfil_1",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b1_vidro_1_2": [
+      "b1_mostrador_1_2",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b1_slot_lido_1_2": [
+      "b1_mostrador_1_2",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b1_mostrador_1_3": [
+      "b1_perfil_1",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b1_vidro_1_3": [
+      "b1_mostrador_1_3",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b1_slot_lido_1_3": [
+      "b1_mostrador_1_3",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b1_pulso_1_3": [
+      "b1_slot_lido_1_3",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b1_trilho_de_busca": [
+      "b1_placa_de_fundo_dos_guias",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b1_ponteiro_do_indice": [
+      "b1_trilho_de_busca",
+      0.003,
+      "patim no perfil independente"
+    ],
+    "b1_guiador_de_trava": [
+      "b1_placa_de_fundo_dos_guias",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b1_tala_de_trava": [
+      "b1_guiador_de_trava",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b2_placa_de_fundo_dos_guias": [
+      "b2_selo_externo_0",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b2_perfil_0": [
+      "b2_placa_de_fundo_dos_guias",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b2_mostrador_0_0": [
+      "b2_perfil_0",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b2_vidro_0_0": [
+      "b2_mostrador_0_0",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b2_slot_lido_0_0": [
+      "b2_mostrador_0_0",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b2_pulso_0_0": [
+      "b2_slot_lido_0_0",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b2_mostrador_0_1": [
+      "b2_perfil_0",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b2_vidro_0_1": [
+      "b2_mostrador_0_1",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b2_slot_lido_0_1": [
+      "b2_mostrador_0_1",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b2_mostrador_0_2": [
+      "b2_perfil_0",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b2_vidro_0_2": [
+      "b2_mostrador_0_2",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b2_slot_lido_0_2": [
+      "b2_mostrador_0_2",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b2_pulso_0_2": [
+      "b2_slot_lido_0_2",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b2_mostrador_0_3": [
+      "b2_perfil_0",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b2_vidro_0_3": [
+      "b2_mostrador_0_3",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b2_slot_lido_0_3": [
+      "b2_mostrador_0_3",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b2_perfil_1": [
+      "b2_placa_de_fundo_dos_guias",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b2_mostrador_1_0": [
+      "b2_perfil_1",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b2_vidro_1_0": [
+      "b2_mostrador_1_0",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b2_slot_lido_1_0": [
+      "b2_mostrador_1_0",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b2_mostrador_1_1": [
+      "b2_perfil_1",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b2_vidro_1_1": [
+      "b2_mostrador_1_1",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b2_slot_lido_1_1": [
+      "b2_mostrador_1_1",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b2_pulso_1_1": [
+      "b2_slot_lido_1_1",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b2_mostrador_1_2": [
+      "b2_perfil_1",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b2_vidro_1_2": [
+      "b2_mostrador_1_2",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b2_slot_lido_1_2": [
+      "b2_mostrador_1_2",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b2_mostrador_1_3": [
+      "b2_perfil_1",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b2_vidro_1_3": [
+      "b2_mostrador_1_3",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b2_slot_lido_1_3": [
+      "b2_mostrador_1_3",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b2_pulso_1_3": [
+      "b2_slot_lido_1_3",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b2_trilho_de_busca": [
+      "b2_placa_de_fundo_dos_guias",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b2_ponteiro_do_indice": [
+      "b2_trilho_de_busca",
+      0.003,
+      "patim no perfil independente"
+    ],
+    "b2_guiador_de_trava": [
+      "b2_placa_de_fundo_dos_guias",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b2_tala_de_trava": [
+      "b2_guiador_de_trava",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b3_placa_de_fundo_dos_guias": [
+      "b3_selo_externo_0",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b3_perfil_0": [
+      "b3_placa_de_fundo_dos_guias",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b3_mostrador_0_0": [
+      "b3_perfil_0",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b3_vidro_0_0": [
+      "b3_mostrador_0_0",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b3_slot_lido_0_0": [
+      "b3_mostrador_0_0",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b3_pulso_0_0": [
+      "b3_slot_lido_0_0",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b3_mostrador_0_1": [
+      "b3_perfil_0",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b3_vidro_0_1": [
+      "b3_mostrador_0_1",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b3_slot_lido_0_1": [
+      "b3_mostrador_0_1",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b3_mostrador_0_2": [
+      "b3_perfil_0",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b3_vidro_0_2": [
+      "b3_mostrador_0_2",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b3_slot_lido_0_2": [
+      "b3_mostrador_0_2",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b3_pulso_0_2": [
+      "b3_slot_lido_0_2",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b3_mostrador_0_3": [
+      "b3_perfil_0",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b3_vidro_0_3": [
+      "b3_mostrador_0_3",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b3_slot_lido_0_3": [
+      "b3_mostrador_0_3",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b3_perfil_1": [
+      "b3_placa_de_fundo_dos_guias",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b3_mostrador_1_0": [
+      "b3_perfil_1",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b3_vidro_1_0": [
+      "b3_mostrador_1_0",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b3_slot_lido_1_0": [
+      "b3_mostrador_1_0",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b3_mostrador_1_1": [
+      "b3_perfil_1",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b3_vidro_1_1": [
+      "b3_mostrador_1_1",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b3_slot_lido_1_1": [
+      "b3_mostrador_1_1",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b3_pulso_1_1": [
+      "b3_slot_lido_1_1",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b3_mostrador_1_2": [
+      "b3_perfil_1",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b3_vidro_1_2": [
+      "b3_mostrador_1_2",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b3_slot_lido_1_2": [
+      "b3_mostrador_1_2",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b3_mostrador_1_3": [
+      "b3_perfil_1",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b3_vidro_1_3": [
+      "b3_mostrador_1_3",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b3_slot_lido_1_3": [
+      "b3_mostrador_1_3",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b3_pulso_1_3": [
+      "b3_slot_lido_1_3",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b3_trilho_de_busca": [
+      "b3_placa_de_fundo_dos_guias",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b3_ponteiro_do_indice": [
+      "b3_trilho_de_busca",
+      0.003,
+      "patim no perfil independente"
+    ],
+    "b3_guiador_de_trava": [
+      "b3_placa_de_fundo_dos_guias",
+      2e-05,
+      "encaixe estrutural"
+    ],
+    "b3_tala_de_trava": [
+      "b3_guiador_de_trava",
+      2e-05,
+      "encaixe estrutural"
+    ]
+  },
+  "self_intersection_tests": [],
+  "grade_sha256": "675be28dad54002c6b44bee79d50f268320606cd3ec96770e35350c38690845e",
+  "basis": "MC x,y,z → Blender x,1-z,y",
+  "parts": {
+    "b0_selo_externo_0": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "tungsten",
+      "triangles": 28
+    },
+    "b0_selo_externo_1": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "tungsten",
+      "triangles": 28
+    },
+    "b0_placa_de_fundo_dos_guias": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "titanium",
+      "triangles": 28
+    },
+    "b0_perfil_0": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "dark_iron",
+      "triangles": 28
+    },
+    "b0_mostrador_0_0": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "advanced_ceramic",
+      "triangles": 28
+    },
+    "b0_vidro_0_0": {
+      "group": "fixed",
+      "layer": "transparent",
+      "hero": true,
+      "material": "glass",
+      "triangles": 28
+    },
+    "b0_slot_lido_0_0": {
+      "group": "fixed",
+      "layer": "opaque_emissive",
+      "hero": false,
+      "material": "teal_emitter",
+      "triangles": 28
+    },
+    "b0_pulso_0_0": {
+      "group": "fixed",
+      "layer": "additive",
+      "hero": false,
+      "material": "teal_field",
+      "triangles": 28
+    },
+    "b0_mostrador_0_1": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "advanced_ceramic",
+      "triangles": 28
+    },
+    "b0_vidro_0_1": {
+      "group": "fixed",
+      "layer": "transparent",
+      "hero": true,
+      "material": "glass",
+      "triangles": 28
+    },
+    "b0_slot_lido_0_1": {
+      "group": "fixed",
+      "layer": "opaque_emissive",
+      "hero": false,
+      "material": "teal_emitter",
+      "triangles": 28
+    },
+    "b0_mostrador_0_2": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "advanced_ceramic",
+      "triangles": 28
+    },
+    "b0_vidro_0_2": {
+      "group": "fixed",
+      "layer": "transparent",
+      "hero": true,
+      "material": "glass",
+      "triangles": 28
+    },
+    "b0_slot_lido_0_2": {
+      "group": "fixed",
+      "layer": "opaque_emissive",
+      "hero": false,
+      "material": "teal_emitter",
+      "triangles": 28
+    },
+    "b0_pulso_0_2": {
+      "group": "fixed",
+      "layer": "additive",
+      "hero": false,
+      "material": "teal_field",
+      "triangles": 28
+    },
+    "b0_mostrador_0_3": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "advanced_ceramic",
+      "triangles": 28
+    },
+    "b0_vidro_0_3": {
+      "group": "fixed",
+      "layer": "transparent",
+      "hero": true,
+      "material": "glass",
+      "triangles": 28
+    },
+    "b0_slot_lido_0_3": {
+      "group": "fixed",
+      "layer": "opaque_emissive",
+      "hero": false,
+      "material": "teal_emitter",
+      "triangles": 28
+    },
+    "b0_perfil_1": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "dark_iron",
+      "triangles": 28
+    },
+    "b0_mostrador_1_0": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "advanced_ceramic",
+      "triangles": 28
+    },
+    "b0_vidro_1_0": {
+      "group": "fixed",
+      "layer": "transparent",
+      "hero": true,
+      "material": "glass",
+      "triangles": 28
+    },
+    "b0_slot_lido_1_0": {
+      "group": "fixed",
+      "layer": "opaque_emissive",
+      "hero": false,
+      "material": "teal_emitter",
+      "triangles": 28
+    },
+    "b0_mostrador_1_1": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "advanced_ceramic",
+      "triangles": 28
+    },
+    "b0_vidro_1_1": {
+      "group": "fixed",
+      "layer": "transparent",
+      "hero": true,
+      "material": "glass",
+      "triangles": 28
+    },
+    "b0_slot_lido_1_1": {
+      "group": "fixed",
+      "layer": "opaque_emissive",
+      "hero": false,
+      "material": "teal_emitter",
+      "triangles": 28
+    },
+    "b0_pulso_1_1": {
+      "group": "fixed",
+      "layer": "additive",
+      "hero": false,
+      "material": "teal_field",
+      "triangles": 28
+    },
+    "b0_mostrador_1_2": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "advanced_ceramic",
+      "triangles": 28
+    },
+    "b0_vidro_1_2": {
+      "group": "fixed",
+      "layer": "transparent",
+      "hero": true,
+      "material": "glass",
+      "triangles": 28
+    },
+    "b0_slot_lido_1_2": {
+      "group": "fixed",
+      "layer": "opaque_emissive",
+      "hero": false,
+      "material": "teal_emitter",
+      "triangles": 28
+    },
+    "b0_mostrador_1_3": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "advanced_ceramic",
+      "triangles": 28
+    },
+    "b0_vidro_1_3": {
+      "group": "fixed",
+      "layer": "transparent",
+      "hero": true,
+      "material": "glass",
+      "triangles": 28
+    },
+    "b0_slot_lido_1_3": {
+      "group": "fixed",
+      "layer": "opaque_emissive",
+      "hero": false,
+      "material": "teal_emitter",
+      "triangles": 28
+    },
+    "b0_pulso_1_3": {
+      "group": "fixed",
+      "layer": "additive",
+      "hero": false,
+      "material": "teal_field",
+      "triangles": 28
+    },
+    "b0_trilho_de_busca": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "clean_steel",
+      "triangles": 28
+    },
+    "b0_ponteiro_do_indice": {
+      "group": "b0_busca_de_endereco",
+      "layer": "solid",
+      "hero": true,
+      "material": "brass",
+      "triangles": 28
+    },
+    "b0_guiador_de_trava": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "tungsten",
+      "triangles": 28
+    },
+    "b0_tala_de_trava": {
+      "group": "b0_trava_de_servico",
+      "layer": "solid",
+      "hero": true,
+      "material": "brass",
+      "triangles": 28
+    },
+    "b1_selo_externo_0": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "tungsten",
+      "triangles": 28
+    },
+    "b1_selo_externo_1": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "tungsten",
+      "triangles": 28
+    },
+    "b1_placa_de_fundo_dos_guias": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "titanium",
+      "triangles": 28
+    },
+    "b1_perfil_0": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "dark_iron",
+      "triangles": 28
+    },
+    "b1_mostrador_0_0": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "advanced_ceramic",
+      "triangles": 28
+    },
+    "b1_vidro_0_0": {
+      "group": "fixed",
+      "layer": "transparent",
+      "hero": true,
+      "material": "glass",
+      "triangles": 28
+    },
+    "b1_slot_lido_0_0": {
+      "group": "fixed",
+      "layer": "opaque_emissive",
+      "hero": false,
+      "material": "teal_emitter",
+      "triangles": 28
+    },
+    "b1_pulso_0_0": {
+      "group": "fixed",
+      "layer": "additive",
+      "hero": false,
+      "material": "teal_field",
+      "triangles": 28
+    },
+    "b1_mostrador_0_1": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "advanced_ceramic",
+      "triangles": 28
+    },
+    "b1_vidro_0_1": {
+      "group": "fixed",
+      "layer": "transparent",
+      "hero": true,
+      "material": "glass",
+      "triangles": 28
+    },
+    "b1_slot_lido_0_1": {
+      "group": "fixed",
+      "layer": "opaque_emissive",
+      "hero": false,
+      "material": "teal_emitter",
+      "triangles": 28
+    },
+    "b1_mostrador_0_2": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "advanced_ceramic",
+      "triangles": 28
+    },
+    "b1_vidro_0_2": {
+      "group": "fixed",
+      "layer": "transparent",
+      "hero": true,
+      "material": "glass",
+      "triangles": 28
+    },
+    "b1_slot_lido_0_2": {
+      "group": "fixed",
+      "layer": "opaque_emissive",
+      "hero": false,
+      "material": "teal_emitter",
+      "triangles": 28
+    },
+    "b1_pulso_0_2": {
+      "group": "fixed",
+      "layer": "additive",
+      "hero": false,
+      "material": "teal_field",
+      "triangles": 28
+    },
+    "b1_mostrador_0_3": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "advanced_ceramic",
+      "triangles": 28
+    },
+    "b1_vidro_0_3": {
+      "group": "fixed",
+      "layer": "transparent",
+      "hero": true,
+      "material": "glass",
+      "triangles": 28
+    },
+    "b1_slot_lido_0_3": {
+      "group": "fixed",
+      "layer": "opaque_emissive",
+      "hero": false,
+      "material": "teal_emitter",
+      "triangles": 28
+    },
+    "b1_perfil_1": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "dark_iron",
+      "triangles": 28
+    },
+    "b1_mostrador_1_0": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "advanced_ceramic",
+      "triangles": 28
+    },
+    "b1_vidro_1_0": {
+      "group": "fixed",
+      "layer": "transparent",
+      "hero": true,
+      "material": "glass",
+      "triangles": 28
+    },
+    "b1_slot_lido_1_0": {
+      "group": "fixed",
+      "layer": "opaque_emissive",
+      "hero": false,
+      "material": "teal_emitter",
+      "triangles": 28
+    },
+    "b1_mostrador_1_1": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "advanced_ceramic",
+      "triangles": 28
+    },
+    "b1_vidro_1_1": {
+      "group": "fixed",
+      "layer": "transparent",
+      "hero": true,
+      "material": "glass",
+      "triangles": 28
+    },
+    "b1_slot_lido_1_1": {
+      "group": "fixed",
+      "layer": "opaque_emissive",
+      "hero": false,
+      "material": "teal_emitter",
+      "triangles": 28
+    },
+    "b1_pulso_1_1": {
+      "group": "fixed",
+      "layer": "additive",
+      "hero": false,
+      "material": "teal_field",
+      "triangles": 28
+    },
+    "b1_mostrador_1_2": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "advanced_ceramic",
+      "triangles": 28
+    },
+    "b1_vidro_1_2": {
+      "group": "fixed",
+      "layer": "transparent",
+      "hero": true,
+      "material": "glass",
+      "triangles": 28
+    },
+    "b1_slot_lido_1_2": {
+      "group": "fixed",
+      "layer": "opaque_emissive",
+      "hero": false,
+      "material": "teal_emitter",
+      "triangles": 28
+    },
+    "b1_mostrador_1_3": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "advanced_ceramic",
+      "triangles": 28
+    },
+    "b1_vidro_1_3": {
+      "group": "fixed",
+      "layer": "transparent",
+      "hero": true,
+      "material": "glass",
+      "triangles": 28
+    },
+    "b1_slot_lido_1_3": {
+      "group": "fixed",
+      "layer": "opaque_emissive",
+      "hero": false,
+      "material": "teal_emitter",
+      "triangles": 28
+    },
+    "b1_pulso_1_3": {
+      "group": "fixed",
+      "layer": "additive",
+      "hero": false,
+      "material": "teal_field",
+      "triangles": 28
+    },
+    "b1_trilho_de_busca": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "clean_steel",
+      "triangles": 28
+    },
+    "b1_ponteiro_do_indice": {
+      "group": "b1_busca_de_endereco",
+      "layer": "solid",
+      "hero": true,
+      "material": "brass",
+      "triangles": 28
+    },
+    "b1_guiador_de_trava": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "tungsten",
+      "triangles": 28
+    },
+    "b1_tala_de_trava": {
+      "group": "b1_trava_de_servico",
+      "layer": "solid",
+      "hero": true,
+      "material": "brass",
+      "triangles": 28
+    },
+    "b2_selo_externo_0": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "tungsten",
+      "triangles": 28
+    },
+    "b2_selo_externo_1": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "tungsten",
+      "triangles": 28
+    },
+    "b2_placa_de_fundo_dos_guias": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "titanium",
+      "triangles": 28
+    },
+    "b2_perfil_0": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "dark_iron",
+      "triangles": 28
+    },
+    "b2_mostrador_0_0": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "advanced_ceramic",
+      "triangles": 28
+    },
+    "b2_vidro_0_0": {
+      "group": "fixed",
+      "layer": "transparent",
+      "hero": true,
+      "material": "glass",
+      "triangles": 28
+    },
+    "b2_slot_lido_0_0": {
+      "group": "fixed",
+      "layer": "opaque_emissive",
+      "hero": false,
+      "material": "teal_emitter",
+      "triangles": 28
+    },
+    "b2_pulso_0_0": {
+      "group": "fixed",
+      "layer": "additive",
+      "hero": false,
+      "material": "teal_field",
+      "triangles": 28
+    },
+    "b2_mostrador_0_1": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "advanced_ceramic",
+      "triangles": 28
+    },
+    "b2_vidro_0_1": {
+      "group": "fixed",
+      "layer": "transparent",
+      "hero": true,
+      "material": "glass",
+      "triangles": 28
+    },
+    "b2_slot_lido_0_1": {
+      "group": "fixed",
+      "layer": "opaque_emissive",
+      "hero": false,
+      "material": "teal_emitter",
+      "triangles": 28
+    },
+    "b2_mostrador_0_2": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "advanced_ceramic",
+      "triangles": 28
+    },
+    "b2_vidro_0_2": {
+      "group": "fixed",
+      "layer": "transparent",
+      "hero": true,
+      "material": "glass",
+      "triangles": 28
+    },
+    "b2_slot_lido_0_2": {
+      "group": "fixed",
+      "layer": "opaque_emissive",
+      "hero": false,
+      "material": "teal_emitter",
+      "triangles": 28
+    },
+    "b2_pulso_0_2": {
+      "group": "fixed",
+      "layer": "additive",
+      "hero": false,
+      "material": "teal_field",
+      "triangles": 28
+    },
+    "b2_mostrador_0_3": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "advanced_ceramic",
+      "triangles": 28
+    },
+    "b2_vidro_0_3": {
+      "group": "fixed",
+      "layer": "transparent",
+      "hero": true,
+      "material": "glass",
+      "triangles": 28
+    },
+    "b2_slot_lido_0_3": {
+      "group": "fixed",
+      "layer": "opaque_emissive",
+      "hero": false,
+      "material": "teal_emitter",
+      "triangles": 28
+    },
+    "b2_perfil_1": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "dark_iron",
+      "triangles": 28
+    },
+    "b2_mostrador_1_0": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "advanced_ceramic",
+      "triangles": 28
+    },
+    "b2_vidro_1_0": {
+      "group": "fixed",
+      "layer": "transparent",
+      "hero": true,
+      "material": "glass",
+      "triangles": 28
+    },
+    "b2_slot_lido_1_0": {
+      "group": "fixed",
+      "layer": "opaque_emissive",
+      "hero": false,
+      "material": "teal_emitter",
+      "triangles": 28
+    },
+    "b2_mostrador_1_1": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "advanced_ceramic",
+      "triangles": 28
+    },
+    "b2_vidro_1_1": {
+      "group": "fixed",
+      "layer": "transparent",
+      "hero": true,
+      "material": "glass",
+      "triangles": 28
+    },
+    "b2_slot_lido_1_1": {
+      "group": "fixed",
+      "layer": "opaque_emissive",
+      "hero": false,
+      "material": "teal_emitter",
+      "triangles": 28
+    },
+    "b2_pulso_1_1": {
+      "group": "fixed",
+      "layer": "additive",
+      "hero": false,
+      "material": "teal_field",
+      "triangles": 28
+    },
+    "b2_mostrador_1_2": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "advanced_ceramic",
+      "triangles": 28
+    },
+    "b2_vidro_1_2": {
+      "group": "fixed",
+      "layer": "transparent",
+      "hero": true,
+      "material": "glass",
+      "triangles": 28
+    },
+    "b2_slot_lido_1_2": {
+      "group": "fixed",
+      "layer": "opaque_emissive",
+      "hero": false,
+      "material": "teal_emitter",
+      "triangles": 28
+    },
+    "b2_mostrador_1_3": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "advanced_ceramic",
+      "triangles": 28
+    },
+    "b2_vidro_1_3": {
+      "group": "fixed",
+      "layer": "transparent",
+      "hero": true,
+      "material": "glass",
+      "triangles": 28
+    },
+    "b2_slot_lido_1_3": {
+      "group": "fixed",
+      "layer": "opaque_emissive",
+      "hero": false,
+      "material": "teal_emitter",
+      "triangles": 28
+    },
+    "b2_pulso_1_3": {
+      "group": "fixed",
+      "layer": "additive",
+      "hero": false,
+      "material": "teal_field",
+      "triangles": 28
+    },
+    "b2_trilho_de_busca": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "clean_steel",
+      "triangles": 28
+    },
+    "b2_ponteiro_do_indice": {
+      "group": "b2_busca_de_endereco",
+      "layer": "solid",
+      "hero": true,
+      "material": "brass",
+      "triangles": 28
+    },
+    "b2_guiador_de_trava": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "tungsten",
+      "triangles": 28
+    },
+    "b2_tala_de_trava": {
+      "group": "b2_trava_de_servico",
+      "layer": "solid",
+      "hero": true,
+      "material": "brass",
+      "triangles": 28
+    },
+    "b3_selo_externo_0": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "tungsten",
+      "triangles": 28
+    },
+    "b3_selo_externo_1": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "tungsten",
+      "triangles": 28
+    },
+    "b3_placa_de_fundo_dos_guias": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "titanium",
+      "triangles": 28
+    },
+    "b3_perfil_0": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "dark_iron",
+      "triangles": 28
+    },
+    "b3_mostrador_0_0": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "advanced_ceramic",
+      "triangles": 28
+    },
+    "b3_vidro_0_0": {
+      "group": "fixed",
+      "layer": "transparent",
+      "hero": true,
+      "material": "glass",
+      "triangles": 28
+    },
+    "b3_slot_lido_0_0": {
+      "group": "fixed",
+      "layer": "opaque_emissive",
+      "hero": false,
+      "material": "teal_emitter",
+      "triangles": 28
+    },
+    "b3_pulso_0_0": {
+      "group": "fixed",
+      "layer": "additive",
+      "hero": false,
+      "material": "teal_field",
+      "triangles": 28
+    },
+    "b3_mostrador_0_1": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "advanced_ceramic",
+      "triangles": 28
+    },
+    "b3_vidro_0_1": {
+      "group": "fixed",
+      "layer": "transparent",
+      "hero": true,
+      "material": "glass",
+      "triangles": 28
+    },
+    "b3_slot_lido_0_1": {
+      "group": "fixed",
+      "layer": "opaque_emissive",
+      "hero": false,
+      "material": "teal_emitter",
+      "triangles": 28
+    },
+    "b3_mostrador_0_2": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "advanced_ceramic",
+      "triangles": 28
+    },
+    "b3_vidro_0_2": {
+      "group": "fixed",
+      "layer": "transparent",
+      "hero": true,
+      "material": "glass",
+      "triangles": 28
+    },
+    "b3_slot_lido_0_2": {
+      "group": "fixed",
+      "layer": "opaque_emissive",
+      "hero": false,
+      "material": "teal_emitter",
+      "triangles": 28
+    },
+    "b3_pulso_0_2": {
+      "group": "fixed",
+      "layer": "additive",
+      "hero": false,
+      "material": "teal_field",
+      "triangles": 28
+    },
+    "b3_mostrador_0_3": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "advanced_ceramic",
+      "triangles": 28
+    },
+    "b3_vidro_0_3": {
+      "group": "fixed",
+      "layer": "transparent",
+      "hero": true,
+      "material": "glass",
+      "triangles": 28
+    },
+    "b3_slot_lido_0_3": {
+      "group": "fixed",
+      "layer": "opaque_emissive",
+      "hero": false,
+      "material": "teal_emitter",
+      "triangles": 28
+    },
+    "b3_perfil_1": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "dark_iron",
+      "triangles": 28
+    },
+    "b3_mostrador_1_0": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "advanced_ceramic",
+      "triangles": 28
+    },
+    "b3_vidro_1_0": {
+      "group": "fixed",
+      "layer": "transparent",
+      "hero": true,
+      "material": "glass",
+      "triangles": 28
+    },
+    "b3_slot_lido_1_0": {
+      "group": "fixed",
+      "layer": "opaque_emissive",
+      "hero": false,
+      "material": "teal_emitter",
+      "triangles": 28
+    },
+    "b3_mostrador_1_1": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "advanced_ceramic",
+      "triangles": 28
+    },
+    "b3_vidro_1_1": {
+      "group": "fixed",
+      "layer": "transparent",
+      "hero": true,
+      "material": "glass",
+      "triangles": 28
+    },
+    "b3_slot_lido_1_1": {
+      "group": "fixed",
+      "layer": "opaque_emissive",
+      "hero": false,
+      "material": "teal_emitter",
+      "triangles": 28
+    },
+    "b3_pulso_1_1": {
+      "group": "fixed",
+      "layer": "additive",
+      "hero": false,
+      "material": "teal_field",
+      "triangles": 28
+    },
+    "b3_mostrador_1_2": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "advanced_ceramic",
+      "triangles": 28
+    },
+    "b3_vidro_1_2": {
+      "group": "fixed",
+      "layer": "transparent",
+      "hero": true,
+      "material": "glass",
+      "triangles": 28
+    },
+    "b3_slot_lido_1_2": {
+      "group": "fixed",
+      "layer": "opaque_emissive",
+      "hero": false,
+      "material": "teal_emitter",
+      "triangles": 28
+    },
+    "b3_mostrador_1_3": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "advanced_ceramic",
+      "triangles": 28
+    },
+    "b3_vidro_1_3": {
+      "group": "fixed",
+      "layer": "transparent",
+      "hero": true,
+      "material": "glass",
+      "triangles": 28
+    },
+    "b3_slot_lido_1_3": {
+      "group": "fixed",
+      "layer": "opaque_emissive",
+      "hero": false,
+      "material": "teal_emitter",
+      "triangles": 28
+    },
+    "b3_pulso_1_3": {
+      "group": "fixed",
+      "layer": "additive",
+      "hero": false,
+      "material": "teal_field",
+      "triangles": 28
+    },
+    "b3_trilho_de_busca": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": true,
+      "material": "clean_steel",
+      "triangles": 28
+    },
+    "b3_ponteiro_do_indice": {
+      "group": "b3_busca_de_endereco",
+      "layer": "solid",
+      "hero": true,
+      "material": "brass",
+      "triangles": 28
+    },
+    "b3_guiador_de_trava": {
+      "group": "fixed",
+      "layer": "solid",
+      "hero": false,
+      "material": "tungsten",
+      "triangles": 28
+    },
+    "b3_tala_de_trava": {
+      "group": "b3_trava_de_servico",
+      "layer": "solid",
+      "hero": true,
+      "material": "brass",
+      "triangles": 28
+    }
+  },
+  "groups": {
+    "b0_busca_de_endereco": {
+      "type": "translation",
+      "axis": 1,
+      "stroke_vector": [
+        0,
+        1.11,
+        0
+      ]
+    },
+    "b0_trava_de_servico": {
+      "type": "translation",
+      "axis": 2,
+      "stroke_vector": [
+        0,
+        0,
+        0.4
+      ]
+    },
+    "b1_busca_de_endereco": {
+      "type": "translation",
+      "axis": 1,
+      "stroke_vector": [
+        0,
+        1.11,
+        0
+      ]
+    },
+    "b1_trava_de_servico": {
+      "type": "translation",
+      "axis": 2,
+      "stroke_vector": [
+        0,
+        0,
+        0.4
+      ]
+    },
+    "b2_busca_de_endereco": {
+      "type": "translation",
+      "axis": 1,
+      "stroke_vector": [
+        0,
+        1.11,
+        0
+      ]
+    },
+    "b2_trava_de_servico": {
+      "type": "translation",
+      "axis": 2,
+      "stroke_vector": [
+        0,
+        0,
+        0.4
+      ]
+    },
+    "b3_busca_de_endereco": {
+      "type": "translation",
+      "axis": 1,
+      "stroke_vector": [
+        0,
+        1.11,
+        0
+      ]
+    },
+    "b3_trava_de_servico": {
+      "type": "translation",
+      "axis": 2,
+      "stroke_vector": [
+        0,
+        0,
+        0.4
+      ]
+    }
+  },
+  "anchors": [
+    {
+      "part": "b0_selo_externo_0",
+      "cell": [
+        40,
+        21,
+        20
+      ],
+      "face": "E",
+      "point": [
+        41,
+        21.48,
+        20.34
+      ]
+    },
+    {
+      "part": "b0_selo_externo_1",
+      "cell": [
+        40,
+        21,
+        20
+      ],
+      "face": "E",
+      "point": [
+        41,
+        21.48,
+        20.680000000000003
+      ]
+    },
+    {
+      "part": "b1_selo_externo_0",
+      "cell": [
+        45,
+        26,
+        31
+      ],
+      "face": "E",
+      "point": [
+        46,
+        26.48,
+        31.34
+      ]
+    },
+    {
+      "part": "b1_selo_externo_1",
+      "cell": [
+        45,
+        26,
+        31
+      ],
+      "face": "E",
+      "point": [
+        46,
+        26.48,
+        31.680000000000003
+      ]
+    },
+    {
+      "part": "b2_selo_externo_0",
+      "cell": [
+        33,
+        31,
+        61
+      ],
+      "face": "E",
+      "point": [
+        34,
+        31.48,
+        61.339999999999996
+      ]
+    },
+    {
+      "part": "b2_selo_externo_1",
+      "cell": [
+        33,
+        31,
+        61
+      ],
+      "face": "E",
+      "point": [
+        34,
+        31.48,
+        61.68
+      ]
+    },
+    {
+      "part": "b3_selo_externo_0",
+      "cell": [
+        26,
+        40,
+        68
+      ],
+      "face": "E",
+      "point": [
+        27,
+        40.48,
+        68.34
+      ]
+    },
+    {
+      "part": "b3_selo_externo_1",
+      "cell": [
+        26,
+        40,
+        68
+      ],
+      "face": "E",
+      "point": [
+        27,
+        40.48,
+        68.68
+      ]
+    }
+  ],
+  "domains": [
+    {
+      "name": "servico_externo_baia_01",
+      "plane": [
+        2,
+        1
+      ],
+      "part_prefix": "b0_"
+    },
+    {
+      "name": "servico_externo_baia_25",
+      "plane": [
+        2,
+        1
+      ],
+      "part_prefix": "b1_"
+    },
+    {
+      "name": "servico_externo_baia_49",
+      "plane": [
+        2,
+        1
+      ],
+      "part_prefix": "b2_"
+    },
+    {
+      "name": "servico_externo_baia_73",
+      "plane": [
+        2,
+        1
+      ],
+      "part_prefix": "b3_"
+    }
+  ],
+  "optically_nested": [],
+  "materials": {
+    "tungsten": {
+      "linear_rgb": [
+        0.105,
+        0.12,
+        0.16
+      ],
+      "metallic": 0.91,
+      "roughness": 0.32,
+      "pass": "solid"
+    },
+    "titanium": {
+      "linear_rgb": [
+        0.3,
+        0.32,
+        0.47
+      ],
+      "metallic": 0.82,
+      "roughness": 0.3,
+      "pass": "solid"
+    },
+    "dark_iron": {
+      "linear_rgb": [
+        0.08,
+        0.1,
+        0.112
+      ],
+      "metallic": 0.83,
+      "roughness": 0.44,
+      "pass": "solid"
+    },
+    "advanced_ceramic": {
+      "linear_rgb": [
+        0.83,
+        0.83,
+        0.79
+      ],
+      "metallic": 0.1,
+      "roughness": 0.35,
+      "pass": "solid"
+    },
+    "clean_steel": {
+      "linear_rgb": [
+        0.59,
+        0.68,
+        0.74
+      ],
+      "metallic": 0.88,
+      "roughness": 0.21,
+      "pass": "solid"
+    },
+    "brass": {
+      "linear_rgb": [
+        0.53,
+        0.34,
+        0.115
+      ],
+      "metallic": 0.76,
+      "roughness": 0.33,
+      "pass": "solid"
+    },
+    "teal_emitter": {
+      "linear_rgb": [
+        0.005,
+        0.64,
+        0.53
+      ],
+      "metallic": 0.12,
+      "roughness": 0.24,
+      "pass": "opaque_emissive"
+    },
+    "glass": {
+      "linear_rgb": [
+        0.51,
+        0.73,
+        0.77
+      ],
+      "metallic": 0.02,
+      "roughness": 0.22,
+      "pass": "transparent"
+    },
+    "teal_field": {
+      "linear_rgb": [
+        0.025,
+        0.61,
+        0.48
+      ],
+      "metallic": 0.06,
+      "roughness": 0.34,
+      "pass": "additive"
+    }
+  },
+  "states": {
+    "unformed": "todos os objetos 3D/FX ocultos; grade permanece",
+    "idle": "sólido + peças listadas em idle_extra, fase zero",
+    "running": "quatro passes, fase independente das receitas, período 4 s",
+    "short_pulse": "acusa apenas evento da operação; conserva fase do grupo e a leitura do mecanismo, sem piscar ou reiniciar em cada receita",
+    "stopped": "volta para repouso; desliga todos os eventos de FX no próximo frame",
+    "unload": "descarta apenas o visual; não altera dados/receitas/grade (especificação)"
+  },
+  "idle_extra": [
+    "b0_vidro_0_0",
+    "b0_vidro_0_1",
+    "b0_vidro_0_2",
+    "b0_vidro_0_3",
+    "b0_vidro_1_0",
+    "b0_vidro_1_1",
+    "b0_vidro_1_2",
+    "b0_vidro_1_3",
+    "b1_vidro_0_0",
+    "b1_vidro_0_1",
+    "b1_vidro_0_2",
+    "b1_vidro_0_3",
+    "b1_vidro_1_0",
+    "b1_vidro_1_1",
+    "b1_vidro_1_2",
+    "b1_vidro_1_3",
+    "b2_vidro_0_0",
+    "b2_vidro_0_1",
+    "b2_vidro_0_2",
+    "b2_vidro_0_3",
+    "b2_vidro_1_0",
+    "b2_vidro_1_1",
+    "b2_vidro_1_2",
+    "b2_vidro_1_3",
+    "b3_vidro_0_0",
+    "b3_vidro_0_1",
+    "b3_vidro_0_2",
+    "b3_vidro_0_3",
+    "b3_vidro_1_0",
+    "b3_vidro_1_1",
+    "b3_vidro_1_2",
+    "b3_vidro_1_3"
+  ],
+  "narrativa": "R02: quatro painéis de endereçamento e travas de serviço fora dos blocos de core. Oito mostradores por painel são indicadores ópticos externos, não cassetes inseridos: nenhuma das 768 células opcionais muda, esteja a baia vazia ou cheia. Correspondência mapa 01/25/49/73 versus IDs Java registrada em service-zones.json; 65 poses para quatro painéis, jamais uma simulação de 96."
+}
