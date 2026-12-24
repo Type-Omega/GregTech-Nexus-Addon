@@ -1,0 +1,225 @@
+{
+  "id": "gtna:lava_furnace",
+  "tier": "LV",
+  "description": "Fornalha de cadinho LV: base térmica no solo, boca de fusão central, bica curta sobre base e chaminé sólida 2×2.",
+  "legenda": {
+    "A": "gtceu:yellow_stripes_block_a",
+    "B": "gtceu:steam_machine_casing",
+    "C": "gtna:lava_furnace",
+    "D": "gtceu:solid_machine_casing",
+    "E": "gtceu:lv_energy_input_hatch",
+    "F": "gtceu:bronze_firebox_casing",
+    "I": "gtceu:lv_input_bus",
+    "M": "gtceu:lv_muffler_hatch",
+    "P": "gtceu:steel_pipe_casing",
+    "Q": "gtceu:lv_output_hatch"
+  },
+  "camadas_y_z_x": [
+    [
+      ".DAD.",
+      "DDDDD",
+      "DDDDD",
+      "DDDDD"
+    ],
+    [
+      "..Q..",
+      "BFFFC",
+      ".FFF.",
+      "BFFFE"
+    ],
+    [
+      ".....",
+      "D...D",
+      "B...B",
+      "IDBDD"
+    ],
+    [
+      ".....",
+      "D...D",
+      "B...B",
+      "BDBDB"
+    ],
+    [
+      ".....",
+      "DBBBD",
+      "BBBBB",
+      ".BBB."
+    ],
+    [
+      ".....",
+      ".....",
+      ".BPP.",
+      ".BBB."
+    ],
+    [
+      ".....",
+      ".....",
+      "..MB.",
+      "..BB."
+    ]
+  ],
+  "ports": [
+    {
+      "pos": [
+        2,
+        6,
+        2
+      ],
+      "face": "U",
+      "role": "M"
+    },
+    {
+      "pos": [
+        2,
+        1,
+        0
+      ],
+      "face": "N",
+      "role": "Q"
+    },
+    {
+      "pos": [
+        4,
+        1,
+        1
+      ],
+      "face": "N",
+      "role": "C"
+    },
+    {
+      "pos": [
+        0,
+        2,
+        3
+      ],
+      "face": "W",
+      "role": "I"
+    },
+    {
+      "pos": [
+        4,
+        1,
+        3
+      ],
+      "face": "S",
+      "role": "E"
+    }
+  ],
+  "workspaces": [
+    {
+      "name": "melting_chamber",
+      "min": [
+        1,
+        2,
+        1
+      ],
+      "max": [
+        3,
+        3,
+        2
+      ],
+      "anchors": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          3,
+          1,
+          1
+        ],
+        [
+          0,
+          2,
+          2
+        ],
+        [
+          4,
+          2,
+          2
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ]
+    }
+  ],
+  "optional_reserved": [
+    {
+      "role": "energy_extra",
+      "pos": [
+        3,
+        2,
+        3
+      ],
+      "face": "S"
+    },
+    {
+      "role": "item_extra",
+      "pos": [
+        0,
+        1,
+        3
+      ],
+      "face": "W"
+    }
+  ],
+  "counts": {
+    "D": 28,
+    "A": 1,
+    "F": 9,
+    "B": 28,
+    "C": 1,
+    "E": 1,
+    "I": 1,
+    "P": 2,
+    "M": 1,
+    "Q": 1
+  },
+  "roles_cells": {
+    "dark": 30,
+    "focal": 1,
+    "body": 42
+  },
+  "roles_exposed_faces": {
+    "dark": 52,
+    "focal": 13,
+    "body": 83
+  },
+  "palette_roles": {
+    "B": "body",
+    "D": "dark",
+    "G": "dark",
+    "P": "dark",
+    "A": "focal",
+    "V": "focal",
+    "W": "focal",
+    "R": "dark",
+    "U": "body",
+    "F": "body",
+    "I": "body",
+    "Q": "body",
+    "E": "body",
+    "M": "body",
+    "C": "body"
+  },
+  "dimensions": [
+    5,
+    7,
+    4
+  ],
+  "extra": {
+    "fireboxes": 9,
+    "muffler_exact": 1,
+    "minimum_bronze_casing": 6,
+    "chimney_cross_section": [
+      2,
+      2
+    ],
+    "warning_blocks": 1,
+    "foundation": "continuous ground-bearing"
+  }
+}

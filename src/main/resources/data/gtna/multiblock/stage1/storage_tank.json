@@ -1,0 +1,164 @@
+{
+  "id": "gtna:large_steam_storage_tank",
+  "description": "Vaso horizontal estanque chanfrado com cintas, duas v\u00e1lvulas nativas e controlador lateral; volume interno reservado.",
+  "legenda": {
+    "B": "gtceu:steam_machine_casing",
+    "G": "gtceu:bronze_gearbox",
+    "P": "gtceu:bronze_pipe_casing",
+    "D": "gtna:iron_reinforced_wood",
+    "W": "gtceu:treated_wood_planks",
+    "A": "gtna:industrial_steam_casing",
+    "I": "gtceu:steam_input_bus",
+    "O": "gtceu:steam_output_bus",
+    "V": "gtceu:steam_input_hatch",
+    "F": "gtceu:bronze_firebox_casing",
+    "S": "gtna:steam_assembly_block",
+    "T": "gtceu:steel_tank_valve",
+    "C": "gtna:large_steam_storage_tank"
+  },
+  "camadas_y_z_x": [
+    [
+      "............",
+      "..WW....WW..",
+      "............",
+      "............",
+      "............",
+      "..WW....WW.."
+    ],
+    [
+      "............",
+      "..DD....DD..",
+      "..DD....DD..",
+      "..DD....DD..",
+      "..DD....DD..",
+      "..DD....DD.."
+    ],
+    [
+      "...PBCBP....",
+      "...BDBAD....",
+      ".BDBBBBBDBB.",
+      ".BDBBBBBDBB.",
+      ".BDBBBBBDBB.",
+      "............"
+    ],
+    [
+      "............",
+      ".BDTABPBDBB.",
+      "BB........BB",
+      "AB........BA",
+      "BB........BB",
+      ".BDBBBBATBB."
+    ],
+    [
+      "............",
+      ".ADBBBPBDBB.",
+      "AB........BA",
+      "BB........BB",
+      "AB........BA",
+      ".BDBBBBBDBA."
+    ],
+    [
+      "............",
+      ".BDABBPBDBB.",
+      "BB........BB",
+      "AB........BA",
+      "BB........BB",
+      ".BDBBBBADBB."
+    ],
+    [
+      "............",
+      "............",
+      ".BDBDBABDBB.",
+      ".BDBAAABDBB.",
+      ".BDBBBBDDBB.",
+      "............"
+    ]
+  ],
+  "ports": [
+    {
+      "pos": [
+        3,
+        3,
+        1
+      ],
+      "face": "N",
+      "role": "T"
+    },
+    {
+      "pos": [
+        8,
+        3,
+        5
+      ],
+      "face": "S",
+      "role": "T"
+    },
+    {
+      "pos": [
+        5,
+        2,
+        0
+      ],
+      "face": "N",
+      "role": "C"
+    }
+  ],
+  "workspace": {
+    "min": [
+      3,
+      3,
+      2
+    ],
+    "max": [
+      7,
+      5,
+      4
+    ],
+    "anchors": [
+      [
+        2,
+        4,
+        1
+      ],
+      [
+        8,
+        4,
+        5
+      ],
+      [
+        5,
+        2,
+        3
+      ],
+      [
+        5,
+        6,
+        3
+      ]
+    ]
+  },
+  "counts": {
+    "W": 8,
+    "D": 47,
+    "B": 112,
+    "A": 19,
+    "T": 2,
+    "P": 5,
+    "C": 1
+  },
+  "roles_cells": {
+    "dark": 57,
+    "body": 117,
+    "focal": 20
+  },
+  "roles_exposed_faces": {
+    "dark": 138,
+    "body": 268,
+    "focal": 46
+  },
+  "dimensions": [
+    12,
+    7,
+    6
+  ]
+}

@@ -1,0 +1,252 @@
+{
+  "name": "forming_press",
+  "coordinate_system": "Minecraft x,y,z unit cube, N=z-; Blender x,1-z,y",
+  "hero_projection_axes": [
+    0,
+    2
+  ],
+  "groups": {
+    "forming_ram": {
+      "type": "translation",
+      "axis": 1,
+      "stroke": -0.19
+    }
+  },
+  "anchors": [
+    {
+      "part": "forming_die_base",
+      "cell": [
+        4,
+        3,
+        2
+      ],
+      "face": "U",
+      "point": [
+        4.5,
+        4,
+        2.5
+      ]
+    },
+    {
+      "part": "forming_1_sleeve",
+      "cell": [
+        4,
+        5,
+        2
+      ],
+      "face": "D",
+      "point": [
+        4.65,
+        5,
+        2.5
+      ]
+    },
+    {
+      "part": "forming_2_sleeve",
+      "cell": [
+        5,
+        5,
+        2
+      ],
+      "face": "D",
+      "point": [
+        5.65,
+        5,
+        2.5
+      ]
+    },
+    {
+      "part": "gauge_foot",
+      "cell": [
+        6,
+        2,
+        3
+      ],
+      "face": "U",
+      "point": [
+        6.32,
+        3,
+        3.43
+      ]
+    },
+    {
+      "part": "vent_base",
+      "cell": [
+        6,
+        2,
+        3
+      ],
+      "face": "U",
+      "point": [
+        6.77,
+        3,
+        3.7
+      ]
+    }
+  ],
+  "parts": {
+    "forming_die_base": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": true,
+      "material": "black_iron",
+      "triangles": 28
+    },
+    "forming_die_insert": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": true,
+      "material": "machined_steel",
+      "triangles": 28
+    },
+    "forming_punch": {
+      "layer": "solid",
+      "group": "forming_ram",
+      "hero": true,
+      "material": "black_iron",
+      "triangles": 28
+    },
+    "forming_punch_face": {
+      "layer": "solid",
+      "group": "forming_ram",
+      "hero": true,
+      "material": "machined_steel",
+      "triangles": 28
+    },
+    "forming_1_sleeve": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": true,
+      "material": "bronze_cast",
+      "triangles": 288
+    },
+    "forming_1_rod": {
+      "layer": "solid",
+      "group": "forming_ram",
+      "hero": true,
+      "material": "machined_steel",
+      "triangles": 192
+    },
+    "forming_2_sleeve": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": true,
+      "material": "bronze_cast",
+      "triangles": 288
+    },
+    "forming_2_rod": {
+      "layer": "solid",
+      "group": "forming_ram",
+      "hero": true,
+      "material": "machined_steel",
+      "triangles": 192
+    },
+    "gauge_foot": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "bronze_cast",
+      "triangles": 256
+    },
+    "gauge_stem": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "copper",
+      "triangles": 256
+    },
+    "gauge_housing": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "brass",
+      "triangles": 384
+    },
+    "gauge_dial": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "dial",
+      "triangles": 256
+    },
+    "gauge_lens": {
+      "layer": "transparent",
+      "group": "fixed",
+      "hero": false,
+      "material": "glass",
+      "triangles": 256
+    },
+    "gauge_needle": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "needle",
+      "triangles": 28
+    },
+    "gauge_signal": {
+      "layer": "opaque_emissive",
+      "group": "fixed",
+      "hero": false,
+      "material": "signal",
+      "triangles": 128
+    },
+    "vent_base": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "bronze_cast",
+      "triangles": 192
+    },
+    "vent_nozzle": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "copper",
+      "triangles": 288
+    },
+    "vent_steam": {
+      "layer": "transparent",
+      "group": "fixed",
+      "hero": false,
+      "material": "steam",
+      "triangles": 140
+    },
+    "vent_core": {
+      "layer": "additive",
+      "group": "fixed",
+      "hero": false,
+      "material": "steam_core",
+      "triangles": 120
+    }
+  },
+  "states": {
+    "unformed": {
+      "visible": []
+    },
+    "idle": {
+      "visible": [
+        "solid",
+        "transparent:gauge_glass"
+      ],
+      "t": 0
+    },
+    "running": {
+      "visible": [
+        "solid",
+        "opaque_emissive",
+        "transparent",
+        "additive"
+      ],
+      "loop_seconds": 4,
+      "sample_t": 0.5
+    },
+    "stopped": {
+      "visible": [
+        "solid",
+        "transparent:gauge_glass"
+      ],
+      "t": 0
+    }
+  },
+  "motion_notes": "visual phase independent of actual recipe; stop at rest; 0..1 loop; no state/energy/gameplay changes"
+}

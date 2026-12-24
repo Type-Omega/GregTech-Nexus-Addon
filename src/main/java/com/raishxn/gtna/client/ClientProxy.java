@@ -119,6 +119,8 @@ public class ClientProxy extends CommonProxy {
         MinecraftForge.EVENT_BUS.register(com.raishxn.gtna.client.research.ResearchKeys.class);
         net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext.get().getModEventBus()
                 .addListener(com.raishxn.gtna.client.research.ResearchKeys::register);
+        var ignoredStage1 = com.raishxn.gtna.client.renderer.machine.stage1.Stage1DynamicRenderer.TYPE;
+        com.raishxn.gtna.client.renderer.machine.stage1.Stage1DynamicRenderer.registerPreviewHooks();
         init();
     }
 }

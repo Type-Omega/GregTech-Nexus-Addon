@@ -1,0 +1,188 @@
+{
+  "id": "gtna:large_steam_sifter",
+  "description": "Rampa em dois crivos sobre degraus, sa\u00edda frontal e peneiramento em envelopes separados.",
+  "legenda": {
+    "B": "gtceu:steam_machine_casing",
+    "G": "gtceu:bronze_gearbox",
+    "P": "gtceu:bronze_pipe_casing",
+    "D": "gtna:iron_reinforced_wood",
+    "W": "gtceu:treated_wood_planks",
+    "A": "gtna:industrial_steam_casing",
+    "I": "gtceu:steam_input_bus",
+    "O": "gtceu:steam_output_bus",
+    "V": "gtceu:steam_input_hatch",
+    "C": "gtna:large_steam_sifter"
+  },
+  "camadas_y_z_x": [
+    [
+      "......",
+      ".W...W",
+      "......",
+      "......",
+      "......",
+      ".W...W",
+      "......",
+      "......",
+      "......",
+      ".W...W"
+    ],
+    [
+      "......",
+      ".D...D",
+      "......",
+      "......",
+      "......",
+      ".D...D",
+      "......",
+      "......",
+      "......",
+      ".D...D"
+    ],
+    [
+      ".BCAOB",
+      ".BBBBB",
+      "BBBBBB",
+      ".BBBBB",
+      ".B...B",
+      ".B...V",
+      ".B...D",
+      "......",
+      "......",
+      ".D...D"
+    ],
+    [
+      "......",
+      ".B...D",
+      ".B...D",
+      ".BBBBB",
+      ".B...B",
+      ".B...B",
+      ".BBBBB",
+      ".B...D",
+      ".B...D",
+      ".B...B"
+    ],
+    [
+      "......",
+      "......",
+      "......",
+      "......",
+      ".A...A",
+      ".G...G",
+      ".BBBBD",
+      ".B...B",
+      ".B...B",
+      ".BBBBB"
+    ],
+    [
+      "......",
+      "......",
+      "......",
+      "......",
+      "......",
+      "......",
+      "......",
+      ".A...D",
+      ".G...G",
+      "..AIA."
+    ]
+  ],
+  "ports": [
+    {
+      "pos": [
+        2,
+        2,
+        0
+      ],
+      "face": "N",
+      "role": "C"
+    },
+    {
+      "pos": [
+        3,
+        5,
+        9
+      ],
+      "face": "S",
+      "role": "I"
+    },
+    {
+      "pos": [
+        4,
+        2,
+        0
+      ],
+      "face": "N",
+      "role": "O"
+    },
+    {
+      "pos": [
+        5,
+        2,
+        5
+      ],
+      "face": "E",
+      "role": "V"
+    }
+  ],
+  "workspace": {
+    "min": [
+      2,
+      4,
+      4
+    ],
+    "max": [
+      4,
+      5,
+      5
+    ],
+    "anchors": [
+      [
+        1,
+        4,
+        5
+      ],
+      [
+        5,
+        4,
+        5
+      ],
+      [
+        1,
+        5,
+        8
+      ],
+      [
+        5,
+        5,
+        8
+      ]
+    ]
+  },
+  "counts": {
+    "W": 6,
+    "D": 15,
+    "B": 55,
+    "V": 1,
+    "O": 1,
+    "C": 1,
+    "A": 6,
+    "G": 4,
+    "I": 1
+  },
+  "roles_cells": {
+    "dark": 21,
+    "body": 63,
+    "focal": 6
+  },
+  "roles_exposed_faces": {
+    "dark": 79,
+    "body": 158,
+    "focal": 27
+  },
+  "dimensions": [
+    6,
+    6,
+    10
+  ]
+}

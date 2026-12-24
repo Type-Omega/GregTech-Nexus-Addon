@@ -1,0 +1,169 @@
+{
+  "id": "gtna:large_steam_extractor",
+  "description": "Duas c\u00e1psulas de extra\u00e7\u00e3o suspensas em espinha recuada, coletor inferior e sa\u00edda independente.",
+  "legenda": {
+    "B": "gtceu:steam_machine_casing",
+    "G": "gtceu:bronze_gearbox",
+    "P": "gtceu:bronze_pipe_casing",
+    "D": "gtna:iron_reinforced_wood",
+    "W": "gtceu:treated_wood_planks",
+    "A": "gtna:industrial_steam_casing",
+    "I": "gtceu:steam_input_bus",
+    "O": "gtceu:steam_output_bus",
+    "V": "gtceu:steam_input_hatch",
+    "F": "gtceu:bronze_firebox_casing",
+    "S": "gtna:steam_assembly_block",
+    "T": "gtceu:steel_tank_valve",
+    "C": "gtna:large_steam_extractor"
+  },
+  "camadas_y_z_x": [
+    [
+      "........",
+      ".W....W.",
+      "........",
+      "........",
+      ".W....W."
+    ],
+    [
+      "........",
+      ".D....D.",
+      "........",
+      "........",
+      ".DDDDDD."
+    ],
+    [
+      ".IC..BO.",
+      ".BBBBBB.",
+      ".BPPPPB.",
+      ".BBBBBB.",
+      "VBD...D."
+    ],
+    [
+      "........",
+      "........",
+      "........",
+      ".BB...B.",
+      ".DD...D."
+    ],
+    [
+      "........",
+      ".BG...G.",
+      ".DP...P.",
+      ".BB.....",
+      ".DD....."
+    ],
+    [
+      "........",
+      ".ABD.ABD",
+      ".BBA.BBB",
+      ".BBBBBB.",
+      ".AABBBB."
+    ],
+    [
+      "........",
+      "........",
+      "........",
+      ".BBPPDA.",
+      "...PPPP."
+    ]
+  ],
+  "ports": [
+    {
+      "pos": [
+        2,
+        2,
+        0
+      ],
+      "face": "N",
+      "role": "C"
+    },
+    {
+      "pos": [
+        1,
+        2,
+        0
+      ],
+      "face": "N",
+      "role": "I"
+    },
+    {
+      "pos": [
+        6,
+        2,
+        0
+      ],
+      "face": "N",
+      "role": "O"
+    },
+    {
+      "pos": [
+        0,
+        2,
+        4
+      ],
+      "face": "W",
+      "role": "V"
+    }
+  ],
+  "workspace": {
+    "min": [
+      2,
+      3,
+      1
+    ],
+    "max": [
+      5,
+      3,
+      2
+    ],
+    "anchors": [
+      [
+        2,
+        4,
+        1
+      ],
+      [
+        6,
+        4,
+        1
+      ],
+      [
+        3,
+        2,
+        2
+      ],
+      [
+        5,
+        2,
+        2
+      ]
+    ]
+  },
+  "counts": {
+    "W": 4,
+    "D": 19,
+    "P": 12,
+    "B": 41,
+    "A": 6,
+    "G": 2,
+    "C": 1,
+    "I": 1,
+    "O": 1,
+    "V": 1
+  },
+  "roles_cells": {
+    "dark": 23,
+    "body": 59,
+    "focal": 6
+  },
+  "roles_exposed_faces": {
+    "dark": 74,
+    "body": 138,
+    "focal": 22
+  },
+  "dimensions": [
+    8,
+    7,
+    5
+  ]
+}

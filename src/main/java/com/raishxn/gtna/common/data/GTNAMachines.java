@@ -304,28 +304,15 @@ public class GTNAMachines {
                     .rotationState(RotationState.NON_Y_AXIS)
                     .recipeType(GTRecipeTypes.MACERATOR_RECIPES)
                     .appearanceBlock(GTBlocks.CASING_BRONZE_BRICKS)
-                    .workableCasingModel(
+                    .modelProperty(com.gregtechceu.gtceu.api.machine.property.GTMachineModelProperties.RECIPE_LOGIC_STATUS,
+                            com.gregtechceu.gtceu.api.machine.trait.RecipeLogic.Status.IDLE)
+                    .model(com.gregtechceu.gtceu.common.data.models.GTMachineModels.createWorkableCasingMachineModel(
                             GTCEu.id("block/casings/solid/machine_casing_bronze_plated_bricks"),
                             GTCEu.id("block/multiblock/steam_grinder"))
-                    .pattern(definition -> FactoryBlockPattern.start()
-                            .aisle("EEEEE", "ADADA", "ADADA", "ADADA", "AAAAA", "     ")
-                            .aisle("EEEEE", "DBCBD", "DCBCD", "DBCBD", "A   A", "AAAAA")
-                            .aisle("EEEEE", "ACBCA", "ABCBA", "ACBCA", "A   A", "A   A")
-                            .aisle("EEEEE", "DBCBD", "DCBCD", "DBCBD", "A   A", "A   A")
-                            .aisle("EEEEE", "AAAAA", "AAAAA", "AAAAA", "AAAAA", "     ")
-                            .aisle("EEEEE", "DAAAD", "DACAD", "DAAAD", "     ", "     ")
-                            .aisle(" EEE ", " A~A ", " AAA ", "     ", "     ", "     ")
-                            .where('~', controller(blocks(definition.get())))
-                            .where('A', SteamMultiMachineBase.machineCasing()
-                                    .or(abilities(PartAbility.STEAM_IMPORT_ITEMS).setPreviewCount(1))
-                                    .or(abilities(PartAbility.STEAM_EXPORT_ITEMS).setPreviewCount(1))
-                                    .or(abilities(PartAbility.STEAM).setExactLimit(1)))
-                            .where('B', SteamMultiMachineBase.gearboxCasing())
-                            .where('C', SteamMultiMachineBase.pipeCasing())
-                            .where('D', SteamMultiMachineBase.frameCasing())
-                            .where('E', SteamMultiMachineBase.machineCasing())
-                            .where(' ', Predicates.any())
-                            .build())
+                            .andThen(b -> b.addDynamicRenderer(
+                                    () -> new com.raishxn.gtna.client.renderer.machine.stage1.Stage1DynamicRenderer("crusher"))))
+                    .pattern(def -> com.raishxn.gtna.common.data.structure.Stage1Structure.steamPattern("crusher", def))
+                    .shapeInfo(def -> com.raishxn.gtna.common.data.structure.Stage1Structure.preview("crusher", def))
                     .register());
 
     public static final MultiblockMachineDefinition LARGE_STEAM_FURNACE = registerMachine("largeSteamFurnace",
@@ -373,33 +360,15 @@ public class GTNAMachines {
                     .rotationState(RotationState.NON_Y_AXIS)
                     .recipeType(GTRecipeTypes.ALLOY_SMELTER_RECIPES)
                     .appearanceBlock(GTBlocks.CASING_BRONZE_BRICKS)
-                    .pattern(definition -> FactoryBlockPattern.start()
-                            .aisle(
-                                    "BBB",
-                                    "AAA",
-                                    "AAA",
-                                    " A ")
-                            .aisle(
-                                    "BBB",
-                                    "A A",
-                                    "AAA",
-                                    "AAA")
-                            .aisle(
-                                    "BBB",
-                                    "A~A",
-                                    "AAA",
-                                    " A ")
-                            .where('~', controller(blocks(definition.get())))
-                            .where('A', SteamMultiMachineBase.machineCasing()
-                                    .or(abilities(PartAbility.STEAM_IMPORT_ITEMS).setPreviewCount(1))
-                                    .or(abilities(PartAbility.STEAM_EXPORT_ITEMS).setPreviewCount(1))
-                                    .or(abilities(PartAbility.STEAM).setExactLimit(1)))
-                            .where('B', SteamMultiMachineBase.fireboxCasing())
-                            .where(' ', any())
-                            .build())
-                    .workableCasingModel(
+                    .pattern(def -> com.raishxn.gtna.common.data.structure.Stage1Structure.steamPattern("alloy_smelter", def))
+                    .shapeInfo(def -> com.raishxn.gtna.common.data.structure.Stage1Structure.preview("alloy_smelter", def))
+                    .modelProperty(com.gregtechceu.gtceu.api.machine.property.GTMachineModelProperties.RECIPE_LOGIC_STATUS,
+                            com.gregtechceu.gtceu.api.machine.trait.RecipeLogic.Status.IDLE)
+                    .model(com.gregtechceu.gtceu.common.data.models.GTMachineModels.createWorkableCasingMachineModel(
                             GTCEu.id("block/casings/solid/machine_casing_bronze_plated_bricks"),
                             GTNACORE.id("block/overlay/machine/largesteamalloysmelter"))
+                            .andThen(b -> b.addDynamicRenderer(
+                                    () -> new com.raishxn.gtna.client.renderer.machine.stage1.Stage1DynamicRenderer("alloy_smelter"))))
                     .register());
 
     public static final MultiblockMachineDefinition LARGE_STEAM_HAMMER = registerMachine("largeSteamHammer",
@@ -408,42 +377,15 @@ public class GTNAMachines {
                     .rotationState(RotationState.NON_Y_AXIS)
                     .recipeType(GTRecipeTypes.FORGE_HAMMER_RECIPES)
                     .appearanceBlock(GTBlocks.CASING_BRONZE_BRICKS)
-                    .pattern(definition -> FactoryBlockPattern.start()
-                            .aisle("  AAA  ", "  AAA  ", "   A   ", "       ", "       ", "       ", "       ",
-                                    "       ",
-                                    "       ", "       ", "   A   ", "  AAA  ", "  AAA  ")
-                            .aisle(" AAAAA ", " AADAA ", " CAAAC ", " CACAC ", " C   C ", " C   C ", " C   C ",
-                                    " C   C ",
-                                    " C   C ", " CACAC ", " CAAAC ", " AADAA ", " AAAAA ")
-                            .aisle("AAAAAAA", "AADDDAA", " ADDDA ", " ABEBA ", "  BEB  ", "  BEB  ", "  BEB  ",
-                                    "  BEB  ",
-                                    "  BEB  ", " ABEBA ", " ADDDA ", "AADDDAA", "AAAAAAA")
-                            .aisle("AAAAAAA", "ADDDDDA", "AADDDAA", " CE EC ", "  E E  ", "  E E  ", "  E E  ",
-                                    "  E E  ",
-                                    "  EDE  ", " CEDEC ", "AADDDAA", "ADDDDDA", "AAAAAAA")
-                            .aisle("AAAAAAA", "AADDDAA", " ADDDA ", " ABEBA ", "  BEB  ", "  BEB  ", "  BEB  ",
-                                    "  BEB  ",
-                                    "  BEB  ", " ABEBA ", " ADDDA ", "AADDDAA", "AAAAAAA")
-                            .aisle(" AAAAA ", " AADAA ", " CAAAC ", " CACAC ", " C   C ", " C   C ", " C   C ",
-                                    " C   C ",
-                                    " C   C ", " CACAC ", " CAAAC ", " AADAA ", " AAAAA ")
-                            .aisle("  AAA  ", "  A~A  ", "   A   ", "       ", "       ", "       ", "       ",
-                                    "       ",
-                                    "       ", "       ", "   A   ", "  AAA  ", "  AAA  ")
-                            .where('~', controller(blocks(definition.get())))
-                            .where('A', SteamMultiMachineBase.machineCasing()
-                                    .or(abilities(PartAbility.STEAM_IMPORT_ITEMS).setPreviewCount(1))
-                                    .or(abilities(PartAbility.STEAM_EXPORT_ITEMS).setPreviewCount(1))
-                                    .or(abilities(PartAbility.STEAM).setExactLimit(1)))
-                            .where('B', SteamMultiMachineBase.gearboxCasing())
-                            .where('C', SteamMultiMachineBase.frameCasing())
-                            .where('D', blocks(Blocks.IRON_BLOCK))
-                            .where('E', blocks(Blocks.GLASS))
-                            .where(' ', Predicates.air())
-                            .build())
-                    .workableCasingModel(
+                    .pattern(def -> com.raishxn.gtna.common.data.structure.Stage1Structure.steamPattern("hammer", def))
+                    .shapeInfo(def -> com.raishxn.gtna.common.data.structure.Stage1Structure.preview("hammer", def))
+                    .modelProperty(com.gregtechceu.gtceu.api.machine.property.GTMachineModelProperties.RECIPE_LOGIC_STATUS,
+                            com.gregtechceu.gtceu.api.machine.trait.RecipeLogic.Status.IDLE)
+                    .model(com.gregtechceu.gtceu.common.data.models.GTMachineModels.createWorkableCasingMachineModel(
                             GTCEu.id("block/casings/solid/machine_casing_bronze_plated_bricks"),
                             GTCEu.id("block/multiblock/gcym/large_material_press"))
+                            .andThen(b -> b.addDynamicRenderer(
+                                    () -> new com.raishxn.gtna.client.renderer.machine.stage1.Stage1DynamicRenderer("hammer"))))
                     .register());
 
     public static final MultiblockMachineDefinition LARGE_STEAM_COMPRESSOR = registerMachine("largeSteamCompressor",
@@ -452,28 +394,15 @@ public class GTNAMachines {
                     .rotationState(RotationState.NON_Y_AXIS)
                     .recipeType(GTRecipeTypes.COMPRESSOR_RECIPES)
                     .appearanceBlock(GTBlocks.CASING_BRONZE_BRICKS)
-                    .pattern(definition -> FactoryBlockPattern.start()
-                            .aisle("  AAA  ", "  AAA  ", "       ", "       ", "       ", "  AAA  ", "  AAA  ")
-                            .aisle(" AAAAA ", " ABBBA ", " CEEEC ", " CEEEC ", " CEEEC ", " ABBBA ", " AAAAA ")
-                            .aisle("AAAAAAA", "ABDDDBA", " E   E ", " E   E ", " E   E ", "ABDDDBA", "AAAAAAA")
-                            .aisle("AAAAAAA", "ABDDDBA", " E   E ", " E   E ", " E   E ", "ABDDDBA", "AAAAAAA")
-                            .aisle("AAAAAAA", "ABDDDBA", " E   E ", " E   E ", " E   E ", "ABDDDBA", "AAAAAAA")
-                            .aisle(" AAAAA ", " ABBBA ", " CEEEC ", " CEEEC ", " CEEEC ", " ABBBA ", " AAAAA ")
-                            .aisle("  AAA  ", "  A~A  ", "       ", "       ", "       ", "  AAA  ", "  AAA  ")
-                            .where('~', controller(blocks(definition.get())))
-                            .where('A', SteamMultiMachineBase.machineCasing()
-                                    .or(abilities(PartAbility.STEAM_IMPORT_ITEMS).setPreviewCount(1))
-                                    .or(abilities(PartAbility.STEAM_EXPORT_ITEMS).setPreviewCount(1))
-                                    .or(abilities(PartAbility.STEAM).setExactLimit(1)))
-                            .where('B', SteamMultiMachineBase.gearboxCasing())
-                            .where('C', SteamMultiMachineBase.frameCasing())
-                            .where('D', blocks(Blocks.IRON_BLOCK))
-                            .where('E', blocks(Blocks.GLASS))
-                            .where(' ', Predicates.air())
-                            .build())
-                    .workableCasingModel(
+                    .pattern(def -> com.raishxn.gtna.common.data.structure.Stage1Structure.steamPattern("compressor", def))
+                    .shapeInfo(def -> com.raishxn.gtna.common.data.structure.Stage1Structure.preview("compressor", def))
+                    .modelProperty(com.gregtechceu.gtceu.api.machine.property.GTMachineModelProperties.RECIPE_LOGIC_STATUS,
+                            com.gregtechceu.gtceu.api.machine.trait.RecipeLogic.Status.IDLE)
+                    .model(com.gregtechceu.gtceu.common.data.models.GTMachineModels.createWorkableCasingMachineModel(
                             GTCEu.id("block/casings/solid/machine_casing_bronze_plated_bricks"),
                             GTCEu.id("block/multiblock/implosion_compressor"))
+                            .andThen(b -> b.addDynamicRenderer(
+                                    () -> new com.raishxn.gtna.client.renderer.machine.stage1.Stage1DynamicRenderer("compressor"))))
                     .register());
 
     public static final MultiblockMachineDefinition LARGE_STEAM_EXTRACTOR = registerMachine("largeSteamExtractor",
@@ -482,25 +411,15 @@ public class GTNAMachines {
                     .rotationState(RotationState.NON_Y_AXIS)
                     .recipeType(GTRecipeTypes.EXTRACTOR_RECIPES)
                     .appearanceBlock(GTBlocks.CASING_BRONZE_BRICKS)
-                    .pattern(definition -> FactoryBlockPattern.start()
-                            .aisle("C   C", "DDDDD", "DAAAD", "DDDDD", " DDD ")
-                            .aisle("C   C", "DDCDD", "DAAAD", "DB BD", "DD DD")
-                            .aisle("C   C", "DDCDD", "DAAAD", "DB BD", "DD DD")
-                            .aisle("C   C", "DDCDD", "DAAAD", "DB BD", "DD DD")
-                            .aisle("C   C", "DD~DD", "DAAAD", "DDDDD", " DDD ")
-                            .where('~', controller(blocks(definition.get())))
-                            .where('A', SteamMultiMachineBase.gearboxCasing())
-                            .where('B', SteamMultiMachineBase.pipeCasing())
-                            .where('C', SteamMultiMachineBase.frameCasing())
-                            .where('D', SteamMultiMachineBase.machineCasing()
-                                    .or(abilities(PartAbility.STEAM_IMPORT_ITEMS).setPreviewCount(1))
-                                    .or(abilities(PartAbility.STEAM_EXPORT_ITEMS).setPreviewCount(1))
-                                    .or(abilities(PartAbility.STEAM).setExactLimit(1)))
-                            .where(' ', Predicates.air())
-                            .build())
-                    .workableCasingModel(
+                    .pattern(def -> com.raishxn.gtna.common.data.structure.Stage1Structure.steamPattern("extractor", def))
+                    .shapeInfo(def -> com.raishxn.gtna.common.data.structure.Stage1Structure.preview("extractor", def))
+                    .modelProperty(com.gregtechceu.gtceu.api.machine.property.GTMachineModelProperties.RECIPE_LOGIC_STATUS,
+                            com.gregtechceu.gtceu.api.machine.trait.RecipeLogic.Status.IDLE)
+                    .model(com.gregtechceu.gtceu.common.data.models.GTMachineModels.createWorkableCasingMachineModel(
                             GTCEu.id("block/casings/solid/machine_casing_bronze_plated_bricks"),
                             GTCEu.id("block/multiblock/gcym/large_extractor"))
+                            .andThen(b -> b.addDynamicRenderer(
+                                    () -> new com.raishxn.gtna.client.renderer.machine.stage1.Stage1DynamicRenderer("extractor"))))
                     .register());
 
     public static final MultiblockMachineDefinition LARGE_STEAM_ORE_WASHER = registerMachine("largeSteamOreWasher",
@@ -541,34 +460,15 @@ public class GTNAMachines {
                     .rotationState(RotationState.NON_Y_AXIS)
                     .recipeType(GTRecipeTypes.CIRCUIT_ASSEMBLER_RECIPES)
                     .appearanceBlock(GTBlocks.CASING_BRONZE_BRICKS)
-                    .pattern(definition -> FactoryBlockPattern.start()
-                            .aisle("BBB", "BBB", "BBB", " B ")
-                            .aisle("BBB", "BCB", "BAB", " B ")
-                            .aisle("BBB", "BCB", "BAB", " B ")
-                            .aisle("BBB", "BCB", "BAB", " B ")
-                            .aisle("BBB", "BCB", "BAB", " B ")
-                            .aisle("BBB", "BCB", "BAB", " B ")
-                            .aisle("BBB", "BCB", "BAB", " B ")
-                            .aisle("BBB", "BCB", "BAB", " B ")
-                            .aisle("BBB", "BCB", "BAB", " B ")
-                            .aisle("BBB", "B~B", "BBB", " B ")
-                            .where('~', controller(blocks(definition.get())))
-                            .where('A', blocks(GTNABlocks.STEAM_ASSEMBLY_BLOCK.get()))
-                            .where('B', SteamMultiMachineBase.machineCasing()
-                                    .or(abilities(PartAbility.STEAM).setExactLimit(1))
-                                    .or(abilities(PartAbility.STEAM_IMPORT_ITEMS).setMaxGlobalLimited(1)
-                                            .setPreviewCount(1))
-                                    .or(abilities(PartAbility.STEAM_EXPORT_ITEMS).setMaxGlobalLimited(1)
-                                            .setPreviewCount(1))
-                                    .or(abilities(IMPORT_FLUIDS).setMaxGlobalLimited(2))
-                                    .or(abilities(IMPORT_ITEMS).setMaxGlobalLimited(2))
-                                    .or(abilities(EXPORT_ITEMS).setMaxGlobalLimited(1)))
-                            .where('C', SteamMultiMachineBase.pipeCasing())
-                            .where(' ', any())
-                            .build())
-                    .workableCasingModel(
+                    .pattern(def -> com.raishxn.gtna.common.data.structure.Stage1Structure.steamPattern("circuit_assembler", def))
+                    .shapeInfo(def -> com.raishxn.gtna.common.data.structure.Stage1Structure.preview("circuit_assembler", def))
+                    .modelProperty(com.gregtechceu.gtceu.api.machine.property.GTMachineModelProperties.RECIPE_LOGIC_STATUS,
+                            com.gregtechceu.gtceu.api.machine.trait.RecipeLogic.Status.IDLE)
+                    .model(com.gregtechceu.gtceu.common.data.models.GTMachineModels.createWorkableCasingMachineModel(
                             GTCEu.id("block/casings/solid/machine_casing_bronze_plated_bricks"),
                             GTNACORE.id("block/multiblock/steam_circuit_assembler"))
+                            .andThen(b -> b.addDynamicRenderer(
+                                    () -> new com.raishxn.gtna.client.renderer.machine.stage1.Stage1DynamicRenderer("circuit_assembler"))))
                     .register());
 
     public static final MultiblockMachineDefinition LARGE_STEAM_MIXER = registerMachine("largeSteamMixer",
@@ -578,33 +478,15 @@ public class GTNAMachines {
                     .rotationState(RotationState.NON_Y_AXIS)
                     .recipeType(GTRecipeTypes.MIXER_RECIPES)
                     .appearanceBlock(GTBlocks.CASING_BRONZE_BRICKS)
-                    .pattern(definition -> FactoryBlockPattern.start()
-                            .aisle("  DDD  ", "  EAE  ", "  EAE  ", "  EAE  ", "  EAE  ", "  EAE  ", "  DDD  ")
-                            .aisle(" DAAAD ", " AFBFA ", " AFBFA ", " AFBFA ", " AFBFA ", " AFBFA ", " DAAAD ")
-                            .aisle("DAAAAAD", "EF C FE", "EFCCCFE", "EFB BFE", "EFCCCFE", "EF   FE", "DAAAAAD")
-                            .aisle("DAAAAAD", "ABCCCBA", "ABCCCBA", "AB B BA", "ABCCCBA", "AB C BA", "DAAAAAD")
-                            .aisle("DAAAAAD", "EF C FE", "EFCCCFE", "EFB BFE", "EFCCCFE", "EF   FE", "DAAAAAD")
-                            .aisle(" DAAAD ", " AFBFA ", " AFBFA ", " AFBFA ", " AFBFA ", " AFBFA ", " DAAAD ")
-                            .aisle("  DDD  ", "  EAE  ", "  EAE  ", "  E~E  ", "  EAE  ", "  EAE  ", "  DDD  ")
-                            .where('~', controller(blocks(definition.get())))
-                            .where('A', SteamMultiMachineBase.machineCasing()
-                                    .or(abilities(PartAbility.STEAM).setExactLimit(1))
-                                    .or(abilities(PartAbility.STEAM_IMPORT_ITEMS).setMaxGlobalLimited(1))
-                                    .or(abilities(PartAbility.STEAM_EXPORT_ITEMS).setMaxGlobalLimited(1))
-                                    .or(abilities(IMPORT_FLUIDS).setMaxGlobalLimited(2))
-                                    .or(abilities(EXPORT_FLUIDS).setMaxGlobalLimited(1))
-                                    .or(abilities(IMPORT_ITEMS).setMaxGlobalLimited(4))
-                                    .or(abilities(EXPORT_ITEMS).setMaxGlobalLimited(1)))
-                            .where('B', SteamMultiMachineBase.gearboxCasing())
-                            .where('C', SteamMultiMachineBase.pipeCasing())
-                            .where('D', SteamMultiMachineBase.fireboxCasing())
-                            .where('E', blocks(Blocks.GLASS))
-                            .where('F', SteamMultiMachineBase.industrialCasing())
-                            .where(' ', any())
-                            .build())
-                    .workableCasingModel(
+                    .pattern(def -> com.raishxn.gtna.common.data.structure.Stage1Structure.steamPattern("mixer", def))
+                    .shapeInfo(def -> com.raishxn.gtna.common.data.structure.Stage1Structure.preview("mixer", def))
+                    .modelProperty(com.gregtechceu.gtceu.api.machine.property.GTMachineModelProperties.RECIPE_LOGIC_STATUS,
+                            com.gregtechceu.gtceu.api.machine.trait.RecipeLogic.Status.IDLE)
+                    .model(com.gregtechceu.gtceu.common.data.models.GTMachineModels.createWorkableCasingMachineModel(
                             GTCEu.id("block/casings/solid/machine_casing_bronze_plated_bricks"),
                             GTNACORE.id("block/multiblock/steam_mixer"))
+                            .andThen(b -> b.addDynamicRenderer(
+                                    () -> new com.raishxn.gtna.client.renderer.machine.stage1.Stage1DynamicRenderer("mixer"))))
                     .register());
 
     public static final MultiblockMachineDefinition LARGE_STEAM_CENTRIFUGE = registerMachine(
@@ -615,39 +497,15 @@ public class GTNAMachines {
                     .rotationState(RotationState.NON_Y_AXIS)
                     .recipeType(GTRecipeTypes.CENTRIFUGE_RECIPES)
                     .appearanceBlock(GTBlocks.CASING_BRONZE_BRICKS)
-                    .pattern(definition -> FactoryBlockPattern.start()
-                            .aisle("  AAA  ", "  AEA  ", "  AEA  ", "  AEA  ", "  AEA  ", "  AEA  ", "  AEA  ",
-                                    "  AEA  ", "  AAA  ", "       ")
-                            .aisle(" AAAAA ", " DC CD ", " DB BD ", " DC CD ", " DB BD ", " DC CD ", " DB BD ",
-                                    " DC CD ", " AAAAA ", "  AAA  ")
-                            .aisle("AAAAAAA", "AC   CA", "AB   BA", "AC   CA", "AB   BA", "AC   CA", "AB   BA",
-                                    "AC   CA", "AA   AA", " AAAAA ")
-                            .aisle("AAAAAAA", "E     E", "E     E", "E     E", "E     E", "E     E", "E     E",
-                                    "E     E", "A     A", " AABAA ")
-                            .aisle("AAAAAAA", "AC   CA", "AB   BA", "AC   CA", "AB   BA", "AC   CA", "AB   BA",
-                                    "AC   CA", "AA   AA", " AAAAA ")
-                            .aisle(" AAAAA ", " DC CD ", " DB BD ", " DC CD ", " DB BD ", " DC CD ", " DB BD ",
-                                    " DC CD ", " AAAAA ", "  AAA  ")
-                            .aisle("  A~A  ", "  AEA  ", "  AEA  ", "  AEA  ", "  AEA  ", "  AEA  ", "  AEA  ",
-                                    "  AEA  ", "  AAA  ", "       ")
-                            .where('~', controller(blocks(definition.get())))
-                            .where('A', SteamMultiMachineBase.machineCasing()
-                                    .or(abilities(PartAbility.STEAM).setExactLimit(1))
-                                    .or(abilities(PartAbility.STEAM_IMPORT_ITEMS).setMaxGlobalLimited(1))
-                                    .or(abilities(PartAbility.STEAM_EXPORT_ITEMS).setMaxGlobalLimited(1))
-                                    .or(abilities(IMPORT_ITEMS).setMaxGlobalLimited(1))
-                                    .or(abilities(EXPORT_ITEMS).setMaxGlobalLimited(4))
-                                    .or(abilities(IMPORT_FLUIDS).setMaxGlobalLimited(1))
-                                    .or(abilities(EXPORT_FLUIDS).setMaxGlobalLimited(4)))
-                            .where('B', SteamMultiMachineBase.gearboxCasing())
-                            .where('C', SteamMultiMachineBase.pipeCasing())
-                            .where('D', SteamMultiMachineBase.frameCasing())
-                            .where('E', blocks(Blocks.GLASS))
-                            .where(' ', any())
-                            .build())
-                    .workableCasingModel(
+                    .pattern(def -> com.raishxn.gtna.common.data.structure.Stage1Structure.steamPattern("centrifuge", def))
+                    .shapeInfo(def -> com.raishxn.gtna.common.data.structure.Stage1Structure.preview("centrifuge", def))
+                    .modelProperty(com.gregtechceu.gtceu.api.machine.property.GTMachineModelProperties.RECIPE_LOGIC_STATUS,
+                            com.gregtechceu.gtceu.api.machine.trait.RecipeLogic.Status.IDLE)
+                    .model(com.gregtechceu.gtceu.common.data.models.GTMachineModels.createWorkableCasingMachineModel(
                             GTCEu.id("block/casings/solid/machine_casing_bronze_plated_bricks"),
                             GTNACORE.id("block/multiblock/steam_centrifuge"))
+                            .andThen(b -> b.addDynamicRenderer(
+                                    () -> new com.raishxn.gtna.client.renderer.machine.stage1.Stage1DynamicRenderer("centrifuge"))))
                     .register());
 
     public static final MultiblockMachineDefinition LARGE_STEAM_THERMAL_CENTRIFUGE = registerMachine(
@@ -774,31 +632,15 @@ public class GTNAMachines {
                     .rotationState(RotationState.NON_Y_AXIS)
                     .recipeType(GTRecipeTypes.LATHE_RECIPES)
                     .appearanceBlock(GTBlocks.CASING_BRONZE_BRICKS)
-                    .pattern(definition -> FactoryBlockPattern.start()
-                            .aisle(" BBBBB ", "  BBB  ", "       ", "       ")
-                            .aisle("BAAAAAB", "BADDDAB", " AHHHA ", " EFFFE ")
-                            .aisle("BAAAAAB", "BA   AB", "BCGGGCB", "BAFFFAB")
-                            .aisle("BAAAAAB", "BADDDAB", " AHHHA ", " EFFFE ")
-                            .aisle(" BBBBB ", "  B~B  ", "       ", "       ")
-                            .where('~', controller(blocks(definition.get())))
-                            .where('A', SteamMultiMachineBase.industrialCasing())
-                            .where('B', SteamMultiMachineBase.machineCasing()
-                                    .or(abilities(PartAbility.STEAM).setExactLimit(1))
-                                    .or(abilities(PartAbility.STEAM_IMPORT_ITEMS).setMaxGlobalLimited(1))
-                                    .or(abilities(PartAbility.STEAM_EXPORT_ITEMS).setMaxGlobalLimited(1))
-                                    .or(abilities(IMPORT_ITEMS).setMaxGlobalLimited(1))
-                                    .or(abilities(EXPORT_ITEMS).setMaxGlobalLimited(2)))
-                            .where('C', SteamMultiMachineBase.gearboxCasing())
-                            .where('D', SteamMultiMachineBase.pipeCasing())
-                            .where('E', SteamMultiMachineBase.frameCasing())
-                            .where('F', SteamMultiMachineBase.frameCasing())
-                            .where('G', blocks(Blocks.IRON_BLOCK))
-                            .where('H', blocks(Blocks.GLASS))
-                            .where(' ', any())
-                            .build())
-                    .workableCasingModel(
+                    .pattern(def -> com.raishxn.gtna.common.data.structure.Stage1Structure.steamPattern("lathe", def))
+                    .shapeInfo(def -> com.raishxn.gtna.common.data.structure.Stage1Structure.preview("lathe", def))
+                    .modelProperty(com.gregtechceu.gtceu.api.machine.property.GTMachineModelProperties.RECIPE_LOGIC_STATUS,
+                            com.gregtechceu.gtceu.api.machine.trait.RecipeLogic.Status.IDLE)
+                    .model(com.gregtechceu.gtceu.common.data.models.GTMachineModels.createWorkableCasingMachineModel(
                             GTCEu.id("block/casings/solid/machine_casing_bronze_plated_bricks"),
                             GTCEu.id("block/machines/lathe"))
+                            .andThen(b -> b.addDynamicRenderer(
+                                    () -> new com.raishxn.gtna.client.renderer.machine.stage1.Stage1DynamicRenderer("lathe"))))
                     .register());
 
     public static final MultiblockMachineDefinition LARGE_STEAM_CUTTING = registerMachine("largeSteamCutting",
@@ -809,32 +651,15 @@ public class GTNAMachines {
                     .rotationState(RotationState.NON_Y_AXIS)
                     .recipeType(GTRecipeTypes.CUTTER_RECIPES)
                     .appearanceBlock(GTBlocks.CASING_BRONZE_BRICKS)
-                    .pattern(definition -> FactoryBlockPattern.start()
-                            .aisle(" GBBBBBG ", " GBBBBBG ", "  GEEEG  ", "   BBB   ")
-                            .aisle("AAFFFFFAA", "AAG   GAA", " AE C EA ", "  BGGGB  ")
-                            .aisle("AAFFFFFAA", "ADDDDDDDA", " AEHHHEA ", "  BGGGB  ")
-                            .aisle("AAFFFFFAA", "AAG   GAA", " AE C EA ", "  BGGGB  ")
-                            .aisle(" GBBBBBG ", " GBB~BBG ", "  GEEEG  ", "   BBB   ")
-                            .where('~', controller(blocks(definition.get())))
-                            .where('A', SteamMultiMachineBase.industrialCasing())
-                            .where('B', SteamMultiMachineBase.machineCasing()
-                                    .or(abilities(PartAbility.STEAM).setExactLimit(1))
-                                    .or(abilities(PartAbility.STEAM_IMPORT_ITEMS).setMaxGlobalLimited(1))
-                                    .or(abilities(PartAbility.STEAM_EXPORT_ITEMS).setMaxGlobalLimited(1))
-                                    .or(abilities(IMPORT_ITEMS).setMaxGlobalLimited(1))
-                                    .or(abilities(EXPORT_ITEMS).setMaxGlobalLimited(2))
-                                    .or(abilities(IMPORT_FLUIDS).setMaxGlobalLimited(1)))
-                            .where('C', SteamMultiMachineBase.gearboxCasing())
-                            .where('D', SteamMultiMachineBase.pipeCasing())
-                            .where('E', SteamMultiMachineBase.frameCasing())
-                            .where('F', SteamMultiMachineBase.machineCasing())
-                            .where('G', SteamMultiMachineBase.frameCasing())
-                            .where('H', blocks(Blocks.DIAMOND_BLOCK))
-                            .where(' ', any())
-                            .build())
-                    .workableCasingModel(
+                    .pattern(def -> com.raishxn.gtna.common.data.structure.Stage1Structure.steamPattern("cutting", def))
+                    .shapeInfo(def -> com.raishxn.gtna.common.data.structure.Stage1Structure.preview("cutting", def))
+                    .modelProperty(com.gregtechceu.gtceu.api.machine.property.GTMachineModelProperties.RECIPE_LOGIC_STATUS,
+                            com.gregtechceu.gtceu.api.machine.trait.RecipeLogic.Status.IDLE)
+                    .model(com.gregtechceu.gtceu.common.data.models.GTMachineModels.createWorkableCasingMachineModel(
                             GTCEu.id("block/casings/solid/machine_casing_bronze_plated_bricks"),
                             GTCEu.id("block/multiblock/gcym/large_cutter"))
+                            .andThen(b -> b.addDynamicRenderer(
+                                    () -> new com.raishxn.gtna.client.renderer.machine.stage1.Stage1DynamicRenderer("cutting"))))
                     .register());
 
     public static final MultiblockMachineDefinition LARGE_STEAM_BENDING = registerMachine("largeSteamBending",
@@ -845,10 +670,15 @@ public class GTNAMachines {
                     .rotationState(RotationState.NON_Y_AXIS)
                     .recipeType(GTRecipeTypes.BENDER_RECIPES)
                     .appearanceBlock(GTBlocks.CASING_BRONZE_BRICKS)
-                    .pattern(GTNAMachines::createLargeSteamBendingPattern)
-                    .workableCasingModel(
+                    .pattern(def -> com.raishxn.gtna.common.data.structure.Stage1Structure.steamPattern("bending", def))
+                    .shapeInfo(def -> com.raishxn.gtna.common.data.structure.Stage1Structure.preview("bending", def))
+                    .modelProperty(com.gregtechceu.gtceu.api.machine.property.GTMachineModelProperties.RECIPE_LOGIC_STATUS,
+                            com.gregtechceu.gtceu.api.machine.trait.RecipeLogic.Status.IDLE)
+                    .model(com.gregtechceu.gtceu.common.data.models.GTMachineModels.createWorkableCasingMachineModel(
                             GTCEu.id("block/casings/solid/machine_casing_bronze_plated_bricks"),
                             GTCEu.id("block/multiblock/gcym/large_material_press"))
+                            .andThen(b -> b.addDynamicRenderer(
+                                    () -> new com.raishxn.gtna.client.renderer.machine.stage1.Stage1DynamicRenderer("bending"))))
                     .register());
 
     public static final MultiblockMachineDefinition LARGE_STEAM_EXTRUDER = registerMachine("largeSteamExtruder",
@@ -859,10 +689,15 @@ public class GTNAMachines {
                     .rotationState(RotationState.NON_Y_AXIS)
                     .recipeType(GTRecipeTypes.EXTRUDER_RECIPES)
                     .appearanceBlock(GTBlocks.CASING_BRONZE_BRICKS)
-                    .pattern(GTNAMachines::createLargeSteamExtruderPattern)
-                    .workableCasingModel(
+                    .pattern(def -> com.raishxn.gtna.common.data.structure.Stage1Structure.steamPattern("extruder", def))
+                    .shapeInfo(def -> com.raishxn.gtna.common.data.structure.Stage1Structure.preview("extruder", def))
+                    .modelProperty(com.gregtechceu.gtceu.api.machine.property.GTMachineModelProperties.RECIPE_LOGIC_STATUS,
+                            com.gregtechceu.gtceu.api.machine.trait.RecipeLogic.Status.IDLE)
+                    .model(com.gregtechceu.gtceu.common.data.models.GTMachineModels.createWorkableCasingMachineModel(
                             GTCEu.id("block/casings/solid/machine_casing_bronze_plated_bricks"),
                             GTCEu.id("block/multiblock/gcym/large_material_press"))
+                            .andThen(b -> b.addDynamicRenderer(
+                                    () -> new com.raishxn.gtna.client.renderer.machine.stage1.Stage1DynamicRenderer("extruder"))))
                     .register());
 
     public static final MultiblockMachineDefinition LARGE_STEAM_WIREMILL = registerMachine("largeSteamWiremill",
@@ -887,10 +722,15 @@ public class GTNAMachines {
                     .rotationState(RotationState.NON_Y_AXIS)
                     .recipeType(GTRecipeTypes.SIFTER_RECIPES)
                     .appearanceBlock(GTBlocks.CASING_BRONZE_BRICKS)
-                    .pattern(GTNAMachines::createLargeSteamSifterPattern)
-                    .workableCasingModel(
+                    .pattern(def -> com.raishxn.gtna.common.data.structure.Stage1Structure.steamPattern("sifter", def))
+                    .shapeInfo(def -> com.raishxn.gtna.common.data.structure.Stage1Structure.preview("sifter", def))
+                    .modelProperty(com.gregtechceu.gtceu.api.machine.property.GTMachineModelProperties.RECIPE_LOGIC_STATUS,
+                            com.gregtechceu.gtceu.api.machine.trait.RecipeLogic.Status.IDLE)
+                    .model(com.gregtechceu.gtceu.common.data.models.GTMachineModels.createWorkableCasingMachineModel(
                             GTCEu.id("block/casings/solid/machine_casing_bronze_plated_bricks"),
                             GTCEu.id("block/multiblock/gcym/large_material_press"))
+                            .andThen(b -> b.addDynamicRenderer(
+                                    () -> new com.raishxn.gtna.client.renderer.machine.stage1.Stage1DynamicRenderer("sifter"))))
                     .register());
 
     public static final MultiblockMachineDefinition STEAM_LAVA_MAKER = registerMachine("steamLavaMaker",
@@ -1847,26 +1687,15 @@ public class GTNAMachines {
                     .rotationState(RotationState.NON_Y_AXIS)
                     .recipeType(GTRecipeTypes.FORMING_PRESS_RECIPES)
                     .appearanceBlock(GTBlocks.CASING_BRONZE_BRICKS)
-                    .pattern(definition -> FactoryBlockPattern.start()
-                            .aisle(" AAA ", " A A ", " AAA ")
-                            .aisle("AAAAA", "ABCBA", "AAAAA")
-                            .aisle("AAAAA", " C C ", "AAAAA")
-                            .aisle("AAAAA", "ABCBA", "AAAAA")
-                            .aisle(" A~A ", " A A ", " AAA ")
-                            .where('~', controller(blocks(definition.get())))
-                            .where('A', SteamMultiMachineBase.machineCasing()
-                                    .or(abilities(PartAbility.STEAM).setExactLimit(1))
-                                    .or(abilities(PartAbility.STEAM_IMPORT_ITEMS).setMaxGlobalLimited(1))
-                                    .or(abilities(PartAbility.STEAM_EXPORT_ITEMS).setMaxGlobalLimited(1))
-                                    .or(abilities(IMPORT_ITEMS).setMaxGlobalLimited(1))
-                                    .or(abilities(EXPORT_ITEMS).setMaxGlobalLimited(1)))
-                            .where('B', SteamMultiMachineBase.gearboxCasing())
-                            .where('C', SteamMultiMachineBase.pipeCasing())
-                            .where(' ', any())
-                            .build())
-                    .workableCasingModel(
+                    .pattern(def -> com.raishxn.gtna.common.data.structure.Stage1Structure.steamPattern("forming_press", def))
+                    .shapeInfo(def -> com.raishxn.gtna.common.data.structure.Stage1Structure.preview("forming_press", def))
+                    .modelProperty(com.gregtechceu.gtceu.api.machine.property.GTMachineModelProperties.RECIPE_LOGIC_STATUS,
+                            com.gregtechceu.gtceu.api.machine.trait.RecipeLogic.Status.IDLE)
+                    .model(com.gregtechceu.gtceu.common.data.models.GTMachineModels.createWorkableCasingMachineModel(
                             GTCEu.id("block/casings/solid/machine_casing_bronze_plated_bricks"),
                             GTCEu.id("block/machines/forming_press"))
+                            .andThen(b -> b.addDynamicRenderer(
+                                    () -> new com.raishxn.gtna.client.renderer.machine.stage1.Stage1DynamicRenderer("forming_press"))))
                     .register());
 
     public static final MultiblockMachineDefinition LARGE_STEAM_STORAGE_TANK = registerMachine(
@@ -1874,25 +1703,16 @@ public class GTNAMachines {
                     .multiblock("large_steam_storage_tank", LargeSteamStorageTank::new)
                     .rotationState(RotationState.NON_Y_AXIS)
                     .recipeType(GTRecipeTypes.DUMMY_RECIPES)
-                    .appearanceBlock(GCYMBlocks.CASING_INDUSTRIAL_STEAM)
-                    .pattern(definition -> FactoryBlockPattern.start()
-                            .aisle("ABBBA", "ABCBA", "ABCBA", "ABABA", "ABABA", "ABABA", "A   A")
-                            .aisle("BBBBB", "BDEDB", "BDDDB", "BDEDB", "BDEDB", "BDEDB", " ADA ")
-                            .aisle("BBBBB", "FCCCF", "FDCDF", "AEAEA", "AEAEA", "AEAEA", " DFD ")
-                            .aisle("BBBBB", "BDEDB", "BDDDB", "BDEDB", "BDEDB", "BDEDB", " ADA ")
-                            .aisle("ABBBA", "ABGBA", "ABFBA", "ABABA", "ABABA", "ABABA", "A   A")
-                            .where('G', controller(blocks(definition.get())))
-                            .where('A', blocks(GTNABlocks.BRASS_REINFORCED_WOODEN_CASING.get()))
-                            .where('B', blocks(GCYMBlocks.CASING_INDUSTRIAL_STEAM.get())
-                                    .or(blocks(GTMultiMachines.STEEL_TANK_VALVE.get()).setMaxGlobalLimited(2)))
-                            .where('C', blocks(ChemicalHelper.getBlock(TagPrefix.frameGt, GTMaterials.Bronze)))
-                            .where('D', blocks(GCYMBlocks.CASING_INDUSTRIAL_STEAM.get()))
-                            .where('E', blocks(GTBlocks.CASING_BRONZE_PIPE.get()))
-                            .where('F', blocks(Blocks.GLASS))
-                            .where(' ', any())
-                            .build())
-                    .workableCasingModel(GTCEu.id("block/casings/gcym/industrial_steam_casing"),
+                    .appearanceBlock(GTNABlocks.INDUSTRIAL_STEAM_CASING)
+                    .pattern(com.raishxn.gtna.common.data.structure.Stage1Structure::storageTankPattern)
+                    .shapeInfo(def -> com.raishxn.gtna.common.data.structure.Stage1Structure.preview("storage_tank", def))
+                    .modelProperty(com.gregtechceu.gtceu.api.machine.property.GTMachineModelProperties.RECIPE_LOGIC_STATUS,
+                            com.gregtechceu.gtceu.api.machine.trait.RecipeLogic.Status.IDLE)
+                    .model(com.gregtechceu.gtceu.common.data.models.GTMachineModels.createWorkableCasingMachineModel(
+                            GTCEu.id("block/casings/gcym/industrial_steam_casing"),
                             GTCEu.id("block/multiblock/multiblock_tank"))
+                            .andThen(b -> b.addDynamicRenderer(
+                                    () -> new com.raishxn.gtna.client.renderer.machine.stage1.Stage1DynamicRenderer("storage_tank"))))
                     .register());
 
     public static final MultiblockMachineDefinition LARGE_STEAM_SOLAR_BOILER = registerMachine(
@@ -3537,18 +3357,15 @@ public class GTNAMachines {
                     .recipeType(GTRecipeTypes.BREWING_RECIPES)
                     .recipeType(GTRecipeTypes.FERMENTING_RECIPES)
                     .appearanceBlock(GTNABlocks.UNIVERSAL_FACTORY_CASING)
-                    .pattern(definition -> FactoryBlockPattern.start()
-                            .aisle("AAA", "AAA", "AAA")
-                            .aisle("AAA", "ABA", "AAA")
-                            .aisle("AAA", "A~A", "AAA")
-                            .where('~', controller(blocks(definition.get())))
-                            .where('A', universalFactoryCasingPredicate())
-                            .where('B', blocks(ChemicalHelper.getBlock(TagPrefix.frameGt, GTMaterials.Steel)))
-                            .where(' ', any())
-                            .build())
-                    .workableCasingModel(
+                    .pattern(def -> com.raishxn.gtna.common.data.structure.Stage1Structure.universalFactoryPattern(def, universalFactoryCasingPredicate()))
+                    .shapeInfo(def -> com.raishxn.gtna.common.data.structure.Stage1Structure.preview("universal_factory", def))
+                    .modelProperty(com.gregtechceu.gtceu.api.machine.property.GTMachineModelProperties.RECIPE_LOGIC_STATUS,
+                            com.gregtechceu.gtceu.api.machine.trait.RecipeLogic.Status.IDLE)
+                    .model(com.gregtechceu.gtceu.common.data.models.GTMachineModels.createWorkableCasingMachineModel(
                             GTNACORE.id("block/casings/universal_factory_casing"),
                             GTCEu.id("block/multiblock/assembly_line"))
+                            .andThen(b -> b.addDynamicRenderer(
+                                    () -> new com.raishxn.gtna.client.renderer.machine.stage1.Stage1DynamicRenderer("universal_factory"))))
                     .register());
 
     // ------------------------------------------------------------------

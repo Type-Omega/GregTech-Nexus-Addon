@@ -1,0 +1,176 @@
+{
+  "id": "gtna:large_steam_alloy_smelter",
+  "description": "Fornalha de t\u00fanel em ab\u00f3bada escalonada, boca baixa e chamin\u00e9 de canto; nove fireboxes.",
+  "legenda": {
+    "B": "gtceu:steam_machine_casing",
+    "G": "gtceu:bronze_gearbox",
+    "P": "gtceu:bronze_pipe_casing",
+    "D": "gtna:iron_reinforced_wood",
+    "W": "gtceu:treated_wood_planks",
+    "A": "gtna:industrial_steam_casing",
+    "I": "gtceu:steam_input_bus",
+    "O": "gtceu:steam_output_bus",
+    "V": "gtceu:steam_input_hatch",
+    "F": "gtceu:bronze_firebox_casing",
+    "S": "gtna:steam_assembly_block",
+    "T": "gtceu:steel_tank_valve",
+    "C": "gtna:large_steam_alloy_smelter"
+  },
+  "camadas_y_z_x": [
+    [
+      ".......",
+      ".W...W.",
+      ".......",
+      ".......",
+      ".W...W."
+    ],
+    [
+      ".......",
+      ".DBDBD.",
+      ".......",
+      ".......",
+      ".DDDBD."
+    ],
+    [
+      "BC..BOB",
+      "IBFFFBB",
+      ".BFFFB.",
+      ".BFFFB.",
+      ".BBBBB."
+    ],
+    [
+      ".......",
+      ".A...A.",
+      ".B...B.",
+      ".D...D.",
+      ".BBDBV."
+    ],
+    [
+      ".......",
+      ".B...B.",
+      ".D...D.",
+      ".D...D.",
+      ".BBDBB."
+    ],
+    [
+      ".......",
+      ".......",
+      ".BAAAB.",
+      ".BBBBD.",
+      ".BBDBP."
+    ],
+    [
+      ".......",
+      ".......",
+      ".......",
+      "..DBD..",
+      "..BABP."
+    ],
+    [
+      ".......",
+      ".......",
+      ".......",
+      ".......",
+      ".....B."
+    ]
+  ],
+  "ports": [
+    {
+      "pos": [
+        1,
+        2,
+        0
+      ],
+      "face": "N",
+      "role": "C"
+    },
+    {
+      "pos": [
+        0,
+        2,
+        1
+      ],
+      "face": "W",
+      "role": "I"
+    },
+    {
+      "pos": [
+        5,
+        2,
+        0
+      ],
+      "face": "N",
+      "role": "O"
+    },
+    {
+      "pos": [
+        5,
+        3,
+        4
+      ],
+      "face": "S",
+      "role": "V"
+    }
+  ],
+  "workspace": {
+    "min": [
+      2,
+      3,
+      1
+    ],
+    "max": [
+      4,
+      4,
+      3
+    ],
+    "anchors": [
+      [
+        2,
+        2,
+        2
+      ],
+      [
+        3,
+        2,
+        3
+      ],
+      [
+        4,
+        2,
+        4
+      ],
+      [
+        3,
+        5,
+        2
+      ]
+    ]
+  },
+  "counts": {
+    "W": 4,
+    "D": 19,
+    "B": 42,
+    "F": 9,
+    "A": 6,
+    "V": 1,
+    "P": 2,
+    "C": 1,
+    "I": 1,
+    "O": 1
+  },
+  "roles_cells": {
+    "dark": 23,
+    "body": 57,
+    "focal": 6
+  },
+  "roles_exposed_faces": {
+    "dark": 62,
+    "body": 125,
+    "focal": 21
+  },
+  "dimensions": [
+    7,
+    8,
+    5
+  ]
+}

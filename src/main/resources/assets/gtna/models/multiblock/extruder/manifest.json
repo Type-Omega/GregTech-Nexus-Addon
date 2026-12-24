@@ -1,0 +1,451 @@
+{
+  "name": "extruder",
+  "coordinate_system": "Minecraft x,y,z unit cube, N=z-; Blender x,1-z,y",
+  "hero_projection_axes": [
+    0,
+    1
+  ],
+  "groups": {
+    "extrusion_screw": {
+      "type": "rotation",
+      "axis": 0,
+      "pivot": [
+        6.5,
+        3.5,
+        3.5
+      ],
+      "turns": 1
+    },
+    "feed_ram": {
+      "type": "translation",
+      "axis": 0,
+      "stroke": 0.3
+    }
+  },
+  "anchors": [
+    {
+      "part": "extruder_motor_flange",
+      "cell": [
+        1,
+        3,
+        3
+      ],
+      "face": "E",
+      "point": [
+        2,
+        3.75,
+        3.5
+      ]
+    },
+    {
+      "part": "extruder_band_1_saddle",
+      "cell": [
+        5,
+        2,
+        3
+      ],
+      "face": "U",
+      "point": [
+        5.3100000000000005,
+        3,
+        3.5
+      ]
+    },
+    {
+      "part": "extruder_band_2_saddle",
+      "cell": [
+        7,
+        2,
+        3
+      ],
+      "face": "U",
+      "point": [
+        7.3,
+        3,
+        3.5
+      ]
+    },
+    {
+      "part": "extruder_band_3_saddle",
+      "cell": [
+        10,
+        2,
+        3
+      ],
+      "face": "U",
+      "point": [
+        10.33,
+        3,
+        3.5
+      ]
+    },
+    {
+      "part": "extruder_band_4_saddle",
+      "cell": [
+        11,
+        2,
+        3
+      ],
+      "face": "U",
+      "point": [
+        11.379999999999999,
+        3,
+        3.5
+      ]
+    },
+    {
+      "part": "extruder_matrix_saddle",
+      "cell": [
+        12,
+        2,
+        3
+      ],
+      "face": "U",
+      "point": [
+        12.31,
+        3,
+        3.5
+      ]
+    },
+    {
+      "part": "feed_drive_bracket",
+      "cell": [
+        7,
+        3,
+        2
+      ],
+      "face": "N",
+      "point": [
+        7.475,
+        3.52,
+        2.0
+      ]
+    },
+    {
+      "part": "feed_receiver_bracket",
+      "cell": [
+        10,
+        3,
+        2
+      ],
+      "face": "N",
+      "point": [
+        10.524999999999999,
+        3.52,
+        2.0
+      ]
+    },
+    {
+      "part": "gauge_foot",
+      "cell": [
+        3,
+        6,
+        3
+      ],
+      "face": "U",
+      "point": [
+        3.32,
+        7,
+        3.43
+      ]
+    },
+    {
+      "part": "vent_base",
+      "cell": [
+        3,
+        6,
+        3
+      ],
+      "face": "U",
+      "point": [
+        3.77,
+        7,
+        3.7
+      ]
+    }
+  ],
+  "parts": {
+    "extruder_motor_flange": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": true,
+      "material": "bronze_cast",
+      "triangles": 384
+    },
+    "extruder_drive_shaft": {
+      "layer": "solid",
+      "group": "extrusion_screw",
+      "hero": true,
+      "material": "bronze_brushed",
+      "triangles": 256
+    },
+    "extruder_helical_flight": {
+      "layer": "solid",
+      "group": "extrusion_screw",
+      "hero": true,
+      "material": "machined_steel",
+      "triangles": 11304
+    },
+    "extruder_chamber": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": true,
+      "material": "black_iron",
+      "triangles": 384
+    },
+    "extruder_die": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": true,
+      "material": "bronze_cast",
+      "triangles": 576
+    },
+    "extruder_die_nozzle": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": true,
+      "material": "machined_steel",
+      "triangles": 288
+    },
+    "extruder_die_tip": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": true,
+      "material": "bronze_brushed",
+      "triangles": 288
+    },
+    "extruder_end_shaft": {
+      "layer": "solid",
+      "group": "extrusion_screw",
+      "hero": true,
+      "material": "bronze_brushed",
+      "triangles": 256
+    },
+    "extruder_band_1": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": true,
+      "material": "black_iron",
+      "triangles": 384
+    },
+    "extruder_band_1_saddle": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "bronze_cast",
+      "triangles": 28
+    },
+    "extruder_band_2": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": true,
+      "material": "bronze_brushed",
+      "triangles": 384
+    },
+    "extruder_band_2_saddle": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "bronze_cast",
+      "triangles": 28
+    },
+    "extruder_band_3": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": true,
+      "material": "black_iron",
+      "triangles": 384
+    },
+    "extruder_band_3_saddle": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "bronze_cast",
+      "triangles": 28
+    },
+    "extruder_band_4": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": true,
+      "material": "bronze_brushed",
+      "triangles": 384
+    },
+    "extruder_band_4_saddle": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "bronze_cast",
+      "triangles": 28
+    },
+    "extruder_matrix_collar": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": true,
+      "material": "black_iron",
+      "triangles": 384
+    },
+    "extruder_matrix_saddle": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "black_iron",
+      "triangles": 28
+    },
+    "feed_drive_collar": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": true,
+      "material": "bronze_cast",
+      "triangles": 384
+    },
+    "feed_drive_bracket": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "black_iron",
+      "triangles": 28
+    },
+    "feed_receiver_collar": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": true,
+      "material": "bronze_cast",
+      "triangles": 384
+    },
+    "feed_receiver_bracket": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "black_iron",
+      "triangles": 28
+    },
+    "feed_pressure_jacket": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": true,
+      "material": "black_iron",
+      "triangles": 832
+    },
+    "feed_piston": {
+      "layer": "solid",
+      "group": "feed_ram",
+      "hero": true,
+      "material": "machined_steel",
+      "triangles": 256
+    },
+    "feed_piston_head": {
+      "layer": "solid",
+      "group": "feed_ram",
+      "hero": true,
+      "material": "bronze_brushed",
+      "triangles": 256
+    },
+    "gauge_foot": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "bronze_cast",
+      "triangles": 256
+    },
+    "gauge_stem": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "copper",
+      "triangles": 256
+    },
+    "gauge_housing": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "brass",
+      "triangles": 384
+    },
+    "gauge_dial": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "dial",
+      "triangles": 256
+    },
+    "gauge_lens": {
+      "layer": "transparent",
+      "group": "fixed",
+      "hero": false,
+      "material": "glass",
+      "triangles": 256
+    },
+    "gauge_needle": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "needle",
+      "triangles": 28
+    },
+    "gauge_signal": {
+      "layer": "opaque_emissive",
+      "group": "fixed",
+      "hero": false,
+      "material": "signal",
+      "triangles": 128
+    },
+    "vent_base": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "bronze_cast",
+      "triangles": 192
+    },
+    "vent_nozzle": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "copper",
+      "triangles": 288
+    },
+    "vent_steam": {
+      "layer": "transparent",
+      "group": "fixed",
+      "hero": false,
+      "material": "steam",
+      "triangles": 140
+    },
+    "vent_core": {
+      "layer": "additive",
+      "group": "fixed",
+      "hero": false,
+      "material": "steam_core",
+      "triangles": 120
+    }
+  },
+  "states": {
+    "unformed": {
+      "visible": []
+    },
+    "idle": {
+      "visible": [
+        "solid",
+        "transparent:gauge_lens"
+      ],
+      "t": 0
+    },
+    "running": {
+      "visible": [
+        "solid",
+        "opaque_emissive",
+        "transparent",
+        "additive"
+      ],
+      "loop_seconds": 4,
+      "sample_t": 0.5
+    },
+    "stopped": {
+      "visible": [
+        "solid",
+        "transparent:gauge_lens"
+      ],
+      "t": 0
+    }
+  },
+  "motion_notes": "visual phase independent of actual recipe; stop at rest; 0..1 loop; no state/energy/gameplay changes"
+}

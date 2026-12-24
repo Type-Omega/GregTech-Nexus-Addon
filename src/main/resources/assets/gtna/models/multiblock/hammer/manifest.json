@@ -1,0 +1,280 @@
+{
+  "name": "hammer",
+  "coordinate_system": "Minecraft x,y,z unit cube, N=z-; Blender x,1-z,y",
+  "hero_projection_axes": [
+    0,
+    1
+  ],
+  "groups": {
+    "ram": {
+      "type": "translation",
+      "axis": 1,
+      "stroke": -0.49
+    }
+  },
+  "anchors": [
+    {
+      "part": "hammer_mount",
+      "cell": [
+        3,
+        6,
+        1
+      ],
+      "face": "D",
+      "point": [
+        3.88,
+        6,
+        1.5
+      ]
+    },
+    {
+      "part": "hammer_anvil",
+      "cell": [
+        3,
+        3,
+        1
+      ],
+      "face": "U",
+      "point": [
+        3.5,
+        4,
+        1.5
+      ]
+    },
+    {
+      "part": "gauge_foot",
+      "cell": [
+        6,
+        2,
+        4
+      ],
+      "face": "U",
+      "point": [
+        6.32,
+        3,
+        4.43
+      ]
+    },
+    {
+      "part": "vent_base",
+      "cell": [
+        6,
+        2,
+        4
+      ],
+      "face": "U",
+      "point": [
+        6.77,
+        3,
+        4.7
+      ]
+    }
+  ],
+  "parts": {
+    "hammer_mount": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": true,
+      "material": "bronze_cast",
+      "triangles": 384
+    },
+    "hammer_sleeve": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": true,
+      "material": "black_iron",
+      "triangles": 384
+    },
+    "hammer_rod": {
+      "layer": "solid",
+      "group": "ram",
+      "hero": true,
+      "material": "machined_steel",
+      "triangles": 256
+    },
+    "hammer_head": {
+      "layer": "solid",
+      "group": "ram",
+      "hero": true,
+      "material": "black_iron",
+      "triangles": 28
+    },
+    "hammer_head_shoulder": {
+      "layer": "solid",
+      "group": "ram",
+      "hero": true,
+      "material": "bronze_cast",
+      "triangles": 28
+    },
+    "hammer_anvil": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": true,
+      "material": "black_iron",
+      "triangles": 28
+    },
+    "hammer_strike_face": {
+      "layer": "solid",
+      "group": "ram",
+      "hero": true,
+      "material": "machined_steel",
+      "triangles": 28
+    },
+    "hammer_tool_bolt0": {
+      "layer": "solid",
+      "group": "ram",
+      "hero": false,
+      "material": "machined_steel",
+      "triangles": 48
+    },
+    "hammer_tool_bolt1": {
+      "layer": "solid",
+      "group": "ram",
+      "hero": false,
+      "material": "machined_steel",
+      "triangles": 48
+    },
+    "hammer_tool_bolt2": {
+      "layer": "solid",
+      "group": "ram",
+      "hero": false,
+      "material": "machined_steel",
+      "triangles": 48
+    },
+    "hammer_mount_bolt0": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "machined_steel",
+      "triangles": 48
+    },
+    "hammer_mount_bolt1": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "machined_steel",
+      "triangles": 48
+    },
+    "hammer_mount_bolt2": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "machined_steel",
+      "triangles": 48
+    },
+    "hammer_mount_bolt3": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "machined_steel",
+      "triangles": 48
+    },
+    "gauge_foot": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "bronze_cast",
+      "triangles": 256
+    },
+    "gauge_stem": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "copper",
+      "triangles": 256
+    },
+    "gauge_housing": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "brass",
+      "triangles": 384
+    },
+    "gauge_dial": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "dial",
+      "triangles": 256
+    },
+    "gauge_lens": {
+      "layer": "transparent",
+      "group": "fixed",
+      "hero": false,
+      "material": "glass",
+      "triangles": 256
+    },
+    "gauge_needle": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "needle",
+      "triangles": 28
+    },
+    "gauge_signal": {
+      "layer": "opaque_emissive",
+      "group": "fixed",
+      "hero": false,
+      "material": "signal",
+      "triangles": 128
+    },
+    "vent_base": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "bronze_cast",
+      "triangles": 192
+    },
+    "vent_nozzle": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "copper",
+      "triangles": 288
+    },
+    "vent_steam": {
+      "layer": "transparent",
+      "group": "fixed",
+      "hero": false,
+      "material": "steam",
+      "triangles": 140
+    },
+    "vent_core": {
+      "layer": "additive",
+      "group": "fixed",
+      "hero": false,
+      "material": "steam_core",
+      "triangles": 120
+    }
+  },
+  "states": {
+    "unformed": {
+      "visible": []
+    },
+    "idle": {
+      "visible": [
+        "solid",
+        "transparent:gauge_glass"
+      ],
+      "t": 0
+    },
+    "running": {
+      "visible": [
+        "solid",
+        "opaque_emissive",
+        "transparent",
+        "additive"
+      ],
+      "loop_seconds": 4,
+      "sample_t": 0.5
+    },
+    "stopped": {
+      "visible": [
+        "solid",
+        "transparent:gauge_glass"
+      ],
+      "t": 0
+    }
+  },
+  "motion_notes": "visual phase independent of actual recipe; stop at rest; 0..1 loop; no state/energy/gameplay changes"
+}

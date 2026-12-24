@@ -1,0 +1,152 @@
+{
+  "id": "gtna:large_steam_lathe",
+  "description": "Leito estreito bifurcado: eixo alinhado horizontal, cabe\u00e7ote escalonado, contraponto baixo e carro inferior.",
+  "legenda": {
+    "B": "gtceu:steam_machine_casing",
+    "G": "gtceu:bronze_gearbox",
+    "P": "gtceu:bronze_pipe_casing",
+    "D": "gtna:iron_reinforced_wood",
+    "W": "gtceu:treated_wood_planks",
+    "A": "gtna:industrial_steam_casing",
+    "I": "gtceu:steam_input_bus",
+    "O": "gtceu:steam_output_bus",
+    "V": "gtceu:steam_input_hatch",
+    "C": "gtna:large_steam_lathe"
+  },
+  "camadas_y_z_x": [
+    [
+      "............",
+      "WW...WW...WW",
+      "............",
+      "WW...WW...WW"
+    ],
+    [
+      "............",
+      "BB...BB...BB",
+      "............",
+      "BB...BB...BB"
+    ],
+    [
+      ".....CB.....",
+      "BBBDDDDDDABB",
+      "BBB..BB..BBB",
+      "BBBBBDDBBABO"
+    ],
+    [
+      "............",
+      "IBB..GG.....",
+      "BBG......GBB",
+      "DVA........."
+    ],
+    [
+      "............",
+      "DDA.........",
+      "BBG......GAB",
+      "DBA........."
+    ],
+    [
+      "............",
+      "DD..........",
+      "AA..........",
+      "BB.........."
+    ]
+  ],
+  "ports": [
+    {
+      "pos": [
+        5,
+        2,
+        0
+      ],
+      "face": "N",
+      "role": "C"
+    },
+    {
+      "pos": [
+        0,
+        3,
+        1
+      ],
+      "face": "W",
+      "role": "I"
+    },
+    {
+      "pos": [
+        11,
+        2,
+        3
+      ],
+      "face": "E",
+      "role": "O"
+    },
+    {
+      "pos": [
+        1,
+        3,
+        3
+      ],
+      "face": "S",
+      "role": "V"
+    }
+  ],
+  "workspace": {
+    "min": [
+      3,
+      3,
+      2
+    ],
+    "max": [
+      8,
+      4,
+      2
+    ],
+    "anchors": [
+      [
+        2,
+        4,
+        2
+      ],
+      [
+        9,
+        4,
+        2
+      ],
+      [
+        10,
+        4,
+        2
+      ],
+      [
+        5,
+        2,
+        2
+      ]
+    ]
+  },
+  "counts": {
+    "W": 12,
+    "B": 46,
+    "A": 8,
+    "D": 14,
+    "O": 1,
+    "I": 1,
+    "G": 6,
+    "V": 1,
+    "C": 1
+  },
+  "roles_cells": {
+    "dark": 26,
+    "body": 56,
+    "focal": 8
+  },
+  "roles_exposed_faces": {
+    "dark": 69,
+    "body": 134,
+    "focal": 25
+  },
+  "dimensions": [
+    12,
+    6,
+    4
+  ]
+}

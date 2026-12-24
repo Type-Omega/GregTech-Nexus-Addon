@@ -29,20 +29,16 @@ public final class GTNALavaFurnace {
             .recipeType(GTNARecipeType.LAVA_FURNACE_RECIPES)
             .recipeModifier(GTRecipeModifiers.OC_NON_PERFECT)
             .appearanceBlock(GTBlocks.CASING_BRONZE_BRICKS)
-            .pattern(definition -> FactoryBlockPattern.start()
-                    .aisle("CCC", "DDD", "DDD")
-                    .aisle("CCC", "D D", "DMD")
-                    .aisle("CCC", "DAD", "DDD")
-                    .where('A', Predicates.controller(Predicates.blocks(definition.getBlock())))
-                    .where('C', Predicates.blocks(GTBlocks.FIREBOX_BRONZE.get()))
-                    .where('M', Predicates.abilities(PartAbility.MUFFLER))
-                    .where('D', Predicates.blocks(GTBlocks.CASING_BRONZE_BRICKS.get())
-                            .setMinGlobalLimited(6)
-                            .or(Predicates.autoAbilities(definition.getRecipeTypes())))
-                    .where(' ', Predicates.air())
-                    .build())
-            .workableCasingModel(GTCEu.id("block/casings/solid/machine_casing_bronze_plated_bricks"),
+            .pattern(com.raishxn.gtna.common.data.structure.Stage1Structure::lavaFurnacePattern)
+            .shapeInfo(def -> com.raishxn.gtna.common.data.structure.Stage1Structure.preview("lava_furnace", def))
+            .modelProperty(com.gregtechceu.gtceu.api.machine.property.GTMachineModelProperties.RECIPE_LOGIC_STATUS,
+                    com.gregtechceu.gtceu.api.machine.trait.RecipeLogic.Status.IDLE)
+            .model(com.gregtechceu.gtceu.common.data.models.GTMachineModels.createWorkableCasingMachineModel(
+                    GTCEu.id("block/casings/solid/machine_casing_bronze_plated_bricks"),
                     GTCEu.id("block/multiblock/steam_oven"))
+                    .andThen(b -> b.addDynamicRenderer(
+                            () -> new com.raishxn.gtna.client.renderer.machine.stage1.Stage1DynamicRenderer(
+                                    "lava_furnace"))))
             .recoveryItems(
                     () -> new ItemLike[] { ChemicalHelper.get(TagPrefix.dustTiny, GTMaterials.Obsidian).getItem() })
             .register();

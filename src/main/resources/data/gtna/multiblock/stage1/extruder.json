@@ -1,0 +1,169 @@
+{
+  "id": "gtna:large_steam_extruder",
+  "description": "Barril axial cont\u00ednuo em tr\u00eas sec\u00e7\u00f5es decrescentes, sa\u00edda aberta da matriz e suportes assim\u00e9tricos.",
+  "legenda": {
+    "B": "gtceu:steam_machine_casing",
+    "G": "gtceu:bronze_gearbox",
+    "P": "gtceu:bronze_pipe_casing",
+    "D": "gtna:iron_reinforced_wood",
+    "W": "gtceu:treated_wood_planks",
+    "A": "gtna:industrial_steam_casing",
+    "I": "gtceu:steam_input_bus",
+    "O": "gtceu:steam_output_bus",
+    "V": "gtceu:steam_input_hatch",
+    "F": "gtceu:bronze_firebox_casing",
+    "S": "gtna:steam_assembly_block",
+    "T": "gtceu:steel_tank_valve",
+    "C": "gtna:large_steam_extruder"
+  },
+  "camadas_y_z_x": [
+    [
+      ".............",
+      ".WW..WW......",
+      "........WW...",
+      ".............",
+      ".WW..WW......"
+    ],
+    [
+      ".............",
+      ".DD..DD......",
+      "........DD...",
+      ".............",
+      ".DD..DD......"
+    ],
+    [
+      "AC...........",
+      "IBBBBDBBB....",
+      ".BBBBBBBBBO..",
+      ".BBBBBBBBBBBA",
+      ".BBBVDBBDBB.."
+    ],
+    [
+      ".............",
+      ".BDDBDB......",
+      ".B.....GBBBBA",
+      ".G...........",
+      ".BDBGDBBBBBBA"
+    ],
+    [
+      ".............",
+      ".BDDBDB......",
+      ".B..BBBBBBB..",
+      ".B..BBBDBBBBA",
+      ".BDDBDBDBBB.."
+    ],
+    [
+      ".............",
+      ".BDB.........",
+      ".BBA.........",
+      ".BBA.........",
+      ".BDB........."
+    ],
+    [
+      ".............",
+      ".............",
+      "..PP.........",
+      "...A.........",
+      "............."
+    ]
+  ],
+  "ports": [
+    {
+      "pos": [
+        1,
+        2,
+        0
+      ],
+      "face": "N",
+      "role": "C"
+    },
+    {
+      "pos": [
+        0,
+        2,
+        1
+      ],
+      "face": "W",
+      "role": "I"
+    },
+    {
+      "pos": [
+        4,
+        2,
+        4
+      ],
+      "face": "S",
+      "role": "V"
+    },
+    {
+      "pos": [
+        10,
+        2,
+        2
+      ],
+      "face": "E",
+      "role": "O"
+    }
+  ],
+  "workspace": {
+    "min": [
+      2,
+      3,
+      3
+    ],
+    "max": [
+      12,
+      3,
+      3
+    ],
+    "anchors": [
+      [
+        1,
+        3,
+        3
+      ],
+      [
+        7,
+        3,
+        2
+      ],
+      [
+        10,
+        3,
+        2
+      ],
+      [
+        10,
+        3,
+        4
+      ]
+    ]
+  },
+  "counts": {
+    "W": 10,
+    "D": 28,
+    "B": 83,
+    "V": 1,
+    "A": 8,
+    "G": 3,
+    "P": 2,
+    "O": 1,
+    "C": 1,
+    "I": 1
+  },
+  "roles_cells": {
+    "dark": 38,
+    "body": 92,
+    "focal": 8
+  },
+  "roles_exposed_faces": {
+    "dark": 94,
+    "body": 200,
+    "focal": 36
+  },
+  "dimensions": [
+    13,
+    7,
+    5
+  ]
+}

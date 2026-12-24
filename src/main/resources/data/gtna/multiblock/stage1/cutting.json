@@ -1,0 +1,172 @@
+{
+  "id": "gtna:large_steam_cutting",
+  "description": "Mesa em T com fenda de serra, motor lateral abaixo do plano e duas pistas abertas.",
+  "legenda": {
+    "B": "gtceu:steam_machine_casing",
+    "G": "gtceu:bronze_gearbox",
+    "P": "gtceu:bronze_pipe_casing",
+    "D": "gtna:iron_reinforced_wood",
+    "W": "gtceu:treated_wood_planks",
+    "A": "gtna:industrial_steam_casing",
+    "I": "gtceu:steam_input_bus",
+    "O": "gtceu:steam_output_bus",
+    "V": "gtceu:steam_input_hatch",
+    "C": "gtna:large_steam_cutting"
+  },
+  "camadas_y_z_x": [
+    [
+      ".........",
+      ".W..W....",
+      ".........",
+      ".........",
+      ".......W.",
+      ".........",
+      ".........",
+      ".W..W....",
+      "........."
+    ],
+    [
+      ".........",
+      ".DDDDD...",
+      ".B...D...",
+      ".B...B...",
+      ".B...BBB.",
+      ".B...B...",
+      ".B...B...",
+      ".DDDDD...",
+      "........."
+    ],
+    [
+      "CBBBOB...",
+      "BBBBBD...",
+      ".BBBBD...",
+      ".BA.ADDBB",
+      ".DB.BPPBB",
+      ".BB.BDBDV",
+      ".BA.AD...",
+      ".BBBBD...",
+      ".BIBBB..."
+    ],
+    [
+      ".........",
+      ".........",
+      ".........",
+      ".......AB",
+      ".....GGGA",
+      ".......AB",
+      ".........",
+      ".........",
+      "........."
+    ],
+    [
+      ".........",
+      ".........",
+      ".........",
+      ".........",
+      "........B",
+      ".........",
+      ".........",
+      ".........",
+      "........."
+    ]
+  ],
+  "ports": [
+    {
+      "pos": [
+        0,
+        2,
+        0
+      ],
+      "face": "N",
+      "role": "C"
+    },
+    {
+      "pos": [
+        2,
+        2,
+        8
+      ],
+      "face": "S",
+      "role": "I"
+    },
+    {
+      "pos": [
+        4,
+        2,
+        0
+      ],
+      "face": "N",
+      "role": "O"
+    },
+    {
+      "pos": [
+        8,
+        2,
+        5
+      ],
+      "face": "E",
+      "role": "V"
+    }
+  ],
+  "workspace": {
+    "min": [
+      3,
+      2,
+      3
+    ],
+    "max": [
+      3,
+      4,
+      6
+    ],
+    "anchors": [
+      [
+        2,
+        2,
+        4
+      ],
+      [
+        4,
+        2,
+        4
+      ],
+      [
+        5,
+        3,
+        4
+      ],
+      [
+        6,
+        3,
+        4
+      ]
+    ]
+  },
+  "counts": {
+    "W": 5,
+    "D": 20,
+    "B": 47,
+    "P": 2,
+    "A": 7,
+    "O": 1,
+    "I": 1,
+    "V": 1,
+    "G": 3,
+    "C": 1
+  },
+  "roles_cells": {
+    "dark": 25,
+    "body": 56,
+    "focal": 7
+  },
+  "roles_exposed_faces": {
+    "dark": 66,
+    "body": 138,
+    "focal": 23
+  },
+  "dimensions": [
+    9,
+    5,
+    9
+  ]
+}

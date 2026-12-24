@@ -1,0 +1,415 @@
+{
+  "name": "universal_factory",
+  "coordinate_system": "Minecraft x,y,z unit cube, N=z-; Blender x,1-z,y",
+  "hero_projection_axes": [
+    0,
+    2
+  ],
+  "groups": {
+    "gantry": {
+      "type": "translation",
+      "axis": 0,
+      "stroke": 2.03
+    },
+    "wrist": {
+      "type": "translation",
+      "axis": 2,
+      "stroke_vector": [
+        2.03,
+        -0.14,
+        0
+      ]
+    }
+  },
+  "anchors": [
+    {
+      "part": "bridge_front_mount_3.43",
+      "cell": [
+        3,
+        4,
+        2
+      ],
+      "face": "D",
+      "point": [
+        3.43,
+        4,
+        2.21
+      ]
+    },
+    {
+      "part": "bridge_front_mount_6.57",
+      "cell": [
+        6,
+        4,
+        2
+      ],
+      "face": "D",
+      "point": [
+        6.57,
+        4,
+        2.21
+      ]
+    },
+    {
+      "part": "bridge_rear_mount_3.43",
+      "cell": [
+        3,
+        4,
+        3
+      ],
+      "face": "D",
+      "point": [
+        3.43,
+        4,
+        3.61
+      ]
+    },
+    {
+      "part": "bridge_rear_mount_6.57",
+      "cell": [
+        6,
+        4,
+        3
+      ],
+      "face": "D",
+      "point": [
+        6.57,
+        4,
+        3.61
+      ]
+    },
+    {
+      "part": "workstation_mount_0",
+      "cell": [
+        3,
+        1,
+        1
+      ],
+      "face": "U",
+      "point": [
+        3.43,
+        2,
+        1.7
+      ]
+    },
+    {
+      "part": "workstation_mount_1",
+      "cell": [
+        6,
+        1,
+        1
+      ],
+      "face": "U",
+      "point": [
+        6.57,
+        2,
+        1.7
+      ]
+    },
+    {
+      "part": "cabin_lamp_mount",
+      "cell": [
+        8,
+        3,
+        4
+      ],
+      "face": "N",
+      "point": [
+        8.45,
+        3.79,
+        4
+      ]
+    }
+  ],
+  "parts": {
+    "bridge_front_mount_3.43": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "black_iron",
+      "triangles": 28
+    },
+    "bridge_front_mount_6.57": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "black_iron",
+      "triangles": 28
+    },
+    "rail_front": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "machined_steel",
+      "triangles": 28
+    },
+    "gantry_front_shoe": {
+      "layer": "solid",
+      "group": "gantry",
+      "hero": false,
+      "material": "black_iron",
+      "triangles": 28
+    },
+    "bridge_rear_mount_3.43": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "black_iron",
+      "triangles": 28
+    },
+    "bridge_rear_mount_6.57": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "black_iron",
+      "triangles": 28
+    },
+    "rail_rear": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "machined_steel",
+      "triangles": 28
+    },
+    "gantry_rear_shoe": {
+      "layer": "solid",
+      "group": "gantry",
+      "hero": false,
+      "material": "black_iron",
+      "triangles": 28
+    },
+    "gantry_crosshead": {
+      "layer": "solid",
+      "group": "gantry",
+      "hero": true,
+      "material": "machined_steel",
+      "triangles": 28
+    },
+    "gantry_top_panel": {
+      "layer": "solid",
+      "group": "gantry",
+      "hero": true,
+      "material": "black_iron",
+      "triangles": 28
+    },
+    "gantry_arm_elbow": {
+      "layer": "solid",
+      "group": "gantry",
+      "hero": true,
+      "material": "black_iron",
+      "triangles": 28
+    },
+    "gantry_elbow_joint": {
+      "layer": "solid",
+      "group": "gantry",
+      "hero": true,
+      "material": "machined_steel",
+      "triangles": 192
+    },
+    "gantry_elbow_joint_end": {
+      "layer": "solid",
+      "group": "gantry",
+      "hero": true,
+      "material": "machined_steel",
+      "triangles": 192
+    },
+    "tool_sleeve": {
+      "layer": "solid",
+      "group": "gantry",
+      "hero": true,
+      "material": "black_iron",
+      "triangles": 384
+    },
+    "tool_rod": {
+      "layer": "solid",
+      "group": "wrist",
+      "hero": true,
+      "material": "machined_steel",
+      "triangles": 256
+    },
+    "tool_chuck": {
+      "layer": "solid",
+      "group": "wrist",
+      "hero": true,
+      "material": "black_iron",
+      "triangles": 256
+    },
+    "tool_tip": {
+      "layer": "solid",
+      "group": "wrist",
+      "hero": true,
+      "material": "copper",
+      "triangles": 144
+    },
+    "workstation_mount_0": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "black_iron",
+      "triangles": 28
+    },
+    "workstation_mount_1": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "black_iron",
+      "triangles": 28
+    },
+    "conveyor_frame": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": true,
+      "material": "black_iron",
+      "triangles": 28
+    },
+    "conveyor_roller_0": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": true,
+      "material": "machined_steel",
+      "triangles": 128
+    },
+    "conveyor_roller_1": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": true,
+      "material": "machined_steel",
+      "triangles": 128
+    },
+    "conveyor_roller_2": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": true,
+      "material": "machined_steel",
+      "triangles": 128
+    },
+    "conveyor_roller_3": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": true,
+      "material": "machined_steel",
+      "triangles": 128
+    },
+    "conveyor_roller_4": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": true,
+      "material": "machined_steel",
+      "triangles": 128
+    },
+    "conveyor_roller_5": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": true,
+      "material": "machined_steel",
+      "triangles": 128
+    },
+    "conveyor_roller_6": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": true,
+      "material": "machined_steel",
+      "triangles": 128
+    },
+    "conveyor_roller_7": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": true,
+      "material": "machined_steel",
+      "triangles": 128
+    },
+    "conveyor_roller_8": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": true,
+      "material": "machined_steel",
+      "triangles": 128
+    },
+    "conveyor_roller_9": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": true,
+      "material": "machined_steel",
+      "triangles": 128
+    },
+    "conveyor_roller_10": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": true,
+      "material": "machined_steel",
+      "triangles": 128
+    },
+    "conveyor_roller_11": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": true,
+      "material": "machined_steel",
+      "triangles": 128
+    },
+    "conveyor_roller_12": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": true,
+      "material": "machined_steel",
+      "triangles": 128
+    },
+    "cabin_lamp_mount": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "black_iron",
+      "triangles": 28
+    },
+    "cabin_lamp_emitter": {
+      "layer": "opaque_emissive",
+      "group": "fixed",
+      "hero": false,
+      "material": "cabin_emit",
+      "triangles": 28
+    },
+    "cabin_diffuser": {
+      "layer": "transparent",
+      "group": "fixed",
+      "hero": false,
+      "material": "glass",
+      "triangles": 28
+    },
+    "cabin_light_falloff": {
+      "layer": "additive",
+      "group": "fixed",
+      "hero": false,
+      "material": "cabin_glow",
+      "triangles": 28
+    }
+  },
+  "states": {
+    "unformed": {
+      "visible": []
+    },
+    "idle": {
+      "visible": [
+        "solid",
+        "transparent:cabin_diffuser"
+      ],
+      "t": 0
+    },
+    "running": {
+      "visible": [
+        "solid",
+        "opaque_emissive",
+        "transparent",
+        "additive"
+      ],
+      "loop_seconds": 4,
+      "sample_t": 0.5
+    },
+    "stopped": {
+      "visible": [
+        "solid",
+        "transparent:cabin_diffuser"
+      ],
+      "t": 0
+    }
+  },
+  "motion_notes": "Visual 4 s continuous loop independent of recipe starts; idle/stopped pose 0, unformed removes all. No gameplay or runtime change."
+}

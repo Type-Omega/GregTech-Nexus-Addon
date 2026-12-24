@@ -1,0 +1,280 @@
+{
+  "name": "compressor",
+  "coordinate_system": "Minecraft x,y,z unit cube, N=z-; Blender x,1-z,y",
+  "hero_projection_axes": [
+    0,
+    1
+  ],
+  "groups": {
+    "piston": {
+      "type": "translation",
+      "axis": 0,
+      "stroke": 0.41
+    }
+  },
+  "anchors": [
+    {
+      "part": "compressor_drive_flange",
+      "cell": [
+        3,
+        3,
+        2
+      ],
+      "face": "E",
+      "point": [
+        4,
+        3.86,
+        2.85
+      ]
+    },
+    {
+      "part": "compressor_receiver",
+      "cell": [
+        7,
+        3,
+        2
+      ],
+      "face": "W",
+      "point": [
+        7,
+        3.86,
+        2.5
+      ]
+    },
+    {
+      "part": "gauge_foot",
+      "cell": [
+        8,
+        4,
+        2
+      ],
+      "face": "U",
+      "point": [
+        8.32,
+        5,
+        2.43
+      ]
+    },
+    {
+      "part": "vent_base",
+      "cell": [
+        8,
+        4,
+        2
+      ],
+      "face": "U",
+      "point": [
+        8.77,
+        5,
+        2.7
+      ]
+    }
+  ],
+  "parts": {
+    "compressor_drive_flange": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": true,
+      "material": "bronze_cast",
+      "triangles": 384
+    },
+    "compressor_pressure_jacket": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": true,
+      "material": "black_iron",
+      "triangles": 896
+    },
+    "compressor_endcap": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": true,
+      "material": "bronze_brushed",
+      "triangles": 384
+    },
+    "compressor_piston_rod": {
+      "layer": "solid",
+      "group": "piston",
+      "hero": true,
+      "material": "machined_steel",
+      "triangles": 256
+    },
+    "compressor_piston_head": {
+      "layer": "solid",
+      "group": "piston",
+      "hero": true,
+      "material": "bronze_brushed",
+      "triangles": 256
+    },
+    "compressor_receiver": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": true,
+      "material": "bronze_cast",
+      "triangles": 256
+    },
+    "compressor_cap_bolt0": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "machined_steel",
+      "triangles": 48
+    },
+    "compressor_cap_bolt1": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "machined_steel",
+      "triangles": 48
+    },
+    "compressor_cap_bolt2": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "machined_steel",
+      "triangles": 48
+    },
+    "compressor_cap_bolt3": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "machined_steel",
+      "triangles": 48
+    },
+    "compressor_receiver_bolt0": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "machined_steel",
+      "triangles": 48
+    },
+    "compressor_receiver_bolt1": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "machined_steel",
+      "triangles": 48
+    },
+    "compressor_receiver_bolt2": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "machined_steel",
+      "triangles": 48
+    },
+    "compressor_receiver_bolt3": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "machined_steel",
+      "triangles": 48
+    },
+    "gauge_foot": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "bronze_cast",
+      "triangles": 256
+    },
+    "gauge_stem": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "copper",
+      "triangles": 256
+    },
+    "gauge_housing": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "brass",
+      "triangles": 384
+    },
+    "gauge_dial": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "dial",
+      "triangles": 256
+    },
+    "gauge_lens": {
+      "layer": "transparent",
+      "group": "fixed",
+      "hero": false,
+      "material": "glass",
+      "triangles": 256
+    },
+    "gauge_needle": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "needle",
+      "triangles": 28
+    },
+    "gauge_signal": {
+      "layer": "opaque_emissive",
+      "group": "fixed",
+      "hero": false,
+      "material": "signal",
+      "triangles": 128
+    },
+    "vent_base": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "bronze_cast",
+      "triangles": 192
+    },
+    "vent_nozzle": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "copper",
+      "triangles": 288
+    },
+    "vent_steam": {
+      "layer": "transparent",
+      "group": "fixed",
+      "hero": false,
+      "material": "steam",
+      "triangles": 140
+    },
+    "vent_core": {
+      "layer": "additive",
+      "group": "fixed",
+      "hero": false,
+      "material": "steam_core",
+      "triangles": 120
+    }
+  },
+  "states": {
+    "unformed": {
+      "visible": []
+    },
+    "idle": {
+      "visible": [
+        "solid",
+        "transparent:gauge_glass"
+      ],
+      "t": 0
+    },
+    "running": {
+      "visible": [
+        "solid",
+        "opaque_emissive",
+        "transparent",
+        "additive"
+      ],
+      "loop_seconds": 4,
+      "sample_t": 0.5
+    },
+    "stopped": {
+      "visible": [
+        "solid",
+        "transparent:gauge_glass"
+      ],
+      "t": 0
+    }
+  },
+  "motion_notes": "visual phase independent of actual recipe; stop at rest; 0..1 loop; no state/energy/gameplay changes"
+}

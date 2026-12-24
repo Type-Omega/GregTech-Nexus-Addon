@@ -1,0 +1,386 @@
+{
+  "name": "mixer",
+  "coordinate_system": "Minecraft x,y,z unit cube, N=z-; Blender x,1-z,y",
+  "hero_projection_axes": [
+    0,
+    2
+  ],
+  "groups": {
+    "agitator": {
+      "type": "rotation",
+      "axis": 1,
+      "pivot": [
+        4.5,
+        3.0,
+        4.5
+      ],
+      "turns": 1
+    }
+  },
+  "anchors": [
+    {
+      "part": "mixer_bearing",
+      "cell": [
+        4,
+        2,
+        4
+      ],
+      "face": "U",
+      "point": [
+        4.79,
+        3,
+        4.5
+      ]
+    },
+    {
+      "part": "mixer_sump_rim",
+      "cell": [
+        3,
+        2,
+        4
+      ],
+      "face": "U",
+      "point": [
+        3.105,
+        3,
+        4.5
+      ]
+    },
+    {
+      "part": "service_pipe_foot",
+      "cell": [
+        3,
+        4,
+        7
+      ],
+      "face": "U",
+      "point": [
+        3.52,
+        5,
+        7.52
+      ]
+    },
+    {
+      "part": "gauge_foot",
+      "cell": [
+        4,
+        5,
+        8
+      ],
+      "face": "U",
+      "point": [
+        4.32,
+        6,
+        8.43
+      ]
+    },
+    {
+      "part": "vent_base",
+      "cell": [
+        4,
+        5,
+        8
+      ],
+      "face": "U",
+      "point": [
+        4.77,
+        6,
+        8.7
+      ]
+    }
+  ],
+  "parts": {
+    "mixer_bearing": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": true,
+      "material": "black_iron",
+      "triangles": 384
+    },
+    "mixer_shaft": {
+      "layer": "solid",
+      "group": "agitator",
+      "hero": true,
+      "material": "machined_steel",
+      "triangles": 256
+    },
+    "mixer_hub": {
+      "layer": "solid",
+      "group": "agitator",
+      "hero": true,
+      "material": "bronze_cast",
+      "triangles": 28
+    },
+    "mixer_visible_spindle": {
+      "layer": "solid",
+      "group": "agitator",
+      "hero": true,
+      "material": "machined_steel",
+      "triangles": 192
+    },
+    "mixer_locknut": {
+      "layer": "solid",
+      "group": "agitator",
+      "hero": true,
+      "material": "black_iron",
+      "triangles": 48
+    },
+    "mixer_sump_rim": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "black_iron",
+      "triangles": 576
+    },
+    "fluid_ring": {
+      "layer": "transparent",
+      "group": "fixed",
+      "hero": false,
+      "material": "fluid_blue",
+      "triangles": 576,
+      "optical_variant": "B0 glass, translucent blue liquid; no gameplay fluid"
+    },
+    "mixer_rim_flange": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "bronze_brushed",
+      "triangles": 576
+    },
+    "mixer_arm_0": {
+      "layer": "solid",
+      "group": "agitator",
+      "hero": true,
+      "material": "black_iron",
+      "triangles": 28
+    },
+    "mixer_paddle_0": {
+      "layer": "solid",
+      "group": "agitator",
+      "hero": true,
+      "material": "bronze_brushed",
+      "triangles": 28
+    },
+    "mixer_arm_1": {
+      "layer": "solid",
+      "group": "agitator",
+      "hero": true,
+      "material": "black_iron",
+      "triangles": 28
+    },
+    "mixer_paddle_1": {
+      "layer": "solid",
+      "group": "agitator",
+      "hero": true,
+      "material": "bronze_brushed",
+      "triangles": 28
+    },
+    "mixer_arm_2": {
+      "layer": "solid",
+      "group": "agitator",
+      "hero": true,
+      "material": "black_iron",
+      "triangles": 28
+    },
+    "mixer_paddle_2": {
+      "layer": "solid",
+      "group": "agitator",
+      "hero": true,
+      "material": "bronze_brushed",
+      "triangles": 28
+    },
+    "mixer_arm_3": {
+      "layer": "solid",
+      "group": "agitator",
+      "hero": true,
+      "material": "black_iron",
+      "triangles": 28
+    },
+    "mixer_paddle_3": {
+      "layer": "solid",
+      "group": "agitator",
+      "hero": true,
+      "material": "bronze_brushed",
+      "triangles": 28
+    },
+    "service_pipe_foot": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "bronze_cast",
+      "triangles": 192
+    },
+    "service_pipe": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "copper",
+      "triangles": 192
+    },
+    "service_flange": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "bronze_cast",
+      "triangles": 192
+    },
+    "service_valve_body": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "copper",
+      "triangles": 192
+    },
+    "service_bonnet": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "brass",
+      "triangles": 192
+    },
+    "service_stem": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "machined_steel",
+      "triangles": 192
+    },
+    "service_handwheel": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "black_iron",
+      "triangles": 192
+    },
+    "service_wheel_rib_0": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "bronze_brushed",
+      "triangles": 48
+    },
+    "service_wheel_rib_1": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "bronze_brushed",
+      "triangles": 48
+    },
+    "service_wheel_rib_2": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "bronze_brushed",
+      "triangles": 48
+    },
+    "gauge_foot": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "bronze_cast",
+      "triangles": 256
+    },
+    "gauge_stem": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "copper",
+      "triangles": 256
+    },
+    "gauge_housing": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "brass",
+      "triangles": 384
+    },
+    "gauge_dial": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "dial",
+      "triangles": 256
+    },
+    "gauge_lens": {
+      "layer": "transparent",
+      "group": "fixed",
+      "hero": false,
+      "material": "glass",
+      "triangles": 256
+    },
+    "gauge_needle": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "needle",
+      "triangles": 28
+    },
+    "gauge_signal": {
+      "layer": "opaque_emissive",
+      "group": "fixed",
+      "hero": false,
+      "material": "signal",
+      "triangles": 128
+    },
+    "vent_base": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "bronze_cast",
+      "triangles": 192
+    },
+    "vent_nozzle": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "copper",
+      "triangles": 288
+    },
+    "vent_steam": {
+      "layer": "transparent",
+      "group": "fixed",
+      "hero": false,
+      "material": "steam",
+      "triangles": 140
+    },
+    "vent_core": {
+      "layer": "additive",
+      "group": "fixed",
+      "hero": false,
+      "material": "steam_core",
+      "triangles": 120
+    }
+  },
+  "states": {
+    "unformed": {
+      "visible": []
+    },
+    "idle": {
+      "visible": [
+        "solid",
+        "transparent:gauge_lens",
+        "transparent:fluid_ring"
+      ],
+      "t": 0
+    },
+    "running": {
+      "visible": [
+        "solid",
+        "opaque_emissive",
+        "transparent",
+        "additive"
+      ],
+      "loop_seconds": 4,
+      "sample_t": 0.15625
+    },
+    "stopped": {
+      "visible": [
+        "solid",
+        "transparent:gauge_lens",
+        "transparent:fluid_ring"
+      ],
+      "t": 0
+    }
+  },
+  "motion_notes": "visual phase independent of actual recipe; stop at rest; 0..1 loop; no state/energy/gameplay changes"
+}

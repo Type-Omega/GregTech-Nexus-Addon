@@ -1,0 +1,174 @@
+{
+  "id": "gtna:large_steam_circuit_assembler",
+  "description": "Linha de montagem em U; oito m\u00f3dulos originais e corredor de servi\u00e7o central.",
+  "legenda": {
+    "B": "gtceu:steam_machine_casing",
+    "G": "gtceu:bronze_gearbox",
+    "P": "gtceu:bronze_pipe_casing",
+    "D": "gtna:iron_reinforced_wood",
+    "W": "gtceu:treated_wood_planks",
+    "A": "gtna:industrial_steam_casing",
+    "I": "gtceu:steam_input_bus",
+    "O": "gtceu:steam_output_bus",
+    "V": "gtceu:steam_input_hatch",
+    "F": "gtceu:bronze_firebox_casing",
+    "S": "gtna:steam_assembly_block",
+    "T": "gtceu:steel_tank_valve",
+    "C": "gtna:large_steam_circuit_assembler"
+  },
+  "camadas_y_z_x": [
+    [
+      "........",
+      ".WW...WW",
+      "........",
+      "........",
+      ".WW...WW",
+      "........",
+      "........",
+      "........",
+      ".WW...WW",
+      "........"
+    ],
+    [
+      "........",
+      ".DD...DD",
+      ".B.....B",
+      ".B.....B",
+      ".BD...DB",
+      ".B.....B",
+      ".B.....B",
+      ".B.....B",
+      ".DDDDDDD",
+      "........"
+    ],
+    [
+      "CBI...OB",
+      ".BB...BB",
+      ".BS...SA",
+      ".BS...SB",
+      ".DB...BD",
+      ".AS...SB",
+      ".BS...SB",
+      ".BB...BB",
+      ".BBABBBB",
+      "..BPVPB."
+    ],
+    [
+      "........",
+      "........",
+      ".A......",
+      ".G......",
+      "........",
+      ".......A",
+      ".......G",
+      "........",
+      "........",
+      "..AGBGA."
+    ]
+  ],
+  "ports": [
+    {
+      "pos": [
+        0,
+        2,
+        0
+      ],
+      "face": "N",
+      "role": "C"
+    },
+    {
+      "pos": [
+        2,
+        2,
+        0
+      ],
+      "face": "N",
+      "role": "I"
+    },
+    {
+      "pos": [
+        6,
+        2,
+        0
+      ],
+      "face": "N",
+      "role": "O"
+    },
+    {
+      "pos": [
+        4,
+        2,
+        9
+      ],
+      "face": "S",
+      "role": "V"
+    }
+  ],
+  "workspace": {
+    "min": [
+      3,
+      2,
+      1
+    ],
+    "max": [
+      5,
+      3,
+      7
+    ],
+    "anchors": [
+      [
+        2,
+        2,
+        2
+      ],
+      [
+        2,
+        2,
+        5
+      ],
+      [
+        6,
+        2,
+        3
+      ],
+      [
+        6,
+        2,
+        6
+      ],
+      [
+        4,
+        2,
+        8
+      ]
+    ]
+  },
+  "counts": {
+    "W": 12,
+    "D": 15,
+    "B": 39,
+    "I": 1,
+    "S": 8,
+    "A": 7,
+    "O": 1,
+    "P": 2,
+    "V": 1,
+    "G": 4,
+    "C": 1
+  },
+  "roles_cells": {
+    "dark": 27,
+    "body": 57,
+    "focal": 7
+  },
+  "roles_exposed_faces": {
+    "dark": 73,
+    "body": 143,
+    "focal": 26
+  },
+  "dimensions": [
+    8,
+    4,
+    10
+  ]
+}

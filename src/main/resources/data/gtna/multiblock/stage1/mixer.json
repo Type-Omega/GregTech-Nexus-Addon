@@ -1,0 +1,183 @@
+{
+  "id": "gtna:large_steam_mixer",
+  "description": "Cuba radial chanfrada; boca aberta, alimenta\u00e7\u00e3o lateral, acionamento no fundo e descarga frontal.",
+  "legenda": {
+    "B": "gtceu:steam_machine_casing",
+    "G": "gtceu:bronze_gearbox",
+    "P": "gtceu:bronze_pipe_casing",
+    "D": "gtna:iron_reinforced_wood",
+    "W": "gtceu:treated_wood_planks",
+    "A": "gtna:industrial_steam_casing",
+    "I": "gtceu:steam_input_bus",
+    "O": "gtceu:steam_output_bus",
+    "V": "gtceu:steam_input_hatch",
+    "C": "gtna:large_steam_mixer"
+  },
+  "camadas_y_z_x": [
+    [
+      "........",
+      "........",
+      "..W...W.",
+      "........",
+      "........",
+      "........",
+      "..W...W.",
+      "........",
+      "........"
+    ],
+    [
+      "........",
+      "........",
+      "..DDDDD.",
+      "..B...B.",
+      "..B...B.",
+      "..B...B.",
+      "..BDDDB.",
+      "........",
+      "........"
+    ],
+    [
+      "...BCO..",
+      "..DBBBD.",
+      ".DBBBBBD",
+      ".BBBBBBB",
+      ".BBBBBBB",
+      ".BBBBBBD",
+      ".DBBBBBD",
+      "..DBBBD.",
+      "........"
+    ],
+    [
+      "........",
+      "..DBBBD.",
+      ".B.....D",
+      "BB.....B",
+      "IB.....D",
+      "BB.....B",
+      ".D.....D",
+      "..DPPPD.",
+      "...PPV.."
+    ],
+    [
+      "........",
+      "..BAAAB.",
+      ".B.....B",
+      ".B.....B",
+      "AA.....A",
+      ".B.....B",
+      ".B.....B",
+      "..ABGBA.",
+      "...BBB.."
+    ],
+    [
+      "........",
+      "........",
+      "........",
+      "........",
+      "........",
+      "........",
+      "........",
+      "........",
+      "....G..."
+    ]
+  ],
+  "ports": [
+    {
+      "pos": [
+        4,
+        2,
+        0
+      ],
+      "face": "N",
+      "role": "C"
+    },
+    {
+      "pos": [
+        0,
+        3,
+        4
+      ],
+      "face": "W",
+      "role": "I"
+    },
+    {
+      "pos": [
+        5,
+        2,
+        0
+      ],
+      "face": "N",
+      "role": "O"
+    },
+    {
+      "pos": [
+        5,
+        3,
+        8
+      ],
+      "face": "S",
+      "role": "V"
+    }
+  ],
+  "workspace": {
+    "min": [
+      3,
+      3,
+      3
+    ],
+    "max": [
+      5,
+      5,
+      5
+    ],
+    "anchors": [
+      [
+        1,
+        4,
+        4
+      ],
+      [
+        7,
+        4,
+        4
+      ],
+      [
+        4,
+        4,
+        7
+      ],
+      [
+        4,
+        2,
+        4
+      ]
+    ]
+  },
+  "counts": {
+    "W": 4,
+    "D": 25,
+    "B": 71,
+    "A": 8,
+    "P": 5,
+    "G": 2,
+    "I": 1,
+    "V": 1,
+    "C": 1,
+    "O": 1
+  },
+  "roles_cells": {
+    "dark": 29,
+    "body": 82,
+    "focal": 8
+  },
+  "roles_exposed_faces": {
+    "dark": 87,
+    "body": 173,
+    "focal": 30
+  },
+  "dimensions": [
+    8,
+    6,
+    9
+  ]
+}

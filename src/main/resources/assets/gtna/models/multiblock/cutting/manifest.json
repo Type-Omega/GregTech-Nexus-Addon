@@ -1,0 +1,222 @@
+{
+  "name": "cutting",
+  "coordinate_system": "Minecraft x,y,z unit cube, N=z-; Blender x,1-z,y",
+  "hero_projection_axes": [
+    1,
+    2
+  ],
+  "groups": {
+    "saw": {
+      "type": "rotation",
+      "axis": 0,
+      "pivot": [
+        3.5,
+        2.77,
+        4.75
+      ],
+      "turns": 1
+    }
+  },
+  "anchors": [
+    {
+      "part": "saw_bearing_w",
+      "cell": [
+        2,
+        2,
+        4
+      ],
+      "face": "E",
+      "point": [
+        3,
+        2.607,
+        4.75
+      ]
+    },
+    {
+      "part": "saw_bearing_e",
+      "cell": [
+        4,
+        2,
+        4
+      ],
+      "face": "W",
+      "point": [
+        4,
+        2.607,
+        4.75
+      ]
+    },
+    {
+      "part": "gauge_foot",
+      "cell": [
+        8,
+        4,
+        4
+      ],
+      "face": "U",
+      "point": [
+        8.32,
+        5,
+        4.43
+      ]
+    },
+    {
+      "part": "vent_base",
+      "cell": [
+        8,
+        4,
+        4
+      ],
+      "face": "U",
+      "point": [
+        8.77,
+        5,
+        4.7
+      ]
+    }
+  ],
+  "parts": {
+    "saw_bearing_w": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "bronze_cast",
+      "triangles": 384
+    },
+    "saw_bearing_e": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "bronze_cast",
+      "triangles": 384
+    },
+    "saw_blade": {
+      "layer": "solid",
+      "group": "saw",
+      "hero": true,
+      "material": "machined_steel",
+      "triangles": 1536
+    },
+    "saw_lock_w": {
+      "layer": "solid",
+      "group": "saw",
+      "hero": false,
+      "material": "brass",
+      "triangles": 288
+    },
+    "saw_lock_e": {
+      "layer": "solid",
+      "group": "saw",
+      "hero": false,
+      "material": "brass",
+      "triangles": 288
+    },
+    "gauge_foot": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "bronze_cast",
+      "triangles": 256
+    },
+    "gauge_stem": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "copper",
+      "triangles": 256
+    },
+    "gauge_housing": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "brass",
+      "triangles": 384
+    },
+    "gauge_dial": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "dial",
+      "triangles": 256
+    },
+    "gauge_lens": {
+      "layer": "transparent",
+      "group": "fixed",
+      "hero": false,
+      "material": "glass",
+      "triangles": 256
+    },
+    "gauge_needle": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "needle",
+      "triangles": 28
+    },
+    "gauge_signal": {
+      "layer": "opaque_emissive",
+      "group": "fixed",
+      "hero": false,
+      "material": "signal",
+      "triangles": 128
+    },
+    "vent_base": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "bronze_cast",
+      "triangles": 192
+    },
+    "vent_nozzle": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "copper",
+      "triangles": 288
+    },
+    "vent_steam": {
+      "layer": "transparent",
+      "group": "fixed",
+      "hero": false,
+      "material": "steam",
+      "triangles": 140
+    },
+    "vent_core": {
+      "layer": "additive",
+      "group": "fixed",
+      "hero": false,
+      "material": "steam_core",
+      "triangles": 120
+    }
+  },
+  "states": {
+    "unformed": {
+      "visible": []
+    },
+    "idle": {
+      "visible": [
+        "solid",
+        "transparent:gauge_lens"
+      ],
+      "t": 0
+    },
+    "running": {
+      "visible": [
+        "solid",
+        "opaque_emissive",
+        "transparent",
+        "additive"
+      ],
+      "loop_seconds": 4,
+      "sample_t": 0.15625
+    },
+    "stopped": {
+      "visible": [
+        "solid",
+        "transparent:gauge_lens"
+      ],
+      "t": 0
+    }
+  },
+  "motion_notes": "visual phase independent of actual recipe; stop at rest; 0..1 loop; no state/energy/gameplay changes"
+}

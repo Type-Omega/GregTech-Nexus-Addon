@@ -1,0 +1,285 @@
+{
+  "name": "lathe",
+  "coordinate_system": "Minecraft x,y,z unit cube, N=z-; Blender x,1-z,y",
+  "hero_projection_axes": [
+    0,
+    1
+  ],
+  "groups": {
+    "spindle": {
+      "type": "rotation",
+      "axis": 0,
+      "pivot": [
+        6,
+        4.46,
+        2.5
+      ],
+      "turns": 1
+    }
+  },
+  "anchors": [
+    {
+      "part": "lathe_head_bearing",
+      "cell": [
+        2,
+        4,
+        2
+      ],
+      "face": "E",
+      "point": [
+        3,
+        4.46,
+        2.8
+      ]
+    },
+    {
+      "part": "lathe_tail_bearing",
+      "cell": [
+        9,
+        4,
+        2
+      ],
+      "face": "W",
+      "point": [
+        9,
+        4.46,
+        2.8
+      ]
+    },
+    {
+      "part": "lathe_tool_rest",
+      "cell": [
+        5,
+        2,
+        2
+      ],
+      "face": "U",
+      "point": [
+        5.5,
+        3,
+        2.5
+      ]
+    },
+    {
+      "part": "gauge_foot",
+      "cell": [
+        0,
+        5,
+        2
+      ],
+      "face": "U",
+      "point": [
+        0.32,
+        6,
+        2.43
+      ]
+    },
+    {
+      "part": "vent_base",
+      "cell": [
+        0,
+        5,
+        2
+      ],
+      "face": "U",
+      "point": [
+        0.77,
+        6,
+        2.7
+      ]
+    }
+  ],
+  "parts": {
+    "lathe_head_bearing": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": true,
+      "material": "black_iron",
+      "triangles": 384
+    },
+    "lathe_spindle": {
+      "layer": "solid",
+      "group": "spindle",
+      "hero": true,
+      "material": "machined_steel",
+      "triangles": 256
+    },
+    "lathe_chuck": {
+      "layer": "solid",
+      "group": "spindle",
+      "hero": true,
+      "material": "black_iron",
+      "triangles": 256
+    },
+    "lathe_workpiece": {
+      "layer": "solid",
+      "group": "spindle",
+      "hero": true,
+      "material": "bronze_brushed",
+      "triangles": 640
+    },
+    "lathe_tail_center": {
+      "layer": "solid",
+      "group": "spindle",
+      "hero": true,
+      "material": "machined_steel",
+      "triangles": 256
+    },
+    "lathe_tail_bearing": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": true,
+      "material": "bronze_cast",
+      "triangles": 384
+    },
+    "jaw_0": {
+      "layer": "solid",
+      "group": "spindle",
+      "hero": true,
+      "material": "machined_steel",
+      "triangles": 28
+    },
+    "jaw_1": {
+      "layer": "solid",
+      "group": "spindle",
+      "hero": true,
+      "material": "machined_steel",
+      "triangles": 28
+    },
+    "jaw_2": {
+      "layer": "solid",
+      "group": "spindle",
+      "hero": true,
+      "material": "machined_steel",
+      "triangles": 28
+    },
+    "lathe_tool_rest": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "black_iron",
+      "triangles": 28
+    },
+    "lathe_tool_holder": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "bronze_cast",
+      "triangles": 28
+    },
+    "lathe_tool_tip": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "machined_steel",
+      "triangles": 28
+    },
+    "gauge_foot": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "bronze_cast",
+      "triangles": 256
+    },
+    "gauge_stem": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "copper",
+      "triangles": 256
+    },
+    "gauge_housing": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "brass",
+      "triangles": 384
+    },
+    "gauge_dial": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "dial",
+      "triangles": 256
+    },
+    "gauge_lens": {
+      "layer": "transparent",
+      "group": "fixed",
+      "hero": false,
+      "material": "glass",
+      "triangles": 256
+    },
+    "gauge_needle": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "needle",
+      "triangles": 28
+    },
+    "gauge_signal": {
+      "layer": "opaque_emissive",
+      "group": "fixed",
+      "hero": false,
+      "material": "signal",
+      "triangles": 128
+    },
+    "vent_base": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "bronze_cast",
+      "triangles": 192
+    },
+    "vent_nozzle": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "copper",
+      "triangles": 288
+    },
+    "vent_steam": {
+      "layer": "transparent",
+      "group": "fixed",
+      "hero": false,
+      "material": "steam",
+      "triangles": 140
+    },
+    "vent_core": {
+      "layer": "additive",
+      "group": "fixed",
+      "hero": false,
+      "material": "steam_core",
+      "triangles": 120
+    }
+  },
+  "states": {
+    "unformed": {
+      "visible": []
+    },
+    "idle": {
+      "visible": [
+        "solid",
+        "transparent:gauge_lens"
+      ],
+      "t": 0
+    },
+    "running": {
+      "visible": [
+        "solid",
+        "opaque_emissive",
+        "transparent",
+        "additive"
+      ],
+      "loop_seconds": 4,
+      "sample_t": 0.15625
+    },
+    "stopped": {
+      "visible": [
+        "solid",
+        "transparent:gauge_lens"
+      ],
+      "t": 0
+    }
+  },
+  "motion_notes": "visual phase independent of actual recipe; stop at rest; 0..1 loop; no state/energy/gameplay changes"
+}

@@ -1,0 +1,407 @@
+{
+  "name": "crusher",
+  "coordinate_system": "Minecraft x,y,z unit cube, N=z-; Blender x,1-z,y",
+  "hero_projection_axes": [
+    0,
+    1
+  ],
+  "groups": {
+    "roll1": {
+      "type": "rotation",
+      "axis": 2,
+      "pivot": [
+        5.75,
+        3.84,
+        3.0
+      ],
+      "turns": 1
+    },
+    "roll2": {
+      "type": "rotation",
+      "axis": 2,
+      "pivot": [
+        7.25,
+        3.84,
+        3.0
+      ],
+      "turns": -1
+    }
+  },
+  "anchors": [
+    {
+      "part": "roll1_bearing_n",
+      "cell": [
+        5,
+        3,
+        1
+      ],
+      "face": "S",
+      "point": [
+        5.55,
+        3.84,
+        2
+      ]
+    },
+    {
+      "part": "roll1_bearing_s",
+      "cell": [
+        5,
+        3,
+        4
+      ],
+      "face": "N",
+      "point": [
+        5.55,
+        3.84,
+        4
+      ]
+    },
+    {
+      "part": "roll2_bearing_n",
+      "cell": [
+        7,
+        3,
+        1
+      ],
+      "face": "S",
+      "point": [
+        7.45,
+        3.84,
+        2
+      ]
+    },
+    {
+      "part": "roll2_bearing_s",
+      "cell": [
+        7,
+        3,
+        4
+      ],
+      "face": "N",
+      "point": [
+        7.45,
+        3.84,
+        4
+      ]
+    },
+    {
+      "part": "gauge_foot",
+      "cell": [
+        8,
+        3,
+        1
+      ],
+      "face": "U",
+      "point": [
+        8.32,
+        4,
+        1.43
+      ]
+    },
+    {
+      "part": "vent_base",
+      "cell": [
+        8,
+        3,
+        1
+      ],
+      "face": "U",
+      "point": [
+        8.77,
+        4,
+        1.7
+      ]
+    }
+  ],
+  "parts": {
+    "roll1_bearing_n": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "bronze_cast",
+      "triangles": 384
+    },
+    "roll1_bearing_s": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "bronze_cast",
+      "triangles": 384
+    },
+    "roll1_north_bolt0": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "machined_steel",
+      "triangles": 48
+    },
+    "roll1_north_bolt1": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "machined_steel",
+      "triangles": 48
+    },
+    "roll1_north_bolt2": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "machined_steel",
+      "triangles": 48
+    },
+    "roll1_north_bolt3": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "machined_steel",
+      "triangles": 48
+    },
+    "roll1_south_bolt0": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "machined_steel",
+      "triangles": 48
+    },
+    "roll1_south_bolt1": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "machined_steel",
+      "triangles": 48
+    },
+    "roll1_south_bolt2": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "machined_steel",
+      "triangles": 48
+    },
+    "roll1_south_bolt3": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "machined_steel",
+      "triangles": 48
+    },
+    "roll1_toothed_drum": {
+      "layer": "solid",
+      "group": "roll1",
+      "hero": true,
+      "material": "black_iron",
+      "triangles": 1920
+    },
+    "roll1_collar_n": {
+      "layer": "solid",
+      "group": "roll1",
+      "hero": false,
+      "material": "bronze_brushed",
+      "triangles": 384
+    },
+    "roll1_collar_s": {
+      "layer": "solid",
+      "group": "roll1",
+      "hero": false,
+      "material": "bronze_brushed",
+      "triangles": 384
+    },
+    "roll2_bearing_n": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "bronze_cast",
+      "triangles": 384
+    },
+    "roll2_bearing_s": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "bronze_cast",
+      "triangles": 384
+    },
+    "roll2_north_bolt0": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "machined_steel",
+      "triangles": 48
+    },
+    "roll2_north_bolt1": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "machined_steel",
+      "triangles": 48
+    },
+    "roll2_north_bolt2": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "machined_steel",
+      "triangles": 48
+    },
+    "roll2_north_bolt3": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "machined_steel",
+      "triangles": 48
+    },
+    "roll2_south_bolt0": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "machined_steel",
+      "triangles": 48
+    },
+    "roll2_south_bolt1": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "machined_steel",
+      "triangles": 48
+    },
+    "roll2_south_bolt2": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "machined_steel",
+      "triangles": 48
+    },
+    "roll2_south_bolt3": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "machined_steel",
+      "triangles": 48
+    },
+    "roll2_toothed_drum": {
+      "layer": "solid",
+      "group": "roll2",
+      "hero": true,
+      "material": "black_iron",
+      "triangles": 1920
+    },
+    "roll2_collar_n": {
+      "layer": "solid",
+      "group": "roll2",
+      "hero": false,
+      "material": "bronze_brushed",
+      "triangles": 384
+    },
+    "roll2_collar_s": {
+      "layer": "solid",
+      "group": "roll2",
+      "hero": false,
+      "material": "bronze_brushed",
+      "triangles": 384
+    },
+    "gauge_foot": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "bronze_cast",
+      "triangles": 256
+    },
+    "gauge_stem": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "copper",
+      "triangles": 256
+    },
+    "gauge_housing": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "brass",
+      "triangles": 384
+    },
+    "gauge_dial": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "dial",
+      "triangles": 256
+    },
+    "gauge_lens": {
+      "layer": "transparent",
+      "group": "fixed",
+      "hero": false,
+      "material": "glass",
+      "triangles": 256
+    },
+    "gauge_needle": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "needle",
+      "triangles": 28
+    },
+    "gauge_signal": {
+      "layer": "opaque_emissive",
+      "group": "fixed",
+      "hero": false,
+      "material": "signal",
+      "triangles": 128
+    },
+    "vent_base": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "bronze_cast",
+      "triangles": 192
+    },
+    "vent_nozzle": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "copper",
+      "triangles": 288
+    },
+    "vent_steam": {
+      "layer": "transparent",
+      "group": "fixed",
+      "hero": false,
+      "material": "steam",
+      "triangles": 140
+    },
+    "vent_core": {
+      "layer": "additive",
+      "group": "fixed",
+      "hero": false,
+      "material": "steam_core",
+      "triangles": 120
+    }
+  },
+  "states": {
+    "unformed": {
+      "visible": []
+    },
+    "idle": {
+      "visible": [
+        "solid",
+        "transparent:gauge_glass"
+      ],
+      "t": 0
+    },
+    "running": {
+      "visible": [
+        "solid",
+        "opaque_emissive",
+        "transparent",
+        "additive"
+      ],
+      "loop_seconds": 4,
+      "sample_t": 0.5
+    },
+    "stopped": {
+      "visible": [
+        "solid",
+        "transparent:gauge_glass"
+      ],
+      "t": 0
+    }
+  },
+  "motion_notes": "visual phase independent of actual recipe; stop at rest; 0..1 loop; no state/energy/gameplay changes"
+}

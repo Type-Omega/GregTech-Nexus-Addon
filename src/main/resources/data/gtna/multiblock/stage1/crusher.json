@@ -1,0 +1,159 @@
+{
+  "id": "gtna:large_steam_crusher",
+  "description": "Ber\u00e7o longitudinal, funil escalonado, dupla de mancais e descarga frontal lateral.",
+  "legenda": {
+    "B": "gtceu:steam_machine_casing",
+    "G": "gtceu:bronze_gearbox",
+    "P": "gtceu:bronze_pipe_casing",
+    "D": "gtna:iron_reinforced_wood",
+    "W": "gtceu:treated_wood_planks",
+    "A": "gtna:industrial_steam_casing",
+    "I": "gtceu:steam_input_bus",
+    "O": "gtceu:steam_output_bus",
+    "V": "gtceu:steam_input_hatch",
+    "C": "gtna:large_steam_crusher"
+  },
+  "camadas_y_z_x": [
+    [
+      "............",
+      ".WW.....WW..",
+      "............",
+      "............",
+      ".WW.....WW.."
+    ],
+    [
+      "............",
+      ".DD.....DD..",
+      "............",
+      "............",
+      ".DD.....DD.."
+    ],
+    [
+      ".....BCB....",
+      ".DDDDDDDDD..",
+      ".BBBBBBBBBBO",
+      ".BBBBBBBBBBB",
+      ".DDDDDDDDD.."
+    ],
+    [
+      "............",
+      ".DID.G.GBBA.",
+      ".B..........",
+      ".B..........",
+      ".DBPPGPGVBA."
+    ],
+    [
+      "............",
+      ".BBBBB.B....",
+      "BB..........",
+      "BB..........",
+      ".BBBBB.B...."
+    ],
+    [
+      "............",
+      "ABBBA.......",
+      "B...B.......",
+      "B...B.......",
+      "ABBBA......."
+    ]
+  ],
+  "ports": [
+    {
+      "pos": [
+        6,
+        2,
+        0
+      ],
+      "face": "N",
+      "role": "C"
+    },
+    {
+      "pos": [
+        2,
+        3,
+        1
+      ],
+      "face": "N",
+      "role": "I"
+    },
+    {
+      "pos": [
+        11,
+        2,
+        2
+      ],
+      "face": "E",
+      "role": "O"
+    },
+    {
+      "pos": [
+        8,
+        3,
+        4
+      ],
+      "face": "S",
+      "role": "V"
+    }
+  ],
+  "workspace": {
+    "min": [
+      5,
+      3,
+      2
+    ],
+    "max": [
+      7,
+      4,
+      3
+    ],
+    "anchors": [
+      [
+        5,
+        3,
+        1
+      ],
+      [
+        7,
+        3,
+        1
+      ],
+      [
+        5,
+        3,
+        4
+      ],
+      [
+        7,
+        3,
+        4
+      ]
+    ]
+  },
+  "counts": {
+    "W": 8,
+    "D": 29,
+    "B": 55,
+    "I": 1,
+    "P": 3,
+    "A": 6,
+    "G": 4,
+    "V": 1,
+    "O": 1,
+    "C": 1
+  },
+  "roles_cells": {
+    "dark": 37,
+    "body": 66,
+    "focal": 6
+  },
+  "roles_exposed_faces": {
+    "dark": 86,
+    "body": 172,
+    "focal": 28
+  },
+  "dimensions": [
+    12,
+    6,
+    5
+  ]
+}

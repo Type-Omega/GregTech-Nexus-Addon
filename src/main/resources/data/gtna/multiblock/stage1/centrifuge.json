@@ -1,0 +1,197 @@
+{
+  "id": "gtna:large_steam_centrifuge",
+  "description": "Disco octogonal de separa\u00e7\u00e3o vertical, janela de rotor menor e acionamento axial traseiro.",
+  "legenda": {
+    "B": "gtceu:steam_machine_casing",
+    "G": "gtceu:bronze_gearbox",
+    "P": "gtceu:bronze_pipe_casing",
+    "D": "gtna:iron_reinforced_wood",
+    "W": "gtceu:treated_wood_planks",
+    "A": "gtna:industrial_steam_casing",
+    "I": "gtceu:steam_input_bus",
+    "O": "gtceu:steam_output_bus",
+    "V": "gtceu:steam_input_hatch",
+    "C": "gtna:large_steam_centrifuge"
+  },
+  "camadas_y_z_x": [
+    [
+      ".........",
+      "..WW.WW..",
+      ".........",
+      ".........",
+      "..WW.WW..",
+      "........."
+    ],
+    [
+      ".........",
+      "..DDDDD..",
+      ".........",
+      ".........",
+      "..DDDDD..",
+      "........."
+    ],
+    [
+      "..ICB....",
+      "..BBBBO..",
+      "..BBBBB..",
+      "..BBBBB..",
+      "..BBBBB..",
+      "...PPV..."
+    ],
+    [
+      ".........",
+      ".........",
+      "...BBB...",
+      "...DDD...",
+      "...BBB...",
+      "....BB..."
+    ],
+    [
+      ".........",
+      ".........",
+      "..BAAAD..",
+      "..DBBBB..",
+      "...BBB...",
+      "....BB..."
+    ],
+    [
+      ".........",
+      ".........",
+      ".DB...BD.",
+      ".BB...BB.",
+      "...BGB...",
+      "....BB..."
+    ],
+    [
+      ".........",
+      ".........",
+      "BA.....AB",
+      "DB.....BA",
+      "...BGB...",
+      "....BB..."
+    ],
+    [
+      ".........",
+      ".........",
+      ".DB...BD.",
+      ".BB...BB.",
+      ".........",
+      "........."
+    ],
+    [
+      ".........",
+      ".........",
+      "..BBABD..",
+      "..DABAB..",
+      ".........",
+      "........."
+    ],
+    [
+      ".........",
+      ".........",
+      "...BBB...",
+      "...ADA...",
+      ".........",
+      "........."
+    ]
+  ],
+  "ports": [
+    {
+      "pos": [
+        3,
+        2,
+        0
+      ],
+      "face": "N",
+      "role": "C"
+    },
+    {
+      "pos": [
+        2,
+        2,
+        0
+      ],
+      "face": "N",
+      "role": "I"
+    },
+    {
+      "pos": [
+        6,
+        2,
+        1
+      ],
+      "face": "E",
+      "role": "O"
+    },
+    {
+      "pos": [
+        5,
+        2,
+        5
+      ],
+      "face": "S",
+      "role": "V"
+    }
+  ],
+  "workspace": {
+    "min": [
+      3,
+      5,
+      2
+    ],
+    "max": [
+      5,
+      7,
+      3
+    ],
+    "anchors": [
+      [
+        4,
+        6,
+        4
+      ],
+      [
+        4,
+        5,
+        4
+      ],
+      [
+        4,
+        4,
+        2
+      ],
+      [
+        4,
+        8,
+        2
+      ]
+    ]
+  },
+  "counts": {
+    "W": 8,
+    "D": 23,
+    "B": 70,
+    "O": 1,
+    "A": 11,
+    "G": 2,
+    "P": 2,
+    "V": 1,
+    "C": 1,
+    "I": 1
+  },
+  "roles_cells": {
+    "dark": 31,
+    "body": 78,
+    "focal": 11
+  },
+  "roles_exposed_faces": {
+    "dark": 82,
+    "body": 170,
+    "focal": 30
+  },
+  "dimensions": [
+    9,
+    10,
+    6
+  ]
+}

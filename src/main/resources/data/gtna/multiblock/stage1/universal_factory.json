@@ -1,0 +1,287 @@
+{
+  "id": "gtna:universal_factory",
+  "tier": "MV",
+  "description": "Linha industrial: alimentação à esquerda, transferência aberta sob pórtico contínuo, câmara envidraçada de verdade à direita. Base sem apêndices.",
+  "legenda": {
+    "A": "gtceu:yellow_stripes_block_a",
+    "B": "gtceu:frostproof_machine_casing",
+    "C": "gtna:universal_factory",
+    "D": "gtceu:solid_machine_casing",
+    "E": "gtceu:mv_energy_input_hatch",
+    "I": "gtceu:mv_input_bus",
+    "L": "gtceu:mv_input_hatch",
+    "M": "gtceu:maintenance_hatch",
+    "O": "gtceu:mv_output_bus",
+    "Q": "gtceu:mv_output_hatch",
+    "R": "gtceu:steel_frame",
+    "U": "gtna:universal_factory_casing",
+    "V": "gtceu:tempered_glass"
+  },
+  "camadas_y_z_x": [
+    [
+      "...........",
+      ".DDBBBBBDD.",
+      ".DDBBBBBDD.",
+      ".DDBBBBBDD.",
+      "..........."
+    ],
+    [
+      "DIBACABBBOD",
+      "BBBBBBBBDDB",
+      "LBBBBBBBBBQ",
+      "BBBBBBBBBBD",
+      "DBDEBBBBMDD"
+    ],
+    [
+      "...........",
+      "UUU....DVVD",
+      "UBB....B..V",
+      "DBD....B..V",
+      "...UUUDUUUU"
+    ],
+    [
+      "...........",
+      "UUU....DVVD",
+      "UBB....B..V",
+      "DBD....B..V",
+      ".......UUUU"
+    ],
+    [
+      "...........",
+      "DBD....DDDD",
+      "BBDDDRDDBBD",
+      "BBDDDDDDBBD",
+      ".......BBBB"
+    ],
+    [
+      "...........",
+      "...........",
+      ".DBBBBBBD..",
+      ".DBBBBBBD..",
+      "..........."
+    ]
+  ],
+  "ports": [
+    {
+      "pos": [
+        1,
+        1,
+        0
+      ],
+      "face": "N",
+      "role": "I"
+    },
+    {
+      "pos": [
+        4,
+        1,
+        0
+      ],
+      "face": "N",
+      "role": "C"
+    },
+    {
+      "pos": [
+        9,
+        1,
+        0
+      ],
+      "face": "N",
+      "role": "O"
+    },
+    {
+      "pos": [
+        0,
+        1,
+        2
+      ],
+      "face": "W",
+      "role": "L"
+    },
+    {
+      "pos": [
+        10,
+        1,
+        2
+      ],
+      "face": "E",
+      "role": "Q"
+    },
+    {
+      "pos": [
+        3,
+        1,
+        4
+      ],
+      "face": "S",
+      "role": "E"
+    },
+    {
+      "pos": [
+        8,
+        1,
+        4
+      ],
+      "face": "S",
+      "role": "M"
+    }
+  ],
+  "workspaces": [
+    {
+      "name": "transfer_under_bridge",
+      "min": [
+        3,
+        2,
+        1
+      ],
+      "max": [
+        6,
+        3,
+        3
+      ],
+      "anchors": [
+        [
+          3,
+          4,
+          2
+        ],
+        [
+          6,
+          4,
+          2
+        ],
+        [
+          3,
+          1,
+          2
+        ],
+        [
+          6,
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "name": "glass_chamber",
+      "min": [
+        8,
+        2,
+        2
+      ],
+      "max": [
+        9,
+        3,
+        3
+      ],
+      "anchors": [
+        [
+          8,
+          1,
+          2
+        ],
+        [
+          9,
+          4,
+          2
+        ],
+        [
+          7,
+          2,
+          2
+        ],
+        [
+          9,
+          2,
+          4
+        ]
+      ]
+    }
+  ],
+  "optional_reserved": [
+    {
+      "role": "universal_slot_extra",
+      "pos": [
+        0,
+        2,
+        2
+      ],
+      "face": "W"
+    },
+    {
+      "role": "universal_slot_extra",
+      "pos": [
+        8,
+        3,
+        4
+      ],
+      "face": "S"
+    },
+    {
+      "role": "universal_slot_extra",
+      "pos": [
+        5,
+        2,
+        4
+      ],
+      "face": "S"
+    }
+  ],
+  "counts": {
+    "B": 87,
+    "D": 53,
+    "Q": 1,
+    "A": 2,
+    "C": 1,
+    "M": 1,
+    "I": 1,
+    "O": 1,
+    "L": 1,
+    "E": 1,
+    "U": 19,
+    "V": 8,
+    "R": 1
+  },
+  "roles_cells": {
+    "body": 113,
+    "dark": 54,
+    "focal": 10
+  },
+  "roles_exposed_faces": {
+    "body": 162,
+    "dark": 104,
+    "focal": 29
+  },
+  "palette_roles": {
+    "B": "body",
+    "D": "dark",
+    "G": "dark",
+    "P": "dark",
+    "A": "focal",
+    "V": "focal",
+    "W": "focal",
+    "R": "dark",
+    "U": "body",
+    "F": "body",
+    "I": "body",
+    "O": "body",
+    "L": "body",
+    "Q": "body",
+    "E": "body",
+    "M": "body",
+    "C": "body"
+  },
+  "dimensions": [
+    11,
+    6,
+    5
+  ],
+  "extra": {
+    "functional_slots_target": 25,
+    "maintenance_exact": 1,
+    "steel_frame_exact": 1,
+    "base_y0": "continuous recessed plinth",
+    "port_plane": "all flush",
+    "glass_full_framed": true
+  }
+}

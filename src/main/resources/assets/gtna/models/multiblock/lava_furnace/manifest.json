@@ -1,0 +1,208 @@
+{
+  "name": "lava_furnace",
+  "coordinate_system": "Minecraft x,y,z unit cube, N=z-; Blender x,1-z,y",
+  "hero_projection_axes": [
+    0,
+    2
+  ],
+  "groups": {
+    "tap_gate": {
+      "type": "translation",
+      "axis": 1,
+      "stroke": 0.16
+    }
+  },
+  "anchors": [
+    {
+      "part": "crucible_foot",
+      "cell": [
+        2,
+        1,
+        2
+      ],
+      "face": "U",
+      "point": [
+        2.5,
+        2,
+        2.03
+      ]
+    },
+    {
+      "part": "tap_mount",
+      "cell": [
+        2,
+        1,
+        1
+      ],
+      "face": "U",
+      "point": [
+        2.5,
+        2,
+        1.075
+      ]
+    },
+    {
+      "part": "stack_flange",
+      "cell": [
+        3,
+        6,
+        3
+      ],
+      "face": "U",
+      "point": [
+        3.5,
+        7,
+        3.5
+      ]
+    }
+  ],
+  "parts": {
+    "crucible_foot": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": true,
+      "material": "black_iron",
+      "triangles": 384
+    },
+    "crucible_body": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": true,
+      "material": "black_iron",
+      "triangles": 768
+    },
+    "crucible_rim": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": true,
+      "material": "bronze_brushed",
+      "triangles": 576
+    },
+    "cold_charge": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": true,
+      "material": "black_iron",
+      "triangles": 384
+    },
+    "lava_surface": {
+      "layer": "opaque_emissive",
+      "group": "fixed",
+      "hero": true,
+      "material": "molten_metal",
+      "triangles": 384
+    },
+    "tap_mount": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "black_iron",
+      "triangles": 28
+    },
+    "tap_channel_floor": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": true,
+      "material": "bronze_cast",
+      "triangles": 28
+    },
+    "tap_rim_w": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": true,
+      "material": "black_iron",
+      "triangles": 28
+    },
+    "tap_rim_e": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": true,
+      "material": "black_iron",
+      "triangles": 28
+    },
+    "tap_gate_guide_w": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "bronze_brushed",
+      "triangles": 28
+    },
+    "tap_gate_guide_e": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "bronze_brushed",
+      "triangles": 28
+    },
+    "tap_gate_blade": {
+      "layer": "solid",
+      "group": "tap_gate",
+      "hero": false,
+      "material": "machined_steel",
+      "triangles": 28
+    },
+    "lava_tap_flow": {
+      "layer": "opaque_emissive",
+      "group": "fixed",
+      "hero": false,
+      "material": "molten_metal",
+      "triangles": 28
+    },
+    "stack_flange": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "black_iron",
+      "triangles": 256
+    },
+    "stack_vent": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "bronze_cast",
+      "triangles": 384
+    },
+    "stack_smoke": {
+      "layer": "transparent",
+      "group": "fixed",
+      "hero": false,
+      "material": "stack_vapor",
+      "triangles": 192
+    },
+    "stack_heat": {
+      "layer": "additive",
+      "group": "fixed",
+      "hero": false,
+      "material": "stack_core",
+      "triangles": 192
+    }
+  },
+  "states": {
+    "unformed": {
+      "visible": []
+    },
+    "idle": {
+      "visible": [
+        "solid"
+      ],
+      "t": 0
+    },
+    "running": {
+      "visible": [
+        "solid",
+        "opaque_emissive",
+        "transparent",
+        "additive"
+      ],
+      "loop_seconds": 4,
+      "sample_t": 0.5
+    },
+    "stopped": {
+      "visible": [
+        "solid"
+      ],
+      "t": 0
+    }
+  },
+  "motion_notes": "Visual 4 s continuous loop independent of recipe starts; idle/stopped pose 0, unformed removes all. No gameplay or runtime change."
+}

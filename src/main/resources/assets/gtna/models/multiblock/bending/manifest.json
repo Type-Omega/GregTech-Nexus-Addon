@@ -1,0 +1,410 @@
+{
+  "name": "bending",
+  "coordinate_system": "Minecraft x,y,z unit cube, N=z-; Blender x,1-z,y",
+  "hero_projection_axes": [
+    0,
+    2
+  ],
+  "groups": {
+    "bendroll1": {
+      "type": "rotation",
+      "axis": 0,
+      "pivot": [
+        5.5,
+        3.34,
+        1.48
+      ],
+      "turns": 1
+    },
+    "bendroll2": {
+      "type": "rotation",
+      "axis": 0,
+      "pivot": [
+        5.5,
+        3.34,
+        2.5
+      ],
+      "turns": 1
+    },
+    "bendroll3": {
+      "type": "rotation",
+      "axis": 0,
+      "pivot": [
+        5.5,
+        3.72,
+        1.99
+      ],
+      "turns": -1
+    }
+  },
+  "anchors": [
+    {
+      "part": "bendroll1_left_foot",
+      "cell": [
+        3,
+        2,
+        1
+      ],
+      "face": "U",
+      "point": [
+        3.355,
+        3,
+        1.48
+      ]
+    },
+    {
+      "part": "bendroll1_right_foot",
+      "cell": [
+        7,
+        2,
+        1
+      ],
+      "face": "U",
+      "point": [
+        7.645,
+        3,
+        1.48
+      ]
+    },
+    {
+      "part": "bendroll2_left_foot",
+      "cell": [
+        3,
+        2,
+        2
+      ],
+      "face": "U",
+      "point": [
+        3.355,
+        3,
+        2.5
+      ]
+    },
+    {
+      "part": "bendroll2_right_foot",
+      "cell": [
+        7,
+        2,
+        2
+      ],
+      "face": "U",
+      "point": [
+        7.645,
+        3,
+        2.5
+      ]
+    },
+    {
+      "part": "bendroll3_left_foot",
+      "cell": [
+        3,
+        2,
+        1
+      ],
+      "face": "U",
+      "point": [
+        3.355,
+        3,
+        1.99
+      ]
+    },
+    {
+      "part": "bendroll3_right_foot",
+      "cell": [
+        7,
+        2,
+        1
+      ],
+      "face": "U",
+      "point": [
+        7.645,
+        3,
+        1.99
+      ]
+    },
+    {
+      "part": "gauge_foot",
+      "cell": [
+        8,
+        2,
+        1
+      ],
+      "face": "U",
+      "point": [
+        8.32,
+        3,
+        1.43
+      ]
+    },
+    {
+      "part": "vent_base",
+      "cell": [
+        8,
+        2,
+        1
+      ],
+      "face": "U",
+      "point": [
+        8.77,
+        3,
+        1.7
+      ]
+    }
+  ],
+  "parts": {
+    "bendroll1_left_bearing": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "black_iron",
+      "triangles": 288
+    },
+    "bendroll1_left_foot": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "bronze_cast",
+      "triangles": 28
+    },
+    "bendroll1_right_bearing": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "black_iron",
+      "triangles": 288
+    },
+    "bendroll1_right_foot": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "bronze_cast",
+      "triangles": 28
+    },
+    "bendroll1_roller": {
+      "layer": "solid",
+      "group": "bendroll1",
+      "hero": true,
+      "material": "bronze_brushed",
+      "triangles": 512
+    },
+    "bendroll1_collar_l": {
+      "layer": "solid",
+      "group": "bendroll1",
+      "hero": false,
+      "material": "brass",
+      "triangles": 288
+    },
+    "bendroll1_collar_r": {
+      "layer": "solid",
+      "group": "bendroll1",
+      "hero": false,
+      "material": "brass",
+      "triangles": 288
+    },
+    "bendroll2_left_bearing": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "black_iron",
+      "triangles": 288
+    },
+    "bendroll2_left_foot": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "bronze_cast",
+      "triangles": 28
+    },
+    "bendroll2_right_bearing": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "black_iron",
+      "triangles": 288
+    },
+    "bendroll2_right_foot": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "bronze_cast",
+      "triangles": 28
+    },
+    "bendroll2_roller": {
+      "layer": "solid",
+      "group": "bendroll2",
+      "hero": true,
+      "material": "bronze_brushed",
+      "triangles": 512
+    },
+    "bendroll2_collar_l": {
+      "layer": "solid",
+      "group": "bendroll2",
+      "hero": false,
+      "material": "brass",
+      "triangles": 288
+    },
+    "bendroll2_collar_r": {
+      "layer": "solid",
+      "group": "bendroll2",
+      "hero": false,
+      "material": "brass",
+      "triangles": 288
+    },
+    "bendroll3_left_bearing": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "black_iron",
+      "triangles": 288
+    },
+    "bendroll3_left_foot": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "bronze_cast",
+      "triangles": 28
+    },
+    "bendroll3_right_bearing": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "black_iron",
+      "triangles": 288
+    },
+    "bendroll3_right_foot": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "bronze_cast",
+      "triangles": 28
+    },
+    "bendroll3_roller": {
+      "layer": "solid",
+      "group": "bendroll3",
+      "hero": true,
+      "material": "machined_steel",
+      "triangles": 512
+    },
+    "bendroll3_collar_l": {
+      "layer": "solid",
+      "group": "bendroll3",
+      "hero": false,
+      "material": "brass",
+      "triangles": 288
+    },
+    "bendroll3_collar_r": {
+      "layer": "solid",
+      "group": "bendroll3",
+      "hero": false,
+      "material": "brass",
+      "triangles": 288
+    },
+    "gauge_foot": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "bronze_cast",
+      "triangles": 256
+    },
+    "gauge_stem": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "copper",
+      "triangles": 256
+    },
+    "gauge_housing": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "brass",
+      "triangles": 384
+    },
+    "gauge_dial": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "dial",
+      "triangles": 256
+    },
+    "gauge_lens": {
+      "layer": "transparent",
+      "group": "fixed",
+      "hero": false,
+      "material": "glass",
+      "triangles": 256
+    },
+    "gauge_needle": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "needle",
+      "triangles": 28
+    },
+    "gauge_signal": {
+      "layer": "opaque_emissive",
+      "group": "fixed",
+      "hero": false,
+      "material": "signal",
+      "triangles": 128
+    },
+    "vent_base": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "bronze_cast",
+      "triangles": 192
+    },
+    "vent_nozzle": {
+      "layer": "solid",
+      "group": "fixed",
+      "hero": false,
+      "material": "copper",
+      "triangles": 288
+    },
+    "vent_steam": {
+      "layer": "transparent",
+      "group": "fixed",
+      "hero": false,
+      "material": "steam",
+      "triangles": 140
+    },
+    "vent_core": {
+      "layer": "additive",
+      "group": "fixed",
+      "hero": false,
+      "material": "steam_core",
+      "triangles": 120
+    }
+  },
+  "states": {
+    "unformed": {
+      "visible": []
+    },
+    "idle": {
+      "visible": [
+        "solid",
+        "transparent:gauge_glass"
+      ],
+      "t": 0
+    },
+    "running": {
+      "visible": [
+        "solid",
+        "opaque_emissive",
+        "transparent",
+        "additive"
+      ],
+      "loop_seconds": 4,
+      "sample_t": 0.5
+    },
+    "stopped": {
+      "visible": [
+        "solid",
+        "transparent:gauge_glass"
+      ],
+      "t": 0
+    }
+  },
+  "motion_notes": "visual phase independent of actual recipe; stop at rest; 0..1 loop; no state/energy/gameplay changes"
+}

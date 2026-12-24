@@ -1,0 +1,151 @@
+{
+  "id": "gtna:large_steam_bending",
+  "description": "Bancada de alimenta\u00e7\u00e3o longitudinal; bra\u00e7o unilateral no ponto de dobra.",
+  "legenda": {
+    "B": "gtceu:steam_machine_casing",
+    "G": "gtceu:bronze_gearbox",
+    "P": "gtceu:bronze_pipe_casing",
+    "D": "gtna:iron_reinforced_wood",
+    "W": "gtceu:treated_wood_planks",
+    "A": "gtna:industrial_steam_casing",
+    "I": "gtceu:steam_input_bus",
+    "O": "gtceu:steam_output_bus",
+    "V": "gtceu:steam_input_hatch",
+    "C": "gtna:large_steam_bending"
+  },
+  "camadas_y_z_x": [
+    [
+      "...........",
+      "...........",
+      "WW..WW...WW",
+      "...........",
+      "..........."
+    ],
+    [
+      "...........",
+      "...........",
+      "DD..DD...DD",
+      ".BBBDDBBB..",
+      "..........."
+    ],
+    [
+      ".....CB....",
+      "IBAGBBBGABO",
+      "BBGGBBBGGBB",
+      "DDDBBBBBDDD",
+      "BB......BB."
+    ],
+    [
+      "...........",
+      "...........",
+      "...........",
+      "....DD.....",
+      "....BVB...."
+    ],
+    [
+      "...........",
+      "....AA.....",
+      "....GG.....",
+      "....DD.....",
+      "....BBB...."
+    ]
+  ],
+  "ports": [
+    {
+      "pos": [
+        5,
+        2,
+        0
+      ],
+      "face": "N",
+      "role": "C"
+    },
+    {
+      "pos": [
+        0,
+        2,
+        1
+      ],
+      "face": "W",
+      "role": "I"
+    },
+    {
+      "pos": [
+        10,
+        2,
+        1
+      ],
+      "face": "E",
+      "role": "O"
+    },
+    {
+      "pos": [
+        5,
+        3,
+        4
+      ],
+      "face": "S",
+      "role": "V"
+    }
+  ],
+  "workspace": {
+    "min": [
+      3,
+      3,
+      1
+    ],
+    "max": [
+      7,
+      3,
+      2
+    ],
+    "anchors": [
+      [
+        4,
+        4,
+        2
+      ],
+      [
+        5,
+        4,
+        2
+      ],
+      [
+        4,
+        2,
+        2
+      ],
+      [
+        5,
+        2,
+        2
+      ]
+    ]
+  },
+  "counts": {
+    "W": 6,
+    "D": 18,
+    "B": 33,
+    "G": 8,
+    "I": 1,
+    "A": 4,
+    "O": 1,
+    "V": 1,
+    "C": 1
+  },
+  "roles_cells": {
+    "dark": 24,
+    "body": 45,
+    "focal": 4
+  },
+  "roles_exposed_faces": {
+    "dark": 58,
+    "body": 116,
+    "focal": 18
+  },
+  "dimensions": [
+    11,
+    5,
+    5
+  ]
+}

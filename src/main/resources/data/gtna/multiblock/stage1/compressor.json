@@ -1,0 +1,154 @@
+{
+  "id": "gtna:large_steam_compressor",
+  "description": "Reservat\u00f3rio e receptor baixos/altos separados, duto no fundo.",
+  "legenda": {
+    "B": "gtceu:steam_machine_casing",
+    "G": "gtceu:bronze_gearbox",
+    "P": "gtceu:bronze_pipe_casing",
+    "D": "gtna:iron_reinforced_wood",
+    "W": "gtceu:treated_wood_planks",
+    "A": "gtna:industrial_steam_casing",
+    "I": "gtceu:steam_input_bus",
+    "O": "gtceu:steam_output_bus",
+    "V": "gtceu:steam_input_hatch",
+    "C": "gtna:large_steam_compressor"
+  },
+  "camadas_y_z_x": [
+    [
+      "..........",
+      "WWW.......",
+      "WWW....WWW",
+      ".......WWW",
+      ".WW......."
+    ],
+    [
+      "..........",
+      "BBB.......",
+      "DDD....DDB",
+      "....BDDDDD",
+      ".BB......."
+    ],
+    [
+      ".C........",
+      "BBIB...BBO",
+      "BBBB...BBB",
+      "BBBBBBBBBB",
+      "BBBD......"
+    ],
+    [
+      "..........",
+      "BBBA...ABB",
+      "BBBG...ABB",
+      "BBBG...PBB",
+      "BVBBPPPP.."
+    ],
+    [
+      "..........",
+      ".DDD......",
+      "BBBB...BB.",
+      "BBBB...BB.",
+      ".DDD......"
+    ],
+    [
+      "..........",
+      "..........",
+      ".AA.......",
+      ".AA.......",
+      ".........."
+    ]
+  ],
+  "ports": [
+    {
+      "pos": [
+        2,
+        2,
+        1
+      ],
+      "face": "N",
+      "role": "I"
+    },
+    {
+      "pos": [
+        9,
+        2,
+        1
+      ],
+      "face": "N",
+      "role": "O"
+    },
+    {
+      "pos": [
+        1,
+        3,
+        4
+      ],
+      "face": "S",
+      "role": "V"
+    },
+    {
+      "pos": [
+        1,
+        2,
+        0
+      ],
+      "face": "N",
+      "role": "C"
+    }
+  ],
+  "workspace": {
+    "min": [
+      4,
+      3,
+      1
+    ],
+    "max": [
+      6,
+      4,
+      3
+    ],
+    "anchors": [
+      [
+        3,
+        3,
+        2
+      ],
+      [
+        7,
+        3,
+        2
+      ],
+      [
+        5,
+        2,
+        3
+      ]
+    ]
+  },
+  "counts": {
+    "W": 14,
+    "D": 17,
+    "B": 62,
+    "G": 2,
+    "V": 1,
+    "I": 1,
+    "A": 7,
+    "O": 1,
+    "P": 5,
+    "C": 1
+  },
+  "roles_cells": {
+    "dark": 31,
+    "body": 73,
+    "focal": 7
+  },
+  "roles_exposed_faces": {
+    "dark": 63,
+    "body": 125,
+    "focal": 22
+  },
+  "dimensions": [
+    10,
+    6,
+    5
+  ]
+}
