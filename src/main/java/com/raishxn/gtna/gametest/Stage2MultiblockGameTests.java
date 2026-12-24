@@ -109,10 +109,12 @@ public final class Stage2MultiblockGameTests {
             MetaMachine mm = MetaMachine.getMachine(h.getLevel(), h.absolutePos(ctrlPos));
             h.assertTrue(mm instanceof IMultiController, id + " controller BE missing");
             IMultiController ctrl = (IMultiController) mm;
-            boolean formed = ctrl.checkPatternWithLock();
+            boolean formed = ctrl.checkPattern();
             var err = ctrl.getMultiblockState().error;
             var errPos = ctrl.getMultiblockState().getPos();
-            h.assertTrue(formed, id + " failed to form from its approved Stage 2 shapeInfo at " + errPos +
+            var actual = errPos != null ? h.getLevel().getBlockState(errPos) : Blocks.AIR.defaultBlockState();
+            h.assertTrue(formed, id + " failed at " + errPos + " actual=" + actual.getBlock() +
+                    " ctrl=" + h.absolutePos(ctrlPos) + " facing=" + ctrl.self().getFrontFacing() +
                     " error=" + (err != null ? err.getErrorInfo().getString() : "null"));
             if (breakPos != null) {
                 h.setBlock(breakPos, Blocks.AIR.defaultBlockState());

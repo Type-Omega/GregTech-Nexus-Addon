@@ -230,7 +230,7 @@ public final class Stage1Structure {
             for (int y = 0; y < g.ny(); y++) {
                 String row = g.aisles()[z][y];
                 for (int x = 0; x < g.nx(); x++) {
-                    int px = g.nx() - 1 - x;
+                    int px = x;
                     char c = row.charAt(x);
                     if (c == '.') {
                         info[px][y][z] = BlockInfo.EMPTY;

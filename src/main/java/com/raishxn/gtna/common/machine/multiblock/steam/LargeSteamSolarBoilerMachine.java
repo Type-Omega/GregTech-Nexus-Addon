@@ -37,11 +37,11 @@ import static com.gregtechceu.gtceu.api.machine.multiblock.PartAbility.IMPORT_FL
 
 public class LargeSteamSolarBoilerMachine extends WorkableMultiblockMachine implements IDisplayUIMachine {
 
-    // EN: Stage 2 approved fixed 13x3x5 solar boiler (no expansion). 27 collectors at Y=2, capped at 1,800 mB/t (36,000 mB / 20t).
-    // PT: Caldeira solar fixa 13x3x5 aprovada na Etapa 2 (sem expansão). 27 coletores em Y=2, teto de 1.800 mB/t (36.000 mB / 20t).
-    // ZH: 第二阶段已批准的固定 13x3x5 太阳能锅炉（不可扩展）。Y=2 层 27 个集热单元，上限 1,800 mB/t（36,000 mB / 20t）。
+    // EN: Stage 2 approved fixed 13x3x5 solar boiler (no expansion). 27 collectors at Y=2, buffed to 5,400 mB/t (108,000 mB/s / 200 mB/t per cell).
+    // PT: Caldeira solar fixa 13x3x5 aprovada na Etapa 2 (sem expansão). 27 coletores em Y=2, ampliada para 5.400 mB/t (108.000 mB/s / 200 mB/t por célula).
+    // ZH: 第二阶段已批准的固定 13x3x5 太阳能锅炉（不可扩展）。Y=2 层 27 个集热单元，提升至 5,400 mB/t（108,000 mB/s，每单元 200 mB/t）。
     public static final int FIXED_CELL_COUNT = 27;
-    public static final int MAX_STEAM_PER_TICK = 1800;
+    public static final int MAX_STEAM_PER_TICK = 5400;
     public static final int MAX_SIDE = 63;
     public static final int MAX_BACK = 125;
     public static final int TICK_INTERVAL = 20;

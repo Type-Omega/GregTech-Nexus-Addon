@@ -133,7 +133,7 @@ public final class Stage2Structure {
                 break;
             }
         }
-        var b = FactoryBlockPattern.start(RelativeDirection.RIGHT, RelativeDirection.UP, RelativeDirection.BACK);
+        var b = FactoryBlockPattern.start(RelativeDirection.LEFT, RelativeDirection.UP, RelativeDirection.BACK);
         for (String[] aisle : g.aisles()) b.aisle(aisle);
         b.where(ctrlSym, controller(blocks(def.getBlock())));
         for (var e : g.legend().entrySet()) {
@@ -155,7 +155,6 @@ public final class Stage2Structure {
                         com.gregtechceu.gtceu.api.machine.multiblock.PartAbility.COMPUTATION_DATA_RECEPTION));
             } else if (isHatchId(id)) {
                 b.where(s, Predicates.autoAbilities(def.getRecipeTypes())
-                        .or(Predicates.autoAbilities(true, false, false))
                         .or(blocks(resolveBlock(id))));
             } else if ("minecraft:air".equals(id)) {
                 b.where(s, Predicates.air());
@@ -175,7 +174,7 @@ public final class Stage2Structure {
                                        TraceabilityPredicate casingOverride,
                                        Map<Character, TraceabilityPredicate> extras) {
         Grid g = load(name);
-        var b = FactoryBlockPattern.start(RelativeDirection.RIGHT, RelativeDirection.UP, RelativeDirection.BACK);
+        var b = FactoryBlockPattern.start(RelativeDirection.LEFT, RelativeDirection.UP, RelativeDirection.BACK);
         for (String[] aisle : g.aisles()) b.aisle(aisle);
         b.where(controllerSymbol, controller(blocks(def.getBlock())));
         for (var e : g.legend().entrySet()) {
@@ -202,7 +201,7 @@ public final class Stage2Structure {
                                                   TraceabilityPredicate casing,
                                                   Block solarCell) {
         Grid g = load("large_steam_solar_boiler");
-        var b = FactoryBlockPattern.start(RelativeDirection.RIGHT, RelativeDirection.UP, RelativeDirection.BACK);
+        var b = FactoryBlockPattern.start(RelativeDirection.LEFT, RelativeDirection.UP, RelativeDirection.BACK);
         for (String[] aisle : g.aisles()) b.aisle(aisle);
         b.where('C', controller(blocks(def.getBlock())));
         for (var e : g.legend().entrySet()) {
