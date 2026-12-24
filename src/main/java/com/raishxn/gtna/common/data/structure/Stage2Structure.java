@@ -87,12 +87,14 @@ public final class Stage2Structure {
                 for (var el : json.getAsJsonArray("ports")) {
                     var obj = el.getAsJsonObject();
                     var p = obj.getAsJsonArray("pos");
+                    String sym = obj.has("symbol") ? obj.get("symbol").getAsString()
+                            : obj.has("role") ? obj.get("role").getAsString() : "?";
                     var spec = new PortSpec(
                             new int[] { p.get(0).getAsInt(), p.get(1).getAsInt(), p.get(2).getAsInt() },
                             obj.has("face") ? obj.get("face").getAsString() : "N",
-                            obj.has("role") ? obj.get("role").getAsString() : "?");
-                    ports.put(spec.role(), spec);
-                    if ("C".equals(spec.role()) || "@".equals(spec.role())) ctrl = spec;
+                            sym);
+                    ports.put(sym, spec);
+                    if ("C".equals(sym) || "@".equals(sym)) ctrl = spec;
                 }
             }
             return new Grid(name, aisles, nx, ny, nz, Map.copyOf(legend), Map.copyOf(ports), ctrl);
@@ -131,7 +133,7 @@ public final class Stage2Structure {
                 break;
             }
         }
-        var b = FactoryBlockPattern.start(RelativeDirection.LEFT, RelativeDirection.UP, RelativeDirection.BACK);
+        var b = FactoryBlockPattern.start(RelativeDirection.RIGHT, RelativeDirection.UP, RelativeDirection.BACK);
         for (String[] aisle : g.aisles()) b.aisle(aisle);
         b.where(ctrlSym, controller(blocks(def.getBlock())));
         for (var e : g.legend().entrySet()) {
@@ -173,7 +175,7 @@ public final class Stage2Structure {
                                        TraceabilityPredicate casingOverride,
                                        Map<Character, TraceabilityPredicate> extras) {
         Grid g = load(name);
-        var b = FactoryBlockPattern.start(RelativeDirection.LEFT, RelativeDirection.UP, RelativeDirection.BACK);
+        var b = FactoryBlockPattern.start(RelativeDirection.RIGHT, RelativeDirection.UP, RelativeDirection.BACK);
         for (String[] aisle : g.aisles()) b.aisle(aisle);
         b.where(controllerSymbol, controller(blocks(def.getBlock())));
         for (var e : g.legend().entrySet()) {
@@ -200,7 +202,7 @@ public final class Stage2Structure {
                                                   TraceabilityPredicate casing,
                                                   Block solarCell) {
         Grid g = load("large_steam_solar_boiler");
-        var b = FactoryBlockPattern.start(RelativeDirection.LEFT, RelativeDirection.UP, RelativeDirection.BACK);
+        var b = FactoryBlockPattern.start(RelativeDirection.RIGHT, RelativeDirection.UP, RelativeDirection.BACK);
         for (String[] aisle : g.aisles()) b.aisle(aisle);
         b.where('C', controller(blocks(def.getBlock())));
         for (var e : g.legend().entrySet()) {
@@ -226,9 +228,10 @@ public final class Stage2Structure {
             for (int y = 0; y < g.ny(); y++) {
                 String row = g.aisles()[z][y];
                 for (int x = 0; x < g.nx(); x++) {
+                    int px = x;
                     char c = row.charAt(x);
                     if (c == '.' || c == ' ') {
-                        info[x][y][z] = BlockInfo.EMPTY;
+                        info[px][y][z] = BlockInfo.EMPTY;
                         continue;
                     }
                     String id = g.legend().get(c);
@@ -240,9 +243,9 @@ public final class Stage2Structure {
                         if (mb.getRotationState().property != null && state.hasProperty(mb.getRotationState().property)) {
                             state = state.setValue(mb.getRotationState().property, dir);
                         }
-                        info[x][y][z] = BlockInfo.fromBlockState(state);
+                        info[px][y][z] = BlockInfo.fromBlockState(state);
                     } else {
-                        info[x][y][z] = BlockInfo.fromBlockState(blk.defaultBlockState());
+                        info[px][y][z] = BlockInfo.fromBlockState(blk.defaultBlockState());
                     }
                 }
             }

@@ -36,9 +36,22 @@ public final class GreenhouseMachine extends WorkableElectricMultiblockMachine {
         Level level = getLevel();
         if (level == null) return skyLight;
         int light = 15;
-        // The tempered-glass casing itself reports full light obstruction. Sample directly
-        // above the roof, then inspect that position and every block above it for a cover.
-        BlockPos center = getPos().relative(getFrontFacing().getOpposite(), 2).above(4);
+        // EN: Sample directly above the real roof of the formed Greenhouse (works with the reworked taller layout).
+        // PT: Amostra diretamente acima do teto real da Estufa formada (funciona com o novo layout mais alto).
+        // ZH: 直接在已成型温室的真实屋顶上方采样（兼容重制后的更高结构布局）。
+        int minX = Integer.MAX_VALUE, maxX = Integer.MIN_VALUE;
+        int minZ = Integer.MAX_VALUE, maxZ = Integer.MIN_VALUE;
+        int maxY = getPos().getY();
+        for (BlockPos p : getMultiblockState().getCache()) {
+            if (p.getX() < minX) minX = p.getX();
+            if (p.getX() > maxX) maxX = p.getX();
+            if (p.getZ() < minZ) minZ = p.getZ();
+            if (p.getZ() > maxZ) maxZ = p.getZ();
+            if (p.getY() > maxY) maxY = p.getY();
+        }
+        BlockPos center = minX <= maxX
+                ? new BlockPos((minX + maxX) / 2, maxY + 1, (minZ + maxZ) / 2)
+                : getPos().relative(getFrontFacing().getOpposite(), 2).above(4);
         int skyDarken = level.dimension() == Level.OVERWORLD ? level.getSkyDarken() : 0;
         for (int x = -1; x <= 1; x++) {
             for (int z = -1; z <= 1; z++) {

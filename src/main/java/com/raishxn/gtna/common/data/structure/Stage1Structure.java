@@ -230,20 +230,21 @@ public final class Stage1Structure {
             for (int y = 0; y < g.ny(); y++) {
                 String row = g.aisles()[z][y];
                 for (int x = 0; x < g.nx(); x++) {
+                    int px = g.nx() - 1 - x;
                     char c = row.charAt(x);
                     if (c == '.') {
-                        info[x][y][z] = BlockInfo.EMPTY;
+                        info[px][y][z] = BlockInfo.EMPTY;
                         continue;
                     }
                     String blockId = g.legend().get(c);
                     if (c == 'C') {
-                        info[x][y][z] = oriented(def, g.portsByRole().get("C"));
+                        info[px][y][z] = oriented(def, g.portsByRole().get("C"));
                     } else if (isPartSymbol(blockId)) {
                         MachineDefinition part = resolvePart(blockId);
-                        info[x][y][z] = oriented(part, g.portsByRole().get(String.valueOf(c)));
+                        info[px][y][z] = oriented(part, g.portsByRole().get(String.valueOf(c)));
                     } else {
                         Block block = resolveBlock(blockId);
-                        info[x][y][z] = BlockInfo.fromBlockState(block.defaultBlockState());
+                        info[px][y][z] = BlockInfo.fromBlockState(block.defaultBlockState());
                     }
                 }
             }

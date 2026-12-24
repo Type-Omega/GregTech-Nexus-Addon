@@ -146,9 +146,6 @@ public class LargeSteamSolarBoilerMachine extends WorkableMultiblockMachine impl
         if (!isFormed() || !isWorkingEnabled()) {
             return;
         }
-        if (bDist < 3 || lDist < 1 || rDist < 1) {
-            updateStructureDimensions();
-        }
         // EN: recount sunlit cells only once per TICK_INTERVAL to keep TPS cheap.
         // PT: reconta as células ao sol só uma vez por TICK_INTERVAL para manter o TPS leve.
         // ZH: 每隔 TICK_INTERVAL 重新统计一次受日照单元以节省 TPS。
@@ -192,33 +189,22 @@ public class LargeSteamSolarBoilerMachine extends WorkableMultiblockMachine impl
         if (level == null) {
             return 0;
         }
-        BlockPos pos = getPos();
-        Direction back = getFrontFacing().getOpposite();
-        Direction left = getFrontFacing().getCounterClockWise();
-        Direction right = left.getOpposite();
-        for (int b = 1; b <= bDist; b++) {
-            BlockPos rowPos = pos.relative(back, b);
-            if (level.canSeeSky(rowPos.above())) {
+        // EN: Scan the actual formed SOLAR_BOILING_CELL positions (27 collectors at Y=2 in the fixed 13x3x5 layout).
+        // PT: Escaneia as posições reais formadas de SOLAR_BOILING_CELL (27 coletores em Y=2 no layout fixo 13x3x5).
+        // ZH: 直接扫描已成型结构中真实的 SOLAR_BOILING_CELL 方块（固定 13x3x5 布局中 Y=2 层的 27 个集热单元）。
+        for (BlockPos cellPos : getMultiblockState().getCache()) {
+            if (level.getBlockState(cellPos).is(GTNABlocks.SOLAR_BOILING_CELL.get()) &&
+                    level.canSeeSky(cellPos.above())) {
                 count++;
-            }
-            for (int l = 1; l <= lDist; l++) {
-                if (level.canSeeSky(rowPos.relative(left, l).above())) {
-                    count++;
-                }
-            }
-            for (int r = 1; r <= rDist; r++) {
-                if (level.canSeeSky(rowPos.relative(right, r).above())) {
-                    count++;
-                }
             }
         }
         return count;
     }
 
     private GTRecipe createSolarRecipePerTick() {
-        long steamPerCycle = (long) cachedSunlit * steamPerCell();
-        steamPerSecond = steamPerCycle * 20L / TICK_INTERVAL;
-        int steamOut = (int) Math.max(1L, Math.min(Integer.MAX_VALUE, steamPerSecond / 20L));
+        double fraction = Math.min(1.0, (double) cachedSunlit / (double) FIXED_CELL_COUNT);
+        int steamOut = (int) Math.max(1L, Math.round(MAX_STEAM_PER_TICK * fraction));
+        steamPerSecond = steamOut * 20L;
 
         int steamPerWater = Math.max(1, ConfigHolder.INSTANCE.machines.largeBoilers.steamPerWater);
         long totalNumerator = steamOut + waterRemainder;
@@ -257,7 +243,8 @@ public class LargeSteamSolarBoilerMachine extends WorkableMultiblockMachine impl
 
     /** Steam the recipe dumps in one cycle (mB per {@link #TICK_INTERVAL} ticks). */
     public long getSteamPerCycle() {
-        return (long) sunlit * steamPerCell();
+        double fraction = Math.min(1.0, (double) sunlit / (double) FIXED_CELL_COUNT);
+        return Math.round(MAX_STEAM_PER_TICK * fraction) * TICK_INTERVAL;
     }
 
     @Override
