@@ -1,0 +1,683 @@
+{
+  "id": "gtna:fuel_cell_generator",
+  "origin": "proposta local offline; não é pattern do jogo",
+  "tier": "LuV",
+  "archetype": "pátio de células de fluxo com espinha de membranas substituíveis entre tanques de eletrólitos simétricos e barramento elevado",
+  "description": "Pátio de células de fluxo: banco de membranas no corredor central entre dois tanques independentes. Um coletor elétrico sobe na traseira, e as quatro entradas de fluido na frente permitem acompanhar os dois lados do fluxo sem cruzar a passarela.",
+  "legenda": {
+    "A": "gtna:cobalt_oxide_ceramic_strong_thermally_conductive_mechanical_block",
+    "B": "gtna:iridium_casing",
+    "C": "gtna:fuel_cell_generator",
+    "D": "gtceu:palladium_substation",
+    "E": "gtceu:empty_tier_ii_battery",
+    "F": "gtceu:electrolytic_cell",
+    "G": "gtceu:molybdenum_disilicide_coil_block",
+    "H": "gtceu:luv_energy_input_hatch",
+    "I": "gtceu:luv_input_bus",
+    "J": "gtceu:hssg_frame",
+    "K": "gtceu:luv_output_hatch",
+    "L": "gtceu:luv_input_hatch",
+    "N": "gtceu:inert_machine_casing",
+    "O": "gtceu:luv_output_bus",
+    "P": "gtna:chemical_corrosion_resistant_pipe_casing",
+    "Q": "gtna:pressure_containment_casing",
+    "R": "gtceu:filter_casing",
+    "T": "gtna:iridium_pipe_casing",
+    "V": "gtceu:fusion_glass",
+    "W": "gtna:oxidation_resistant_hastelloy_n_mechanical_casing",
+    "X": "gtna:flocculation_casing",
+    "Y": "gtceu:luv_energy_output_hatch",
+    "Z": "gtna:calcium_oxide_ceramic_anti_metal_corrosion_mechanical_block"
+  },
+  "camadas_y_z_x": [
+    [
+      "..TTTTTTT.ZZZZZ.TTTTTTT..",
+      "..TTTTTTT.ZZZZZ.TTTTTTT..",
+      "..TTTTTTT.ZZZZZ.TTTTTTT..",
+      ".QQQQQQQQQ.....QQQQQQQQQ.",
+      ".QQQQQQQQQ.....QQQQQQQQQ.",
+      ".QQQQQQQQQ.....QQQQQQQQQ.",
+      "DDDDDDDDDDDDDDDDDDDDDDDDD",
+      "BBBBBBBBBBBBBBBBBBBBBBBBB",
+      "DDDDDDDDDDDDDDDDDDDDDDDDD",
+      "DDDDDDDDDDDDDDDDDDDDDDDDD",
+      ".QQQQQQQQQ.....QQQQQQQQQ.",
+      "..QBBBBBQBBBBBBBQBBBBBQ..",
+      "...BBBBB.BBBBBBB.BBBBB...",
+      "...BBBBB.BBBBBBB.BBBBB...",
+      ".........BBBBBBB........."
+    ],
+    [
+      "...QLQLQ..IDDDO..QLQLQ...",
+      "...QQQQQ..DDDDD..QQQQQ...",
+      "..BQQQQQQPPPPPPPQQQQQQB..",
+      ".DD.NNN.QQNNNNNQQ.NNN.DD.",
+      ".DB.NNN.QQNNNNNQQ.NNN.BD.",
+      ".DB.NNN.QQNNNNNQQ.NNN.BD.",
+      ".DB.NNN.QQNNNNNQQ.NNN.BD.",
+      ".DB.NNN.QQNNNNNQQ.NNN.BD.",
+      ".DB.NNN.QQNNNNNQQ.NNN.BD.",
+      ".DB.NNN.QQNNNNNQQ.NNN.BD.",
+      ".DD.NNN.QQQQQQQQQ.NNN.DD.",
+      "..BZZZZZB.......BZZZZZB..",
+      "...ZZZZZ..DDDDD..ZZZZZ...",
+      "...ZZKZZ..DDDDD..ZZKZZ...",
+      "..........DHDDD.........."
+    ],
+    [
+      ".........................",
+      "...XDDDX...BCB...XDDDX...",
+      "..BXXXXXB.......BXXXXXB..",
+      ".BB.....BG.....GB.....BB.",
+      ".VB.....BG.....GB.....BV.",
+      ".VB.....BG.....GB.....BV.",
+      ".VB.....BG.....GB.....BV.",
+      ".VB.....BG.....GB.....BV.",
+      ".VB.....BG.....GB.....BV.",
+      ".VB.....BG.....GB.....BV.",
+      ".BBJ....JBBBBBBBJ....JBB.",
+      "..BRRRRRBBEEEEEBBRRRRRB..",
+      "...RRRRR..DDDDD..RRRRR...",
+      "...RRRRR..DDDDD..RRRRR...",
+      "..........DDYDD.........."
+    ],
+    [
+      ".........................",
+      "...XGGGX..WWWWW..XGGGX...",
+      "..BXXXXXB.......BXXXXXB..",
+      ".BB.....BJ.....JB.....BB.",
+      ".VB.....BF.....FB.....BV.",
+      ".VB.....BF.....FB.....BV.",
+      ".VB.....BF.....FB.....BV.",
+      ".VB.....BF.....FB.....BV.",
+      ".VB.....BF.....FB.....BV.",
+      ".VB.....BJ.....JB.....BV.",
+      ".BBJ....JBBBBBBBJ....JBB.",
+      "..BVVVVVBBEEEEEBBVVVVVB..",
+      "...BBBBB..EEEEE..BBBBB...",
+      "..........EEEEE..........",
+      "..........EEEEE.........."
+    ],
+    [
+      ".........................",
+      "...PPPPP.........PPPPP...",
+      "..BVVVVVB.......BVVVVVB..",
+      ".PP.....PJ.....JP.....PP.",
+      ".PB.....BP.....PB.....BP.",
+      ".PB.....B.......B.....BP.",
+      ".PB.....B.......B.....BP.",
+      ".PB.....B.......B.....BP.",
+      ".PB.....B.......B.....BP.",
+      ".PB.....BJ.....JB.....BP.",
+      ".PPJ....JTTBBBTTJ....JPP.",
+      "..BVVVVVBBEBBBEBBVVVVVB..",
+      "...BBBBB...BBB...BBBBB...",
+      "...........BBB...........",
+      "........................."
+    ],
+    [
+      ".........................",
+      "...BBBBB.........BBBBB...",
+      "..BBBBBBB.......BBBBBBB..",
+      ".BBAAAA.BJ.....JB.AAAABB.",
+      ".BB.....BB.....BB.....BB.",
+      ".BB.....B.......B.....BB.",
+      ".BB.....B.......B.....BB.",
+      ".BB.....B.......B.....BB.",
+      ".BB.....B.......B.....BB.",
+      ".BB.....BJ.....JB.....BB.",
+      ".BBJ....JB.AAA.BJ....JBB.",
+      "..BBBBBBB..BBB..BBBBBBB..",
+      "...BBBBB.........BBBBB...",
+      ".........................",
+      "........................."
+    ],
+    [
+      ".........................",
+      "...WWWWW.........WWWWW...",
+      "..WWWWWWW.......WWWWWWW..",
+      ".WW.....WT.....TW.....WW.",
+      ".WW.....WT.....TW.....WW.",
+      ".WW.....WT.....TW.....WW.",
+      ".WW.....WT.....TW.....WW.",
+      ".WW.....WT.....TW.....WW.",
+      ".WW.....WT.....TW.....WW.",
+      ".WW.....WT.....TW.....WW.",
+      ".WWJ....JW.BBB.WJ....JWW.",
+      "..WDDDDDW..BBB..WDDDDDW..",
+      "...WWWWW.........WWWWW...",
+      ".........................",
+      "........................."
+    ],
+    [
+      ".........................",
+      ".........................",
+      ".........................",
+      ".........................",
+      ".........................",
+      ".........................",
+      ".........................",
+      ".........................",
+      ".........................",
+      ".........................",
+      "...JZZZZJZZBBBZZJZZZZJ...",
+      "...DDDDDDDDBBBDDDDDDDD...",
+      ".........................",
+      ".........................",
+      "........................."
+    ],
+    [
+      ".........................",
+      ".........................",
+      ".........................",
+      ".........................",
+      ".........................",
+      ".........................",
+      ".........................",
+      ".........................",
+      ".........................",
+      ".........................",
+      ".........................",
+      "...PPPPPPPPPPPPPPPPPPP...",
+      ".........................",
+      ".........................",
+      "........................."
+    ]
+  ],
+  "ports": [
+    {
+      "pos": [
+        12,
+        2,
+        1
+      ],
+      "face": "N",
+      "normal": [
+        0,
+        0,
+        -1
+      ],
+      "role": "Controller das três operações",
+      "symbol": "C"
+    },
+    {
+      "pos": [
+        10,
+        1,
+        0
+      ],
+      "face": "N",
+      "normal": [
+        0,
+        0,
+        -1
+      ],
+      "role": "insumos/membrana",
+      "symbol": "I"
+    },
+    {
+      "pos": [
+        14,
+        1,
+        0
+      ],
+      "face": "N",
+      "normal": [
+        0,
+        0,
+        -1
+      ],
+      "role": "saída de itens",
+      "symbol": "O"
+    },
+    {
+      "pos": [
+        4,
+        1,
+        0
+      ],
+      "face": "N",
+      "normal": [
+        0,
+        0,
+        -1
+      ],
+      "role": "uma das quatro linhas de fluido do exemplo",
+      "symbol": "L"
+    },
+    {
+      "pos": [
+        6,
+        1,
+        0
+      ],
+      "face": "N",
+      "normal": [
+        0,
+        0,
+        -1
+      ],
+      "role": "uma das quatro linhas de fluido do exemplo",
+      "symbol": "L"
+    },
+    {
+      "pos": [
+        18,
+        1,
+        0
+      ],
+      "face": "N",
+      "normal": [
+        0,
+        0,
+        -1
+      ],
+      "role": "uma das quatro linhas de fluido do exemplo",
+      "symbol": "L"
+    },
+    {
+      "pos": [
+        20,
+        1,
+        0
+      ],
+      "face": "N",
+      "normal": [
+        0,
+        0,
+        -1
+      ],
+      "role": "uma das quatro linhas de fluido do exemplo",
+      "symbol": "L"
+    },
+    {
+      "pos": [
+        5,
+        1,
+        13
+      ],
+      "face": "S",
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "role": "saída de eletrólito",
+      "symbol": "K"
+    },
+    {
+      "pos": [
+        19,
+        1,
+        13
+      ],
+      "face": "S",
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "role": "saída de eletrólito",
+      "symbol": "K"
+    },
+    {
+      "pos": [
+        12,
+        2,
+        14
+      ],
+      "face": "S",
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "role": "dínamo de descarga",
+      "symbol": "Y"
+    },
+    {
+      "pos": [
+        11,
+        1,
+        14
+      ],
+      "face": "S",
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "role": "entrada de energia",
+      "symbol": "H"
+    }
+  ],
+  "workspaces": [
+    {
+      "name": "banco_de_membranas",
+      "min": [
+        10,
+        2,
+        3
+      ],
+      "max": [
+        14,
+        6,
+        9
+      ],
+      "bounds": "inclusive cells; max+1 geometrical surface",
+      "anchors": [
+        [
+          9,
+          3,
+          4
+        ],
+        [
+          15,
+          3,
+          4
+        ],
+        [
+          9,
+          3,
+          8
+        ],
+        [
+          15,
+          3,
+          8
+        ],
+        [
+          12,
+          1,
+          6
+        ],
+        [
+          12,
+          4,
+          10
+        ]
+      ],
+      "anchor_faces": [
+        {
+          "pos": [
+            9,
+            3,
+            4
+          ],
+          "face": "E",
+          "normal": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "pos": [
+            15,
+            3,
+            4
+          ],
+          "face": "W",
+          "normal": [
+            -1,
+            0,
+            0
+          ]
+        },
+        {
+          "pos": [
+            9,
+            3,
+            8
+          ],
+          "face": "E",
+          "normal": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "pos": [
+            15,
+            3,
+            8
+          ],
+          "face": "W",
+          "normal": [
+            -1,
+            0,
+            0
+          ]
+        },
+        {
+          "pos": [
+            12,
+            1,
+            6
+          ],
+          "face": "U",
+          "normal": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "pos": [
+            12,
+            4,
+            10
+          ],
+          "face": "N",
+          "normal": [
+            0,
+            0,
+            -1
+          ]
+        }
+      ],
+      "notes": "Membranas indexadas que separam fluidos; animação conceitual distingue absorção, transferência, descarga. Sem pressurizar/controlar nada no mundo real."
+    },
+    {
+      "name": "vaso_5",
+      "min": [
+        4,
+        2,
+        4
+      ],
+      "max": [
+        6,
+        5,
+        9
+      ],
+      "bounds": "inclusive cells; max+1 geometrical surface",
+      "anchors": [
+        [
+          5,
+          1,
+          5
+        ],
+        [
+          5,
+          1,
+          8
+        ]
+      ],
+      "anchor_faces": [
+        {
+          "pos": [
+            5,
+            1,
+            5
+          ],
+          "face": "U",
+          "normal": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "pos": [
+            5,
+            1,
+            8
+          ],
+          "face": "U",
+          "normal": [
+            0,
+            1,
+            0
+          ]
+        }
+      ],
+      "notes": "Coluna de retorno/nível repousa em dois apoios; não conectar visualmente anólito e católito como se fossem o mesmo estoque."
+    },
+    {
+      "name": "vaso_19",
+      "min": [
+        18,
+        2,
+        4
+      ],
+      "max": [
+        20,
+        5,
+        9
+      ],
+      "bounds": "inclusive cells; max+1 geometrical surface",
+      "anchors": [
+        [
+          19,
+          1,
+          5
+        ],
+        [
+          19,
+          1,
+          8
+        ]
+      ],
+      "anchor_faces": [
+        {
+          "pos": [
+            19,
+            1,
+            5
+          ],
+          "face": "U",
+          "normal": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "pos": [
+            19,
+            1,
+            8
+          ],
+          "face": "U",
+          "normal": [
+            0,
+            1,
+            0
+          ]
+        }
+      ],
+      "notes": "Coluna de retorno/nível repousa em dois apoios; não conectar visualmente anólito e católito como se fossem o mesmo estoque."
+    }
+  ],
+  "axes": {
+    "x": "direita",
+    "y": "cima",
+    "z": "fundo",
+    "front": "N = -Z"
+  },
+  "dimensions": {
+    "x": 25,
+    "y": 9,
+    "z": 15
+  },
+  "counts": {
+    "gtna:pressure_containment_casing": 141,
+    "gtceu:palladium_substation": 163,
+    "gtna:iridium_casing": 384,
+    "gtna:chemical_corrosion_resistant_pipe_casing": 60,
+    "gtna:oxidation_resistant_hastelloy_n_mechanical_casing": 91,
+    "gtceu:fusion_glass": 54,
+    "gtna:iridium_pipe_casing": 60,
+    "gtna:flocculation_casing": 28,
+    "gtna:calcium_oxide_ceramic_anti_metal_corrosion_mechanical_block": 55,
+    "gtceu:filter_casing": 30,
+    "gtceu:molybdenum_disilicide_coil_block": 20,
+    "gtceu:inert_machine_casing": 83,
+    "gtceu:hssg_frame": 36,
+    "gtceu:electrolytic_cell": 10,
+    "gtceu:luv_input_hatch": 4,
+    "gtceu:luv_output_hatch": 2,
+    "gtceu:luv_input_bus": 1,
+    "gtceu:luv_output_bus": 1,
+    "gtna:fuel_cell_generator": 1,
+    "gtceu:empty_tier_ii_battery": 27,
+    "gtna:cobalt_oxide_ceramic_strong_thermally_conductive_mechanical_block": 11,
+    "gtceu:luv_energy_input_hatch": 1,
+    "gtceu:luv_energy_output_hatch": 1
+  },
+  "solid_count": 1264,
+  "roles_cells": {
+    "corpo": 793,
+    "esqueleto": 376,
+    "foco": 95
+  },
+  "roles_exposed_faces": {
+    "corpo": 987,
+    "esqueleto": 450,
+    "foco": 132
+  },
+  "roles_exposed_pct": {
+    "corpo": 62.91,
+    "esqueleto": 28.68,
+    "foco": 8.41
+  },
+  "role_by_symbol": {
+    "B": "corpo",
+    "C": "corpo",
+    "I": "corpo",
+    "O": "corpo",
+    "L": "corpo",
+    "K": "corpo",
+    "H": "corpo",
+    "Y": "corpo",
+    "M": "corpo",
+    "U": "corpo",
+    "D": "esqueleto",
+    "R": "esqueleto",
+    "P": "esqueleto",
+    "T": "esqueleto",
+    "V": "foco",
+    "F": "foco",
+    "A": "foco",
+    "G": "foco",
+    "Q": "corpo",
+    "J": "esqueleto",
+    "X": "corpo",
+    "Z": "corpo",
+    "W": "corpo",
+    "N": "corpo",
+    "E": "esqueleto"
+  },
+  "notes": [
+    "Três modos distintos: absorção, transferência e descarga; a grade sozinha não realiza nenhum; duas rotas de eletrólitos e estação elétrica separadas. Membrana eletrodo escolhida no inventário continua determinando eficiência.",
+    "Preservadas as famílias de carcaça/elementos do port, 4 entradas de fluido, 2 saídas, 1 dínamo de saída e 1 escotilha de entrada de energia. Sem manutenção espúria."
+  ],
+  "qa": {
+    "connected": true,
+    "controller_count": 1,
+    "empty_workspace": true,
+    "clear_port_external_ray_first_three_cells": true,
+    "cardinal_orientations": "Teste geométrico, não formação de máquina; girar grade conserva acessos externos."
+  }
+}

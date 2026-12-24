@@ -1,0 +1,306 @@
+{
+ "id": "gtna:void_miner_steam_gate_aged",
+ "tier": "LuV (aquisição) / vapor operacional",
+ "archetype": "Void Miner • garganta de extração dilatada",
+ "legenda": {
+  "B": "gtceu:steam_machine_casing",
+  "T": "minecraft:stone_bricks",
+  "F": "gtceu:bronze_firebox_casing",
+  "D": "gtna:breel_plated_casing",
+  "C": "gtna:void_miner_steam_gate_aged",
+  "O": "gtceu:steam_output_bus",
+  "S": "gtceu:steam_input_hatch",
+  "R": "gtceu:bronze_gearbox",
+  "L": "gtceu:ulv_input_hatch",
+  "J": "gtceu:steel_frame",
+  "K": "gtceu:ulv_output_hatch",
+  "V": "minecraft:glass",
+  "P": "gtceu:bronze_pipe_casing",
+  "A": "minecraft:bricks",
+  "Z": "minecraft:iron_bars"
+ },
+ "ports": [
+  {
+   "pos": [
+    1,
+    2,
+    1
+   ],
+   "face": "N",
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "role": "Controller da galeria",
+   "symbol": "C"
+  },
+  {
+   "pos": [
+    0,
+    2,
+    2
+   ],
+   "face": "W",
+   "normal": [
+    -1,
+    0,
+    0
+   ],
+   "role": "uma entrada de vapor",
+   "symbol": "S"
+  },
+  {
+   "pos": [
+    12,
+    2,
+    8
+   ],
+   "face": "E",
+   "normal": [
+    1,
+    0,
+    0
+   ],
+   "role": "entrada fluida para Drilling Fluid definido no jogo",
+   "symbol": "L"
+  },
+  {
+   "pos": [
+    9,
+    2,
+    10
+   ],
+   "face": "S",
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "role": "saída fluida",
+   "symbol": "K"
+  },
+  {
+   "pos": [
+    2,
+    2,
+    1
+   ],
+   "face": "N",
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "role": "saída dos recursos da dimensão/receita",
+   "symbol": "O"
+  }
+ ],
+ "dimensions": {
+  "x": 13,
+  "y": 14,
+  "z": 11
+ },
+ "counts": {
+  "B": 410,
+  "T": 21,
+  "F": 10,
+  "D": 19,
+  "C": 1,
+  "O": 1,
+  "S": 1,
+  "R": 1,
+  "L": 1,
+  "J": 24,
+  "K": 1,
+  "V": 4,
+  "P": 13,
+  "A": 20,
+  "Z": 4
+ },
+ "camadas_y_z_x": [
+  [
+   "...BTBBBTB...",
+   "TBBBBBBBBBBBT",
+   "BBBBBBBBBBBBB",
+   "BBBBBBBBBBBBB",
+   "BBBBBBBBBBBBB",
+   "TBBBBBBBBBBBT",
+   "BBBBBBBBBBBBB",
+   "BBBBBBBBBBBBB",
+   "BBBBBBBBBBBBB",
+   "BBBBBBBBBBBBB",
+   "TBTBTBBBTBTBT"
+  ],
+  [
+   "...BTTTTTB...",
+   "B..BBBBBBB...",
+   "BBBBBBBBBBBBB",
+   "BBBFFBBBFFBBB",
+   "DBBBBBBBBBBBB",
+   "BBBBBBBBBBBBB",
+   "DBBBBBBBBBBBB",
+   "BBBBBBBBBBBBB",
+   "BBBBBBBBBBBBB",
+   "BBBBBBBBBBBBB",
+   "BBBBBBBBBBBBB"
+  ],
+  [
+   ".............",
+   "BCO..........",
+   "SBB..........",
+   "BBB........R.",
+   ".B.........B.",
+   ".B.........B.",
+   ".B.........B.",
+   "BBB......BBBB",
+   "BBBBBBBBBBBBL",
+   "BJB..J...JBBJ",
+   "BBB......KBBB"
+  ],
+  [
+   ".............",
+   "BVV..........",
+   "BBB..........",
+   "BBB........B.",
+   ".B.........B.",
+   ".B.........B.",
+   ".B.........B.",
+   "BBB......BBBB",
+   "VBPPPPPPPPPBB",
+   "VJB..J...FFFJ",
+   "BBB......BBBB"
+  ],
+  [
+   ".............",
+   ".............",
+   "BBB..........",
+   "BBB........B.",
+   ".B.........B.",
+   ".B.........B.",
+   ".B.........B.",
+   "BBB........J.",
+   "BBB......PPPP",
+   "BJB..J...FFFJ",
+   "BBB.........."
+  ],
+  [
+   ".............",
+   ".............",
+   ".............",
+   ".............",
+   ".D.........D.",
+   ".B.........B.",
+   ".B.........B.",
+   "BBB........J.",
+   "BBB......BBBB",
+   "BJB..J...BBBB",
+   "BBB......BBBB"
+  ],
+  [
+   ".............",
+   ".............",
+   ".............",
+   ".............",
+   ".D.........D.",
+   ".B.........B.",
+   ".B.........B.",
+   ".J.........J.",
+   ".........BBBB",
+   "BBBBBBBBBBBBB",
+   "BBBBBBBBBBBBB"
+  ],
+  [
+   ".............",
+   ".............",
+   ".............",
+   ".............",
+   ".D.........D.",
+   ".B.........B.",
+   ".B.........B.",
+   ".J.........J.",
+   ".............",
+   ".J...J...JAAJ",
+   ".DDDDDDDDDAA."
+  ],
+  [
+   ".............",
+   ".............",
+   ".............",
+   ".............",
+   ".D.........D.",
+   ".B.........B.",
+   ".............",
+   ".J.........J.",
+   ".............",
+   "..........AA.",
+   "..........AA."
+  ],
+  [
+   ".............",
+   ".............",
+   ".............",
+   ".............",
+   ".............",
+   ".............",
+   ".............",
+   ".............",
+   ".............",
+   "..........AA.",
+   "..........AA."
+  ],
+  [
+   ".............",
+   ".............",
+   ".............",
+   ".............",
+   ".............",
+   ".............",
+   ".............",
+   ".............",
+   ".............",
+   "..........TT.",
+   "..........TT."
+  ],
+  [
+   ".............",
+   ".............",
+   ".............",
+   ".............",
+   ".............",
+   ".............",
+   ".............",
+   ".............",
+   ".............",
+   "..........AA.",
+   "..........AA."
+  ],
+  [
+   ".............",
+   ".............",
+   ".............",
+   ".............",
+   ".............",
+   ".............",
+   ".............",
+   ".............",
+   ".............",
+   "..........AA.",
+   "..........AA."
+  ],
+  [
+   ".............",
+   ".............",
+   ".............",
+   ".............",
+   ".............",
+   ".............",
+   ".............",
+   ".............",
+   ".............",
+   "..........ZZ.",
+   "..........ZZ."
+  ]
+ ],
+ "fixture_fluids": []
+}

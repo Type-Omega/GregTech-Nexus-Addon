@@ -1,0 +1,229 @@
+{
+ "id": "gtna:supercritical_steam_turbine",
+ "tier": "LuV",
+ "archetype": "Turbina supercrítica • expansão axial e alternador",
+ "legenda": {
+  "U": "gtceu:luv_muffler_hatch",
+  "B": "gtna:supercritical_turbine_casing",
+  "D": "gtceu:tungstensteel_gearbox",
+  "C": "gtna:supercritical_steam_turbine",
+  "L": "gtceu:luv_input_hatch",
+  "F": "gtceu:heat_vent",
+  "K": "gtceu:luv_output_hatch",
+  "Y": "gtceu:luv_energy_output_hatch",
+  "J": "gtceu:luv_rotor_holder",
+  "M": "gtceu:maintenance_hatch",
+  "P": "gtceu:tungstensteel_pipe_casing",
+  "Q": "gtceu:tungsten_frame"
+ },
+ "ports": [
+  {
+   "pos": [
+    13,
+    1,
+    0
+   ],
+   "face": "N",
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "role": "Controller do grupo elétrico a vapor",
+   "symbol": "C"
+  },
+  {
+   "pos": [
+    14,
+    1,
+    0
+   ],
+   "face": "N",
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "role": "entrada de vapor supercrítico",
+   "symbol": "L"
+  },
+  {
+   "pos": [
+    15,
+    1,
+    0
+   ],
+   "face": "N",
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "role": "saída de fluido/condensado",
+   "symbol": "K"
+  },
+  {
+   "pos": [
+    16,
+    1,
+    0
+   ],
+   "face": "N",
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "role": "dínamo de alto tier",
+   "symbol": "Y"
+  },
+  {
+   "pos": [
+    17,
+    1,
+    0
+   ],
+   "face": "N",
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "role": "porta-rotor LuV, face norte livre",
+   "symbol": "J"
+  },
+  {
+   "pos": [
+    18,
+    1,
+    0
+   ],
+   "face": "N",
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "role": "manutenção",
+   "symbol": "M"
+  },
+  {
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "face": "N",
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "role": "abafador do conjunto",
+   "symbol": "U"
+  }
+ ],
+ "dimensions": {
+  "x": 19,
+  "y": 9,
+  "z": 7
+ },
+ "counts": {
+  "U": 1,
+  "B": 362,
+  "D": 75,
+  "C": 1,
+  "L": 1,
+  "F": 16,
+  "K": 1,
+  "Y": 1,
+  "J": 1,
+  "M": 1,
+  "P": 18,
+  "Q": 36
+ },
+ "camadas_y_z_x": [
+  [
+   "UBBBBBBBBBBBBBBBBBB",
+   "BBBBBBBBBBBBBBBBBBB",
+   "BBBBBBBBBBBBBBBBBBB",
+   "BBBBBBBBBBBBBBBBBBB",
+   "BBBBBBBBBBBBBBBBBBB",
+   "BBBBBBBBBBBBBBBBBBB",
+   "BBBBBBBBBBBBBBBBBBB"
+  ],
+  [
+   ".............CLKYJM",
+   "DDD..........BBBBBB",
+   "DDD..........BBBBBB",
+   "DDD..........BBBBBB",
+   "DDD..........BBBBBB",
+   "DDD..........BBBBBB",
+   "....Q...Q...QBBBBBB"
+  ],
+  [
+   ".............BFFFFB",
+   "DDD..........BBBBBB",
+   "DDD..........BBBBBB",
+   "DDD..........BBBBBB",
+   "DDD..........BBBBBB",
+   "DDD..........BBBBBB",
+   "....Q...Q...QBBBBBB"
+  ],
+  [
+   ".............BFFFFB",
+   "DDD..........BBBBBB",
+   "DDD..........BBBBBB",
+   "DDD..........BBBBBB",
+   "DDD..........BBBBBB",
+   "DDD..........BBBBBB",
+   "....Q...Q...QBBBBBB"
+  ],
+  [
+   ".............BFFFFB",
+   "DDD..........BBBBBB",
+   "DDD..........BBBBBB",
+   "DDD..........BBBBBB",
+   "DDD..........BBBBBB",
+   "DDD..........BBBBBB",
+   "....Q...Q...QBBBBBB"
+  ],
+  [
+   ".............BFFFFB",
+   "DDD..........BBBBBB",
+   "DDD..........BBBBBB",
+   "DDD..........BBBBBB",
+   "DDD..........BBBBBB",
+   "DDD..........BBBBBB",
+   "....Q...Q...QBBBBBB"
+  ],
+  [
+   ".............BBBBBB",
+   ".............BBBBBB",
+   ".PP..........BBBBBB",
+   ".PP..........BBBBBB",
+   ".............BBBBBB",
+   ".............BBBBBB",
+   "....Q...Q...QBBBBBB"
+  ],
+  [
+   "...................",
+   "....Q...Q...Q......",
+   ".PP.Q...Q...Q......",
+   ".PP.Q...Q...Q......",
+   "....Q...Q...Q......",
+   "....Q...Q...Q......",
+   "....Q...Q...Q......"
+  ],
+  [
+   "...................",
+   "...................",
+   ".PP................",
+   ".PP................",
+   ".PP................",
+   ".PP................",
+   ".PP................"
+  ]
+ ],
+ "fixture_fluids": []
+}

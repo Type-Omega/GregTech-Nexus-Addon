@@ -1,0 +1,173 @@
+{
+ "id": "gtna:brick_kiln",
+ "tier": "Steam",
+ "archetype": "Forno de tijolos • boca em arco e vagoneta refratária",
+ "legenda": {
+  "D": "minecraft:bricks",
+  "B": "gtceu:firebricks",
+  "F": "gtceu:firebricks",
+  "C": "gtna:brick_kiln",
+  "O": "gtceu:steam_output_bus",
+  "I": "gtceu:steam_input_bus",
+  "L": "gtceu:ulv_input_hatch"
+ },
+ "ports": [
+  {
+   "pos": [
+    0,
+    1,
+    0
+   ],
+   "face": "N",
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "role": "Controller",
+   "symbol": "C"
+  },
+  {
+   "pos": [
+    6,
+    1,
+    0
+   ],
+   "face": "N",
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "role": "entrada de itens Steam",
+   "symbol": "I"
+  },
+  {
+   "pos": [
+    0,
+    2,
+    0
+   ],
+   "face": "N",
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "role": "saída de itens Steam",
+   "symbol": "O"
+  },
+  {
+   "pos": [
+    6,
+    2,
+    0
+   ],
+   "face": "N",
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "role": "entrada de fluido (substituição prevista)",
+   "symbol": "L"
+  }
+ ],
+ "dimensions": {
+  "x": 7,
+  "y": 8,
+  "z": 8
+ },
+ "counts": {
+  "D": 88,
+  "C": 1,
+  "B": 154,
+  "I": 1,
+  "F": 12,
+  "O": 1,
+  "L": 1
+ },
+ "camadas_y_z_x": [
+  [
+   "DDDDDDD",
+   "DDDDDDD",
+   "DDDDDDD",
+   "DDDDDDD",
+   "DDDDDDD",
+   "DDDDDDD",
+   "DDDDDDD",
+   "DDDDDDD"
+  ],
+  [
+   "CB...BI",
+   "BB...BB",
+   "BB...BB",
+   "BBFFFBB",
+   "BBFFFBB",
+   "BBFFFBB",
+   "BBFFFBB",
+   "BBBBBBB"
+  ],
+  [
+   "OB...BL",
+   "BB...BB",
+   "BB...BB",
+   "BB...BB",
+   "BB...BB",
+   "BB...BB",
+   "BB...BB",
+   "BBBBBBB"
+  ],
+  [
+   "BB...BB",
+   "BB...BB",
+   "BB...BB",
+   "BB...BB",
+   "BB...BB",
+   "BB...BB",
+   "BB...BB",
+   "BBBBBBB"
+  ],
+  [
+   ".BBBBB.",
+   ".BBBBB.",
+   ".BBBBB.",
+   ".BBBBB.",
+   ".BBBBB.",
+   "DDDBBB.",
+   "DBDBBB.",
+   "DDDBBB."
+  ],
+  [
+   ".......",
+   "..BBB..",
+   "..BBB..",
+   "..BBB..",
+   "..BBB..",
+   "DDDBB..",
+   "D.DBB..",
+   "DDDBB.."
+  ],
+  [
+   ".......",
+   ".......",
+   ".......",
+   ".......",
+   ".......",
+   "DDD....",
+   "D.D....",
+   "DDD...."
+  ],
+  [
+   ".......",
+   ".......",
+   ".......",
+   ".......",
+   ".......",
+   "DDD....",
+   "D.D....",
+   "DDD...."
+  ]
+ ],
+ "fixture_fluids": []
+}

@@ -1,0 +1,213 @@
+{
+ "id": "gtna:desulfurizer",
+ "tier": "EV",
+ "archetype": "Dessulfurização • revestimento inox e leito aquecido",
+ "legenda": {
+  "B": "gtceu:heatproof_machine_casing",
+  "T": "gtceu:clean_machine_casing",
+  "C": "gtna:desulfurizer",
+  "L": "gtceu:ev_input_hatch",
+  "O": "gtceu:ev_output_bus",
+  "K": "gtceu:ev_output_hatch",
+  "G": "gtceu:cupronickel_coil_block",
+  "H": "gtceu:ev_energy_input_hatch",
+  "M": "gtceu:maintenance_hatch",
+  "J": "gtceu:bronze_pipe_casing",
+  "P": "gtceu:steel_pipe_casing",
+  "Q": "gtceu:mv_hermetic_casing"
+ },
+ "ports": [
+  {
+   "pos": [
+    2,
+    1,
+    0
+   ],
+   "face": "N",
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "role": "Controller",
+   "symbol": "C"
+  },
+  {
+   "pos": [
+    3,
+    1,
+    0
+   ],
+   "face": "N",
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "role": "entrada de combustíveis e gases",
+   "symbol": "L"
+  },
+  {
+   "pos": [
+    8,
+    1,
+    0
+   ],
+   "face": "N",
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "role": "saída de combustível tratado",
+   "symbol": "K"
+  },
+  {
+   "pos": [
+    7,
+    1,
+    0
+   ],
+   "face": "N",
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "role": "bus de saída de subprodutos",
+   "symbol": "O"
+  },
+  {
+   "pos": [
+    10,
+    1,
+    5
+   ],
+   "face": "E",
+   "normal": [
+    1,
+    0,
+    0
+   ],
+   "role": "energia EV",
+   "symbol": "H"
+  },
+  {
+   "pos": [
+    5,
+    1,
+    7
+   ],
+   "face": "S",
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "role": "manutenção",
+   "symbol": "M"
+  }
+ ],
+ "dimensions": {
+  "x": 11,
+  "y": 8,
+  "z": 8
+ },
+ "counts": {
+  "B": 107,
+  "T": 113,
+  "C": 1,
+  "L": 1,
+  "O": 1,
+  "K": 1,
+  "G": 30,
+  "H": 1,
+  "M": 1,
+  "J": 4,
+  "P": 13,
+  "Q": 4
+ },
+ "camadas_y_z_x": [
+  [
+   "..BB...TT..",
+   ".TBBT.TTTT.",
+   "TTTTTTTTTTT",
+   "TTTTTTTTTTT",
+   "TTTTTTTTTTT",
+   "TTTTTTTTTTT",
+   "TTTTTTTTTTT",
+   "TTTTTTTTTTT"
+  ],
+  [
+   "..CL...OK..",
+   ".BBBB.BBBB.",
+   "GBBBBTBBBBT",
+   "GBBBBTBBBBT",
+   "GBBBBTBBBBT",
+   "TBBBBTBBBBH",
+   "TBBBB.BBBB.",
+   "TTTTTMTTTTT"
+  ],
+  [
+   "...........",
+   ".J..P.J..P.",
+   "BJ..P.J..P.",
+   "BQ..P.Q..P.",
+   "BBBBP.BBBP.",
+   "BTBBT.TBBT.",
+   ".GGGG.GGGGG",
+   "TTTTTTTTTGG"
+  ],
+  [
+   "...........",
+   "...........",
+   "...........",
+   ".Q....Q....",
+   "...........",
+   ".GGGG.GGGG.",
+   ".........GG",
+   "BBBBPPPPPGG"
+  ],
+  [
+   "...........",
+   "...........",
+   "...........",
+   "...........",
+   "...........",
+   ".T..T.T..T.",
+   ".BBBB.BBBGG",
+   "BBBB....TTT"
+  ],
+  [
+   "...........",
+   "...........",
+   "...........",
+   "...........",
+   "...........",
+   ".BBBB.BBBB.",
+   ".GGBB.BBBB.",
+   "BBBB......."
+  ],
+  [
+   "...........",
+   "...........",
+   "...........",
+   "...........",
+   "...........",
+   "...........",
+   ".BB........",
+   ".BB........"
+  ],
+  [
+   "...........",
+   "...........",
+   "...........",
+   "...........",
+   "...........",
+   "...........",
+   ".BB........",
+   ".BB........"
+  ]
+ ],
+ "fixture_fluids": []
+}

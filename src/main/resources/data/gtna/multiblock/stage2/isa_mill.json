@@ -1,0 +1,225 @@
+{
+ "id": "gtna:isa_mill",
+ "tier": "LuV",
+ "archetype": "IsaMill • transmissão e revestimento em Inconel",
+ "legenda": {
+  "D": "gtna:inconel_625_gearbox",
+  "B": "gtna:inconel_625_casing",
+  "R": "gtceu:solid_machine_casing",
+  "L": "gtceu:luv_input_hatch",
+  "I": "gtceu:luv_input_bus",
+  "O": "gtceu:luv_output_bus",
+  "M": "gtceu:maintenance_hatch",
+  "C": "gtna:isa_mill",
+  "T": "gtceu:clean_machine_casing",
+  "A": "gtceu:yellow_stripes_block_a",
+  "Q": "gtna:grind_ball_hatch",
+  "H": "gtceu:luv_energy_input_hatch",
+  "P": "gtna:inconel_625_pipe",
+  "V": "gtceu:tempered_glass",
+  "J": "gtceu:stainless_steel_frame",
+  "U": "gtceu:luv_muffler_hatch"
+ },
+ "ports": [
+  {
+   "pos": [
+    1,
+    2,
+    0
+   ],
+   "face": "N",
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "role": "Controller de moagem",
+   "symbol": "C"
+  },
+  {
+   "pos": [
+    0,
+    2,
+    4
+   ],
+   "face": "W",
+   "normal": [
+    -1,
+    0,
+    0
+   ],
+   "role": "escotilha de bolas obrigatória e de acesso direto",
+   "symbol": "Q"
+  },
+  {
+   "pos": [
+    2,
+    1,
+    0
+   ],
+   "face": "N",
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "role": "bus de insumo sólido",
+   "symbol": "I"
+  },
+  {
+   "pos": [
+    10,
+    1,
+    1
+   ],
+   "face": "N",
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "role": "bus de saída do moído",
+   "symbol": "O"
+  },
+  {
+   "pos": [
+    0,
+    1,
+    0
+   ],
+   "face": "N",
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "role": "entrada de líquido",
+   "symbol": "L"
+  },
+  {
+   "pos": [
+    11,
+    2,
+    4
+   ],
+   "face": "E",
+   "normal": [
+    1,
+    0,
+    0
+   ],
+   "role": "energia LuV",
+   "symbol": "H"
+  },
+  {
+   "pos": [
+    5,
+    1,
+    6
+   ],
+   "face": "S",
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "role": "manutenção",
+   "symbol": "M"
+  },
+  {
+   "pos": [
+    1,
+    5,
+    5
+   ],
+   "face": "U",
+   "normal": [
+    0,
+    1,
+    0
+   ],
+   "role": "abafador",
+   "symbol": "U"
+  }
+ ],
+ "dimensions": {
+  "x": 12,
+  "y": 6,
+  "z": 7
+ },
+ "counts": {
+  "D": 38,
+  "B": 162,
+  "R": 6,
+  "L": 1,
+  "I": 1,
+  "O": 1,
+  "M": 1,
+  "C": 1,
+  "T": 2,
+  "A": 2,
+  "Q": 1,
+  "H": 1,
+  "P": 11,
+  "V": 6,
+  "J": 1,
+  "U": 1
+ },
+ "camadas_y_z_x": [
+  [
+   "DDD.........",
+   "DDDB....BBBB",
+   "DDDBBBBBBBBB",
+   "BBBBBBBBBBBB",
+   "BBBBBBBBBBBB",
+   "BDDDDDDDDDDD",
+   "..DDRRRRRR.."
+  ],
+  [
+   "LBI.........",
+   "BBBB....BDOD",
+   "BBBBBBBBBBBB",
+   "BBBBBBBBBBBB",
+   "BBBBBBBBBBBB",
+   "BBBBBBBBBBBB",
+   "..BBBMBBBB.."
+  ],
+  [
+   "BCB.........",
+   "TBBB....BB..",
+   "TBAD....DA..",
+   "BBBD....DBBB",
+   "QBBD....DBBH",
+   "PPPPPPPPPBBB",
+   "..BB....BB.."
+  ],
+  [
+   "............",
+   "............",
+   "............",
+   "BBB......DVV",
+   "DDD......DBB",
+   "BBBBVVVVBBBB",
+   "............"
+  ],
+  [
+   "............",
+   "............",
+   "............",
+   "BBB......BBB",
+   "BBB......BPP",
+   "DDD.....JBBB",
+   "............"
+  ],
+  [
+   "............",
+   "............",
+   "............",
+   "............",
+   "BBBB....BB..",
+   "BUBB....BB..",
+   "............"
+  ]
+ ],
+ "fixture_fluids": []
+}

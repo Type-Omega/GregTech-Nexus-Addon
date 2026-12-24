@@ -1,0 +1,264 @@
+{
+ "id": "gtna:large_pyrolyse_oven",
+ "tier": "IV",
+ "archetype": "Pirólise • retortas seladas e coletor superior de gás",
+ "legenda": {
+  "B": "gtceu:clean_machine_casing",
+  "I": "gtceu:iv_input_bus",
+  "O": "gtceu:iv_output_bus",
+  "T": "gtceu:stainless_steel_frame",
+  "L": "gtceu:iv_input_hatch",
+  "K": "gtceu:iv_output_hatch",
+  "C": "gtna:large_pyrolyse_oven",
+  "H": "gtceu:iv_energy_input_hatch",
+  "Q": "gtceu:heatproof_machine_casing",
+  "M": "gtceu:maintenance_hatch",
+  "V": "gtceu:tempered_glass",
+  "G": "gtceu:cupronickel_coil_block",
+  "J": "gtceu:ruridit_frame",
+  "P": "gtceu:steel_pipe_casing",
+  "U": "gtceu:iv_muffler_hatch"
+ },
+ "ports": [
+  {
+   "pos": [
+    10,
+    2,
+    1
+   ],
+   "face": "N",
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "role": "Controller na cabine do carro",
+   "symbol": "C"
+  },
+  {
+   "pos": [
+    0,
+    1,
+    0
+   ],
+   "face": "N",
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "role": "bus de entrada da carga IV",
+   "symbol": "I"
+  },
+  {
+   "pos": [
+    9,
+    1,
+    0
+   ],
+   "face": "N",
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "role": "bus de saída dos sólidos IV",
+   "symbol": "O"
+  },
+  {
+   "pos": [
+    0,
+    1,
+    5
+   ],
+   "face": "W",
+   "normal": [
+    -1,
+    0,
+    0
+   ],
+   "role": "entrada fluida IV",
+   "symbol": "L"
+  },
+  {
+   "pos": [
+    11,
+    1,
+    5
+   ],
+   "face": "E",
+   "normal": [
+    1,
+    0,
+    0
+   ],
+   "role": "saída de frações gasosas/líquidas IV",
+   "symbol": "K"
+  },
+  {
+   "pos": [
+    11,
+    2,
+    3
+   ],
+   "face": "E",
+   "normal": [
+    1,
+    0,
+    0
+   ],
+   "role": "energia IV",
+   "symbol": "H"
+  },
+  {
+   "pos": [
+    4,
+    2,
+    7
+   ],
+   "face": "S",
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "role": "manutenção",
+   "symbol": "M"
+  },
+  {
+   "pos": [
+    1,
+    7,
+    7
+   ],
+   "face": "U",
+   "normal": [
+    0,
+    1,
+    0
+   ],
+   "role": "abafador oeste",
+   "symbol": "U"
+  },
+  {
+   "pos": [
+    9,
+    7,
+    7
+   ],
+   "face": "U",
+   "normal": [
+    0,
+    1,
+    0
+   ],
+   "role": "abafador leste",
+   "symbol": "U"
+  }
+ ],
+ "dimensions": {
+  "x": 12,
+  "y": 8,
+  "z": 8
+ },
+ "counts": {
+  "B": 248,
+  "I": 1,
+  "O": 1,
+  "T": 17,
+  "L": 1,
+  "K": 1,
+  "C": 1,
+  "H": 1,
+  "Q": 19,
+  "M": 1,
+  "V": 2,
+  "G": 36,
+  "J": 4,
+  "P": 6,
+  "U": 2
+ },
+ "camadas_y_z_x": [
+  [
+   "BBBBBBBBBB..",
+   "BBBBBBBBBBBB",
+   "BBBBBBBBBBBB",
+   "BBBBBBBBBBBB",
+   "BBBBBBBBBBBB",
+   "BBBBBBBBBBBB",
+   "BBBBBBBBBBB.",
+   "BBBBBBBBBBB."
+  ],
+  [
+   "IBBBBBBBBO..",
+   "BTTTTTTTT.BB",
+   "BBBBBBBBBBBB",
+   "BBBBBBBBBBBB",
+   "BBBBBBBBBBBB",
+   "LBBBBBBBBBBK",
+   "BBBBBBBBBBB.",
+   "BBBBBBBBBBB."
+  ],
+  [
+   "............",
+   "..........CB",
+   "..........BB",
+   "B..B..B..BBH",
+   "Q..Q..Q..QBB",
+   "Q..Q..Q..QBB",
+   "Q..Q..Q..Q..",
+   "BBBBMBBBBBB."
+  ],
+  [
+   "............",
+   "............",
+   "..........VB",
+   "G..G..G..GVB",
+   "G..G..G..GBB",
+   "G..G..G..GBB",
+   "Q..Q..Q..Q..",
+   "BBBBBBBBBBB."
+  ],
+  [
+   "............",
+   "............",
+   "............",
+   "J..J..J..JQ.",
+   "B..B..B..BQ.",
+   "B..B..B..BQ.",
+   "B..B..B..B..",
+   "BBBBBBBBBBB."
+  ],
+  [
+   "............",
+   "............",
+   "............",
+   "............",
+   "T..T..T..T..",
+   "T..T..T..T..",
+   "GBBBBBBBBBB.",
+   "BBPPPPPPBBB."
+  ],
+  [
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "GG......GTG.",
+   "GGGGGGGGGGG."
+  ],
+  [
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "GG......GGG.",
+   "GU......GUG."
+  ]
+ ],
+ "fixture_fluids": []
+}

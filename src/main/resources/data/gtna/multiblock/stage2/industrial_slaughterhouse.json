@@ -1,0 +1,174 @@
+{
+ "id": "gtna:industrial_slaughterhouse",
+ "tier": "LV",
+ "archetype": "Abatedouro • corredor cercado, corte protegido e descarga",
+ "legenda": {
+  "d": "minecraft:smooth_stone",
+  "C": "gtna:industrial_slaughterhouse",
+  "R": "gtceu:steel_gearbox",
+  "b": "minecraft:white_concrete",
+  "I": "gtceu:lv_input_bus",
+  "O": "gtceu:lv_output_bus",
+  "H": "gtceu:lv_energy_input_hatch",
+  "M": "gtceu:maintenance_hatch",
+  "j": "minecraft:iron_bars",
+  "A": "gtceu:yellow_stripes_block_a",
+  "V": "minecraft:glass",
+  "D": "gtceu:solid_machine_casing"
+ },
+ "ports": [
+  {
+   "pos": [
+    6,
+    1,
+    0
+   ],
+   "face": "N",
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "role": "Controller e seleção do programa por circuito",
+   "symbol": "C"
+  },
+  {
+   "pos": [
+    7,
+    1,
+    0
+   ],
+   "face": "N",
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "role": "bus de entrada de itens",
+   "symbol": "I"
+  },
+  {
+   "pos": [
+    8,
+    1,
+    0
+   ],
+   "face": "N",
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "role": "saída de drops virtuais",
+   "symbol": "O"
+  },
+  {
+   "pos": [
+    9,
+    1,
+    0
+   ],
+   "face": "N",
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "role": "entrada EU (um de até dois exemplos)",
+   "symbol": "H"
+  },
+  {
+   "pos": [
+    10,
+    1,
+    0
+   ],
+   "face": "N",
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "role": "manutenção, exatamente uma",
+   "symbol": "M"
+  }
+ ],
+ "dimensions": {
+  "x": 15,
+  "y": 7,
+  "z": 6
+ },
+ "counts": {
+  "d": 90,
+  "C": 1,
+  "R": 18,
+  "b": 46,
+  "I": 1,
+  "O": 1,
+  "H": 1,
+  "M": 1,
+  "j": 24,
+  "A": 5,
+  "V": 6,
+  "D": 20
+ },
+ "camadas_y_z_x": [
+  [
+   "ddddddddddddddd",
+   "ddddddddddddddd",
+   "ddddddddddddddd",
+   "ddddddddddddddd",
+   "ddddddddddddddd",
+   "ddddddddddddddd"
+  ],
+  [
+   "......CIOHM....",
+   "jjjjjjRbbbRDDDD",
+   "......bbbbbDDDD",
+   "......bbbbbDDDD",
+   "......bbbbbDDDD",
+   "jjjjjjRbbbRDDDD"
+  ],
+  [
+   "...............",
+   "jjjjjjR...R....",
+   "...............",
+   "...............",
+   "...............",
+   "jjjjjjRVVVR...."
+  ],
+  [
+   "...............",
+   "......R...R....",
+   "...............",
+   "...............",
+   "...............",
+   "......RVVVR...."
+  ],
+  [
+   "...............",
+   "......R...R....",
+   "...............",
+   "...............",
+   "...............",
+   "......R...R...."
+  ],
+  [
+   "...............",
+   "......AAAAA....",
+   "...............",
+   "...............",
+   "...............",
+   "......R...R...."
+  ],
+  [
+   "...............",
+   "......bbbbb....",
+   "......bbbbb....",
+   "......bbbbb....",
+   "......bbbbb....",
+   "......bbbbb...."
+  ]
+ ],
+ "fixture_fluids": []
+}

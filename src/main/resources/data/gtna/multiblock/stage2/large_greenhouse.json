@@ -1,0 +1,282 @@
+{
+ "id": "gtna:large_greenhouse",
+ "tier": "LuV",
+ "archetype": "Grande estufa • cobertura envidraçada sobre treliças",
+ "legenda": {
+  "B": "gtceu:clean_machine_casing",
+  "V": "minecraft:glass",
+  "D": "gtceu:assembly_line_grating",
+  "I": "gtceu:luv_input_bus",
+  "C": "gtna:large_greenhouse",
+  "O": "gtceu:luv_output_bus",
+  "T": "minecraft:mud",
+  "H": "gtceu:luv_energy_input_hatch",
+  "L": "gtceu:luv_input_hatch",
+  "M": "gtceu:maintenance_hatch",
+  "e": "gtceu:black_steel_frame",
+  "R": "gtceu:luv_parallel_hatch",
+  "P": "gtceu:ptfe_pipe_casing",
+  "Q": "minecraft:sea_lantern"
+ },
+ "ports": [
+  {
+   "pos": [
+    6,
+    1,
+    0
+   ],
+   "face": "N",
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "role": "Controller: muda cultural ou arvoredo",
+   "symbol": "C"
+  },
+  {
+   "pos": [
+    4,
+    1,
+    0
+   ],
+   "face": "N",
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "role": "bus de cultivo",
+   "symbol": "I"
+  },
+  {
+   "pos": [
+    8,
+    1,
+    0
+   ],
+   "face": "N",
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "role": "bus de saídas",
+   "symbol": "O"
+  },
+  {
+   "pos": [
+    13,
+    1,
+    4
+   ],
+   "face": "E",
+   "normal": [
+    1,
+    0,
+    0
+   ],
+   "role": "energia LuV",
+   "symbol": "H"
+  },
+  {
+   "pos": [
+    13,
+    2,
+    6
+   ],
+   "face": "E",
+   "normal": [
+    1,
+    0,
+    0
+   ],
+   "role": "entrada de água/fluido",
+   "symbol": "L"
+  },
+  {
+   "pos": [
+    12,
+    2,
+    10
+   ],
+   "face": "S",
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "role": "manutenção",
+   "symbol": "M"
+  },
+  {
+   "pos": [
+    13,
+    3,
+    5
+   ],
+   "face": "E",
+   "normal": [
+    1,
+    0,
+    0
+   ],
+   "role": "paralelo opcional",
+   "symbol": "R"
+  }
+ ],
+ "dimensions": {
+  "x": 14,
+  "y": 10,
+  "z": 11
+ },
+ "counts": {
+  "B": 85,
+  "V": 281,
+  "D": 49,
+  "I": 1,
+  "C": 1,
+  "O": 1,
+  "T": 49,
+  "H": 1,
+  "L": 1,
+  "M": 1,
+  "e": 58,
+  "R": 1,
+  "P": 9,
+  "Q": 11
+ },
+ "camadas_y_z_x": [
+  [
+   "....BBBBB.....",
+   "....BBBBB.BBBB",
+   "..BBBBBBBBVBVB",
+   "BBBDDDDDDDBBBB",
+   "BBBDDDDDDDBBBB",
+   "BBBDDDDDDDBBBB",
+   "BBBDDDDDDDBBBB",
+   "BBBDDDDDDDVBV.",
+   "BBBDDDDDDDBBB.",
+   "BBBDDDDDDDBBB.",
+   "..BBBBBBBBBBB."
+  ],
+  [
+   "....IVCVO.....",
+   "....VVVVV.VVVV",
+   "..VVVVVVVVVVVV",
+   "VVVTTTTTTTVVVV",
+   "VVVTTTTTTTVVVH",
+   "VVVTTTTTTTVVVV",
+   "VVVTTTTTTTVVVV",
+   "VVVTTTTTTTV...",
+   "VVVTTTTTTTV...",
+   "VVVTTTTTTTVVV.",
+   "..VVVVVBBBBBB."
+  ],
+  [
+   "..............",
+   "..............",
+   "..VVVVVVVVV...",
+   "..V.......VVVV",
+   "..V.......VVVV",
+   "..V.......VVVV",
+   "..V.......VVVL",
+   "..V.......V...",
+   "..V.......V...",
+   "..V.......VVV.",
+   "..VVVVVVVVVVM."
+  ],
+  [
+   "..............",
+   "..............",
+   "..Ve.....eV...",
+   "..V.......VVVV",
+   "..e.......eVVV",
+   "..V.......VVVR",
+   "..V.......VVVV",
+   "..V.......V...",
+   "..e.......e...",
+   "..V.......V...",
+   "..Ve.....eV..."
+  ],
+  [
+   "..............",
+   "..............",
+   "..ee.....ee...",
+   "..V.......VVVV",
+   "..V.......eVVV",
+   "..V.......VVVV",
+   "..V.......VVVV",
+   "..V.......V...",
+   "..V.......e...",
+   "..V.......V...",
+   "..ee.....ee..."
+  ],
+  [
+   "..............",
+   "..............",
+   "..Ve.....eV...",
+   "..V.......V...",
+   "..e.......e...",
+   "..V.......V...",
+   "..V.......V...",
+   "..V.......V...",
+   "..e.......e...",
+   "..V.......V...",
+   "..VeVVVVVeV..."
+  ],
+  [
+   "..............",
+   "..............",
+   "..ee.....ee...",
+   "...V.....V....",
+   "...V.....V....",
+   "...V.....V....",
+   "..eV.....Ve...",
+   "...V.....V....",
+   "...V.....V....",
+   "...V.....V....",
+   "..eeVVVVVee..."
+  ],
+  [
+   "..............",
+   "..............",
+   "...e.....e....",
+   "...V.....V....",
+   "...V.....V....",
+   "...V.....V....",
+   "...V.....V....",
+   "...V.....V....",
+   "...V.....V....",
+   "...V.....V....",
+   "...eVVVVVe...."
+  ],
+  [
+   "..............",
+   "..............",
+   "...ePPPPPe....",
+   "...ePQQQ.e....",
+   "...e.....e....",
+   "...ePQQQ.e....",
+   "...eVVVVVe....",
+   "...ePQVQ.e....",
+   "...e.....e....",
+   "...ePQQQ.e....",
+   "...eVVVVVe...."
+  ],
+  [
+   "..............",
+   "..............",
+   "....VVVVV.....",
+   "....VVVVV.....",
+   "....VVVVV.....",
+   "....VVVVV.....",
+   "....VVVVV.....",
+   "....VVVVV.....",
+   "....VVVVV.....",
+   "....VVVVV.....",
+   "....VVVVV....."
+  ]
+ ],
+ "fixture_fluids": []
+}

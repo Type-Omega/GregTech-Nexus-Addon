@@ -106,5 +106,1193 @@
         "stream": false
       }
     ]
+  },
+  "stage2.brick_kiln.loop": {
+    "subtitle": "gtna.subtitle.stage2.brick_kiln.loop",
+    "sounds": [
+      {
+        "name": "gtna:stage2/brick_kiln/loop",
+        "volume": 0.65,
+        "attenuation_distance": 32,
+        "stream": true
+      }
+    ]
+  },
+  "stage2.brick_kiln.partida": {
+    "subtitle": "gtna.subtitle.stage2.brick_kiln.partida",
+    "sounds": [
+      {
+        "name": "gtna:stage2/brick_kiln/partida",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.brick_kiln.parada": {
+    "subtitle": "gtna.subtitle.stage2.brick_kiln.parada",
+    "sounds": [
+      {
+        "name": "gtna:stage2/brick_kiln/parada",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.brick_kiln.pulso": {
+    "subtitle": "gtna.subtitle.stage2.brick_kiln.pulso",
+    "sounds": [
+      {
+        "name": "gtna:stage2/brick_kiln/pulso",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.thermal_power_pump.loop": {
+    "subtitle": "gtna.subtitle.stage2.thermal_power_pump.loop",
+    "sounds": [
+      {
+        "name": "gtna:stage2/thermal_power_pump/loop",
+        "volume": 0.65,
+        "attenuation_distance": 32,
+        "stream": true
+      }
+    ]
+  },
+  "stage2.thermal_power_pump.partida": {
+    "subtitle": "gtna.subtitle.stage2.thermal_power_pump.partida",
+    "sounds": [
+      {
+        "name": "gtna:stage2/thermal_power_pump/partida",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.thermal_power_pump.parada": {
+    "subtitle": "gtna.subtitle.stage2.thermal_power_pump.parada",
+    "sounds": [
+      {
+        "name": "gtna:stage2/thermal_power_pump/parada",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.thermal_power_pump.pulso": {
+    "subtitle": "gtna.subtitle.stage2.thermal_power_pump.pulso",
+    "sounds": [
+      {
+        "name": "gtna:stage2/thermal_power_pump/pulso",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.large_steam_solar_boiler.loop": {
+    "subtitle": "gtna.subtitle.stage2.large_steam_solar_boiler.loop",
+    "sounds": [
+      {
+        "name": "gtna:stage2/large_steam_solar_boiler/loop",
+        "volume": 0.65,
+        "attenuation_distance": 32,
+        "stream": true
+      }
+    ]
+  },
+  "stage2.large_steam_solar_boiler.partida": {
+    "subtitle": "gtna.subtitle.stage2.large_steam_solar_boiler.partida",
+    "sounds": [
+      {
+        "name": "gtna:stage2/large_steam_solar_boiler/partida",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.large_steam_solar_boiler.parada": {
+    "subtitle": "gtna.subtitle.stage2.large_steam_solar_boiler.parada",
+    "sounds": [
+      {
+        "name": "gtna:stage2/large_steam_solar_boiler/parada",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.large_steam_solar_boiler.pulso": {
+    "subtitle": "gtna.subtitle.stage2.large_steam_solar_boiler.pulso",
+    "sounds": [
+      {
+        "name": "gtna:stage2/large_steam_solar_boiler/pulso",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.generator_array.loop": {
+    "subtitle": "gtna.subtitle.stage2.generator_array.loop",
+    "sounds": [
+      {
+        "name": "gtna:stage2/generator_array/loop",
+        "volume": 0.65,
+        "attenuation_distance": 32,
+        "stream": true
+      }
+    ]
+  },
+  "stage2.generator_array.partida": {
+    "subtitle": "gtna.subtitle.stage2.generator_array.partida",
+    "sounds": [
+      {
+        "name": "gtna:stage2/generator_array/partida",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.generator_array.parada": {
+    "subtitle": "gtna.subtitle.stage2.generator_array.parada",
+    "sounds": [
+      {
+        "name": "gtna:stage2/generator_array/parada",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.generator_array.pulso": {
+    "subtitle": "gtna.subtitle.stage2.generator_array.pulso",
+    "sounds": [
+      {
+        "name": "gtna:stage2/generator_array/pulso",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.industrial_slaughterhouse.loop": {
+    "subtitle": "gtna.subtitle.stage2.industrial_slaughterhouse.loop",
+    "sounds": [
+      {
+        "name": "gtna:stage2/industrial_slaughterhouse/loop",
+        "volume": 0.65,
+        "attenuation_distance": 32,
+        "stream": true
+      }
+    ]
+  },
+  "stage2.industrial_slaughterhouse.partida": {
+    "subtitle": "gtna.subtitle.stage2.industrial_slaughterhouse.partida",
+    "sounds": [
+      {
+        "name": "gtna:stage2/industrial_slaughterhouse/partida",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.industrial_slaughterhouse.parada": {
+    "subtitle": "gtna.subtitle.stage2.industrial_slaughterhouse.parada",
+    "sounds": [
+      {
+        "name": "gtna:stage2/industrial_slaughterhouse/parada",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.industrial_slaughterhouse.pulso": {
+    "subtitle": "gtna.subtitle.stage2.industrial_slaughterhouse.pulso",
+    "sounds": [
+      {
+        "name": "gtna:stage2/industrial_slaughterhouse/pulso",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.liquefaction_furnace.loop": {
+    "subtitle": "gtna.subtitle.stage2.liquefaction_furnace.loop",
+    "sounds": [
+      {
+        "name": "gtna:stage2/liquefaction_furnace/loop",
+        "volume": 0.65,
+        "attenuation_distance": 32,
+        "stream": true
+      }
+    ]
+  },
+  "stage2.liquefaction_furnace.partida": {
+    "subtitle": "gtna.subtitle.stage2.liquefaction_furnace.partida",
+    "sounds": [
+      {
+        "name": "gtna:stage2/liquefaction_furnace/partida",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.liquefaction_furnace.parada": {
+    "subtitle": "gtna.subtitle.stage2.liquefaction_furnace.parada",
+    "sounds": [
+      {
+        "name": "gtna:stage2/liquefaction_furnace/parada",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.liquefaction_furnace.pulso": {
+    "subtitle": "gtna.subtitle.stage2.liquefaction_furnace.pulso",
+    "sounds": [
+      {
+        "name": "gtna:stage2/liquefaction_furnace/pulso",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.primitive_distillation_tower.loop": {
+    "subtitle": "gtna.subtitle.stage2.primitive_distillation_tower.loop",
+    "sounds": [
+      {
+        "name": "gtna:stage2/primitive_distillation_tower/loop",
+        "volume": 0.65,
+        "attenuation_distance": 32,
+        "stream": true
+      }
+    ]
+  },
+  "stage2.primitive_distillation_tower.partida": {
+    "subtitle": "gtna.subtitle.stage2.primitive_distillation_tower.partida",
+    "sounds": [
+      {
+        "name": "gtna:stage2/primitive_distillation_tower/partida",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.primitive_distillation_tower.parada": {
+    "subtitle": "gtna.subtitle.stage2.primitive_distillation_tower.parada",
+    "sounds": [
+      {
+        "name": "gtna:stage2/primitive_distillation_tower/parada",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.primitive_distillation_tower.pulso": {
+    "subtitle": "gtna.subtitle.stage2.primitive_distillation_tower.pulso",
+    "sounds": [
+      {
+        "name": "gtna:stage2/primitive_distillation_tower/pulso",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.component_assembler.loop": {
+    "subtitle": "gtna.subtitle.stage2.component_assembler.loop",
+    "sounds": [
+      {
+        "name": "gtna:stage2/component_assembler/loop",
+        "volume": 0.65,
+        "attenuation_distance": 32,
+        "stream": true
+      }
+    ]
+  },
+  "stage2.component_assembler.partida": {
+    "subtitle": "gtna.subtitle.stage2.component_assembler.partida",
+    "sounds": [
+      {
+        "name": "gtna:stage2/component_assembler/partida",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.component_assembler.parada": {
+    "subtitle": "gtna.subtitle.stage2.component_assembler.parada",
+    "sounds": [
+      {
+        "name": "gtna:stage2/component_assembler/parada",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.component_assembler.pulso": {
+    "subtitle": "gtna.subtitle.stage2.component_assembler.pulso",
+    "sounds": [
+      {
+        "name": "gtna:stage2/component_assembler/pulso",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.greenhouse.loop": {
+    "subtitle": "gtna.subtitle.stage2.greenhouse.loop",
+    "sounds": [
+      {
+        "name": "gtna:stage2/greenhouse/loop",
+        "volume": 0.65,
+        "attenuation_distance": 32,
+        "stream": true
+      }
+    ]
+  },
+  "stage2.greenhouse.partida": {
+    "subtitle": "gtna.subtitle.stage2.greenhouse.partida",
+    "sounds": [
+      {
+        "name": "gtna:stage2/greenhouse/partida",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.greenhouse.parada": {
+    "subtitle": "gtna.subtitle.stage2.greenhouse.parada",
+    "sounds": [
+      {
+        "name": "gtna:stage2/greenhouse/parada",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.greenhouse.pulso": {
+    "subtitle": "gtna.subtitle.stage2.greenhouse.pulso",
+    "sounds": [
+      {
+        "name": "gtna:stage2/greenhouse/pulso",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.reaction_furnace.loop": {
+    "subtitle": "gtna.subtitle.stage2.reaction_furnace.loop",
+    "sounds": [
+      {
+        "name": "gtna:stage2/reaction_furnace/loop",
+        "volume": 0.65,
+        "attenuation_distance": 32,
+        "stream": true
+      }
+    ]
+  },
+  "stage2.reaction_furnace.partida": {
+    "subtitle": "gtna.subtitle.stage2.reaction_furnace.partida",
+    "sounds": [
+      {
+        "name": "gtna:stage2/reaction_furnace/partida",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.reaction_furnace.parada": {
+    "subtitle": "gtna.subtitle.stage2.reaction_furnace.parada",
+    "sounds": [
+      {
+        "name": "gtna:stage2/reaction_furnace/parada",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.reaction_furnace.pulso": {
+    "subtitle": "gtna.subtitle.stage2.reaction_furnace.pulso",
+    "sounds": [
+      {
+        "name": "gtna:stage2/reaction_furnace/pulso",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.evaporation_plant.loop": {
+    "subtitle": "gtna.subtitle.stage2.evaporation_plant.loop",
+    "sounds": [
+      {
+        "name": "gtna:stage2/evaporation_plant/loop",
+        "volume": 0.65,
+        "attenuation_distance": 32,
+        "stream": true
+      }
+    ]
+  },
+  "stage2.evaporation_plant.partida": {
+    "subtitle": "gtna.subtitle.stage2.evaporation_plant.partida",
+    "sounds": [
+      {
+        "name": "gtna:stage2/evaporation_plant/partida",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.evaporation_plant.parada": {
+    "subtitle": "gtna.subtitle.stage2.evaporation_plant.parada",
+    "sounds": [
+      {
+        "name": "gtna:stage2/evaporation_plant/parada",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.evaporation_plant.pulso": {
+    "subtitle": "gtna.subtitle.stage2.evaporation_plant.pulso",
+    "sounds": [
+      {
+        "name": "gtna:stage2/evaporation_plant/pulso",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.desulfurizer.loop": {
+    "subtitle": "gtna.subtitle.stage2.desulfurizer.loop",
+    "sounds": [
+      {
+        "name": "gtna:stage2/desulfurizer/loop",
+        "volume": 0.65,
+        "attenuation_distance": 32,
+        "stream": true
+      }
+    ]
+  },
+  "stage2.desulfurizer.partida": {
+    "subtitle": "gtna.subtitle.stage2.desulfurizer.partida",
+    "sounds": [
+      {
+        "name": "gtna:stage2/desulfurizer/partida",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.desulfurizer.parada": {
+    "subtitle": "gtna.subtitle.stage2.desulfurizer.parada",
+    "sounds": [
+      {
+        "name": "gtna:stage2/desulfurizer/parada",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.desulfurizer.pulso": {
+    "subtitle": "gtna.subtitle.stage2.desulfurizer.pulso",
+    "sounds": [
+      {
+        "name": "gtna:stage2/desulfurizer/pulso",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.fishing_ground.loop": {
+    "subtitle": "gtna.subtitle.stage2.fishing_ground.loop",
+    "sounds": [
+      {
+        "name": "gtna:stage2/fishing_ground/loop",
+        "volume": 0.65,
+        "attenuation_distance": 32,
+        "stream": true
+      }
+    ]
+  },
+  "stage2.fishing_ground.partida": {
+    "subtitle": "gtna.subtitle.stage2.fishing_ground.partida",
+    "sounds": [
+      {
+        "name": "gtna:stage2/fishing_ground/partida",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.fishing_ground.parada": {
+    "subtitle": "gtna.subtitle.stage2.fishing_ground.parada",
+    "sounds": [
+      {
+        "name": "gtna:stage2/fishing_ground/parada",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.fishing_ground.pulso": {
+    "subtitle": "gtna.subtitle.stage2.fishing_ground.pulso",
+    "sounds": [
+      {
+        "name": "gtna:stage2/fishing_ground/pulso",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.large_pyrolyse_oven.loop": {
+    "subtitle": "gtna.subtitle.stage2.large_pyrolyse_oven.loop",
+    "sounds": [
+      {
+        "name": "gtna:stage2/large_pyrolyse_oven/loop",
+        "volume": 0.65,
+        "attenuation_distance": 32,
+        "stream": true
+      }
+    ]
+  },
+  "stage2.large_pyrolyse_oven.partida": {
+    "subtitle": "gtna.subtitle.stage2.large_pyrolyse_oven.partida",
+    "sounds": [
+      {
+        "name": "gtna:stage2/large_pyrolyse_oven/partida",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.large_pyrolyse_oven.parada": {
+    "subtitle": "gtna.subtitle.stage2.large_pyrolyse_oven.parada",
+    "sounds": [
+      {
+        "name": "gtna:stage2/large_pyrolyse_oven/parada",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.large_pyrolyse_oven.pulso": {
+    "subtitle": "gtna.subtitle.stage2.large_pyrolyse_oven.pulso",
+    "sounds": [
+      {
+        "name": "gtna:stage2/large_pyrolyse_oven/pulso",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.rocket_large_turbine.loop": {
+    "subtitle": "gtna.subtitle.stage2.rocket_large_turbine.loop",
+    "sounds": [
+      {
+        "name": "gtna:stage2/rocket_large_turbine/loop",
+        "volume": 0.65,
+        "attenuation_distance": 32,
+        "stream": true
+      }
+    ]
+  },
+  "stage2.rocket_large_turbine.partida": {
+    "subtitle": "gtna.subtitle.stage2.rocket_large_turbine.partida",
+    "sounds": [
+      {
+        "name": "gtna:stage2/rocket_large_turbine/partida",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.rocket_large_turbine.parada": {
+    "subtitle": "gtna.subtitle.stage2.rocket_large_turbine.parada",
+    "sounds": [
+      {
+        "name": "gtna:stage2/rocket_large_turbine/parada",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.rocket_large_turbine.pulso": {
+    "subtitle": "gtna.subtitle.stage2.rocket_large_turbine.pulso",
+    "sounds": [
+      {
+        "name": "gtna:stage2/rocket_large_turbine/pulso",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.vacuum_drying_furnace.loop": {
+    "subtitle": "gtna.subtitle.stage2.vacuum_drying_furnace.loop",
+    "sounds": [
+      {
+        "name": "gtna:stage2/vacuum_drying_furnace/loop",
+        "volume": 0.65,
+        "attenuation_distance": 32,
+        "stream": true
+      }
+    ]
+  },
+  "stage2.vacuum_drying_furnace.partida": {
+    "subtitle": "gtna.subtitle.stage2.vacuum_drying_furnace.partida",
+    "sounds": [
+      {
+        "name": "gtna:stage2/vacuum_drying_furnace/partida",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.vacuum_drying_furnace.parada": {
+    "subtitle": "gtna.subtitle.stage2.vacuum_drying_furnace.parada",
+    "sounds": [
+      {
+        "name": "gtna:stage2/vacuum_drying_furnace/parada",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.vacuum_drying_furnace.pulso": {
+    "subtitle": "gtna.subtitle.stage2.vacuum_drying_furnace.pulso",
+    "sounds": [
+      {
+        "name": "gtna:stage2/vacuum_drying_furnace/pulso",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.fuel_cell_generator.loop": {
+    "subtitle": "gtna.subtitle.stage2.fuel_cell_generator.loop",
+    "sounds": [
+      {
+        "name": "gtna:stage2/fuel_cell_generator/loop",
+        "volume": 0.65,
+        "attenuation_distance": 32,
+        "stream": true
+      }
+    ]
+  },
+  "stage2.fuel_cell_generator.partida": {
+    "subtitle": "gtna.subtitle.stage2.fuel_cell_generator.partida",
+    "sounds": [
+      {
+        "name": "gtna:stage2/fuel_cell_generator/partida",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.fuel_cell_generator.parada": {
+    "subtitle": "gtna.subtitle.stage2.fuel_cell_generator.parada",
+    "sounds": [
+      {
+        "name": "gtna:stage2/fuel_cell_generator/parada",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.fuel_cell_generator.pulso": {
+    "subtitle": "gtna.subtitle.stage2.fuel_cell_generator.pulso",
+    "sounds": [
+      {
+        "name": "gtna:stage2/fuel_cell_generator/pulso",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.industrial_flotation_cell.loop": {
+    "subtitle": "gtna.subtitle.stage2.industrial_flotation_cell.loop",
+    "sounds": [
+      {
+        "name": "gtna:stage2/industrial_flotation_cell/loop",
+        "volume": 0.65,
+        "attenuation_distance": 32,
+        "stream": true
+      }
+    ]
+  },
+  "stage2.industrial_flotation_cell.partida": {
+    "subtitle": "gtna.subtitle.stage2.industrial_flotation_cell.partida",
+    "sounds": [
+      {
+        "name": "gtna:stage2/industrial_flotation_cell/partida",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.industrial_flotation_cell.parada": {
+    "subtitle": "gtna.subtitle.stage2.industrial_flotation_cell.parada",
+    "sounds": [
+      {
+        "name": "gtna:stage2/industrial_flotation_cell/parada",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.industrial_flotation_cell.pulso": {
+    "subtitle": "gtna.subtitle.stage2.industrial_flotation_cell.pulso",
+    "sounds": [
+      {
+        "name": "gtna:stage2/industrial_flotation_cell/pulso",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.isa_mill.loop": {
+    "subtitle": "gtna.subtitle.stage2.isa_mill.loop",
+    "sounds": [
+      {
+        "name": "gtna:stage2/isa_mill/loop",
+        "volume": 0.65,
+        "attenuation_distance": 32,
+        "stream": true
+      }
+    ]
+  },
+  "stage2.isa_mill.partida": {
+    "subtitle": "gtna.subtitle.stage2.isa_mill.partida",
+    "sounds": [
+      {
+        "name": "gtna:stage2/isa_mill/partida",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.isa_mill.parada": {
+    "subtitle": "gtna.subtitle.stage2.isa_mill.parada",
+    "sounds": [
+      {
+        "name": "gtna:stage2/isa_mill/parada",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.isa_mill.pulso": {
+    "subtitle": "gtna.subtitle.stage2.isa_mill.pulso",
+    "sounds": [
+      {
+        "name": "gtna:stage2/isa_mill/pulso",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.large_greenhouse.loop": {
+    "subtitle": "gtna.subtitle.stage2.large_greenhouse.loop",
+    "sounds": [
+      {
+        "name": "gtna:stage2/large_greenhouse/loop",
+        "volume": 0.65,
+        "attenuation_distance": 32,
+        "stream": true
+      }
+    ]
+  },
+  "stage2.large_greenhouse.partida": {
+    "subtitle": "gtna.subtitle.stage2.large_greenhouse.partida",
+    "sounds": [
+      {
+        "name": "gtna:stage2/large_greenhouse/partida",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.large_greenhouse.parada": {
+    "subtitle": "gtna.subtitle.stage2.large_greenhouse.parada",
+    "sounds": [
+      {
+        "name": "gtna:stage2/large_greenhouse/parada",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.large_greenhouse.pulso": {
+    "subtitle": "gtna.subtitle.stage2.large_greenhouse.pulso",
+    "sounds": [
+      {
+        "name": "gtna:stage2/large_greenhouse/pulso",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.supercritical_steam_turbine.loop": {
+    "subtitle": "gtna.subtitle.stage2.supercritical_steam_turbine.loop",
+    "sounds": [
+      {
+        "name": "gtna:stage2/supercritical_steam_turbine/loop",
+        "volume": 0.65,
+        "attenuation_distance": 32,
+        "stream": true
+      }
+    ]
+  },
+  "stage2.supercritical_steam_turbine.partida": {
+    "subtitle": "gtna.subtitle.stage2.supercritical_steam_turbine.partida",
+    "sounds": [
+      {
+        "name": "gtna:stage2/supercritical_steam_turbine/partida",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.supercritical_steam_turbine.parada": {
+    "subtitle": "gtna.subtitle.stage2.supercritical_steam_turbine.parada",
+    "sounds": [
+      {
+        "name": "gtna:stage2/supercritical_steam_turbine/parada",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.supercritical_steam_turbine.pulso": {
+    "subtitle": "gtna.subtitle.stage2.supercritical_steam_turbine.pulso",
+    "sounds": [
+      {
+        "name": "gtna:stage2/supercritical_steam_turbine/pulso",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.void_miner_steam_gate_aged.loop": {
+    "subtitle": "gtna.subtitle.stage2.void_miner_steam_gate_aged.loop",
+    "sounds": [
+      {
+        "name": "gtna:stage2/void_miner_steam_gate_aged/loop",
+        "volume": 0.65,
+        "attenuation_distance": 32,
+        "stream": true
+      }
+    ]
+  },
+  "stage2.void_miner_steam_gate_aged.partida": {
+    "subtitle": "gtna.subtitle.stage2.void_miner_steam_gate_aged.partida",
+    "sounds": [
+      {
+        "name": "gtna:stage2/void_miner_steam_gate_aged/partida",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.void_miner_steam_gate_aged.parada": {
+    "subtitle": "gtna.subtitle.stage2.void_miner_steam_gate_aged.parada",
+    "sounds": [
+      {
+        "name": "gtna:stage2/void_miner_steam_gate_aged/parada",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.void_miner_steam_gate_aged.pulso": {
+    "subtitle": "gtna.subtitle.stage2.void_miner_steam_gate_aged.pulso",
+    "sounds": [
+      {
+        "name": "gtna:stage2/void_miner_steam_gate_aged/pulso",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.large_incubator.loop": {
+    "subtitle": "gtna.subtitle.stage2.large_incubator.loop",
+    "sounds": [
+      {
+        "name": "gtna:stage2/large_incubator/loop",
+        "volume": 0.65,
+        "attenuation_distance": 32,
+        "stream": true
+      }
+    ]
+  },
+  "stage2.large_incubator.partida": {
+    "subtitle": "gtna.subtitle.stage2.large_incubator.partida",
+    "sounds": [
+      {
+        "name": "gtna:stage2/large_incubator/partida",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.large_incubator.parada": {
+    "subtitle": "gtna.subtitle.stage2.large_incubator.parada",
+    "sounds": [
+      {
+        "name": "gtna:stage2/large_incubator/parada",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.large_incubator.pulso": {
+    "subtitle": "gtna.subtitle.stage2.large_incubator.pulso",
+    "sounds": [
+      {
+        "name": "gtna:stage2/large_incubator/pulso",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.me_storage.loop": {
+    "subtitle": "gtna.subtitle.stage2.me_storage.loop",
+    "sounds": [
+      {
+        "name": "gtna:stage2/me_storage/loop",
+        "volume": 0.65,
+        "attenuation_distance": 32,
+        "stream": true
+      }
+    ]
+  },
+  "stage2.me_storage.partida": {
+    "subtitle": "gtna.subtitle.stage2.me_storage.partida",
+    "sounds": [
+      {
+        "name": "gtna:stage2/me_storage/partida",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.me_storage.parada": {
+    "subtitle": "gtna.subtitle.stage2.me_storage.parada",
+    "sounds": [
+      {
+        "name": "gtna:stage2/me_storage/parada",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.me_storage.pulso": {
+    "subtitle": "gtna.subtitle.stage2.me_storage.pulso",
+    "sounds": [
+      {
+        "name": "gtna:stage2/me_storage/pulso",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.mega_alloy_blast_smelter.loop": {
+    "subtitle": "gtna.subtitle.stage2.mega_alloy_blast_smelter.loop",
+    "sounds": [
+      {
+        "name": "gtna:stage2/mega_alloy_blast_smelter/loop",
+        "volume": 0.65,
+        "attenuation_distance": 32,
+        "stream": true
+      }
+    ]
+  },
+  "stage2.mega_alloy_blast_smelter.partida": {
+    "subtitle": "gtna.subtitle.stage2.mega_alloy_blast_smelter.partida",
+    "sounds": [
+      {
+        "name": "gtna:stage2/mega_alloy_blast_smelter/partida",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.mega_alloy_blast_smelter.parada": {
+    "subtitle": "gtna.subtitle.stage2.mega_alloy_blast_smelter.parada",
+    "sounds": [
+      {
+        "name": "gtna:stage2/mega_alloy_blast_smelter/parada",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.mega_alloy_blast_smelter.pulso": {
+    "subtitle": "gtna.subtitle.stage2.mega_alloy_blast_smelter.pulso",
+    "sounds": [
+      {
+        "name": "gtna:stage2/mega_alloy_blast_smelter/pulso",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.nexus_molecular_forge.loop": {
+    "subtitle": "gtna.subtitle.stage2.nexus_molecular_forge.loop",
+    "sounds": [
+      {
+        "name": "gtna:stage2/nexus_molecular_forge/loop",
+        "volume": 0.65,
+        "attenuation_distance": 32,
+        "stream": true
+      }
+    ]
+  },
+  "stage2.nexus_molecular_forge.partida": {
+    "subtitle": "gtna.subtitle.stage2.nexus_molecular_forge.partida",
+    "sounds": [
+      {
+        "name": "gtna:stage2/nexus_molecular_forge/partida",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.nexus_molecular_forge.parada": {
+    "subtitle": "gtna.subtitle.stage2.nexus_molecular_forge.parada",
+    "sounds": [
+      {
+        "name": "gtna:stage2/nexus_molecular_forge/parada",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.nexus_molecular_forge.pulso": {
+    "subtitle": "gtna.subtitle.stage2.nexus_molecular_forge.pulso",
+    "sounds": [
+      {
+        "name": "gtna:stage2/nexus_molecular_forge/pulso",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.analysis_and_research_center.loop": {
+    "subtitle": "gtna.subtitle.stage2.analysis_and_research_center.loop",
+    "sounds": [
+      {
+        "name": "gtna:stage2/analysis_and_research_center/loop",
+        "volume": 0.65,
+        "attenuation_distance": 32,
+        "stream": true
+      }
+    ]
+  },
+  "stage2.analysis_and_research_center.partida": {
+    "subtitle": "gtna.subtitle.stage2.analysis_and_research_center.partida",
+    "sounds": [
+      {
+        "name": "gtna:stage2/analysis_and_research_center/partida",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.analysis_and_research_center.parada": {
+    "subtitle": "gtna.subtitle.stage2.analysis_and_research_center.parada",
+    "sounds": [
+      {
+        "name": "gtna:stage2/analysis_and_research_center/parada",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
+  },
+  "stage2.analysis_and_research_center.pulso": {
+    "subtitle": "gtna.subtitle.stage2.analysis_and_research_center.pulso",
+    "sounds": [
+      {
+        "name": "gtna:stage2/analysis_and_research_center/pulso",
+        "volume": 0.8,
+        "attenuation_distance": 32,
+        "stream": false
+      }
+    ]
   }
 }

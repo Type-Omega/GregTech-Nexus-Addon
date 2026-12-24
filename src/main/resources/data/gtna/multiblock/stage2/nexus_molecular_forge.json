@@ -1,0 +1,1112 @@
+{
+  "id": "gtna:nexus_molecular_forge",
+  "origin": "proposta local offline; não é pattern do jogo",
+  "tier": "ZPM",
+  "archetype": "forja Nexus D-437 pelas docas convergentes: manter painel frontal de zircônia e oferecer ferramental de montagem em quatro frentes",
+  "description": "Forja Nexus D-437 com quatro berços de montagem fora do pedestal: as novas pistas convergem pela base, sem invadir a câmara de vidro do item. A doca de zircônia permanece exatamente à frente, com a saída e o hatch dedicado disponíveis ao jogador.",
+  "legenda": {
+    "A": "gtceu:assembly_line_casing",
+    "B": "gtna:oxidation_resistant_hastelloy_n_mechanical_casing",
+    "C": "gtna:nexus_molecular_forge",
+    "D": "gtceu:high_power_casing",
+    "F": "gtna:magtech_casing",
+    "G": "gtna:process_machine_casing",
+    "H": "gtceu:zpm_energy_input_hatch",
+    "J": "gtceu:europium_frame",
+    "L": "gtna:me_craft_pattern_hatch",
+    "O": "gtceu:zpm_output_bus",
+    "P": "gtceu:purple_lamp",
+    "Q": "gtna:extreme_density_casing",
+    "R": "gtna:compressor_controller_casing",
+    "T": "gtna:hastelloy_n_frame",
+    "V": "gtna:naquadah_borosilicate_glass",
+    "Z": "gtna:zirconia_ceramic_high_strength_bending_resistance_mechanical_block",
+    "z": "gtna:zirconia_ceramic_high_strength_bending_resistance_mechanical_block"
+  },
+  "camadas_y_z_x": [
+    [
+      ".......BBBBBBB.......",
+      ".......BBBBBBB.......",
+      ".T.....BBBBBBB.....T.",
+      ".TT....BBBBBBB....TT.",
+      ".TBB....BBBBB....BBT.",
+      "..BBBB..BBBBB..BBBB..",
+      "...BBB..BBBBB..BBB...",
+      "..B.BBBBBBBBBBBBB.B..",
+      ".....BBBBBBBBBBB.....",
+      ".....BBBBBBBBBBB.....",
+      "TTBBBBBBBBBBBBBBBBBTT",
+      "TTBBBBBBBBBBBBBBBBBTT",
+      "TTBBBBBBBBBBBBBBBBBTT",
+      "TTBBBBBBBBBBBBBBBBBTT",
+      "TTBBBBBBBBBBBBBBBBBTT",
+      ".....BBBBBBBBBBB.....",
+      "..B..BBBBBBBBBBB..B..",
+      "....BBBBBBBBBBBBB....",
+      "..BBBB..BBBBB..BBBB..",
+      "..BBB...BBBBB...BBB..",
+      ".TBB....BBBBB....BBT.",
+      ".TT.....TTTTT.....TT.",
+      ".T......TTTTT......T."
+    ],
+    [
+      ".......TZZZZZT.......",
+      ".......TzzzzzT.......",
+      ".B.....TDDDDDT.....B.",
+      ".FB....TDDDDDT....BF.",
+      ".BTB....TBTBT....BTB.",
+      ".GBTBB..BTBTB..BBTBG.",
+      ".AAAAAAAAAAAAAAAAAAA.",
+      ".GB.BBBAAAAAAABBB.BG.",
+      ".....BAAAAAAAAAB.....",
+      ".....AAQTBGBTQAA.....",
+      "BBTBAAATTBGBTTAAABTBB",
+      "BBBTAAABTBGBTBAAATBBB",
+      "BBTBAAAGTBGBTGAAABTBB",
+      "BBBTAAABTBGBTBAAATBBB",
+      "BBTBAAATTBGBTTAAABTBB",
+      ".....AAQTBGBTQAA.....",
+      ".GB..BAAAAAAAAAB..BG.",
+      ".AAAAAAAAAAAAAAAAAAA.",
+      ".GBBTB..AAAAA..BTBBG.",
+      "..BTB...BTBTB...BTB..",
+      ".BTB....TBTBT....BTB.",
+      ".FB.....BBBBB.....BF.",
+      ".B......BBBBB......B."
+    ],
+    [
+      ".......PZZOZZP.......",
+      ".......BzzzzzB.......",
+      ".......BDDDDDB.......",
+      ".G.....BDDDDDB.....G.",
+      ".....................",
+      ".GBDDB.........BDDBG.",
+      ".GGGGGGGGGGGGGGGGGGG.",
+      ".GBDDB..TBGBT..BDDBG.",
+      ".......ABBGBBA.......",
+      "......AABDGDBAA......",
+      ".....TBBBDADBBBT.....",
+      ".....BBDBDADBDBB.....",
+      ".....GGGBDADBGGG.....",
+      ".....BBDBDADBDBB.....",
+      ".....TBBBDADBBBT.....",
+      "......AABDGDBAA......",
+      ".GBDDB.ABBGBBA.BDDBG.",
+      ".GGGGGGGGGGGGGGGGGGG.",
+      ".GBDDB.........BDDBG.",
+      ".....................",
+      ".....................",
+      ".G.................G.",
+      "....................."
+    ],
+    [
+      ".......TZHCZZT.......",
+      ".......BzzzzzB.......",
+      ".......BDDDDDB.......",
+      ".......BDDDDDB.......",
+      ".BFFFF.........FFFFB.",
+      ".GBBBB..TBGBT..BBBBG.",
+      ".GBBBB..TBGBT..BBBBG.",
+      ".GBBBB..BDGDB..BBBBG.",
+      ".BFFFF..BDADB..FFFFB.",
+      ".......DDDDDDD.......",
+      "...TTBBDDDDDDDBBTT...",
+      "...BBDDDDRRRDDDDBB...",
+      "...GGGADDRRRDDAGGG...",
+      "...BBDDDDRRRDDDDBB...",
+      "...TTBBDDDDDDDBBTT...",
+      ".BFFFF.DDDDDDD.FFFFB.",
+      ".GBBBB..BDADB..BBBBG.",
+      ".GBBBB..BDGDB..BBBBG.",
+      ".GBBBB..TBGBT..BBBBG.",
+      ".BFFFF..TBGBT..FFFFB.",
+      "..GJ.............JG..",
+      ".....................",
+      "....................."
+    ],
+    [
+      ".......PZZLZZP.......",
+      ".......BzzzzzB.......",
+      ".......BDDDDDB.......",
+      ".......BDDDDDB.......",
+      ".BDDDD..TBGBT..DDDDB.",
+      ".TFFFF..BBGBB..FFFFT.",
+      ".TFFFF..BDADB..FFFFT.",
+      ".TFFFF..BDADB..FFFFT.",
+      ".BDDDD.........DDDDB.",
+      "........DDDDD........",
+      "..TBBB.DDDDDDD.BBBT..",
+      "..BBDD.DDRRRDD.DDBB..",
+      "..GGAA.DDRRRDD.AAGG..",
+      "..BBDD.DDRRRDD.DDBB..",
+      "..TBBB.DDDDDDD.BBBT..",
+      ".BDDDD..DDDDD..DDDDB.",
+      ".TFFFF.........FFFFT.",
+      ".TFFFF..BDADB..FFFFT.",
+      ".TFFFF..BDADB..FFFFT.",
+      ".BDDDD..BBGBB..DDDDB.",
+      "..F.....TBGBT.....F..",
+      ".....................",
+      "....................."
+    ],
+    [
+      ".......TZZZZZT.......",
+      ".......TzzzzzT.......",
+      ".......TDDDDDT.......",
+      ".......TDDDDDT.......",
+      ".BG.....TBGBT.....GB.",
+      ".G......BDADB......G.",
+      ".G.................G.",
+      ".G.................G.",
+      ".B.................B.",
+      ".....................",
+      "..TB.............BT..",
+      "..BD.............DB..",
+      "..GA......J......AG..",
+      "..BD.............DB..",
+      "..TB.............BT..",
+      ".B.................B.",
+      ".G.................G.",
+      ".G.................G.",
+      ".G.................G.",
+      ".B......BDADB......B.",
+      "..G.....TBGBT.....G..",
+      ".....................",
+      "....................."
+    ],
+    [
+      ".......BBPPPBB.......",
+      "........BBBBB........",
+      "........BBBBB........",
+      "........BBBBB........",
+      ".BG.....BDGDB.....GB.",
+      ".G......BDADB......G.",
+      ".G.................G.",
+      ".P.................P.",
+      ".B.................B.",
+      ".....................",
+      ".TBB.............BBT.",
+      ".BDD.............DDB.",
+      ".GGA......J......AGG.",
+      ".BDD.............DDB.",
+      ".TBB.............BBT.",
+      ".B.................B.",
+      ".G.................G.",
+      ".G.................G.",
+      ".P.................P.",
+      ".B......BDADB......B.",
+      "..G.....BDGDB.....G..",
+      "........TBGBT........",
+      "....................."
+    ],
+    [
+      ".....................",
+      ".....................",
+      ".....................",
+      "........BBGBB........",
+      ".BFJ....BDADB....JFB.",
+      ".G.................G.",
+      ".G.................G.",
+      ".G.................G.",
+      ".B.................B.",
+      "..........V..........",
+      ".BB......VVV......BB.",
+      ".BD......VVV......DB.",
+      ".GA.....VVJVV.....AG.",
+      ".BD......VVV......DB.",
+      ".BB......VVV......BB.",
+      ".B........V........B.",
+      ".G.................G.",
+      ".G.................G.",
+      ".G.................G.",
+      ".BJJ.............JJB.",
+      "..FJ....BDADB....JF..",
+      "........BBGBB........",
+      "....................."
+    ],
+    [
+      ".....................",
+      ".....................",
+      "........TBGBT........",
+      "........BDGDB........",
+      ".BFJ.............JFB.",
+      ".T.................T.",
+      ".T.................T.",
+      ".T.................T.",
+      ".B.................B.",
+      ".........VVV.........",
+      "TB......JVVVJ......BT",
+      "BD......VVQVV......DB",
+      "GG.....VVQQQVV.....GG",
+      "BD......VVQVV......DB",
+      "TB......JVVVJ......BT",
+      ".B.......VVV.......B.",
+      ".T.................T.",
+      ".T.................T.",
+      ".T.................T.",
+      ".B.G.............G.B.",
+      "..FJ.............JF..",
+      "........BDGDB........",
+      "........TBGBT........"
+    ],
+    [
+      ".....................",
+      ".....................",
+      "........TBGBT........",
+      "........BDADB........",
+      ".....................",
+      ".GBBBB.........BBBBG.",
+      ".GB...............BG.",
+      ".GBBB...........BBBG.",
+      ".........VVV.........",
+      ".........VVV.........",
+      "TB.....VJJ.JJV.....BT",
+      "BD.....VV.Q.VV.....DB",
+      "GA....VV.QQQ.VV....AG",
+      "BD.....VV.Q.VV.....DB",
+      "TB.....VJJ.JJV.....BT",
+      ".........VVV.........",
+      ".GBBB....VVV....BBBG.",
+      ".GB...............BG.",
+      ".GBBBB.........BBBBG.",
+      "...G.............G...",
+      ".....................",
+      "........BDADB........",
+      "........TBGBT........"
+    ],
+    [
+      ".....................",
+      ".....................",
+      "........TBGBT........",
+      "........BTTTB........",
+      "......TTT...TTT......",
+      "...FFT.........TFF...",
+      "....T...........T....",
+      "...T.............T...",
+      "..T......VVV......T..",
+      "..T.....VV.VV.....T..",
+      "TBT....VV.Q.VV....TBT",
+      "BT....VV.JQJ.VV....TB",
+      "GT......QQRQQ......TG",
+      "BT....VV.JQJ.VV....TB",
+      "TBT....VV.Q.VV....TBT",
+      "..T.....VV.VV.....T..",
+      "..T......VVV......T..",
+      "...T.............T...",
+      "....T...........T....",
+      "...FFT.........TFF...",
+      "......TTT...TTT......",
+      "........BTTTB........",
+      "........TBGBT........"
+    ],
+    [
+      ".....................",
+      ".....................",
+      "........FBGBF........",
+      ".......PFFFFFP.......",
+      ".....FFFFFFFFFFF.....",
+      "...FFFF.......FFFF...",
+      "...FFF.........FFF...",
+      "..FFF...........FFF..",
+      "..FF...VVV.VVV...FF..",
+      ".FF....VVQQQVV....FF.",
+      "FPF...VV.Q.Q.VV...FPF",
+      "BFF.....QQRQQ.....FFB",
+      "GFF....QQRQRQQ....FFG",
+      "BFF.....QQRQQ.....FFB",
+      "FPF...VV.Q.Q.VV...FPF",
+      ".FF....VVQQQVV....FF.",
+      "..FF...VVV.VVV...FF..",
+      "..FFF...........FFF..",
+      "...FFF.........FFF...",
+      "...FFFF.......FFFF...",
+      ".....FFFFFFFFFFF.....",
+      ".......PFFFFFP.......",
+      "........FBGBF........"
+    ],
+    [
+      ".....................",
+      ".....................",
+      "........TBGBT........",
+      "........BTTTB........",
+      "......TTT...TTT......",
+      ".....T.........T.....",
+      "....T...........T....",
+      "...T.............T...",
+      "..T......VVV......T..",
+      "..T.....VV.VV.....T..",
+      "TBT...VVV.Q.VVV...TBT",
+      "BT....VV.JQJ.VV....TB",
+      "GT......QQRQQ......TG",
+      "BT....VV.JQJ.VV....TB",
+      "TBT...VVV.Q.VVV...TBT",
+      "..T.....VV.VV.....T..",
+      "..T......VVV......T..",
+      "...T.............T...",
+      "....T...........T....",
+      ".....T.........T.....",
+      "......TTT...TTT......",
+      "........BTTTB........",
+      "........TBGBT........"
+    ],
+    [
+      ".....................",
+      ".....................",
+      "........TBGBT........",
+      "........BDADB........",
+      ".....................",
+      ".....................",
+      "....F...........F....",
+      ".....................",
+      "..........V..........",
+      ".........VVV.........",
+      "TB.....VJJ.JJV.....BT",
+      "BD.....VV.Q.VV.....DB",
+      "GA....VV.QQQ.VV....AG",
+      "BD.....VV.Q.VV.....DB",
+      "TB.....VJJ.JJV.....BT",
+      ".........VVV.........",
+      "..........V..........",
+      ".....................",
+      "....F...........F....",
+      ".....................",
+      ".....................",
+      "........BDADB........",
+      "........TBGBT........"
+    ],
+    [
+      ".....................",
+      ".....................",
+      "........TBGBT........",
+      "........BDGDB........",
+      ".....................",
+      ".....................",
+      "....G...........G....",
+      ".....................",
+      "..........V..........",
+      ".........VVV.........",
+      "TB......JVVVJ......BT",
+      "BD......VVQVV......DB",
+      "GG.....VVQQQVV.....GG",
+      "BD......VVQVV......DB",
+      "TB......JVVVJ......BT",
+      ".........VVV.........",
+      "..........V..........",
+      ".....................",
+      "....G...........G....",
+      ".....................",
+      ".....................",
+      "........BDGDB........",
+      "........TBGBT........"
+    ],
+    [
+      ".....................",
+      ".....................",
+      ".....................",
+      "........BBGBB........",
+      "........BDADB........",
+      ".....................",
+      "....GJ.........JG....",
+      "....JF.........FJ....",
+      ".....................",
+      ".....................",
+      ".BB.......V.......BB.",
+      ".BD.....VVVVV.....DB.",
+      ".GA.....VVJVV.....AG.",
+      ".BD.....VVVVV.....DB.",
+      ".BB.......V.......BB.",
+      ".....................",
+      ".....................",
+      "....JF.........FJ....",
+      "....GJ.........JG....",
+      ".....................",
+      "........BDADB........",
+      "........BBGBB........",
+      "....................."
+    ],
+    [
+      ".....................",
+      ".....................",
+      ".....................",
+      "........TBGBT........",
+      "........BDGDB........",
+      "........BDADB........",
+      ".....................",
+      "....FF.........FF....",
+      ".....................",
+      ".....................",
+      ".TBB.............BBT.",
+      ".BDD.............DDB.",
+      ".GGA......J......AGG.",
+      ".BDD.............DDB.",
+      ".TBB.............BBT.",
+      ".....................",
+      ".....................",
+      "....FF.........FF....",
+      ".....................",
+      "........BDADB........",
+      "........BDGDB........",
+      "........TBGBT........",
+      "....................."
+    ],
+    [
+      ".....................",
+      ".....................",
+      ".....................",
+      ".....................",
+      "........TBGBT........",
+      "........BDADB........",
+      ".....................",
+      "....GG.........GG....",
+      ".....................",
+      ".....................",
+      "..TB.............BT..",
+      "..BD.............DB..",
+      "..GA......J......AG..",
+      "..BD.............DB..",
+      "..TB.............BT..",
+      ".....................",
+      ".....................",
+      "....GG.........GG....",
+      ".....................",
+      "........BDADB........",
+      "........TBGBT........",
+      ".....................",
+      "....................."
+    ],
+    [
+      ".....................",
+      ".....................",
+      ".....................",
+      ".....................",
+      "........TBGBT........",
+      "........BBGBB........",
+      "........BDADB........",
+      "........BDADB........",
+      ".....................",
+      ".....................",
+      "..TBBB.........BBBT..",
+      "..BBDD.........DDBB..",
+      "..GGAA....J....AAGG..",
+      "..BBDD.........DDBB..",
+      "..TBBB.........BBBT..",
+      ".....................",
+      ".....................",
+      "........BDADB........",
+      "........BDADB........",
+      "........BBGBB........",
+      "........TBGBT........",
+      ".....................",
+      "....................."
+    ],
+    [
+      ".....................",
+      ".....................",
+      ".....................",
+      ".....................",
+      ".....................",
+      "........TBGBT........",
+      "........TBGBT........",
+      "........BDGDB........",
+      "........BDADB........",
+      ".......DDDDDDD.......",
+      "...TTBBDDDDDDDBBTT...",
+      "...BBDDDDDDDDDDDBB...",
+      "...GGGADDDDDDDAGGG...",
+      "...BBDDDDDDDDDDDBB...",
+      "...TTBBDDDDDDDBBTT...",
+      ".......DDDDDDD.......",
+      "........BDADB........",
+      "........BDGDB........",
+      "........TBGBT........",
+      "........TBGBT........",
+      ".....................",
+      ".....................",
+      "....................."
+    ],
+    [
+      ".....................",
+      ".....................",
+      ".....................",
+      ".....................",
+      ".....................",
+      ".....................",
+      ".....................",
+      "........TBGBT........",
+      "........BBGBB........",
+      "........BDGDB........",
+      ".....TBBBDADBBBT.....",
+      ".....BBDBDADBDBB.....",
+      ".....GGGBDADBGGG.....",
+      ".....BBDBDADBDBB.....",
+      ".....TBBBDADBBBT.....",
+      "........BDGDB........",
+      "........BBGBB........",
+      "........TBGBT........",
+      ".....................",
+      ".....................",
+      ".....................",
+      ".....................",
+      "....................."
+    ],
+    [
+      ".....................",
+      ".....................",
+      ".....................",
+      ".....................",
+      ".....................",
+      ".....................",
+      ".....................",
+      ".....................",
+      ".....................",
+      "........TBGBT........",
+      ".......TTBGBTT.......",
+      ".......BTBGBTB.......",
+      ".......GTBGBTG.......",
+      ".......BTBGBTB.......",
+      ".......TTBGBTT.......",
+      "........TBGBT........",
+      ".....................",
+      ".....................",
+      ".....................",
+      ".....................",
+      ".....................",
+      ".....................",
+      "....................."
+    ],
+    [
+      ".....................",
+      ".....................",
+      ".....................",
+      ".....................",
+      ".....................",
+      ".....................",
+      ".....................",
+      ".....................",
+      ".....................",
+      ".....................",
+      ".........BBB.........",
+      "........BAAAB........",
+      "........BAPAB........",
+      "........BAAAB........",
+      ".........BBB.........",
+      ".....................",
+      ".....................",
+      ".....................",
+      ".....................",
+      ".....................",
+      ".....................",
+      ".....................",
+      "....................."
+    ]
+  ],
+  "ports": [
+    {
+      "pos": [
+        10,
+        3,
+        0
+      ],
+      "face": "N",
+      "normal": [
+        0,
+        0,
+        -1
+      ],
+      "role": "Controller D-437",
+      "symbol": "C"
+    },
+    {
+      "pos": [
+        9,
+        3,
+        0
+      ],
+      "face": "N",
+      "normal": [
+        0,
+        0,
+        -1
+      ],
+      "role": "energia ZPM",
+      "symbol": "H"
+    },
+    {
+      "pos": [
+        10,
+        2,
+        0
+      ],
+      "face": "N",
+      "normal": [
+        0,
+        0,
+        -1
+      ],
+      "role": "saída de itens ZPM",
+      "symbol": "O"
+    },
+    {
+      "pos": [
+        10,
+        4,
+        0
+      ],
+      "face": "N",
+      "normal": [
+        0,
+        0,
+        -1
+      ],
+      "role": "hatch ME Craft Pattern",
+      "symbol": "L"
+    }
+  ],
+  "workspaces": [
+    {
+      "name": "berco_de_montagem_1",
+      "min": [
+        2,
+        5,
+        5
+      ],
+      "max": [
+        5,
+        8,
+        7
+      ],
+      "bounds": "inclusive cells; max+1 geometrical surface",
+      "anchors": [
+        [
+          2,
+          4,
+          5
+        ],
+        [
+          5,
+          4,
+          7
+        ],
+        [
+          1,
+          6,
+          5
+        ],
+        [
+          1,
+          6,
+          7
+        ]
+      ],
+      "anchor_faces": [
+        {
+          "pos": [
+            2,
+            4,
+            5
+          ],
+          "face": "U",
+          "normal": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "pos": [
+            5,
+            4,
+            7
+          ],
+          "face": "U",
+          "normal": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "pos": [
+            1,
+            6,
+            5
+          ],
+          "face": "E",
+          "normal": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "pos": [
+            1,
+            6,
+            7
+          ],
+          "face": "E",
+          "normal": [
+            1,
+            0,
+            0
+          ]
+        }
+      ],
+      "notes": "Garras de sincronização apontam para o núcleo sem entrar no envelope de item existente. Não desenhar estrela permanente: renderItem() pode estar vazio e a estrela é só showcase."
+    },
+    {
+      "name": "berco_de_montagem_2",
+      "min": [
+        15,
+        5,
+        5
+      ],
+      "max": [
+        18,
+        8,
+        7
+      ],
+      "bounds": "inclusive cells; max+1 geometrical surface",
+      "anchors": [
+        [
+          15,
+          4,
+          5
+        ],
+        [
+          18,
+          4,
+          7
+        ],
+        [
+          19,
+          6,
+          5
+        ],
+        [
+          19,
+          6,
+          7
+        ]
+      ],
+      "anchor_faces": [
+        {
+          "pos": [
+            15,
+            4,
+            5
+          ],
+          "face": "U",
+          "normal": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "pos": [
+            18,
+            4,
+            7
+          ],
+          "face": "U",
+          "normal": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "pos": [
+            19,
+            6,
+            5
+          ],
+          "face": "W",
+          "normal": [
+            -1,
+            0,
+            0
+          ]
+        },
+        {
+          "pos": [
+            19,
+            6,
+            7
+          ],
+          "face": "W",
+          "normal": [
+            -1,
+            0,
+            0
+          ]
+        }
+      ],
+      "notes": "Garras de sincronização apontam para o núcleo sem entrar no envelope de item existente. Não desenhar estrela permanente: renderItem() pode estar vazio e a estrela é só showcase."
+    },
+    {
+      "name": "berco_de_montagem_3",
+      "min": [
+        2,
+        5,
+        16
+      ],
+      "max": [
+        5,
+        8,
+        18
+      ],
+      "bounds": "inclusive cells; max+1 geometrical surface",
+      "anchors": [
+        [
+          2,
+          4,
+          16
+        ],
+        [
+          5,
+          4,
+          18
+        ],
+        [
+          1,
+          6,
+          16
+        ],
+        [
+          1,
+          6,
+          18
+        ]
+      ],
+      "anchor_faces": [
+        {
+          "pos": [
+            2,
+            4,
+            16
+          ],
+          "face": "U",
+          "normal": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "pos": [
+            5,
+            4,
+            18
+          ],
+          "face": "U",
+          "normal": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "pos": [
+            1,
+            6,
+            16
+          ],
+          "face": "E",
+          "normal": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "pos": [
+            1,
+            6,
+            18
+          ],
+          "face": "E",
+          "normal": [
+            1,
+            0,
+            0
+          ]
+        }
+      ],
+      "notes": "Garras de sincronização apontam para o núcleo sem entrar no envelope de item existente. Não desenhar estrela permanente: renderItem() pode estar vazio e a estrela é só showcase."
+    },
+    {
+      "name": "berco_de_montagem_4",
+      "min": [
+        15,
+        5,
+        16
+      ],
+      "max": [
+        18,
+        8,
+        18
+      ],
+      "bounds": "inclusive cells; max+1 geometrical surface",
+      "anchors": [
+        [
+          15,
+          4,
+          16
+        ],
+        [
+          18,
+          4,
+          18
+        ],
+        [
+          19,
+          6,
+          16
+        ],
+        [
+          19,
+          6,
+          18
+        ]
+      ],
+      "anchor_faces": [
+        {
+          "pos": [
+            15,
+            4,
+            16
+          ],
+          "face": "U",
+          "normal": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "pos": [
+            18,
+            4,
+            18
+          ],
+          "face": "U",
+          "normal": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "pos": [
+            19,
+            6,
+            16
+          ],
+          "face": "W",
+          "normal": [
+            -1,
+            0,
+            0
+          ]
+        },
+        {
+          "pos": [
+            19,
+            6,
+            18
+          ],
+          "face": "W",
+          "normal": [
+            -1,
+            0,
+            0
+          ]
+        }
+      ],
+      "notes": "Garras de sincronização apontam para o núcleo sem entrar no envelope de item existente. Não desenhar estrela permanente: renderItem() pode estar vazio e a estrela é só showcase."
+    }
+  ],
+  "axes": {
+    "x": "direita",
+    "y": "cima",
+    "z": "fundo",
+    "front": "N = -Z"
+  },
+  "dimensions": {
+    "x": 21,
+    "y": 23,
+    "z": 23
+  },
+  "counts": {
+    "gtna:oxidation_resistant_hastelloy_n_mechanical_casing": 1034,
+    "gtna:hastelloy_n_frame": 390,
+    "gtna:zirconia_ceramic_high_strength_bending_resistance_mechanical_block": 46,
+    "gtceu:high_power_casing": 419,
+    "gtna:magtech_casing": 230,
+    "gtceu:assembly_line_casing": 192,
+    "gtna:extreme_density_casing": 63,
+    "gtna:process_machine_casing": 292,
+    "gtceu:purple_lamp": 20,
+    "gtceu:zpm_output_bus": 1,
+    "gtceu:zpm_energy_input_hatch": 1,
+    "gtna:nexus_molecular_forge": 1,
+    "gtna:compressor_controller_casing": 24,
+    "gtceu:europium_frame": 61,
+    "gtna:me_craft_pattern_hatch": 1,
+    "gtna:naquadah_borosilicate_glass": 228
+  },
+  "solid_count": 3003,
+  "roles_cells": {
+    "corpo": 1861,
+    "esqueleto": 894,
+    "foco": 248
+  },
+  "roles_exposed_faces": {
+    "corpo": 2509,
+    "esqueleto": 1399,
+    "foco": 595
+  },
+  "roles_exposed_pct": {
+    "corpo": 55.72,
+    "esqueleto": 31.07,
+    "foco": 13.21
+  },
+  "role_by_symbol": {
+    "B": "corpo",
+    "C": "corpo",
+    "I": "corpo",
+    "O": "corpo",
+    "L": "corpo",
+    "K": "corpo",
+    "H": "corpo",
+    "Y": "corpo",
+    "M": "corpo",
+    "U": "corpo",
+    "D": "esqueleto",
+    "R": "esqueleto",
+    "P": "foco",
+    "T": "esqueleto",
+    "V": "foco",
+    "F": "corpo",
+    "A": "corpo",
+    "G": "corpo",
+    "Z": "corpo",
+    "z": "corpo",
+    "J": "esqueleto",
+    "Q": "corpo"
+  },
+  "notes": [
+    "Painel preservado: 21 D + 25 d de zircônia material no exemplar e três portas variáveis já instaladas à frente; mínimo contratual 20. O centro dos 228 vidros originais continua (10.5, 11.473684210526315, 12.5) em coordenadas centradas nos blocos.",
+    "O item de 7 unidades de escala, os nanites e os estados nativos referenciam a câmara anterior. Outras garras são hipótese visual offline; a malha não deve exibir Nether Star durante repouso sem item real.",
+    "Alias upstream exato ainda não identificado; afirmar apenas atribuição GTNASources e não fingir ter extraído a máquina diretamente de um ID GTO independente."
+  ],
+  "qa": {
+    "connected": true,
+    "controller_count": 1,
+    "empty_workspace": true,
+    "clear_port_external_ray_first_three_cells": true,
+    "cardinal_orientations": "Teste geométrico, não formação de máquina; girar grade conserva acessos externos."
+  }
+}

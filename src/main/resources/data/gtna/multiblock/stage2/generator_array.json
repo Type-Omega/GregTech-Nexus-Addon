@@ -1,0 +1,418 @@
+{
+  "id": "gtna:generator_array",
+  "origin": "proposta local offline; não é pattern do jogo",
+  "tier": "LV",
+  "archetype": "banco em pente de quatro berços de geradores, uma espinha de distribuição recuada",
+  "description": "Espinha única de utilidades e quatro trilhos de encaixe em pente, voltados ao corredor aberto. O gabinete elétrico está no extremo, não à frente dos cartuchos.",
+  "legenda": {
+    "A": "gtceu:yellow_stripes_block_a",
+    "B": "gtceu:heatproof_machine_casing",
+    "C": "gtna:generator_array",
+    "D": "gtceu:solid_machine_casing",
+    "I": "gtceu:lv_input_bus",
+    "K": "gtceu:lv_output_hatch",
+    "L": "gtceu:lv_input_hatch",
+    "M": "gtceu:maintenance_hatch",
+    "P": "gtceu:steel_pipe_casing",
+    "R": "gtceu:steel_gearbox",
+    "V": "gtceu:tempered_glass",
+    "Y": "gtceu:lv_energy_output_hatch"
+  },
+  "camadas_y_z_x": [
+    [
+      "...........BB",
+      ".DD.DD.DD.DBB",
+      "............D",
+      "............D",
+      ".BBBBBBBBBBB.",
+      "BBBBBBBBBBBDD",
+      "DDD........DD",
+      "DDD..........",
+      "DDD.........."
+    ],
+    [
+      "...........BI",
+      ".AB.AB.AB.ABB",
+      ".RB.RB.RB.RBB",
+      ".RB.RB.RB.RBB",
+      ".BB.BB.BB.BBD",
+      "BBBBBBBBBBBBD",
+      "BBBLBKBBBBBBD",
+      "BBB..........",
+      "DBM.........."
+    ],
+    [
+      ".............",
+      ".............",
+      ".............",
+      ".............",
+      "............C",
+      "BPPBPPBPPBPPD",
+      "BBB........DB",
+      "Y.B..........",
+      "DBB.........."
+    ],
+    [
+      ".............",
+      ".............",
+      ".............",
+      ".............",
+      "............D",
+      "BVVBVVBVVBVVD",
+      "ABB........BB",
+      "B.B..........",
+      "DRR.........."
+    ],
+    [
+      ".............",
+      ".............",
+      ".............",
+      ".............",
+      ".............",
+      "BBB..........",
+      "BBB..........",
+      "BBB..........",
+      "DBB.........."
+    ],
+    [
+      ".............",
+      ".............",
+      ".............",
+      ".............",
+      ".............",
+      ".............",
+      ".BB..........",
+      ".BB..........",
+      "............."
+    ]
+  ],
+  "ports": [
+    {
+      "pos": [
+        12,
+        2,
+        4
+      ],
+      "face": "N",
+      "normal": [
+        0,
+        0,
+        -1
+      ],
+      "role": "Controller",
+      "symbol": "C"
+    },
+    {
+      "pos": [
+        12,
+        1,
+        0
+      ],
+      "face": "N",
+      "normal": [
+        0,
+        0,
+        -1
+      ],
+      "role": "bus para até quatro geradores correspondentes, exatamente uma entrada",
+      "symbol": "I"
+    },
+    {
+      "pos": [
+        0,
+        2,
+        7
+      ],
+      "face": "W",
+      "normal": [
+        -1,
+        0,
+        0
+      ],
+      "role": "dínamo: uma saída EU",
+      "symbol": "Y"
+    },
+    {
+      "pos": [
+        2,
+        1,
+        8
+      ],
+      "face": "S",
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "role": "manutenção",
+      "symbol": "M"
+    },
+    {
+      "pos": [
+        3,
+        1,
+        6
+      ],
+      "face": "S",
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "role": "combustível/vapor (1 de até 4 entradas fluido)",
+      "symbol": "L"
+    },
+    {
+      "pos": [
+        5,
+        1,
+        6
+      ],
+      "face": "S",
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "role": "exaustão/retorno da receita (0–1 saída fluido)",
+      "symbol": "K"
+    }
+  ],
+  "workspaces": [
+    {
+      "name": "bercos_de_geradores",
+      "min": [
+        1,
+        2,
+        1
+      ],
+      "max": [
+        11,
+        4,
+        4
+      ],
+      "bounds": "inclusive cells; max+1 geometrical surface",
+      "anchors": [
+        [
+          1,
+          2,
+          5
+        ],
+        [
+          4,
+          2,
+          5
+        ],
+        [
+          7,
+          2,
+          5
+        ],
+        [
+          10,
+          2,
+          5
+        ],
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          4,
+          1,
+          2
+        ],
+        [
+          7,
+          1,
+          2
+        ],
+        [
+          10,
+          1,
+          2
+        ]
+      ],
+      "anchor_faces": [
+        {
+          "pos": [
+            1,
+            2,
+            5
+          ],
+          "face": "N",
+          "normal": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "pos": [
+            4,
+            2,
+            5
+          ],
+          "face": "N",
+          "normal": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "pos": [
+            7,
+            2,
+            5
+          ],
+          "face": "N",
+          "normal": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "pos": [
+            10,
+            2,
+            5
+          ],
+          "face": "N",
+          "normal": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "pos": [
+            1,
+            1,
+            2
+          ],
+          "face": "U",
+          "normal": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "pos": [
+            4,
+            1,
+            2
+          ],
+          "face": "U",
+          "normal": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "pos": [
+            7,
+            1,
+            2
+          ],
+          "face": "U",
+          "normal": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "pos": [
+            10,
+            1,
+            2
+          ],
+          "face": "U",
+          "normal": [
+            0,
+            1,
+            0
+          ]
+        }
+      ],
+      "notes": "Quatro tomadas de transmissão na espinha, trilhos por baixo. Os cartuchos devem contrastar com o metal claro e representar geradores congruentes; sem inserir um quinto gerador."
+    }
+  ],
+  "axes": {
+    "x": "direita",
+    "y": "cima",
+    "z": "fundo",
+    "front": "N = -Z"
+  },
+  "dimensions": {
+    "x": 13,
+    "y": 6,
+    "z": 9
+  },
+  "counts": {
+    "gtceu:heatproof_machine_casing": 112,
+    "gtceu:solid_machine_casing": 33,
+    "gtceu:yellow_stripes_block_a": 5,
+    "gtceu:steel_pipe_casing": 8,
+    "gtceu:tempered_glass": 8,
+    "gtceu:lv_input_hatch": 1,
+    "gtceu:lv_output_hatch": 1,
+    "gtceu:steel_gearbox": 10,
+    "gtceu:lv_energy_output_hatch": 1,
+    "gtceu:maintenance_hatch": 1,
+    "gtna:generator_array": 1,
+    "gtceu:lv_input_bus": 1
+  },
+  "solid_count": 182,
+  "roles_cells": {
+    "corpo": 118,
+    "esqueleto": 51,
+    "foco": 13
+  },
+  "roles_exposed_faces": {
+    "corpo": 201,
+    "esqueleto": 105,
+    "foco": 38
+  },
+  "roles_exposed_pct": {
+    "corpo": 58.43,
+    "esqueleto": 30.52,
+    "foco": 11.05
+  },
+  "role_by_symbol": {
+    "B": "corpo",
+    "C": "corpo",
+    "I": "corpo",
+    "O": "corpo",
+    "L": "corpo",
+    "K": "corpo",
+    "H": "corpo",
+    "Y": "corpo",
+    "M": "corpo",
+    "U": "corpo",
+    "D": "esqueleto",
+    "R": "esqueleto",
+    "P": "esqueleto",
+    "T": "esqueleto",
+    "V": "foco",
+    "F": "foco",
+    "A": "foco",
+    "G": "foco"
+  },
+  "notes": [
+    "Array aceita até 4 geradores GTCEu iguais de classe e tier. Vapor, gás ou combustão; receita continua sendo a do gerador instalado. A proposta não dá capacidade por bloco visível.",
+    "Blocos de vidro na mostragem da espinha não fecham o corredor dos geradores. Inclui bus de itens, saída de EU, manutenção, entrada e saída de fluido."
+  ],
+  "qa": {
+    "connected": true,
+    "controller_count": 1,
+    "empty_workspace": true,
+    "clear_port_external_ray_first_three_cells": true,
+    "cardinal_orientations": "Teste geométrico, não formação de máquina; girar grade conserva acessos externos."
+  }
+}

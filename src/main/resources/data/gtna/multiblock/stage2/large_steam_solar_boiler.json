@@ -1,0 +1,101 @@
+{
+ "id": "gtna:large_steam_solar_boiler",
+ "tier": "Steam",
+ "archetype": "Caldeira solar • baterias de três coletores em paralelo",
+ "legenda": {
+  "D": "gtna:iron_reinforced_wood",
+  "C": "gtna:large_steam_solar_boiler",
+  "W": "gtceu:treated_wood_planks",
+  "A": "gtceu:bronze_pipe_casing",
+  "F": "gtna:solar_boiling_cell",
+  "I": "gtceu:ulv_input_hatch",
+  "O": "gtceu:ulv_output_hatch",
+  "B": "gtceu:steel_machine_casing"
+ },
+ "ports": [
+  {
+   "pos": [
+    0,
+    1,
+    0
+   ],
+   "face": "N",
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "role": "Controller na borda, eixo da varredura",
+   "symbol": "C"
+  },
+  {
+   "pos": [
+    1,
+    1,
+    0
+   ],
+   "face": "N",
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "role": "água de alimentação",
+   "symbol": "I"
+  },
+  {
+   "pos": [
+    2,
+    1,
+    0
+   ],
+   "face": "N",
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "role": "saída de vapor",
+   "symbol": "O"
+  }
+ ],
+ "dimensions": {
+  "x": 13,
+  "y": 3,
+  "z": 5
+ },
+ "counts": {
+  "D": 21,
+  "C": 1,
+  "W": 24,
+  "A": 21,
+  "F": 27,
+  "I": 1,
+  "O": 1,
+  "B": 9
+ },
+ "camadas_y_z_x": [
+  [
+   "D...D...D...D",
+   "............D",
+   "............D",
+   "............D",
+   "D...D...D...D"
+  ],
+  [
+   "CIOBBBBBBBBBD",
+   "............D",
+   "............D",
+   "............D",
+   "AAAAAAAAAAAAD"
+  ],
+  [
+   "WWWWWWWWWWWWD",
+   "AFFFAFFFAFFFD",
+   "AFFFAFFFAFFFD",
+   "AFFFAFFFAFFFD",
+   "WWWWWWWWWWWWD"
+  ]
+ ],
+ "fixture_fluids": []
+}

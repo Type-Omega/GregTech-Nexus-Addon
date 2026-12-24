@@ -1,0 +1,421 @@
+{
+  "id": "gtna:industrial_flotation_cell",
+  "origin": "proposta local offline; não é pattern do jogo",
+  "tier": "LuV",
+  "archetype": "canal de flotação com labirinto em S, margens de transbordo e calha de espuma independente",
+  "description": "Canal em S com duas câmaras desalinhadas, margens de transbordo e calha final. A soleira de alimentação e a saída de espuma estão em extremidades opostas, sem simular um segundo bônus de paralelismo.",
+  "legenda": {
+    "A": "gtceu:yellow_stripes_block_a",
+    "B": "gtna:hastelloy_n_75_casing",
+    "C": "gtna:industrial_flotation_cell",
+    "D": "gtna:hastelloy_n_75_gearbox",
+    "H": "gtceu:luv_energy_input_hatch",
+    "I": "gtceu:luv_input_bus",
+    "J": "gtna:flotation_cell",
+    "K": "gtceu:luv_output_hatch",
+    "L": "gtceu:luv_input_hatch",
+    "M": "gtceu:maintenance_hatch",
+    "P": "gtna:hastelloy_n_75_pipe",
+    "R": "gtceu:clean_machine_casing",
+    "V": "gtceu:tempered_glass"
+  },
+  "camadas_y_z_x": [
+    [
+      "DD............",
+      "DDBDDBB.......",
+      "DDBDDBB.......",
+      "DDBDDBBBBBBBB.",
+      ".BBDDBBBBBBBB.",
+      ".BBDDBBBBBBBB.",
+      ".BBBBBBBBBBBB.",
+      "......BBBBBBB.",
+      "......BBBBBBBB",
+      ".......RRRRRRB"
+    ],
+    [
+      "IB............",
+      "BBLDDDB.......",
+      "BBJJJJB.......",
+      ".BJJJJBDDDDDB.",
+      ".BJJJJBJJJJJB.",
+      ".BJJJJBJJJJJB.",
+      ".BJJJJBJJJJJB.",
+      "......BJJJJJB.",
+      "......BJJJBBBB",
+      "..........MBBK"
+    ],
+    [
+      "BC............",
+      "BBAVVVB.......",
+      "BB....P.......",
+      ".P....BVVVVAB.",
+      ".P....P.....H.",
+      ".P....P.....P.",
+      ".BDDDDP.....P.",
+      "......P.....P.",
+      "......BDDDPPPP",
+      "............DD"
+    ],
+    [
+      "..............",
+      "PB....B.......",
+      "PB....B.......",
+      ".B....B.....B.",
+      ".B....B.....B.",
+      ".B....B.....B.",
+      ".BPPPPB.....B.",
+      "......B.....B.",
+      "......BPPPPPB.",
+      "............DD"
+    ]
+  ],
+  "ports": [
+    {
+      "pos": [
+        1,
+        2,
+        0
+      ],
+      "face": "N",
+      "normal": [
+        0,
+        0,
+        -1
+      ],
+      "role": "Controller do reator de flotação",
+      "symbol": "C"
+    },
+    {
+      "pos": [
+        0,
+        1,
+        0
+      ],
+      "face": "N",
+      "normal": [
+        0,
+        0,
+        -1
+      ],
+      "role": "alimentação sólida moída",
+      "symbol": "I"
+    },
+    {
+      "pos": [
+        2,
+        1,
+        1
+      ],
+      "face": "N",
+      "normal": [
+        0,
+        0,
+        -1
+      ],
+      "role": "uma entrada de reagente fluido",
+      "symbol": "L"
+    },
+    {
+      "pos": [
+        13,
+        1,
+        9
+      ],
+      "face": "E",
+      "normal": [
+        1,
+        0,
+        0
+      ],
+      "role": "saída de espuma, uma linha",
+      "symbol": "K"
+    },
+    {
+      "pos": [
+        10,
+        1,
+        9
+      ],
+      "face": "S",
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "role": "manutenção",
+      "symbol": "M"
+    },
+    {
+      "pos": [
+        12,
+        2,
+        4
+      ],
+      "face": "E",
+      "normal": [
+        1,
+        0,
+        0
+      ],
+      "role": "energia LuV",
+      "symbol": "H"
+    }
+  ],
+  "workspaces": [
+    {
+      "name": "bacia_da_pre_mistura",
+      "min": [
+        2,
+        2,
+        2
+      ],
+      "max": [
+        5,
+        4,
+        5
+      ],
+      "bounds": "inclusive cells; max+1 geometrical surface",
+      "anchors": [
+        [
+          2,
+          1,
+          3
+        ],
+        [
+          5,
+          1,
+          4
+        ],
+        [
+          1,
+          2,
+          4
+        ],
+        [
+          5,
+          2,
+          6
+        ]
+      ],
+      "anchor_faces": [
+        {
+          "pos": [
+            2,
+            1,
+            3
+          ],
+          "face": "U",
+          "normal": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "pos": [
+            5,
+            1,
+            4
+          ],
+          "face": "U",
+          "normal": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "pos": [
+            1,
+            2,
+            4
+          ],
+          "face": "E",
+          "normal": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "pos": [
+            5,
+            2,
+            6
+          ],
+          "face": "N",
+          "normal": [
+            0,
+            0,
+            -1
+          ]
+        }
+      ],
+      "notes": "Aerador/pás e transbordo da primeira câmara, presos a piso mineral e lateral. Espuma só na linha da calha; não inundar contato do Controller."
+    },
+    {
+      "name": "calha_e_separacao",
+      "min": [
+        7,
+        2,
+        4
+      ],
+      "max": [
+        11,
+        4,
+        7
+      ],
+      "bounds": "inclusive cells; max+1 geometrical surface",
+      "anchors": [
+        [
+          7,
+          1,
+          5
+        ],
+        [
+          11,
+          1,
+          6
+        ],
+        [
+          12,
+          2,
+          6
+        ],
+        [
+          8,
+          2,
+          8
+        ]
+      ],
+      "anchor_faces": [
+        {
+          "pos": [
+            7,
+            1,
+            5
+          ],
+          "face": "U",
+          "normal": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "pos": [
+            11,
+            1,
+            6
+          ],
+          "face": "U",
+          "normal": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "pos": [
+            12,
+            2,
+            6
+          ],
+          "face": "W",
+          "normal": [
+            -1,
+            0,
+            0
+          ]
+        },
+        {
+          "pos": [
+            8,
+            2,
+            8
+          ],
+          "face": "N",
+          "normal": [
+            0,
+            0,
+            -1
+          ]
+        }
+      ],
+      "notes": "Calha e raspador dedicado à espuma, não copiar o rotor de pré-mistura. O ar e a espuma são protótipos visuais."
+    }
+  ],
+  "axes": {
+    "x": "direita",
+    "y": "cima",
+    "z": "fundo",
+    "front": "N = -Z"
+  },
+  "dimensions": {
+    "x": 14,
+    "y": 4,
+    "z": 10
+  },
+  "counts": {
+    "gtna:hastelloy_n_75_gearbox": 37,
+    "gtna:hastelloy_n_75_casing": 121,
+    "gtna:flotation_cell": 43,
+    "gtna:hastelloy_n_75_pipe": 26,
+    "gtceu:luv_input_hatch": 1,
+    "gtceu:yellow_stripes_block_a": 2,
+    "gtceu:tempered_glass": 7,
+    "gtceu:luv_energy_input_hatch": 1,
+    "gtceu:luv_input_bus": 1,
+    "gtna:industrial_flotation_cell": 1,
+    "gtceu:clean_machine_casing": 6,
+    "gtceu:maintenance_hatch": 1,
+    "gtceu:luv_output_hatch": 1
+  },
+  "solid_count": 248,
+  "roles_cells": {
+    "esqueleto": 63,
+    "corpo": 176,
+    "foco": 9
+  },
+  "roles_exposed_faces": {
+    "corpo": 193,
+    "esqueleto": 105,
+    "foco": 33
+  },
+  "roles_exposed_pct": {
+    "corpo": 58.31,
+    "esqueleto": 31.72,
+    "foco": 9.97
+  },
+  "role_by_symbol": {
+    "B": "corpo",
+    "C": "corpo",
+    "I": "corpo",
+    "O": "corpo",
+    "L": "corpo",
+    "K": "corpo",
+    "H": "corpo",
+    "Y": "corpo",
+    "M": "corpo",
+    "U": "corpo",
+    "D": "esqueleto",
+    "R": "corpo",
+    "P": "esqueleto",
+    "T": "esqueleto",
+    "V": "foco",
+    "F": "foco",
+    "A": "foco",
+    "G": "foco",
+    "J": "corpo"
+  },
+  "notes": [
+    "Uma entrada de reagente e saída de espuma, até dois buses de itens e até duas entradas de energia previstos. Manutenção exata. Estudo não altera as receitas nem expõe etapas operacionais da química real."
+  ],
+  "qa": {
+    "connected": true,
+    "controller_count": 1,
+    "empty_workspace": true,
+    "clear_port_external_ray_first_three_cells": true,
+    "cardinal_orientations": "Teste geométrico, não formação de máquina; girar grade conserva acessos externos."
+  }
+}

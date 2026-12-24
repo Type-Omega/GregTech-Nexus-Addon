@@ -1,0 +1,196 @@
+{
+ "id": "gtna:rocket_large_turbine",
+ "tier": "IV (controlador) / EV nominal",
+ "archetype": "Turbina de foguete • carenagem em titânio",
+ "legenda": {
+  "B": "gtceu:titanium_turbine_casing",
+  "D": "gtceu:solid_machine_casing",
+  "L": "gtceu:iv_input_hatch",
+  "C": "gtna:rocket_large_turbine",
+  "M": "gtceu:maintenance_hatch",
+  "A": "gtceu:yellow_stripes_block_a",
+  "T": "gtceu:clean_machine_casing",
+  "Y": "gtceu:iv_energy_output_hatch",
+  "Q": "gtceu:titanium_gearbox",
+  "V": "gtceu:tempered_glass",
+  "J": "gtceu:iv_rotor_holder",
+  "U": "gtceu:iv_muffler_hatch"
+ },
+ "ports": [
+  {
+   "pos": [
+    5,
+    1,
+    0
+   ],
+   "face": "N",
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "role": "Controller da turbina estacionária",
+   "symbol": "C"
+  },
+  {
+   "pos": [
+    9,
+    3,
+    3
+   ],
+   "face": "E",
+   "normal": [
+    1,
+    0,
+    0
+   ],
+   "role": "porta-rotor IV voltado para fora; manter quadrado frontal 3×3 livre",
+   "symbol": "J"
+  },
+  {
+   "pos": [
+    0,
+    2,
+    3
+   ],
+   "face": "W",
+   "normal": [
+    -1,
+    0,
+    0
+   ],
+   "role": "dínamo, face oposta ao rotor",
+   "symbol": "Y"
+  },
+  {
+   "pos": [
+    4,
+    1,
+    0
+   ],
+   "face": "N",
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "role": "entrada do combustível definido pelo jogo",
+   "symbol": "L"
+  },
+  {
+   "pos": [
+    6,
+    1,
+    0
+   ],
+   "face": "N",
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "role": "manutenção",
+   "symbol": "M"
+  },
+  {
+   "pos": [
+    8,
+    6,
+    5
+   ],
+   "face": "U",
+   "normal": [
+    0,
+    1,
+    0
+   ],
+   "role": "abafador",
+   "symbol": "U"
+  }
+ ],
+ "dimensions": {
+  "x": 10,
+  "y": 7,
+  "z": 7
+ },
+ "counts": {
+  "B": 135,
+  "D": 26,
+  "L": 1,
+  "C": 1,
+  "M": 1,
+  "A": 5,
+  "T": 8,
+  "Y": 1,
+  "Q": 7,
+  "V": 6,
+  "J": 1,
+  "U": 1
+ },
+ "camadas_y_z_x": [
+  [
+   "...BBBBBB.",
+   "BB.BBBBBBB",
+   "BBBBBBDDBB",
+   "DDDDDDDDBB",
+   "DDDDDDDDBB",
+   "DDDDDDDDBB",
+   "BB......BB"
+  ],
+  [
+   "...BLCMBB.",
+   "BB.BBBAABB",
+   "BBBBBBBBBB",
+   "BBBBBBBBBB",
+   "BBBBBBBBBB",
+   "BBBBBBBBBB",
+   "BB......BB"
+  ],
+  [
+   "..........",
+   "..........",
+   "BTB.....BB",
+   "YTQ.....QB",
+   "BTQ.....BB",
+   "....BBBBBB",
+   ".........."
+  ],
+  [
+   "..........",
+   "..........",
+   "BVB.....BT",
+   "BTQ.....QJ",
+   "BTQ.....BT",
+   "....BBBBBT",
+   ".........."
+  ],
+  [
+   "..........",
+   "..........",
+   "........VV",
+   ".AB.....QB",
+   ".BB.....BB",
+   ".....VVVBB",
+   ".....BBBBB"
+  ],
+  [
+   "..........",
+   "..........",
+   "..........",
+   ".......BAA",
+   ".......BBB",
+   ".......BBB",
+   ".........."
+  ],
+  [
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "........BB",
+   "........UB",
+   ".........."
+  ]
+ ],
+ "fixture_fluids": []
+}

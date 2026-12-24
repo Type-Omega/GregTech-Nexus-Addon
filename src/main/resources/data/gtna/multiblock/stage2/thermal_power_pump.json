@@ -1,0 +1,125 @@
+{
+ "id": "gtna:thermal_power_pump",
+ "tier": "Steam",
+ "archetype": "Bomba térmica • volante lateral e balancim de poço",
+ "legenda": {
+  "D": "gtna:iron_reinforced_wood",
+  "C": "gtna:thermal_power_pump",
+  "I": "gtceu:ulv_input_hatch",
+  "O": "gtceu:ulv_output_hatch",
+  "M": "gtceu:maintenance_hatch",
+  "B": "gtna:brass_reinforced_wooden_casing",
+  "F": "gtceu:bronze_pipe_casing",
+  "G": "gtceu:bronze_gearbox"
+ },
+ "ports": [
+  {
+   "pos": [
+    5,
+    0,
+    0
+   ],
+   "face": "N",
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "role": "Controller da bomba térmica",
+   "symbol": "C"
+  },
+  {
+   "pos": [
+    6,
+    0,
+    0
+   ],
+   "face": "N",
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "role": "entrada de vapor",
+   "symbol": "I"
+  },
+  {
+   "pos": [
+    7,
+    0,
+    0
+   ],
+   "face": "N",
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "role": "saída de água",
+   "symbol": "O"
+  },
+  {
+   "pos": [
+    8,
+    0,
+    0
+   ],
+   "face": "N",
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "role": "manutenção, exatamente 1",
+   "symbol": "M"
+  }
+ ],
+ "dimensions": {
+  "x": 10,
+  "y": 5,
+  "z": 4
+ },
+ "counts": {
+  "D": 36,
+  "C": 1,
+  "I": 1,
+  "O": 1,
+  "M": 1,
+  "B": 31,
+  "F": 11,
+  "G": 4
+ },
+ "camadas_y_z_x": [
+  [
+   "DDDDDCIOMD",
+   "DDDDDDDDDD",
+   "DDDDDDDDDD",
+   "DDDDDDDDDD"
+  ],
+  [
+   "BBB.......",
+   "BBB..B..F.",
+   "BBB..B..F.",
+   "BBFFFFFFF."
+  ],
+  [
+   "BBB.......",
+   "BBB..B..F.",
+   "BBB..B..F.",
+   "BBB......."
+  ],
+  [
+   "..........",
+   ".GG..B....",
+   ".GG..B....",
+   ".........."
+  ],
+  [
+   "..........",
+   ".....B....",
+   ".....B....",
+   ".........."
+  ]
+ ],
+ "fixture_fluids": []
+}

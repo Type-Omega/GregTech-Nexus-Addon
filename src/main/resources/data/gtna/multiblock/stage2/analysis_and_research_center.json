@@ -1,0 +1,265 @@
+{
+ "id": "gtna:analysis_and_research_center",
+ "tier": "UV",
+ "archetype": "Centro de análise • bancada espectral e matrizes de cálculo",
+ "legenda": {
+  "C": "gtna:analysis_and_research_center",
+  "k": "gtceu:robust_machine_casing",
+  "I": "gtceu:uv_input_bus",
+  "O": "gtceu:uv_output_bus",
+  "Q": "gtceu:computation_receiver_hatch",
+  "H": "gtceu:uv_energy_input_hatch",
+  "M": "gtceu:maintenance_hatch",
+  "B": "gtceu:advanced_computer_casing",
+  "D": "gtceu:computer_casing",
+  "J": "gtceu:computer_heat_vent",
+  "T": "gtceu:high_power_casing",
+  "V": "gtceu:tempered_glass"
+ },
+ "ports": [
+  {
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "face": "N",
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "role": "Controller de pesquisa e integração de dados",
+   "symbol": "C"
+  },
+  {
+   "pos": [
+    1,
+    0,
+    0
+   ],
+   "face": "N",
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "role": "uma entrada de itens",
+   "symbol": "I"
+  },
+  {
+   "pos": [
+    2,
+    0,
+    0
+   ],
+   "face": "N",
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "role": "saída de itens",
+   "symbol": "O"
+  },
+  {
+   "pos": [
+    3,
+    0,
+    0
+   ],
+   "face": "N",
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "role": "conexão de recepção de dados computacionais",
+   "symbol": "Q"
+  },
+  {
+   "pos": [
+    4,
+    0,
+    0
+   ],
+   "face": "N",
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "role": "energia UV",
+   "symbol": "H"
+  },
+  {
+   "pos": [
+    5,
+    0,
+    0
+   ],
+   "face": "N",
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "role": "manutenção",
+   "symbol": "M"
+  }
+ ],
+ "dimensions": {
+  "x": 16,
+  "y": 11,
+  "z": 10
+ },
+ "counts": {
+  "C": 1,
+  "k": 154,
+  "I": 1,
+  "O": 1,
+  "Q": 1,
+  "H": 1,
+  "M": 1,
+  "B": 150,
+  "D": 228,
+  "J": 12,
+  "T": 21,
+  "V": 8
+ },
+ "camadas_y_z_x": [
+  [
+   "CIOQHMkkkkkkkkkk",
+   "kkkkkkkkkkkkkkkk",
+   "kkkkkkkkkkkkkkkk",
+   "kkkkkkkkkkkkkkkk",
+   "kkkkkkkkkkkkkkkk",
+   "kkkkkkkkkkkkkkkk",
+   "kkkkkkkkkkkkkkkk",
+   "kkkkkkkkkkkkkkkk",
+   "kkkkkkkkkkkkkkkk",
+   "kkkkkkkkkkkkkkkk"
+  ],
+  [
+   "................",
+   ".BBBBBBBBBB.BBBB",
+   ".BBBBBBBBBB.BBBB",
+   ".BBBBBBBBBB.BBBB",
+   ".BBBBBBBBBB.BBBB",
+   ".BBBBBBBBBB.BBBB",
+   ".BBBBBBBBBB.BBBB",
+   "DDDBDDDBDDD.DDD.",
+   "DDD.DDD.DDD.DDD.",
+   "DDD.DDD.DDD.DDD."
+  ],
+  [
+   "................",
+   "............BBBB",
+   "............BBBB",
+   "............BBBB",
+   "............BBBB",
+   "............BBBB",
+   "............BBBB",
+   "DTD.DTD.DTD.DTD.",
+   "DDD.DDD.DDD.DDD.",
+   "DDD.DDD.DDD.DDD."
+  ],
+  [
+   "................",
+   "............VVVV",
+   "............BBBB",
+   "............BBBB",
+   "............BBBB",
+   "............BBBB",
+   "............BBBB",
+   "DTD.DTD.DTD.DTD.",
+   "DDD.DDD.DDD.DDD.",
+   "DDD.DDD.DDD.DDD."
+  ],
+  [
+   "................",
+   "............VVVV",
+   "............BBBB",
+   "............BBBB",
+   "............BBBB",
+   "............BBBB",
+   "............BBBB",
+   "DTD.DTD.DTD.DTD.",
+   "DDD.DDD.DDD.DDD.",
+   "DDD.DDD.DDD.DDD."
+  ],
+  [
+   "................",
+   "................",
+   "................",
+   "................",
+   "................",
+   "................",
+   "................",
+   "DTD.DTD.JJJ.DTD.",
+   "DDD.DDD.DDD.DDD.",
+   "DDD.DDD.DDD.DDD."
+  ],
+  [
+   "................",
+   "................",
+   "................",
+   "................",
+   "................",
+   "................",
+   "................",
+   "JJJ.DTD.....DTD.",
+   "DDD.DDD.....DDD.",
+   "DDD.DDD.....DDD."
+  ],
+  [
+   "................",
+   "................",
+   "................",
+   "................",
+   "................",
+   "................",
+   "................",
+   "....DTD.....DTD.",
+   "....DDD.....DDD.",
+   "....DDD.....DDD."
+  ],
+  [
+   "................",
+   "................",
+   "................",
+   "................",
+   "................",
+   "................",
+   "................",
+   "....JJJ.....DTD.",
+   "....DDD.....DDD.",
+   "....DDD.....DDD."
+  ],
+  [
+   "................",
+   "................",
+   "................",
+   "................",
+   "................",
+   "................",
+   "................",
+   "............DTD.",
+   "............DDD.",
+   "............DDD."
+  ],
+  [
+   "................",
+   "................",
+   "................",
+   "................",
+   "................",
+   "................",
+   "................",
+   "............JJJ.",
+   "............DDD.",
+   "............DDD."
+  ]
+ ],
+ "fixture_fluids": []
+}

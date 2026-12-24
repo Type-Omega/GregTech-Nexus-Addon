@@ -1,0 +1,365 @@
+{
+  "id": "gtna:component_assembler",
+  "origin": "proposta local offline; não é pattern do jogo",
+  "tier": "MV",
+  "archetype": "carrossel de indexação com seis cassetes convergentes e braços de transferência em raio",
+  "description": "Mesa octogonal com seis cassetes de alimentação em torno de um registro central. O piso carrega a transmissão, e a cabine retangular recuada abriga a troca de ferramentas sem fechar o carrossel.",
+  "legenda": {
+    "A": "gtceu:yellow_stripes_block_a",
+    "B": "gtceu:steel_machine_casing",
+    "C": "gtna:component_assembler",
+    "D": "gtceu:solid_machine_casing",
+    "G": "gtceu:steel_frame",
+    "H": "gtceu:mv_energy_input_hatch",
+    "I": "gtceu:mv_input_bus",
+    "J": "gtna:multi_functional_casing",
+    "L": "gtceu:mv_input_hatch",
+    "M": "gtceu:maintenance_hatch",
+    "O": "gtceu:mv_output_bus",
+    "Q": "gtna:component_assembly_casing_mv",
+    "R": "gtceu:steel_gearbox",
+    "V": "gtceu:tempered_glass",
+    "X": "gtceu:assembly_line_grating",
+    "Z": "minecraft:iron_bars"
+  },
+  "camadas_y_z_x": [
+    [
+      "...JJJ...",
+      "..XXXXX..",
+      ".DDDDDDD.",
+      "BDDDDDDDB",
+      "BDDDDDDDB",
+      "BDDDDDDDB",
+      ".DDDDDDD.",
+      "..DDDDD..",
+      "..DDDDD.."
+    ],
+    [
+      "...ICO...",
+      "..QBBBQ..",
+      ".ABBBBBA.",
+      "QJBBBBBJQ",
+      "LJBBBBBJH",
+      "QJBBBBBJQ",
+      ".JBBBBBJ.",
+      "..QBBBQ..",
+      "..BBBBB.."
+    ],
+    [
+      ".........",
+      "..J...J..",
+      ".........",
+      "QQ.....QQ",
+      "JQ.....QJ",
+      "QQ.....QQ",
+      ".........",
+      "..B...B..",
+      "..BVMVB.."
+    ],
+    [
+      ".........",
+      "..R...R..",
+      ".........",
+      ".Z.....Z.",
+      "RZ.....ZR",
+      ".........",
+      ".........",
+      "..Q...Q..",
+      "..QVVVQ.."
+    ],
+    [
+      ".........",
+      ".........",
+      ".........",
+      ".........",
+      "G.......G",
+      ".........",
+      ".........",
+      "..Q...Q..",
+      "..GDDDG.."
+    ]
+  ],
+  "ports": [
+    {
+      "pos": [
+        4,
+        1,
+        0
+      ],
+      "face": "N",
+      "normal": [
+        0,
+        0,
+        -1
+      ],
+      "role": "Controller e escolha de classe",
+      "symbol": "C"
+    },
+    {
+      "pos": [
+        3,
+        1,
+        0
+      ],
+      "face": "N",
+      "normal": [
+        0,
+        0,
+        -1
+      ],
+      "role": "bus de entrada MV",
+      "symbol": "I"
+    },
+    {
+      "pos": [
+        5,
+        1,
+        0
+      ],
+      "face": "N",
+      "normal": [
+        0,
+        0,
+        -1
+      ],
+      "role": "bus de saída MV",
+      "symbol": "O"
+    },
+    {
+      "pos": [
+        0,
+        1,
+        4
+      ],
+      "face": "W",
+      "normal": [
+        -1,
+        0,
+        0
+      ],
+      "role": "entrada fluida MV",
+      "symbol": "L"
+    },
+    {
+      "pos": [
+        8,
+        1,
+        4
+      ],
+      "face": "E",
+      "normal": [
+        1,
+        0,
+        0
+      ],
+      "role": "energia MV",
+      "symbol": "H"
+    },
+    {
+      "pos": [
+        4,
+        2,
+        8
+      ],
+      "face": "S",
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "role": "manutenção",
+      "symbol": "M"
+    }
+  ],
+  "workspaces": [
+    {
+      "name": "carrossel_indexador",
+      "min": [
+        2,
+        2,
+        2
+      ],
+      "max": [
+        6,
+        4,
+        6
+      ],
+      "bounds": "inclusive cells; max+1 geometrical surface",
+      "anchors": [
+        [
+          4,
+          1,
+          4
+        ],
+        [
+          1,
+          2,
+          4
+        ],
+        [
+          7,
+          2,
+          4
+        ],
+        [
+          2,
+          3,
+          7
+        ],
+        [
+          6,
+          3,
+          7
+        ]
+      ],
+      "anchor_faces": [
+        {
+          "pos": [
+            4,
+            1,
+            4
+          ],
+          "face": "U",
+          "normal": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "pos": [
+            1,
+            2,
+            4
+          ],
+          "face": "E",
+          "normal": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "pos": [
+            7,
+            2,
+            4
+          ],
+          "face": "W",
+          "normal": [
+            -1,
+            0,
+            0
+          ]
+        },
+        {
+          "pos": [
+            2,
+            3,
+            7
+          ],
+          "face": "N",
+          "normal": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "pos": [
+            6,
+            3,
+            7
+          ],
+          "face": "N",
+          "normal": [
+            0,
+            0,
+            -1
+          ]
+        }
+      ],
+      "notes": "Mesa de indexação central gira face ao observador; braços radiais recolhem-se nos alojamentos laterais. Proteções e pórtico não devem atravessar os seis acessos operacionais."
+    }
+  ],
+  "axes": {
+    "x": "direita",
+    "y": "cima",
+    "z": "fundo",
+    "front": "N = -Z"
+  },
+  "dimensions": {
+    "x": 9,
+    "y": 5,
+    "z": 9
+  },
+  "counts": {
+    "gtna:multi_functional_casing": 15,
+    "gtceu:mv_input_bus": 1,
+    "gtna:component_assembler": 1,
+    "gtceu:mv_output_bus": 1,
+    "gtceu:assembly_line_grating": 5,
+    "gtna:component_assembly_casing_mv": 24,
+    "gtceu:steel_machine_casing": 46,
+    "gtceu:solid_machine_casing": 48,
+    "gtceu:yellow_stripes_block_a": 2,
+    "gtceu:mv_input_hatch": 1,
+    "gtceu:mv_energy_input_hatch": 1,
+    "gtceu:steel_gearbox": 4,
+    "gtceu:steel_frame": 4,
+    "gtceu:tempered_glass": 5,
+    "gtceu:maintenance_hatch": 1,
+    "minecraft:iron_bars": 4
+  },
+  "solid_count": 163,
+  "roles_cells": {
+    "corpo": 91,
+    "esqueleto": 65,
+    "foco": 7
+  },
+  "roles_exposed_faces": {
+    "corpo": 141,
+    "foco": 22,
+    "esqueleto": 76
+  },
+  "roles_exposed_pct": {
+    "corpo": 59.0,
+    "foco": 9.21,
+    "esqueleto": 31.8
+  },
+  "role_by_symbol": {
+    "B": "corpo",
+    "C": "corpo",
+    "I": "corpo",
+    "O": "corpo",
+    "L": "corpo",
+    "K": "corpo",
+    "H": "corpo",
+    "Y": "corpo",
+    "M": "corpo",
+    "U": "corpo",
+    "D": "esqueleto",
+    "R": "esqueleto",
+    "P": "esqueleto",
+    "T": "esqueleto",
+    "V": "foco",
+    "F": "foco",
+    "A": "foco",
+    "G": "esqueleto",
+    "J": "corpo",
+    "Q": "corpo",
+    "Z": "esqueleto",
+    "X": "esqueleto"
+  },
+  "notes": [
+    "Exemplo com uma categoria MV uniforme de carcaças de montagem; o limite da receita continua imposto pelo tier e módulo, não pelo número de braços.",
+    "SubPatterns opcionais são duas expansões diferentes. A proposta do estudo não prova compatibilidade espacial com suas formas atuais sem futura revisão das coordenadas."
+  ],
+  "qa": {
+    "connected": true,
+    "controller_count": 1,
+    "empty_workspace": true,
+    "clear_port_external_ray_first_three_cells": true,
+    "cardinal_orientations": "Teste geométrico, não formação de máquina; girar grade conserva acessos externos."
+  }
+}

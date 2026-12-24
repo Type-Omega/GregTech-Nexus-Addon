@@ -1,0 +1,443 @@
+{
+  "id": "gtna:primitive_distillation_tower",
+  "origin": "proposta local offline; não é pattern do jogo",
+  "tier": "LV",
+  "archetype": "espinha ascendente de seis tomadas com alambique baixo lateral e serpentina de refluxo exposta",
+  "description": "Destilaria de vapor com caldeira lateral baixa, coletor vertical de seis frações e retorno superior contínuo. O refluxo ficará faceado ao corredor, não num gabinete fechado.",
+  "legenda": {
+    "B": "gtceu:steel_machine_casing",
+    "C": "gtna:primitive_distillation_tower",
+    "D": "gtceu:solid_machine_casing",
+    "F": "gtceu:steel_firebox_casing",
+    "I": "gtceu:lv_input_bus",
+    "K": "gtceu:lv_output_hatch",
+    "L": "gtceu:lv_input_hatch",
+    "O": "gtceu:lv_output_bus",
+    "P": "gtceu:steel_pipe_casing",
+    "S": "gtceu:steam_input_hatch"
+  },
+  "camadas_y_z_x": [
+    [
+      ".DDDD...",
+      ".DDDD...",
+      ".DDDDDDD",
+      "BBBBBBBD",
+      "BBBBBBBD",
+      "BDBBBBBD"
+    ],
+    [
+      ".OCI....",
+      ".BBB....",
+      ".FFFF...",
+      "SBFFF...",
+      "DBFFF.BB",
+      "LFFPP.BD"
+    ],
+    [
+      ".DBB....",
+      ".FFB....",
+      ".FFPB...",
+      ".BBBD...",
+      "BBBBDPDK",
+      "BBB..BBD"
+    ],
+    [
+      "........",
+      "........",
+      "........",
+      "........",
+      ".BB...BK",
+      ".DB..BBD"
+    ],
+    [
+      "........",
+      "........",
+      "........",
+      "........",
+      ".BB..PDK",
+      ".DB..BBD"
+    ],
+    [
+      "........",
+      "........",
+      "........",
+      "........",
+      ".BB...BK",
+      ".DB..BBD"
+    ],
+    [
+      "........",
+      "........",
+      "........",
+      "........",
+      ".BB..PDK",
+      ".DB..BBD"
+    ],
+    [
+      "........",
+      "........",
+      "........",
+      "........",
+      ".BBBBBBK",
+      ".BBBBBBB"
+    ],
+    [
+      "........",
+      "........",
+      "........",
+      "........",
+      "..BBBBBB",
+      "...DDDBB"
+    ]
+  ],
+  "ports": [
+    {
+      "pos": [
+        2,
+        1,
+        0
+      ],
+      "face": "N",
+      "normal": [
+        0,
+        0,
+        -1
+      ],
+      "role": "Controller de destilação a vapor",
+      "symbol": "C"
+    },
+    {
+      "pos": [
+        3,
+        1,
+        0
+      ],
+      "face": "N",
+      "normal": [
+        0,
+        0,
+        -1
+      ],
+      "role": "bus de entrada LV",
+      "symbol": "I"
+    },
+    {
+      "pos": [
+        1,
+        1,
+        0
+      ],
+      "face": "N",
+      "normal": [
+        0,
+        0,
+        -1
+      ],
+      "role": "bus de saída LV",
+      "symbol": "O"
+    },
+    {
+      "pos": [
+        0,
+        1,
+        5
+      ],
+      "face": "W",
+      "normal": [
+        -1,
+        0,
+        0
+      ],
+      "role": "entrada de mistura líquida LV",
+      "symbol": "L"
+    },
+    {
+      "pos": [
+        0,
+        1,
+        3
+      ],
+      "face": "W",
+      "normal": [
+        -1,
+        0,
+        0
+      ],
+      "role": "vapor de utilidade, distinto da alimentação líquida",
+      "symbol": "S"
+    },
+    {
+      "pos": [
+        7,
+        2,
+        4
+      ],
+      "face": "E",
+      "normal": [
+        1,
+        0,
+        0
+      ],
+      "role": "saída LV da fração 1 (camada 2)",
+      "symbol": "K"
+    },
+    {
+      "pos": [
+        7,
+        3,
+        4
+      ],
+      "face": "E",
+      "normal": [
+        1,
+        0,
+        0
+      ],
+      "role": "saída LV da fração 2 (camada 3)",
+      "symbol": "K"
+    },
+    {
+      "pos": [
+        7,
+        4,
+        4
+      ],
+      "face": "E",
+      "normal": [
+        1,
+        0,
+        0
+      ],
+      "role": "saída LV da fração 3 (camada 4)",
+      "symbol": "K"
+    },
+    {
+      "pos": [
+        7,
+        5,
+        4
+      ],
+      "face": "E",
+      "normal": [
+        1,
+        0,
+        0
+      ],
+      "role": "saída LV da fração 4 (camada 5)",
+      "symbol": "K"
+    },
+    {
+      "pos": [
+        7,
+        6,
+        4
+      ],
+      "face": "E",
+      "normal": [
+        1,
+        0,
+        0
+      ],
+      "role": "saída LV da fração 5 (camada 6)",
+      "symbol": "K"
+    },
+    {
+      "pos": [
+        7,
+        7,
+        4
+      ],
+      "face": "E",
+      "normal": [
+        1,
+        0,
+        0
+      ],
+      "role": "saída LV da fração 6 (camada 7)",
+      "symbol": "K"
+    }
+  ],
+  "workspaces": [
+    {
+      "name": "serpentina_de_refluxo_e_tambor",
+      "min": [
+        3,
+        3,
+        2
+      ],
+      "max": [
+        5,
+        6,
+        3
+      ],
+      "bounds": "inclusive cells; max+1 geometrical surface",
+      "anchors": [
+        [
+          3,
+          2,
+          3
+        ],
+        [
+          4,
+          2,
+          3
+        ],
+        [
+          5,
+          4,
+          4
+        ],
+        [
+          5,
+          6,
+          4
+        ],
+        [
+          5,
+          2,
+          4
+        ]
+      ],
+      "anchor_faces": [
+        {
+          "pos": [
+            3,
+            2,
+            3
+          ],
+          "face": "U",
+          "normal": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "pos": [
+            4,
+            2,
+            3
+          ],
+          "face": "U",
+          "normal": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "pos": [
+            5,
+            4,
+            4
+          ],
+          "face": "N",
+          "normal": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "pos": [
+            5,
+            6,
+            4
+          ],
+          "face": "N",
+          "normal": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "pos": [
+            5,
+            2,
+            4
+          ],
+          "face": "N",
+          "normal": [
+            0,
+            0,
+            -1
+          ]
+        }
+      ],
+      "notes": "Usar o corpo vertiginoso da serpentina com tambor e curvas de retorno; não ocultar tomadas no plano leste."
+    }
+  ],
+  "axes": {
+    "x": "direita",
+    "y": "cima",
+    "z": "fundo",
+    "front": "N = -Z"
+  },
+  "dimensions": {
+    "x": 8,
+    "y": 9,
+    "z": 6
+  },
+  "counts": {
+    "gtceu:solid_machine_casing": 39,
+    "gtceu:steel_machine_casing": 87,
+    "gtceu:steel_firebox_casing": 16,
+    "gtceu:steel_pipe_casing": 6,
+    "gtceu:lv_output_bus": 1,
+    "gtna:primitive_distillation_tower": 1,
+    "gtceu:lv_input_bus": 1,
+    "gtceu:steam_input_hatch": 1,
+    "gtceu:lv_output_hatch": 6,
+    "gtceu:lv_input_hatch": 1
+  },
+  "solid_count": 159,
+  "roles_cells": {
+    "esqueleto": 45,
+    "corpo": 98,
+    "foco": 16
+  },
+  "roles_exposed_faces": {
+    "esqueleto": 78,
+    "corpo": 147,
+    "foco": 24
+  },
+  "roles_exposed_pct": {
+    "esqueleto": 31.33,
+    "corpo": 59.04,
+    "foco": 9.64
+  },
+  "role_by_symbol": {
+    "B": "corpo",
+    "C": "corpo",
+    "I": "corpo",
+    "O": "corpo",
+    "L": "corpo",
+    "K": "corpo",
+    "H": "corpo",
+    "Y": "corpo",
+    "M": "corpo",
+    "U": "corpo",
+    "D": "esqueleto",
+    "R": "esqueleto",
+    "P": "esqueleto",
+    "T": "esqueleto",
+    "V": "foco",
+    "F": "foco",
+    "A": "foco",
+    "G": "foco",
+    "Q": "corpo",
+    "S": "corpo"
+  },
+  "notes": [
+    "O vapor de processo não é EU; os seis coletores podem ser ordenados individualmente. O exemplo adota quatro categorias de entrada/saída facultativas, todas de baixa tensão.",
+    "O número de frações vem da receita de destilação: seis bocas não garantem seis fluidos por receita."
+  ],
+  "qa": {
+    "connected": true,
+    "controller_count": 1,
+    "empty_workspace": true,
+    "clear_port_external_ray_first_three_cells": true,
+    "cardinal_orientations": "Teste geométrico, não formação de máquina; girar grade conserva acessos externos."
+  }
+}

@@ -1,0 +1,393 @@
+{
+  "id": "gtna:reaction_furnace",
+  "origin": "proposta local offline; não é pattern do jogo",
+  "tier": "MV",
+  "archetype": "retorta vertical suspensa por três ombros estruturais em praça de transferência térmica",
+  "description": "Retorta suspensa por dois ombros laterais e um tirante na espinha de extração. O piso frontal desce para o patamar do operador e deixa a cuba aparente entre os apoios.",
+  "legenda": {
+    "B": "gtceu:steel_machine_casing",
+    "C": "gtna:reaction_furnace",
+    "D": "gtceu:solid_machine_casing",
+    "G": "gtceu:cupronickel_coil_block",
+    "H": "gtceu:mv_energy_input_hatch",
+    "I": "gtceu:mv_input_bus",
+    "J": "gtceu:steel_frame",
+    "K": "gtceu:mv_output_hatch",
+    "L": "gtceu:mv_input_hatch",
+    "M": "gtceu:maintenance_hatch",
+    "O": "gtceu:mv_output_bus",
+    "P": "gtceu:steel_pipe_casing",
+    "U": "gtceu:mv_muffler_hatch"
+  },
+  "camadas_y_z_x": [
+    [
+      "...DDD...",
+      "..BDDDB..",
+      "BBDDDDDDD",
+      "BBDBDBDDD",
+      "BBBBDBBDD",
+      "DDBBBBBDD",
+      ".DDBBBDD.",
+      "...BBB..."
+    ],
+    [
+      "...ICO...",
+      "...BBB...",
+      "BBBBBBBBL",
+      "HBB...BBB",
+      "BBB...BBK",
+      ".........",
+      "...BBB...",
+      "....M...."
+    ],
+    [
+      ".........",
+      ".........",
+      "BBB...GBB",
+      "BBG...GBB",
+      "BBG...BBB",
+      ".........",
+      "...BBB...",
+      "....D...."
+    ],
+    [
+      ".........",
+      ".........",
+      ".J.....J.",
+      ".B.....B.",
+      ".B.....B.",
+      ".........",
+      "...GGG...",
+      "....D...."
+    ],
+    [
+      ".........",
+      ".........",
+      ".J.....J.",
+      ".B.....B.",
+      ".B.....B.",
+      ".........",
+      "...PPP...",
+      "....D...."
+    ],
+    [
+      ".........",
+      ".........",
+      ".J.....J.",
+      "BBG...GBB",
+      "BBB...BBB",
+      ".........",
+      "...BBB...",
+      "....D...."
+    ],
+    [
+      ".........",
+      ".........",
+      ".........",
+      ".........",
+      "DDD...DDD",
+      "..BBBBB..",
+      "..BBBBB..",
+      "........."
+    ],
+    [
+      ".........",
+      ".........",
+      ".........",
+      ".........",
+      ".........",
+      ".........",
+      "...DUD...",
+      "........."
+    ]
+  ],
+  "ports": [
+    {
+      "pos": [
+        4,
+        1,
+        0
+      ],
+      "face": "N",
+      "normal": [
+        0,
+        0,
+        -1
+      ],
+      "role": "Controller",
+      "symbol": "C"
+    },
+    {
+      "pos": [
+        0,
+        1,
+        3
+      ],
+      "face": "W",
+      "normal": [
+        -1,
+        0,
+        0
+      ],
+      "role": "energia MV",
+      "symbol": "H"
+    },
+    {
+      "pos": [
+        3,
+        1,
+        0
+      ],
+      "face": "N",
+      "normal": [
+        0,
+        0,
+        -1
+      ],
+      "role": "bus de entrada MV",
+      "symbol": "I"
+    },
+    {
+      "pos": [
+        5,
+        1,
+        0
+      ],
+      "face": "N",
+      "normal": [
+        0,
+        0,
+        -1
+      ],
+      "role": "bus de saída MV",
+      "symbol": "O"
+    },
+    {
+      "pos": [
+        4,
+        1,
+        7
+      ],
+      "face": "S",
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "role": "manutenção exata",
+      "symbol": "M"
+    },
+    {
+      "pos": [
+        8,
+        1,
+        2
+      ],
+      "face": "E",
+      "normal": [
+        1,
+        0,
+        0
+      ],
+      "role": "entrada de reagente fluido disponível",
+      "symbol": "L"
+    },
+    {
+      "pos": [
+        8,
+        1,
+        4
+      ],
+      "face": "E",
+      "normal": [
+        1,
+        0,
+        0
+      ],
+      "role": "saída de produto fluido disponível",
+      "symbol": "K"
+    },
+    {
+      "pos": [
+        4,
+        7,
+        6
+      ],
+      "face": "U",
+      "normal": [
+        0,
+        1,
+        0
+      ],
+      "role": "muffler superior",
+      "symbol": "U"
+    }
+  ],
+  "workspaces": [
+    {
+      "name": "retorta_suspensa",
+      "min": [
+        3,
+        2,
+        2
+      ],
+      "max": [
+        5,
+        6,
+        4
+      ],
+      "bounds": "inclusive cells; max+1 geometrical surface",
+      "anchors": [
+        [
+          2,
+          5,
+          3
+        ],
+        [
+          6,
+          5,
+          3
+        ],
+        [
+          4,
+          6,
+          5
+        ],
+        [
+          4,
+          1,
+          2
+        ]
+      ],
+      "anchor_faces": [
+        {
+          "pos": [
+            2,
+            5,
+            3
+          ],
+          "face": "E",
+          "normal": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "pos": [
+            6,
+            5,
+            3
+          ],
+          "face": "W",
+          "normal": [
+            -1,
+            0,
+            0
+          ]
+        },
+        {
+          "pos": [
+            4,
+            6,
+            5
+          ],
+          "face": "N",
+          "normal": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "pos": [
+            4,
+            1,
+            2
+          ],
+          "face": "U",
+          "normal": [
+            0,
+            1,
+            0
+          ]
+        }
+      ],
+      "notes": "Três pontos portantes: dois ombros à esquerda/direita, um tirante no perfil traseiro. Cuba encapsulada com visual de teste inerte; eventual glow é estado de conceito, não execução de receita no port."
+    }
+  ],
+  "axes": {
+    "x": "direita",
+    "y": "cima",
+    "z": "fundo",
+    "front": "N = -Z"
+  },
+  "dimensions": {
+    "x": 9,
+    "y": 8,
+    "z": 8
+  },
+  "counts": {
+    "gtceu:steel_machine_casing": 97,
+    "gtceu:solid_machine_casing": 41,
+    "gtceu:mv_energy_input_hatch": 1,
+    "gtceu:cupronickel_coil_block": 9,
+    "gtceu:steel_frame": 6,
+    "gtceu:mv_input_hatch": 1,
+    "gtceu:mv_output_hatch": 1,
+    "gtceu:steel_pipe_casing": 3,
+    "gtceu:maintenance_hatch": 1,
+    "gtceu:mv_muffler_hatch": 1,
+    "gtceu:mv_input_bus": 1,
+    "gtna:reaction_furnace": 1,
+    "gtceu:mv_output_bus": 1
+  },
+  "solid_count": 164,
+  "roles_cells": {
+    "corpo": 105,
+    "esqueleto": 50,
+    "foco": 9
+  },
+  "roles_exposed_faces": {
+    "corpo": 183,
+    "esqueleto": 98,
+    "foco": 33
+  },
+  "roles_exposed_pct": {
+    "corpo": 58.28,
+    "esqueleto": 31.21,
+    "foco": 10.51
+  },
+  "role_by_symbol": {
+    "B": "corpo",
+    "C": "corpo",
+    "I": "corpo",
+    "O": "corpo",
+    "L": "corpo",
+    "K": "corpo",
+    "H": "corpo",
+    "Y": "corpo",
+    "M": "corpo",
+    "U": "corpo",
+    "D": "esqueleto",
+    "R": "esqueleto",
+    "P": "esqueleto",
+    "T": "esqueleto",
+    "V": "foco",
+    "F": "foco",
+    "A": "foco",
+    "G": "foco",
+    "J": "esqueleto"
+  },
+  "notes": [
+    "A família de receitas dedicada gtna:reaction_furnace tem zero entradas no export carregado. Não confundir com as receitas das máquinas diferentes typeomega:reaction_furnace.",
+    "Estudo de carcaça e bobinas: alimentação MV, proteção e abafador, manutenção e categorias de I/O. Nenhuma substância nem recipe nova."
+  ],
+  "qa": {
+    "connected": true,
+    "controller_count": 1,
+    "empty_workspace": true,
+    "clear_port_external_ray_first_three_cells": true,
+    "cardinal_orientations": "Teste geométrico, não formação de máquina; girar grade conserva acessos externos."
+  }
+}

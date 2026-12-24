@@ -1,0 +1,178 @@
+{
+ "id": "gtna:greenhouse",
+ "tier": "MV",
+ "archetype": "Estufa • átrio de irrigação e canteiros de madeira",
+ "legenda": {
+  "A": "minecraft:glass",
+  "B": "gtceu:ulv_machine_casing",
+  "C": "gtna:greenhouse",
+  "H": "gtceu:mv_energy_input_hatch",
+  "I": "gtceu:mv_input_bus",
+  "L": "gtceu:mv_input_hatch",
+  "M": "gtceu:maintenance_hatch",
+  "O": "gtceu:mv_output_bus",
+  "T": "gtceu:treated_wood_planks",
+  "V": "minecraft:glass",
+  "Z": "gtceu:treated_wood_planks",
+  "N": "gtna:iron_reinforced_wood"
+ },
+ "ports": [
+  {
+   "pos": [
+    3,
+    1,
+    0
+   ],
+   "face": "N",
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "role": "Controller; nove amostras de céu +4Y, centro 2 para trás",
+   "symbol": "C"
+  },
+  {
+   "pos": [
+    1,
+    1,
+    0
+   ],
+   "face": "N",
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "role": "sementes e ingredientes MV",
+   "symbol": "I"
+  },
+  {
+   "pos": [
+    5,
+    1,
+    0
+   ],
+   "face": "N",
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "role": "saída das colheitas MV",
+   "symbol": "O"
+  },
+  {
+   "pos": [
+    8,
+    1,
+    1
+   ],
+   "face": "E",
+   "normal": [
+    1,
+    0,
+    0
+   ],
+   "role": "entrada de água/fluido MV",
+   "symbol": "L"
+  },
+  {
+   "pos": [
+    1,
+    1,
+    6
+   ],
+   "face": "S",
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "role": "energia MV",
+   "symbol": "H"
+  },
+  {
+   "pos": [
+    4,
+    1,
+    6
+   ],
+   "face": "S",
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "role": "uma manutenção",
+   "symbol": "M"
+  }
+ ],
+ "dimensions": {
+  "x": 9,
+  "y": 5,
+  "z": 7
+ },
+ "counts": {
+  "Z": 22,
+  "B": 113,
+  "I": 1,
+  "C": 1,
+  "O": 1,
+  "T": 9,
+  "L": 1,
+  "H": 1,
+  "M": 1,
+  "N": 18,
+  "A": 6,
+  "V": 9
+ },
+ "camadas_y_z_x": [
+  [
+   ".ZZZZBZZZ",
+   ".ZBBBBBBB",
+   ".ZBBBBBBB",
+   ".ZBBBBBB.",
+   "ZZZZZZ...",
+   "BBBBBB...",
+   "BBBBBB..."
+  ],
+  [
+   ".IBCBOBBB",
+   ".BTTTBBBL",
+   ".BTTTBBBB",
+   ".BTTTBBBB",
+   "BBBBBB.B.",
+   "BBBBBB.B.",
+   "ZHBBMZZZ."
+  ],
+  [
+   ".B...N...",
+   ".B...A.BZ",
+   ".A...A.BB",
+   ".A...B...",
+   ".BNNNB...",
+   "BBB......",
+   "BBB......"
+  ],
+  [
+   ".B...B...",
+   ".N...B.AZ",
+   ".B...B.BB",
+   ".B...B...",
+   ".BNBNB...",
+   "BBB......",
+   "BBB......"
+  ],
+  [
+   ".BBBBB...",
+   ".NVVVN.AB",
+   ".NVVVN.NN",
+   ".NVVVN...",
+   ".BBBBB...",
+   "BB.......",
+   "NNN......"
+  ]
+ ],
+ "fixture_fluids": []
+}

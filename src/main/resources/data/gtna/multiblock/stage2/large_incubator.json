@@ -1,0 +1,269 @@
+{
+ "id": "gtna:large_incubator",
+ "tier": "ZPM",
+ "archetype": "Incubadora • berçários estéreis e perfusão central",
+ "legenda": {
+  "C": "gtna:large_incubator",
+  "D": "gtna:oxidation_resistant_hastelloy_n_mechanical_casing",
+  "I": "gtceu:zpm_input_bus",
+  "O": "gtceu:zpm_output_bus",
+  "L": "gtceu:zpm_input_hatch",
+  "K": "gtceu:zpm_output_hatch",
+  "H": "gtceu:zpm_energy_input_hatch",
+  "M": "gtceu:maintenance_hatch",
+  "B": "gtceu:plascrete",
+  "R": "gtceu:sterilizing_filter_casing",
+  "P": "gtceu:ptfe_pipe_casing",
+  "J": "gtceu:stainless_steel_frame"
+ },
+ "ports": [
+  {
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "face": "N",
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "role": "Controller do jogo",
+   "symbol": "C"
+  },
+  {
+   "pos": [
+    1,
+    0,
+    0
+   ],
+   "face": "N",
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "role": "bus de entrada",
+   "symbol": "I"
+  },
+  {
+   "pos": [
+    2,
+    0,
+    0
+   ],
+   "face": "N",
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "role": "bus de saída",
+   "symbol": "O"
+  },
+  {
+   "pos": [
+    3,
+    0,
+    0
+   ],
+   "face": "N",
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "role": "entrada fluida",
+   "symbol": "L"
+  },
+  {
+   "pos": [
+    4,
+    0,
+    0
+   ],
+   "face": "N",
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "role": "saída fluida",
+   "symbol": "K"
+  },
+  {
+   "pos": [
+    5,
+    0,
+    0
+   ],
+   "face": "N",
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "role": "entrada ZPM",
+   "symbol": "H"
+  },
+  {
+   "pos": [
+    6,
+    0,
+    0
+   ],
+   "face": "N",
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "role": "manutenção",
+   "symbol": "M"
+  }
+ ],
+ "dimensions": {
+  "x": 17,
+  "y": 11,
+  "z": 9
+ },
+ "counts": {
+  "C": 1,
+  "D": 146,
+  "I": 1,
+  "O": 1,
+  "L": 1,
+  "K": 1,
+  "H": 1,
+  "M": 1,
+  "B": 90,
+  "R": 84,
+  "P": 40,
+  "J": 36
+ },
+ "camadas_y_z_x": [
+  [
+   "CIOLKHMDDDDDDDDDD",
+   "DDDDDDDDDDDDDDDDD",
+   "DDDDDDDDDDDDDDDDD",
+   "DDDDDDDDDDDDDDDDD",
+   "DDDDDDDDDDDDDDDDD",
+   "DDDDDDDDDDDDDDDDD",
+   "DDDDDDDDDDDDDDDDD",
+   "DDDDDDDDDDDDDDDDD",
+   "DDDDDDDDDDDDDDDDD"
+  ],
+  [
+   ".................",
+   "BBBBB.BBBBB.BBBBB",
+   "BBBBB.BBBBB.BBBBB",
+   "BBBBB.BBBBB.BBBBB",
+   "BBBBB.BBBBB.BBBBB",
+   "BBBBB.BBBBB.BBBBB",
+   "BBBBB.BBBBB.BBBBB",
+   "..P.....P.....P..",
+   "................."
+  ],
+  [
+   ".................",
+   ".................",
+   ".................",
+   ".................",
+   ".................",
+   ".................",
+   "J...J.J...J.J...J",
+   "..P.....P.....P..",
+   "................."
+  ],
+  [
+   ".................",
+   ".................",
+   ".................",
+   ".................",
+   ".................",
+   ".................",
+   "J...J.J...J.J...J",
+   "..PPPPPPPPPPPPP..",
+   "................."
+  ],
+  [
+   ".................",
+   ".................",
+   ".................",
+   ".................",
+   ".................",
+   ".................",
+   "J...J.J...J.J...J",
+   "..P.....P.....P..",
+   "................."
+  ],
+  [
+   ".................",
+   ".................",
+   ".................",
+   ".................",
+   ".................",
+   ".................",
+   "J...J.J...J.J...J",
+   "..P.....P.....P..",
+   "................."
+  ],
+  [
+   ".................",
+   ".................",
+   ".................",
+   ".................",
+   ".................",
+   ".................",
+   "J...J.J...J.J...J",
+   "..P.....P.....P..",
+   "................."
+  ],
+  [
+   ".................",
+   "RRRRR.......RRRRR",
+   "RRRRR.......RRRRR",
+   "RRRRR.......RRRRR",
+   "RRRRR.......RRRRR",
+   "RRPRR.......RRPRR",
+   "RRPRR.J...J.RRPRR",
+   "..P.....P.....P..",
+   "................."
+  ],
+  [
+   ".................",
+   ".................",
+   ".................",
+   ".................",
+   ".................",
+   ".................",
+   "......J...J......",
+   "........P........",
+   "................."
+  ],
+  [
+   ".................",
+   ".................",
+   ".................",
+   ".................",
+   ".................",
+   ".................",
+   "......J...J......",
+   "........P........",
+   "................."
+  ],
+  [
+   ".................",
+   "......RRRRR......",
+   "......RRRRR......",
+   "......RRRRR......",
+   "......RRRRR......",
+   "......RRPRR......",
+   "......RRPRR......",
+   "........P........",
+   "................."
+  ]
+ ],
+ "fixture_fluids": []
+}

@@ -1,0 +1,368 @@
+{
+  "id": "gtna:liquefaction_furnace",
+  "origin": "proposta local offline; não é pattern do jogo",
+  "tier": "LV",
+  "archetype": "laço de indução suspenso em contrafortes opostos, soleira de carga e dreno de saída inferior",
+  "description": "Cadinho de liquefação entre dois contrafortes de indução. Na traseira, a garganta recebe itens; um canal baixo leva o banho fundido à saída frontal. Plano superior sem telhado para ler a basculação.",
+  "legenda": {
+    "A": "gtceu:yellow_stripes_block_a",
+    "B": "gtceu:heatproof_machine_casing",
+    "C": "gtna:liquefaction_furnace",
+    "D": "gtceu:solid_machine_casing",
+    "G": "gtceu:cupronickel_coil_block",
+    "H": "gtceu:lv_energy_input_hatch",
+    "I": "gtceu:lv_input_bus",
+    "K": "gtceu:lv_output_hatch",
+    "M": "gtceu:maintenance_hatch",
+    "P": "gtceu:steel_pipe_casing",
+    "R": "gtceu:steel_gearbox",
+    "U": "gtceu:lv_muffler_hatch"
+  },
+  "camadas_y_z_x": [
+    [
+      "...DKPBBDD",
+      ".BBDPPBBDD",
+      ".BBDPPBBBB",
+      ".BBDDDDDD.",
+      "DDDDDDDDD.",
+      "DDDDDDDDD.",
+      "DDDDDDDDD.",
+      ".........."
+    ],
+    [
+      "..BB....MC",
+      "..BB..ABBB",
+      "..BBBBBBBB",
+      "..BBBBBBBB",
+      "DDDBBBBBD.",
+      "DDDBBBBBD.",
+      "DDDBBBBBD.",
+      "..DDDDDD.."
+    ],
+    [
+      "..........",
+      "..........",
+      "..........",
+      ".......GB.",
+      "HBG....GB.",
+      "BBG....GB.",
+      "BBBBBBBB..",
+      "..BIBBBB.."
+    ],
+    [
+      "..........",
+      "..........",
+      "..........",
+      ".......RB.",
+      "DBG....RB.",
+      "DBB....BB.",
+      "DDBGGGGB..",
+      "..BBBBBB.."
+    ],
+    [
+      "..........",
+      "..........",
+      "..........",
+      "..........",
+      ".DG....B..",
+      ".DB....B..",
+      "..BBBBBB..",
+      "..BBBRBB.."
+    ],
+    [
+      "..........",
+      "..........",
+      "..........",
+      "..........",
+      "..........",
+      "..........",
+      "...BBBB...",
+      "...DDDD..."
+    ],
+    [
+      "..........",
+      "..........",
+      "..........",
+      "..........",
+      "..........",
+      "..........",
+      "....UB....",
+      "....BB...."
+    ]
+  ],
+  "ports": [
+    {
+      "pos": [
+        9,
+        1,
+        0
+      ],
+      "face": "N",
+      "normal": [
+        0,
+        0,
+        -1
+      ],
+      "role": "Controller (origem do módulo opcional)",
+      "symbol": "C"
+    },
+    {
+      "pos": [
+        3,
+        2,
+        7
+      ],
+      "face": "S",
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "role": "bus de carga sólida",
+      "symbol": "I"
+    },
+    {
+      "pos": [
+        4,
+        0,
+        0
+      ],
+      "face": "N",
+      "normal": [
+        0,
+        0,
+        -1
+      ],
+      "role": "fluido de vazamento",
+      "symbol": "K"
+    },
+    {
+      "pos": [
+        0,
+        2,
+        4
+      ],
+      "face": "W",
+      "normal": [
+        -1,
+        0,
+        0
+      ],
+      "role": "energia LV",
+      "symbol": "H"
+    },
+    {
+      "pos": [
+        8,
+        1,
+        0
+      ],
+      "face": "N",
+      "normal": [
+        0,
+        0,
+        -1
+      ],
+      "role": "manutenção",
+      "symbol": "M"
+    },
+    {
+      "pos": [
+        4,
+        6,
+        6
+      ],
+      "face": "U",
+      "normal": [
+        0,
+        1,
+        0
+      ],
+      "role": "muffler de saída para cima",
+      "symbol": "U"
+    }
+  ],
+  "workspaces": [
+    {
+      "name": "cadinho_basculante_em_inducao",
+      "min": [
+        3,
+        2,
+        2
+      ],
+      "max": [
+        6,
+        4,
+        5
+      ],
+      "bounds": "inclusive cells; max+1 geometrical surface",
+      "anchors": [
+        [
+          2,
+          3,
+          4
+        ],
+        [
+          7,
+          3,
+          4
+        ],
+        [
+          3,
+          1,
+          3
+        ],
+        [
+          6,
+          1,
+          3
+        ],
+        [
+          4,
+          3,
+          6
+        ]
+      ],
+      "anchor_faces": [
+        {
+          "pos": [
+            2,
+            3,
+            4
+          ],
+          "face": "E",
+          "normal": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "pos": [
+            7,
+            3,
+            4
+          ],
+          "face": "W",
+          "normal": [
+            -1,
+            0,
+            0
+          ]
+        },
+        {
+          "pos": [
+            3,
+            1,
+            3
+          ],
+          "face": "U",
+          "normal": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "pos": [
+            6,
+            1,
+            3
+          ],
+          "face": "U",
+          "normal": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "pos": [
+            4,
+            3,
+            6
+          ],
+          "face": "N",
+          "normal": [
+            0,
+            0,
+            -1
+          ]
+        }
+      ],
+      "notes": "Eixo transversal X, bica voltada à frente (-Z). Pivôs externos ancorados nos dois blocos reais. Carregamento por trás e descarga para a calha frontal."
+    }
+  ],
+  "axes": {
+    "x": "direita",
+    "y": "cima",
+    "z": "fundo",
+    "front": "N = -Z"
+  },
+  "dimensions": {
+    "x": 10,
+    "y": 7,
+    "z": 8
+  },
+  "counts": {
+    "gtceu:heatproof_machine_casing": 107,
+    "gtceu:solid_machine_casing": 68,
+    "gtceu:steel_pipe_casing": 5,
+    "gtceu:lv_output_hatch": 1,
+    "gtceu:lv_energy_input_hatch": 1,
+    "gtceu:cupronickel_coil_block": 11,
+    "gtceu:steel_gearbox": 3,
+    "gtceu:lv_input_bus": 1,
+    "gtceu:lv_muffler_hatch": 1,
+    "gtceu:yellow_stripes_block_a": 1,
+    "gtceu:maintenance_hatch": 1,
+    "gtna:liquefaction_furnace": 1
+  },
+  "solid_count": 201,
+  "roles_cells": {
+    "corpo": 113,
+    "esqueleto": 76,
+    "foco": 12
+  },
+  "roles_exposed_faces": {
+    "corpo": 153,
+    "esqueleto": 82,
+    "foco": 25
+  },
+  "roles_exposed_pct": {
+    "corpo": 58.85,
+    "esqueleto": 31.54,
+    "foco": 9.62
+  },
+  "role_by_symbol": {
+    "B": "corpo",
+    "C": "corpo",
+    "I": "corpo",
+    "O": "corpo",
+    "L": "corpo",
+    "K": "corpo",
+    "H": "corpo",
+    "Y": "corpo",
+    "M": "corpo",
+    "U": "corpo",
+    "D": "esqueleto",
+    "R": "esqueleto",
+    "P": "esqueleto",
+    "T": "esqueleto",
+    "V": "foco",
+    "F": "foco",
+    "A": "foco",
+    "G": "foco"
+  },
+  "notes": [
+    "No build exemplar: 20+ casings de Invar, bobinas uniformes cuproníquel LV (GTCEu: 30 EU/t), tubulação, manutenção exata e muffler superior; processamento só na temperatura permitida pela bobina.",
+    "A torre de módulo GTNAModules.buildLiquefactionExtension (inox/titânio) continua opcional e ausente deste exemplário LV. Reservar sua faixa à direita do Controller; não lançar Parallel/Accelerate como ganho da proposta básica."
+  ],
+  "qa": {
+    "connected": true,
+    "controller_count": 1,
+    "empty_workspace": true,
+    "clear_port_external_ray_first_three_cells": true,
+    "cardinal_orientations": "Teste geométrico, não formação de máquina; girar grade conserva acessos externos."
+  }
+}

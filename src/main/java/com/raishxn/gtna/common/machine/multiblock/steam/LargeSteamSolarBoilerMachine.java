@@ -37,6 +37,11 @@ import static com.gregtechceu.gtceu.api.machine.multiblock.PartAbility.IMPORT_FL
 
 public class LargeSteamSolarBoilerMachine extends WorkableMultiblockMachine implements IDisplayUIMachine {
 
+    // EN: Stage 2 approved fixed 13x3x5 solar boiler (no expansion). 27 collectors at Y=2, capped at 1,800 mB/t (36,000 mB / 20t).
+    // PT: Caldeira solar fixa 13x3x5 aprovada na Etapa 2 (sem expansão). 27 coletores em Y=2, teto de 1.800 mB/t (36.000 mB / 20t).
+    // ZH: 第二阶段已批准的固定 13x3x5 太阳能锅炉（不可扩展）。Y=2 层 27 个集热单元，上限 1,800 mB/t（36,000 mB / 20t）。
+    public static final int FIXED_CELL_COUNT = 27;
+    public static final int MAX_STEAM_PER_TICK = 1800;
     public static final int MAX_SIDE = 63;
     public static final int MAX_BACK = 125;
     public static final int TICK_INTERVAL = 20;
@@ -105,30 +110,13 @@ public class LargeSteamSolarBoilerMachine extends WorkableMultiblockMachine impl
     @NotNull
     @Override
     public BlockPattern getPattern() {
-        if (getLevel() != null) {
-            updateStructureDimensions();
-        }
-
-        int safeL = formed ? lDist : 1;
-        int safeR = formed ? rDist : 1;
-        int safeB = formed ? bDist : 3;
-
-        int totalWidth = safeL + safeR + 3;
-        String boundary = "A".repeat(totalWidth);
-        String middle = "A" + "B".repeat(totalWidth - 2) + "A";
-        String controllerRow = "A".repeat(safeL + 1) + "~" + "A".repeat(safeR + 1);
-
-        return FactoryBlockPattern.start(RelativeDirection.LEFT, RelativeDirection.UP, RelativeDirection.FRONT)
-                .aisle(boundary)
-                .aisle(middle).setRepeatable(safeB)
-                .aisle(controllerRow)
-                .where('~', Predicates.controller(Predicates.blocks(getDefinition().get())))
-                .where('A', Predicates.blocks(GTBlocks.STEEL_HULL.get())
+        return com.raishxn.gtna.common.data.structure.Stage2Structure.solarBoilerPattern(
+                getDefinition(),
+                Predicates.blocks(GTBlocks.STEEL_HULL.get())
                         .or(Predicates.abilities(IMPORT_FLUIDS).setPreviewCount(1))
                         .or(Predicates.abilities(EXPORT_FLUIDS).setPreviewCount(1))
-                        .or(Predicates.abilities(GTNAPartAbility.STEAM_EXPORT_FLUIDS).setPreviewCount(1)))
-                .where('B', Predicates.blocks(GTNABlocks.SOLAR_BOILING_CELL.get()))
-                .build();
+                        .or(Predicates.abilities(GTNAPartAbility.STEAM_EXPORT_FLUIDS).setPreviewCount(1)),
+                GTNABlocks.SOLAR_BOILING_CELL.get());
     }
 
     @Override

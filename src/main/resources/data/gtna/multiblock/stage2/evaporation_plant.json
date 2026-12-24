@@ -1,0 +1,225 @@
+{
+ "id": "gtna:evaporation_plant",
+ "tier": "HV",
+ "archetype": "Evaporação • cascata solar e torre de condensação",
+ "legenda": {
+  "B": "gtna:stainless_evaporation_casing",
+  "P": "gtceu:steel_pipe_casing",
+  "C": "gtna:evaporation_plant",
+  "J": "gtceu:aluminium_frame",
+  "K": "gtceu:hv_output_hatch",
+  "L": "gtceu:hv_input_hatch",
+  "H": "gtceu:hv_energy_input_hatch"
+ },
+ "ports": [
+  {
+   "pos": [
+    0,
+    1,
+    0
+   ],
+   "face": "N",
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "role": "Controller no pé do conjunto (frente de serviço norte)",
+   "symbol": "C"
+  },
+  {
+   "pos": [
+    1,
+    1,
+    0
+   ],
+   "face": "N",
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "role": "uma entrada não-Steam de fluido HV",
+   "symbol": "L"
+  },
+  {
+   "pos": [
+    2,
+    1,
+    0
+   ],
+   "face": "N",
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "role": "alimentação HV, aceita uma segunda opcional",
+   "symbol": "H"
+  },
+  {
+   "pos": [
+    3,
+    1,
+    0
+   ],
+   "face": "N",
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "role": "saída individual da camada 5 (limite de uma por piso)",
+   "symbol": "K"
+  },
+  {
+   "pos": [
+    4,
+    1,
+    0
+   ],
+   "face": "N",
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "role": "saída individual da camada 4 (limite de uma por piso)",
+   "symbol": "K"
+  },
+  {
+   "pos": [
+    5,
+    1,
+    0
+   ],
+   "face": "N",
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "role": "saída individual da camada 3 (limite de uma por piso)",
+   "symbol": "K"
+  },
+  {
+   "pos": [
+    6,
+    1,
+    0
+   ],
+   "face": "N",
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "role": "saída individual da camada 2 (limite de uma por piso)",
+   "symbol": "K"
+  },
+  {
+   "pos": [
+    7,
+    1,
+    0
+   ],
+   "face": "N",
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "role": "saída individual da camada 1 (limite de uma por piso)",
+   "symbol": "K"
+  }
+ ],
+ "dimensions": {
+  "x": 18,
+  "y": 8,
+  "z": 7
+ },
+ "counts": {
+  "B": 122,
+  "P": 40,
+  "C": 1,
+  "J": 65,
+  "K": 5,
+  "L": 1,
+  "H": 1
+ },
+ "camadas_y_z_x": [
+  [
+   "BBBBBJ...JJ...J...",
+   "BBBBB.............",
+   "BBBBB..........BBB",
+   "BBBBB..........BBB",
+   "BBBBB..........BBB",
+   "BBBBB..........BBB",
+   "PPPPPPPPPPPPPPP..."
+  ],
+  [
+   "CLHKKKKKBBJ...J...",
+   "J...JBBBBB........",
+   "J...JBBBBB.....BBB",
+   "J...JBBBBB.....BBB",
+   "J...JBBBBB.....BBB",
+   "J...JBBBBB.....BBB",
+   "JJJJJPPPPPPPPPP..."
+  ],
+  [
+   ".....JJJJJBBBBB...",
+   ".....J...JBBBBB...",
+   ".....J...JBBBBB...",
+   ".....J...JBBBBB...",
+   ".....J...JBBBBB...",
+   ".....J...JBBBBPP.J",
+   ".....JJJJJPPPPP..."
+  ],
+  [
+   "..........JJJJJ...",
+   "..........J...J...",
+   "..........J...J...",
+   "..........J...J...",
+   "..........J...J...",
+   "..........J...PP.J",
+   "..........JJJJJ..."
+  ],
+  [
+   "..................",
+   "..................",
+   "..................",
+   "..................",
+   "..................",
+   "..............PP.J",
+   ".................."
+  ],
+  [
+   "..................",
+   "..................",
+   "..................",
+   "..................",
+   "..................",
+   "..............PP.J",
+   ".................."
+  ],
+  [
+   "..................",
+   "..................",
+   "..................",
+   "..................",
+   "..................",
+   "..............PP.J",
+   ".................."
+  ],
+  [
+   "..................",
+   "..................",
+   "...............BBB",
+   "...............BBB",
+   "...............BBB",
+   "...............BBB",
+   ".................."
+  ]
+ ],
+ "fixture_fluids": []
+}
