@@ -213,7 +213,11 @@ public class SteamItemVaultMachine extends MultiblockControllerMachine implement
         }
 
         SteamVaultPanelWidget panel = new SteamVaultPanelWidget(this, 7, 36);
-        TextFieldWidget search = new TextFieldWidget(7, 18, 108, 14, () -> "", panel::setSearchQuery);
+        // EN: client-only TextFieldWidget with null supplier so server ticks never wipe typed text and filtering runs live on the client.
+        // PT: TextFieldWidget client-only com supplier nulo para o tick do servidor não apagar o texto digitado e o filtro rodar ao vivo no client.
+        // ZH: 仅客户端的 TextFieldWidget 且 supplier 为空，避免服务端 tick 清空输入文本并在客户端实时过滤。
+        TextFieldWidget search = new TextFieldWidget(7, 18, 108, 14, null, panel::setSearchQuery);
+        search.setClientSideWidget();
         search.setMaxStringLength(64);
         search.setHoverTooltips(Component.translatable("gtna.multiblock.vault.panel.search"));
 
