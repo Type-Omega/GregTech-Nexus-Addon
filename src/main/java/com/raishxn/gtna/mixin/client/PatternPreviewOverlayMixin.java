@@ -57,7 +57,7 @@ public abstract class PatternPreviewOverlayMixin extends SceneWidget {
         this.hoverItem = null;
         if (this.isMouseOverElement(this.currentMouseX, this.currentMouseY)) {
             BlockHitResult hit = renderer.getLastTraceResult();
-            if (hit != null) {
+            if (hit != null && this.core != null) {
                 if (this.core.contains(hit.getBlockPos())) {
                     this.hoverPosFace = new BlockPosFace(hit.getBlockPos(), hit.getDirection());
                 } else if (!this.useOrtho) {

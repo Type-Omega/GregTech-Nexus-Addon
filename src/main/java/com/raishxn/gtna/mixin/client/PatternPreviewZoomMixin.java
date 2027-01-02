@@ -33,7 +33,7 @@ public abstract class PatternPreviewZoomMixin {
     @Inject(method = "setupScene", at = @At("TAIL"))
     private void gtna$fitCamera(CallbackInfo ci) {
         var core = sceneWidget.getCore();
-        if (core.isEmpty()) return;
+        if (core == null || core.isEmpty()) return;
         int minX = Integer.MAX_VALUE, minY = minX, minZ = minX, maxX = Integer.MIN_VALUE, maxY = maxX, maxZ = maxX;
         for (BlockPos p : core) {
             minX = Math.min(minX, p.getX());

@@ -38,7 +38,8 @@ public abstract class PatternPreviewPageMixin {
                        target = "Lcom/gregtechceu/gtceu/api/gui/widget/PatternPreviewWidget;setPage(I)V"),
               require = 2)
     private void gtna$setPageOnce(PatternPreviewWidget widget, int page) {
-        if (page == index && !sceneWidget.getCore().isEmpty()) return;
+        var core = sceneWidget.getCore();
+        if (page == index && core != null && !core.isEmpty()) return;
         widget.setPage(page);
     }
 }
